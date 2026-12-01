@@ -11,6 +11,7 @@ On their birthday they get a "Happy birthday" card on Home.
 | Tab | What it's for |
 | --- | --- |
 | **Attendance** | Students down the side (filled in from Students automatically), one column per class day: the month on top, then the weekday (Mon–Fri), then the date. In each cell type the **hours absent**: `0` = there all day, `1` = missed one hour, `0.5` = half an hour, up to `4`. Type `L` for leave the school approved (you can also shade those cells). Colours: **yellow** = a past class day still to fill in, grey = before a student started or after they finished, blue = leave, orange/red = hours missed, purple column = today. |
+| **Scores** | Exam and Writing scores (out of 100) for each Friday. See *Weekly scores* below. |
 | **Students** | Name, Email, Password, Start date, End date, Birthday, Note for student, Student number (from Stars, to match the test scores). *Status*, *App access* and *Last sync* fill themselves in. |
 | **Dashboard** | Live, no script needed: class days, hours expected, hours absent and attendance % for each student, with a coloured bar, next birthday, and a class summary (class attendance, students below 80%, hours missed this week, birthdays in the next 30 days). |
 | **Days off** | Days with no class for anyone (public holidays, school closures). NSW public holidays to March 2027 are already in. |
@@ -33,18 +34,17 @@ On their birthday they get a "Happy birthday" card on Home.
 
 ### Weekly scores
 
-Scores come from the college's test score workbook ("UPPER INTERMEDIATE 1 EVENING New Test Score Spreadsheet 2026.xlsx").
-Download it from SharePoint and upload it to Google Drive. **Settings → Scores spreadsheet link** points to it. When you upload a
-newer copy **with the same file name**, the register finds it by itself, so the link never needs changing.
+Scores live in the register's own **Scores** tab: the same students as Attendance, in the same order, and two columns
+for each Friday, **Exam** and **Writing**, out of 100. September to November are already filled in from the college's
+test score file. Each week, copy the new marks across from SharePoint:
 
-- Every "Test Scores <Month>" tab is read: each week's **Writing** % (W, out of 20) and **Exam** % (T, usually out of 50),
-  labelled with the unit number and the Friday date. A week marked `A` (absent) is left out.
-- A test score entered before the writing is marked shows as *Being marked* in the app until it's filled in.
-- Students are matched by **Student number** (the Students tab, last column). If that's empty, the script tries the full name,
-  then the first name if only one student has it. The sync message lists anyone it couldn't match.
-- The "Monthly Report" tabs and the strengths / areas-to-improve comments are **not** sent to the app.
-- Excel files are read through a temporary Google copy that's deleted straight away. The hourly sync only re-reads the
-  file when it has changed. *Sync to the app now* always re-reads it.
+- type the score out of 100 (for example `86`), or `A` if the student was absent
+- leave Writing empty until it's marked: the app shows *Being marked* until you fill it in
+- the unit number goes in the row under the Friday date
+- colours: green 80 and above, amber 65–79, red below 65, grey = absent, **yellow = still to fill in**
+
+The register sends the scores to the app at the next sync, every hour once automatic sync is on.
+(The script can still read the college's Excel file through **Settings**, but the Scores tab comes first.)
 
 ### Automatic updates
 

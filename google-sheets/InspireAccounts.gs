@@ -4,7 +4,8 @@
  * Works with the "Inspire Upper-Intermediate 1E — Class register" spreadsheet:
  *   Attendance  students down the side, one column per weekday; each cell = hours absent (0–4, 0.5 = half an hour),
  *               L = leave the school approved (a shaded cell counts as leave too)
- *   Students    Name, Email, Password, Start date, End date, Birthday, Note for student, Status, App access, Last sync
+ *   Scores      the same students, two columns per Friday: Exam and Writing (out of 100), A = absent
+ *   Students    Name, Email, Password, Start date, End date, Birthday, Note for student, Status, App access, Last sync, Student number
  *   Dashboard   live attendance % per student (formulas, no script needed)
  *   Days off    days with no class for anyone
  *   Settings    hours per class day, time zone, link to the scores sheet
@@ -21,7 +22,7 @@
 
 var FN_URL = 'https://pykflxozwpoifbbcmusc.supabase.co/functions/v1/account';
 var BATCH = 8;            // students per request (password hashing is slow on purpose)
-var TAB = { attendance: 'Attendance', students: 'Students', dashboard: 'Dashboard', daysOff: 'Days off', settings: 'Settings' };
+var TAB = { attendance: 'Attendance', scores: 'Scores', students: 'Students', dashboard: 'Dashboard', daysOff: 'Days off', settings: 'Settings' };
 var COLS = ['Name', 'Email', 'Password', 'Start date', 'End date', 'Birthday', 'Note for student', 'Status', 'App access', 'Last sync', 'Student number'];
 
 /* ============================== menu ============================== */
@@ -230,7 +231,35 @@ function scoresFile(url) {
   return best;
 }
 
+/** The Scores tab: row 2 = Friday (one date over each Exam/Writing pair), row 3 = unit,
+ *  row 4 = Exam / Writing, then one row per student in the same order as Students. */
+function readScoresTab(sh) {
+  var v = sh.getDataRange().getValues(), tz = tzOf(), out = { byNumber: {}, byName: {}, byFirst: {}, stamp: null };
+  var cols = [], date = null, unit = '';
+  for (var c = 1; c < v[0].length; c++) {
+    var d = isoDate(v[1][c], tz);
+    if (d) { date = d; unit = String(v[2][c]).trim(); }
+    var kind = /exam/i.test(v[3][c]) ? 'exam' : /writ/i.test(v[3][c]) ? 'writing' : null;
+    if (date && kind) cols.push({ c: c, kind: kind, date: date, unit: unit });
+  }
+  for (var r = 4; r < v.length; r++) {
+    var name = String(v[r][0]).trim(); if (!name) continue;
+    var weeks = {}, order = [];
+    cols.forEach(function (col) {
+      var x = v[r][col.c]; if (x === '' || x === null || isNaN(Number(x))) return;   // empty or A
+      if (!weeks[col.date]) { weeks[col.date] = { label: col.unit ? 'Unit ' + col.unit : 'Weekly test', date: col.date }; order.push(col.date); }
+      weeks[col.date][col.kind] = Math.round(Number(x) * 10) / 10;
+    });
+    var key = 'row:' + norm(name);
+    out.byNumber[key] = order.sort().map(function (d) { return weeks[d]; });
+    out.byName[norm(name)] = key;
+  }
+  return out;
+}
+
 function readScores(cfg, warn, force) {
+  var tab = SpreadsheetApp.getActive().getSheetByName(TAB.scores);
+  if (tab) return readScoresTab(tab);              // the Scores tab in this register comes first
   if (!cfg.scoresUrl) return null;
   var file, tmp = null;
   try { file = scoresFile(cfg.scoresUrl); } catch (e) { warn.push('Couldn\'t open the scores file: ' + e.message); return null; }
@@ -316,6 +345,7 @@ function scoresFor(scores, s) {
    most recent first. A student's Students row and Attendance row always move together, with their
    notes and shaded (leave) cells, so the hours never end up next to someone else's name. */
 var HEAD_ROWS = 3;            // Attendance: month, weekday, date. Attendance row = Students row + 2
+var SCORE_HEAD_ROWS = 4;      // Scores: month, Friday, unit, Exam/Writing. Scores row = Students row + 3
 function cellsOf(range) {
   var f = range.getFormulas(), v = range.getValues();
   return v.map(function (row, r) { return row.map(function (x, c) { return f[r][c] || x; }); });
@@ -345,10 +375,14 @@ function tidyRows() {
     var cells = perm(cellsOf(rg)), notes = perm(rg.getNotes()), bgs = perm(whiteToNull(rg.getBackgrounds()));
     rg.setValues(cells); rg.setNotes(notes); rg.setBackgrounds(bgs);
   });
-  // Attendance: the hours (the names in column A follow the Students tab by themselves)
-  var ar = att.getRange(HEAD_ROWS + 1, 2, n, att.getLastColumn() - 1);
-  var av = perm(ar.getValues()), an = perm(ar.getNotes()), ab = perm(whiteToNull(ar.getBackgrounds()));
-  ar.setValues(av); ar.setNotes(an); ar.setBackgrounds(ab);
+  // Attendance and Scores: the hours and marks (the names in column A follow the Students tab by themselves)
+  [[att, HEAD_ROWS], [ss.getSheetByName(TAB.scores), SCORE_HEAD_ROWS]].forEach(function (p) {
+    if (!p[0]) return;
+    var ar = p[0].getRange(p[1] + 1, 2, Math.min(n, p[0].getMaxRows() - p[1]), p[0].getLastColumn() - 1);
+    if (ar.getNumRows() < n) return;   // a tab without a row for every student is left alone
+    var av = perm(ar.getValues()), an = perm(ar.getNotes()), ab = perm(whiteToNull(ar.getBackgrounds()));
+    ar.setValues(av); ar.setNotes(an); ar.setBackgrounds(ab);
+  });
   SpreadsheetApp.flush();
   return true;
 }
@@ -394,7 +428,31 @@ function addMonth() {
   }));
   var dv = sh.getRange(HEAD_ROWS + 1, lastCol).getDataValidation();
   if (dv) sh.getRange(HEAD_ROWS + 1, first, rows - HEAD_ROWS, days.length).setDataValidation(dv);
-  SpreadsheetApp.getUi().alert(Utilities.formatDate(days[0], tz, 'MMMM yyyy') + ' added (' + days.length + ' class days).');
+  addScoreWeeks(days.filter(function (d) { return d.getDay() === 5; }), tz);
+  SpreadsheetApp.getUi().alert(Utilities.formatDate(days[0], tz, 'MMMM yyyy') + ' added (' + days.length + ' class days) to Attendance and Scores.');
+}
+
+function addScoreWeeks(fridays, tz) {
+  var sh = SpreadsheetApp.getActive().getSheetByName(TAB.scores); if (!sh || !fridays.length) return;
+  var lastCol = sh.getLastColumn(), rows = sh.getMaxRows(), first = lastCol + 1, n = fridays.length * 2;
+  sh.insertColumnsAfter(lastCol, n);
+  sh.getRange(1, lastCol - 1, rows, 2).copyFormatToRange(sh, first, first + n - 1, 1, rows);
+  fridays.forEach(function (f, i) {
+    var c = first + 2 * i;
+    sh.getRange(2, c, 1, 2).merge().setValue(f);
+    sh.getRange(3, c, 1, 2).merge();
+    sh.getRange(4, c, 1, 2).setValues([['Exam', 'Writing']]);
+  });
+  sh.getRange(1, first, 1, n).merge().setValue(Utilities.formatDate(fridays[0], tz, 'MMMM yyyy'));
+  sh.setColumnWidths(first, n, 56);
+  var full = function (r) { return r.getLastColumn() === lastCol; };
+  sh.setConditionalFormatRules(sh.getConditionalFormatRules().map(function (rule) {
+    return rule.copy().setRanges(rule.getRanges().map(function (r) {
+      return full(r) ? sh.getRange(r.getRow(), r.getColumn(), r.getNumRows(), first + n - r.getColumn()) : r;
+    })).build();
+  }));
+  var dv = sh.getRange(SCORE_HEAD_ROWS + 1, lastCol).getDataValidation();
+  if (dv) sh.getRange(SCORE_HEAD_ROWS + 1, first, rows - SCORE_HEAD_ROWS, n).setDataValidation(dv);
 }
 
 /* ============================== sync ============================== */
@@ -449,7 +507,7 @@ function sync(quiet, forceScores) {
       });
     }
     var pr = call({ action: 'prune', secret: key, keep: list.map(function (s) { return s.username; }) });
-    if (scores && !failed.length) props.setProperty('SCORES_STAMP', scores.stamp);
+    if (scores && scores.stamp && !failed.length) props.setProperty('SCORES_STAMP', scores.stamp);
     if (noScores.length) warn.push('No scores found for: ' + noScores.join(', ') + '. Add their Student number in the Students tab.');
 
     var now = Utilities.formatDate(new Date(), cfg.tz, 'd MMM HH:mm');
