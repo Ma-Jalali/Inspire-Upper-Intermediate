@@ -134,6 +134,31 @@ function attendance(st: Student, cfg: ClassCfg, today: string) {
   };
 }
 
+/** The last six weeks, one entry per class day, for the calendar on "My account":
+ *  s = here | part | away | leave | off | out (before start / after end) | soon (later this week). */
+function recentDays(st: Student, cfg: ClassCfg, today: string) {
+  const start = isIso(st.start_date) ? st.start_date : null;
+  const off = new Set(cfg.daysOff);
+  const leave = new Set<string>(Array.isArray(st.leave_days) ? st.leave_days : []);
+  const abs: Record<string, number> = st.absences ?? {};
+  const out: { d: string; s: string; h?: number }[] = [];
+  const first = addDays(mondayOf(today), -35);
+  for (let d = first; d <= addDays(mondayOf(today), 6); d = addDays(d, 1)) {
+    if (!cfg.classDays.includes(toDate(d).getUTCDay())) continue;
+    let s: string, h: number | undefined;
+    if (d > today) s = "soon";
+    else if (!start || d < start || (st.end_date && d > st.end_date)) s = "out";
+    else if (off.has(d)) s = "off";
+    else if (leave.has(d)) s = "leave";
+    else {
+      h = Math.max(0, Math.min(cfg.hoursPerDay, Number(abs[d]) || 0));
+      s = h === 0 ? "here" : h >= cfg.hoursPerDay ? "away" : "part";
+    }
+    out.push(h ? { d, s, h } : { d, s });
+  }
+  return out;
+}
+
 /** Full access while studying and for one month after the end day. */
 function access(st: Student, today: string) {
   if (!st.end_date) return { full: true, state: "active", until: null };
@@ -151,6 +176,8 @@ async function profile(st: Student) {
     start: st.start_date, end: st.end_date, today,
     access: access(st, today),
     attendance: attendance(st, cfg, today),
+    days: recentDays(st, cfg, today),
+    classDays: cfg.classDays,
     scores: Array.isArray(st.scores) ? st.scores : [],
     birthday: st.birthday || null,
     note: st.note || null,
@@ -267,7 +294,7 @@ Deno.serve(async (req) => {
       case "login": {
         const id = cleanUser(body.username);
         const pw = String(body.password ?? "");
-        if (!id || !pw || id.length > 80 || pw.length > 100) return json({ error: "Enter your username and password." }, 400);
+        if (!id || !pw || id.length > 80 || pw.length > 100) return json({ error: "Enter your email and password." }, 400);
         const col = id.includes("@") ? "email" : "username";
         const { data: st } = await sb.from("acct_students").select("*").eq(col, id).maybeSingle();
         if (st?.locked_until && new Date(st.locked_until) > new Date())
@@ -280,7 +307,7 @@ Deno.serve(async (req) => {
               locked_until: fails >= MAX_FAILS ? new Date(Date.now() + LOCK_MINUTES * 6e4).toISOString() : null,
             }).eq("username", st.username);
           }
-          return json({ error: "That username and password don't match. Check with your teacher." }, 401);
+          return json({ error: "That email and password don't match. Check with your teacher." }, 401);
         }
         await sb.from("acct_students").update({ fail_count: 0, locked_until: null, last_login: new Date().toISOString() }).eq("username", st.username);
         return json({ token: await newSession(st.username), profile: await profile(st) });
