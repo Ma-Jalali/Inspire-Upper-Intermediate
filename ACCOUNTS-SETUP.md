@@ -10,7 +10,7 @@ On their birthday they get a "Happy birthday" card on Home.
 
 | Tab | What it's for |
 | --- | --- |
-| **Attendance** | Students down the side (filled in from Students automatically), one column per weekday, grouped by month. In each cell type the **hours absent**: `0` = there all day, `1` = missed one hour, `0.5` = half an hour, up to `4`. Type `L` for leave the school approved (a 1–3 week holiday, say); you can also shade those cells. Both are left out of the student's attendance. Days before a student started or after they finished turn grey. |
+| **Attendance** | Students down the side (filled in from Students automatically), one column per class day: the month on top, then the weekday (Mon–Fri), then the date. In each cell type the **hours absent**: `0` = there all day, `1` = missed one hour, `0.5` = half an hour, up to `4`. Type `L` for leave the school approved (you can also shade those cells). Colours: **yellow** = a past class day still to fill in, grey = before a student started or after they finished, blue = leave, orange/red = hours missed, purple column = today. |
 | **Students** | Name, Email, Password, Start date, End date, Birthday, Note for student, Student number (from Stars, to match the test scores). *Status*, *App access* and *Last sync* fill themselves in. |
 | **Dashboard** | Live, no script needed: class days, hours expected, hours absent and attendance % for each student, with a coloured bar, next birthday, and a class summary (class attendance, students below 80%, hours missed this week, birthdays in the next 30 days). |
 | **Days off** | Days with no class for anyone (public holidays, school closures). NSW public holidays to March 2027 are already in. |
@@ -21,12 +21,15 @@ On their birthday they get a "Happy birthday" card on Home.
 - **New student:** add a row in *Students* with their name, email and start date (the birthday is optional). They appear in
   Attendance by themselves. Then **Inspire → Create logins for new students** makes their password. Give them the password.
   They sign in with their email.
-- **Student finishes, graduates or changes class:** type their **End date**. From the next day they show as *Finished*:
-  greyed out, and hidden from Attendance and Dashboard at the next sync. They keep full access in the app for one more month.
+- **Student finishes, graduates or changes class:** type their **End date**. From the next day they show as *Finished*
+  (crossed out), and at the next sync they move to the bottom of Students, Attendance and Dashboard, with their hours.
+  They keep full access in the app for one more month. **Inspire → Move finished students to the bottom** does it straight away.
 - **Forgotten password:** select their row in Students, then **Inspire → New password for selected student(s)**.
 - **Running out of columns:** **Inspire → Add another month to Attendance**.
-- Always add new students **at the bottom** of Students. Don't sort or delete rows. The Attendance rows follow the
-  Students rows in order, so moving them would put hours next to the wrong name.
+- Add new students in the first empty row of Students. Don't sort or delete rows by hand: use the Inspire menu, which
+  moves a student's Students and Attendance rows together so hours never end up next to the wrong name.
+- Cells shaded orange in Students were worked out from the test scores (start dates, graduation dates, leave, birthdays).
+  Hover over them to see why, and correct anything that's wrong.
 
 ### Weekly scores
 

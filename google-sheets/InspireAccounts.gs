@@ -31,7 +31,8 @@ function onOpen() {
     .addItem('Sync to the app now', 'syncNow')
     .addSeparator()
     .addItem('New password for selected student(s)', 'resetSelectedPasswords')
-    .addItem('Hide students who have finished', 'hideFinishedNow')
+    .addItem('Move finished students to the bottom', 'tidyNow')
+    .addItem('Hide finished students', 'hideFinishedNow')
     .addItem('Add another month to Attendance', 'addMonth')
     .addSeparator()
     .addItem('Turn on automatic sync (every hour)', 'autoSyncOn')
@@ -310,30 +311,67 @@ function scoresFor(scores, s) {
   return id ? scores.byNumber[id] : null;
 }
 
-/* ============================== hiding finished students ============================== */
-function hideFinished(list) {
-  var ss = SpreadsheetApp.getActive(), att = ss.getSheetByName(TAB.attendance), dash = ss.getSheetByName(TAB.dashboard);
+/* ============================== finished students to the bottom ==============================
+   Students who are still studying stay at the top; finished students move below them (crossed out),
+   most recent first. A student's Students row and Attendance row always move together, with their
+   notes and shaded (leave) cells, so the hours never end up next to someone else's name. */
+var HEAD_ROWS = 3;            // Attendance: month, weekday, date. Attendance row = Students row + 2
+function cellsOf(range) {
+  var f = range.getFormulas(), v = range.getValues();
+  return v.map(function (row, r) { return row.map(function (x, c) { return f[r][c] || x; }); });
+}
+function whiteToNull(bgs) { return bgs.map(function (r) { return r.map(function (b) { return /^#?f{6}$|^white$/i.test(b) ? null : b; }); }); }
+
+function tidyRows() {
+  var ss = SpreadsheetApp.getActive(), S = studentsSheet(), att = ss.getSheetByName(TAB.attendance);
+  var n = Math.min(S.sh.getMaxRows() - 1, att.getMaxRows() - HEAD_ROWS);
+  var tz = tzOf(ss), today = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+  var info = S.sh.getRange(2, 1, n, S.width).getValues().map(function (r, i) {
+    var end = isoDate(r[S.ix['end date']], tz), name = String(r[S.ix['name']] || '').trim();
+    return { i: i, group: !name ? 2 : (end && end < today ? 1 : 0), end: end || '' };
+  });
+  var order = info.slice().sort(function (a, b) {
+    if (a.group !== b.group) return a.group - b.group;
+    if (a.group === 1 && a.end !== b.end) return a.end < b.end ? 1 : -1;   // most recently finished first
+    return a.i - b.i;
+  }).map(function (x) { return x.i; });
+  if (order.every(function (x, k) { return x === k; })) return false;
+  var perm = function (rows) { return order.map(function (k) { return rows[k]; }); };
+  // Students: every column except Status (one formula fills that whole column)
+  var status = S.ix['status'];
+  [[0, status], [status + 1, S.width]].forEach(function (span) {
+    if (span[1] <= span[0]) return;
+    var rg = S.sh.getRange(2, span[0] + 1, n, span[1] - span[0]);
+    var cells = perm(cellsOf(rg)), notes = perm(rg.getNotes()), bgs = perm(whiteToNull(rg.getBackgrounds()));
+    rg.setValues(cells); rg.setNotes(notes); rg.setBackgrounds(bgs);
+  });
+  // Attendance: the hours (the names in column A follow the Students tab by themselves)
+  var ar = att.getRange(HEAD_ROWS + 1, 2, n, att.getLastColumn() - 1);
+  var av = perm(ar.getValues()), an = perm(ar.getNotes()), ab = perm(whiteToNull(ar.getBackgrounds()));
+  ar.setValues(av); ar.setNotes(an); ar.setBackgrounds(ab);
+  SpreadsheetApp.flush();
+  return true;
+}
+function tidyNow() {
+  SpreadsheetApp.getUi().alert(tidyRows() ? 'Done. Finished students are now at the bottom.' : 'Everything is already in order.');
+}
+
+/* hide finished students instead of keeping them at the bottom (menu only) */
+function hideFinishedNow() {
+  var ss = SpreadsheetApp.getActive(), list = readStudents(studentsSheet()), att = ss.getSheetByName(TAB.attendance), dash = ss.getSheetByName(TAB.dashboard), n = 0;
   list.forEach(function (s) {
     if (!s.name) return;
-    // Attendance row = Students row + 1 (two header rows); Dashboard row = Students row
-    [[att, s.row + 1], [dash, s.row]].forEach(function (p) {
-      if (!p[0]) return;
-      if (s.finished) p[0].hideRows(p[1]); else p[0].showRows(p[1]);
-    });
+    if (s.finished) n++;
+    [[att, s.row + HEAD_ROWS - 1], [dash, s.row]].forEach(function (p) { if (p[0]) { if (s.finished) p[0].hideRows(p[1]); else p[0].showRows(p[1]); } });
   });
-}
-function hideFinishedNow() {
-  var list = readStudents(studentsSheet());
-  hideFinished(list);
-  var n = list.filter(function (s) { return s.finished; }).length;
-  SpreadsheetApp.getUi().alert(n ? n + ' finished student(s) hidden from Attendance and Dashboard. They stay in Students.' : 'No one has finished yet.');
+  SpreadsheetApp.getUi().alert(n ? n + ' finished student(s) hidden. Use View → Unhide rows (or this menu again after changing an end date) to bring them back.' : 'No one has finished yet.');
 }
 
 /* ============================== adding a month ============================== */
 function addMonth() {
   var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(TAB.attendance), tz = tzOf(ss);
-  var lastCol = sh.getLastColumn(), lastDate = sh.getRange(2, lastCol).getValue();
-  if (!(lastDate instanceof Date)) { SpreadsheetApp.getUi().alert('The last column of row 2 should be a date.'); return; }
+  var lastCol = sh.getLastColumn(), lastDate = sh.getRange(HEAD_ROWS, lastCol).getValue();
+  if (!(lastDate instanceof Date)) { SpreadsheetApp.getUi().alert('The last column of row ' + HEAD_ROWS + ' should be a date.'); return; }
   var y = lastDate.getFullYear(), m = lastDate.getMonth() + 1, cfg = settings(), days = [];
   for (var d = new Date(y, m, 1); d.getMonth() === ((m) % 12); d.setDate(d.getDate() + 1)) {
     if (cfg.classDays.indexOf(d.getDay()) >= 0) days.push(new Date(d));
@@ -342,7 +380,8 @@ function addMonth() {
   sh.insertColumnsAfter(lastCol, days.length);
   var first = lastCol + 1, rows = sh.getMaxRows();
   sh.getRange(1, lastCol, rows, 1).copyFormatToRange(sh, first, first + days.length - 1, 1, rows);
-  sh.getRange(2, first, 1, days.length).setValues([days]);
+  sh.getRange(HEAD_ROWS, first, 1, days.length).setValues([days]);
+  sh.getRange(2, first, 1, days.length).setFormulas([days.map(function (d, k) { return '=TEXT(' + sh.getRange(HEAD_ROWS, first + k).getA1Notation() + ',"ddd")'; })]);
   sh.getRange(1, first, 1, days.length).merge().setValue(Utilities.formatDate(days[0], tz, 'MMMM yyyy'));
   sh.getRange(1, first, rows, 1).setBorder(null, true, null, null, null, null, '#8A72E8', SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
   sh.setColumnWidths(first, days.length, 48);
@@ -353,8 +392,8 @@ function addMonth() {
       return full(r) ? sh.getRange(r.getRow(), r.getColumn(), r.getNumRows(), first + days.length - r.getColumn()) : r;
     })).build();
   }));
-  var dv = sh.getRange(3, lastCol).getDataValidation();
-  if (dv) sh.getRange(3, first, rows - 2, days.length).setDataValidation(dv);
+  var dv = sh.getRange(HEAD_ROWS + 1, lastCol).getDataValidation();
+  if (dv) sh.getRange(HEAD_ROWS + 1, first, rows - HEAD_ROWS, days.length).setDataValidation(dv);
   SpreadsheetApp.getUi().alert(Utilities.formatDate(days[0], tz, 'MMMM yyyy') + ' added (' + days.length + ' class days).');
 }
 
@@ -379,8 +418,8 @@ function sync(quiet, forceScores) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return 'Another sync is running. Try again in a minute.';
   try {
+    tidyRows();
     var cfg = settings(), warn = [], S = studentsSheet(), all = readStudents(S);
-    hideFinished(all);
     var list = all.filter(function (s) { return s.username && s.password; });
     if (!list.length) return 'No students with an email and password yet.';
     var att = readAttendance(cfg, warn), scores = readScores(cfg, warn, forceScores || !quiet);
