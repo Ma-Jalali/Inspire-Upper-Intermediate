@@ -152,6 +152,7 @@ async function profile(st: Student) {
     access: access(st, today),
     attendance: attendance(st, cfg, today),
     scores: Array.isArray(st.scores) ? st.scores : [],
+    birthday: st.birthday || null,
     note: st.note || null,
     updated: st.synced_at,
   };
@@ -188,14 +189,18 @@ function cleanAbsences(a: unknown) {
   }
   return out;
 }
+const num = (v: unknown) => (v === null || v === undefined || v === "" || isNaN(Number(v)) ? null : Number(v));
+/** Weekly results: {label, date?, writing?, exam?} (out of 100), or the older {label, score, max}. */
 function cleanScores(a: unknown) {
   if (!Array.isArray(a)) return [];
-  return a.slice(0, 200).map((s) => ({
-    label: String(s?.label ?? "").slice(0, 60),
-    score: s?.score === null || s?.score === "" || isNaN(Number(s?.score)) ? null : Number(s.score),
-    max: s?.max === null || s?.max === "" || isNaN(Number(s?.max)) ? null : Number(s.max),
-  })).filter((s) => s.label && s.score !== null);
+  return a.slice(0, 200).map((s) => {
+    const o: Record<string, unknown> = { label: String(s?.label ?? "").slice(0, 60) };
+    if (isIso(s?.date)) o.date = s.date;
+    for (const k of ["writing", "exam", "score", "max"]) { const n = num(s?.[k]); if (n !== null) o[k] = n; }
+    return o;
+  }).filter((o) => o.label && (o.writing !== undefined || o.exam !== undefined || o.score !== undefined));
 }
+const cleanBirthday = (b: unknown) => (typeof b === "string" && /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(b) ? b : null);
 
 async function sync(body: any) {
   if (body.config) await sb.from("acct_config").upsert({ id: "class", value: cleanCfg(body.config) });
@@ -217,10 +222,12 @@ async function sync(body: any) {
       end_date: isIso(s.end) ? s.end : null,
       absences: cleanAbsences(s.absences),
       leave_days: Array.isArray(s.leave) ? [...new Set(s.leave.filter(isIso))].slice(0, 1000) : [],
-      scores: cleanScores(s.scores),
+      birthday: cleanBirthday(s.birthday),
       note: s.note ? String(s.note).slice(0, 300) : null,
       synced_at: new Date().toISOString(),
     };
+    // scores come from a separate sheet: only replace them when the sheet sent some
+    if (Array.isArray(s.scores)) row.scores = cleanScores(s.scores);
     if (typeof s.password === "string" && s.password.length >= 6) {
       row.pass_hash = await hashPassword(s.password);
       row.fail_count = 0; row.locked_until = null;

@@ -8234,6 +8234,32 @@
   @media (prefers-reduced-motion:reduce){ .acct-scrim,.acct-sheet{animation:none;} }
   .unit-card .acct-lock{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 7px;border-radius:999px;background:rgba(10,14,28,.55);color:#fff;font:700 11px/1.4 var(--font-head);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
   .unit-card .acct-lock svg{width:12px;height:12px;}
+  .as-avgs{display:flex;gap:22px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--line);}
+  .as-avgs .as-avg{border:none;padding:0;margin:0;flex-direction:column;gap:2px;}
+  .as-week{padding:8px 0 4px;}
+  .as-week + .as-week{border-top:1px solid var(--line);}
+  .as-wl{font:800 14px/1.3 var(--font-head);margin-bottom:2px;}
+  .as-wl small{font-weight:600;color:var(--ink-soft);font-size:12px;margin-left:4px;}
+  .as-week .as-row{grid-template-columns:64px 1fr 60px;padding:4px 0;border:none;}
+  .as-v.as-wait{font:700 11.5px/1 var(--font-head);color:var(--ink-soft);}
+  .acct-note.bday{background:rgba(240,88,159,.12);}
+  .acct-note.bday b{color:#CE3A80;}
+  .bday-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:16px 44px 16px 16px;border-radius:var(--radius-md);background:linear-gradient(135deg,#FFE3F0,#FFF1D6);color:#5B1838;box-shadow:var(--shadow);}
+  html[data-theme="dark"] .bday-card{background:linear-gradient(135deg,#4A1A35,#4A3415);color:#FFE3F0;}
+  .bday-cake{font-size:36px;line-height:1;flex:none;animation:bdayBob 2.4s ease-in-out infinite;}
+  .bday-t{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .bday-t b{font:800 18px/1.2 var(--font-display);}
+  .bday-t span{font-size:13.5px;line-height:1.4;opacity:.85;}
+  .bday-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:none;border-radius:50%;background:rgba(255,255,255,.55);color:inherit;font-size:13px;cursor:pointer;}
+  .bday-confetti{position:absolute;inset:0;pointer-events:none;}
+  .bday-confetti i{position:absolute;top:-10px;width:7px;height:11px;border-radius:2px;opacity:.85;animation:bdayFall 3.2s linear infinite;}
+  .bday-confetti i:nth-child(1){left:8%;background:#F0589F;animation-delay:0s;} .bday-confetti i:nth-child(2){left:22%;background:#00C9D6;animation-delay:.6s;}
+  .bday-confetti i:nth-child(3){left:37%;background:#F09030;animation-delay:1.3s;} .bday-confetti i:nth-child(4){left:51%;background:#5B2BE8;animation-delay:.3s;}
+  .bday-confetti i:nth-child(5){left:64%;background:#31C87E;animation-delay:1.8s;} .bday-confetti i:nth-child(6){left:76%;background:#F4527C;animation-delay:.9s;}
+  .bday-confetti i:nth-child(7){left:88%;background:#FFC23D;animation-delay:2.2s;} .bday-confetti i:nth-child(8){left:95%;background:#3D90F0;animation-delay:1.5s;}
+  @keyframes bdayFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(140px) rotate(320deg);opacity:0}}
+  @keyframes bdayBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+  @media (prefers-reduced-motion:reduce){ .bday-confetti,.bday-cake{animation:none;} .bday-confetti{display:none;} }
 </style>
 </head>
 <body>
@@ -15248,7 +15274,7 @@ function renderHomeGrid(){
       '</div>' +
       '<div class="hero-tagline" contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(state.tagline)+'</div>' +
     '</div>' +
-    announcementHTML() +
+    acctBirthdayHTML() + announcementHTML() +
     liveJoinCardHTML() + starHTML() + missionHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
     '<div class="section-label">Practice</div>' +
     quickGridHTML(pod) +
@@ -15907,7 +15933,7 @@ function renderSettings(){
     '<div class="settings-card">' +
       '<div class="set-group">You</div>' +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-sky"><span class="ri">'+richTileSVG('g-sky','person')+'</span>'+iconHTML('person')+'</div><div>Your name<div class="settings-hint">So your teacher can see your progress</div></div></div><input class="set-name" maxlength="40" placeholder="Name" value="'+escapeAttr(studentName())+'" onchange="setStudentName(this.value);showMiniToast(\'Saved\')"/></div>' +
-      '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-indigo"><span class="ri">'+richTileSVG('g-indigo','lock')+'</span>'+iconHTML('lock')+'</div><div>My account<div class="settings-hint">'+(acctSignedIn() ? 'Signed in as @'+escapeHtml(acct.profile.username)+'. Attendance and weekly scores' : 'Sign in with the username and password from your teacher')+'</div></div></div><button class="chip-btn" onclick="openAccount()">'+(acctSignedIn() ? 'Open' : 'Sign in')+'</button></div>' +
+      '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-indigo"><span class="ri">'+richTileSVG('g-indigo','lock')+'</span>'+iconHTML('lock')+'</div><div>My account<div class="settings-hint">'+(acctSignedIn() ? 'Signed in as '+escapeHtml(acct.profile.email||'')+'. Attendance and weekly scores' : 'Sign in with your email and the password from your teacher')+'</div></div></div><button class="chip-btn" onclick="openAccount()">'+(acctSignedIn() ? 'Open' : 'Sign in')+'</button></div>' +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-crimson"><span class="ri">'+richTileSVG('g-crimson','pencil')+'</span>'+iconHTML('pencil')+'</div><div>Editing mode</div></div><div class="switch '+(editMode?'on':'')+'" onclick="setEditMode('+(!editMode)+')"><div class="knob"></div></div></div>' +
       (teacherView && !editMode ? '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-slate"><span class="ri">'+richTileSVG('g-slate','lock')+'</span>'+iconHTML('lock')+'</div><div>Teacher view<div class="settings-hint">You can see hidden pages on this device</div></div></div><button class="chip-btn" onclick="exitTeacherView()">Close</button></div>' : '') +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-slate"><span class="ri">'+richTileSVG('g-slate','moon')+'</span>'+iconHTML('moon')+'</div><div>Dark mode</div></div><div class="switch '+(darkMode?'on':'')+'" onclick="toggleDark()"><div class="knob"></div></div></div>' +
@@ -22028,7 +22054,7 @@ async function acctCall(body){
 function acctSave(){ deviceSet('acct', acct); }
 async function acctSignIn(){
   const u = acctDraftU, p = acctDraftP;
-  if(!u.trim() || !p){ acctErr = 'Type your username and password.'; render(); return; }
+  if(!u.trim() || !p){ acctErr = 'Type your email and password.'; render(); return; }
   acctBusy = true; acctErr = ''; render();
   try{
     const d = await acctCall({action:'login', username:u.trim(), password:p});
@@ -22040,7 +22066,7 @@ async function acctSignIn(){
     showMiniToast('Signed in. Welcome, ' + String(d.profile.name||'').split(' ')[0] + '!');
     if(selectedTab !== 'account') openAccount(); else render();
   }catch(e){
-    acctBusy = false; acctErr = e.message || 'Could not sign in.'; acctDraftP = ''; render();
+    acctBusy = false; acctErr = e.status === 401 ? 'That email and password don\u2019t match. Check with your teacher.' : (e.message || 'Could not sign in.'); acctDraftP = ''; render();
   }
 }
 async function acctRefresh(){
@@ -22087,6 +22113,23 @@ function acctHours(h){ h = Math.round(h * 100) / 100; return h + (h === 1 ? ' ho
 function acctInitial(){ const n = (acct && acct.profile && acct.profile.name) || studentName() || '?'; return escapeHtml(n.trim().charAt(0).toUpperCase() || '?'); }
 function acctTone(pct){ return pct === null || pct === undefined ? '' : pct >= 90 ? 'good' : pct >= 80 ? 'ok' : 'low'; }
 
+/* ---------- birthdays ---------- */
+function acctBirthdayToday(){
+  if(!acctSignedIn() || !acct.profile.birthday) return false;
+  const d = new Date();
+  return acct.profile.birthday === String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function acctBirthdayHTML(){
+  if(!acctBirthdayToday() || editMode) return '';
+  const k = 'bday-closed-' + new Date().getFullYear();
+  if(deviceGet(k, 0)) return '';
+  const first = String(acct.profile.name || '').trim().split(' ')[0];
+  return '<div class="bday-card" role="status"><span class="bday-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
+    '<span class="bday-cake" aria-hidden="true">🎂</span><div class="bday-t"><b>Happy birthday, '+escapeHtml(first)+'!</b>' +
+    '<span>Everyone in Inspire wishes you a wonderful day. 🎉</span></div>' +
+    '<button class="bday-x" onclick="deviceSet(\''+k+'\',1);render()" aria-label="Close">✕</button></div>';
+}
+
 /* ---------- the home pill ---------- */
 function acctPillHTML(){
   if(editMode) return '';
@@ -22110,11 +22153,12 @@ function renderAccount(){
     : a.state === 'grace' ? '<span class="acct-badge grace">Full access until '+escapeHtml(acctDate(a.until, true))+'</span>'
     : '<span class="acct-badge full">Full access</span>';
   h += '<div class="acct-card acct-id"><span class="acct-av big">'+acctInitial()+'</span><div class="acct-id-t">' +
-      '<div class="acct-user">@'+escapeHtml(p.username)+'</div>' + badge +
+      '<div class="acct-user">'+escapeHtml(p.email || '')+'</div>' + badge +
       '<div class="acct-sub">'+(p.start ? 'Started '+escapeHtml(acctDate(p.start, true)) : '') + (p.end ? ' · '+(p.end < p.today ? 'Finished ' : 'Finishes ')+escapeHtml(acctDate(p.end, true)) : '')+'</div>' +
     '</div></div>';
   if(a.state === 'grace') h += '<div class="acct-note">Your course has finished. You keep every feature until '+escapeHtml(acctDate(a.until, true))+', then the app switches to the free version.</div>';
   if(a.state === 'ended') h += '<div class="acct-note">Your course finished on '+escapeHtml(acctDate(p.end, true))+'. You can still use the free parts of the app. Ask your teacher if you join a new class.</div>';
+  if(acctBirthdayToday()) h += '<div class="acct-note bday"><b>Today</b>Happy birthday! 🎂</div>';
   if(p.note) h += '<div class="acct-note teacher"><b>From your teacher</b>'+escapeHtml(p.note)+'</div>';
 
   /* attendance */
@@ -22149,21 +22193,28 @@ function renderAccount(){
     }
   }
 
-  /* weekly scores */
+  /* weekly scores: Writing and the written exam, each out of 100 (older rows may be {score, max}) */
   h += '<div class="section-label">Weekly scores</div>';
-  const sc = (p.scores || []).filter(function(s){ return s.score !== null && s.score !== undefined; });
+  const sc = (p.scores || []).map(function(x){
+    if(x.writing === undefined && x.exam === undefined && x.score !== undefined) return {label:x.label, exam: x.max ? Math.round(x.score / x.max * 100) : x.score};
+    return x;
+  }).filter(function(x){ return x.writing !== undefined || x.exam !== undefined; });
   if(!sc.length){
-    h += '<div class="acct-card acct-empty">No scores yet. They appear here after your teacher adds them.</div>';
+    h += '<div class="acct-card acct-empty">No scores yet. Friday exam results appear here, and your writing score once it’s marked.</div>';
   }else{
-    const withMax = sc.filter(function(s){ return s.max; });
-    const avg = withMax.length ? Math.round(withMax.reduce(function(t, s){ return t + s.score / s.max; }, 0) / withMax.length * 100) : null;
+    const avg = function(k){ const v = sc.filter(function(x){ return typeof x[k] === 'number'; }); return v.length ? Math.round(v.reduce(function(t, x){ return t + x[k]; }, 0) / v.length) : null; };
+    const aw = avg('writing'), ae = avg('exam');
+    const bar = function(v){ if(typeof v !== 'number') return '<span class="aw-bar"></span><span class="as-v as-wait">Marking</span>';
+      const pc = Math.max(0, Math.min(100, Math.round(v))); return '<span class="aw-bar '+(pc >= 80 ? 'good' : pc >= 65 ? 'ok' : 'low')+'"><i style="width:'+pc+'%"></i></span><span class="as-v">'+escapeHtml(String(Math.round(v*10)/10))+'<small>%</small></span>'; };
     h += '<div class="acct-card acct-scores">' +
-      (avg !== null ? '<div class="as-avg"><b>'+avg+'%</b><span>average over '+withMax.length+' week'+(withMax.length===1?'':'s')+'</span></div>' : '') +
-      sc.slice().reverse().map(function(s){
-        const pc = s.max ? Math.max(0, Math.min(100, Math.round(s.score / s.max * 100))) : null;
-        return '<div class="as-row"><span class="as-l">'+escapeHtml(s.label)+'</span>' +
-          (pc !== null ? '<span class="aw-bar '+acctTone(pc)+'"><i style="width:'+pc+'%"></i></span>' : '<span class="aw-bar"></span>') +
-          '<span class="as-v">'+escapeHtml(String(s.score))+(s.max ? '<small>/'+escapeHtml(String(s.max))+'</small>' : '')+'</span></div>';
+      '<div class="as-avgs">' +
+        (ae !== null ? '<div class="as-avg"><b>'+ae+'%</b><span>Exam average</span></div>' : '') +
+        (aw !== null ? '<div class="as-avg"><b>'+aw+'%</b><span>Writing average</span></div>' : '') +
+      '</div>' +
+      sc.slice().reverse().map(function(x){
+        return '<div class="as-week"><div class="as-wl">'+escapeHtml(x.label)+(x.date ? ' <small>'+escapeHtml(acctDate(x.date, false))+'</small>' : '')+'</div>' +
+          '<div class="as-row"><span class="as-l">Exam</span>'+bar(x.exam)+'</div>' +
+          '<div class="as-row"><span class="as-l">Writing</span>'+bar(x.writing)+'</div></div>';
       }).join('') + '</div>';
   }
 
@@ -22173,12 +22224,12 @@ function renderAccount(){
 }
 function acctFormHTML(){
   return '<form class="acct-card acct-form" onsubmit="event.preventDefault();acctSignIn()" autocomplete="on">' +
-    '<label>Username or email<input id="acctUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="e.g. sara.k" value="'+escapeAttr(acctDraftU)+'" oninput="acctDraftU=this.value" '+(acctBusy?'disabled':'')+'/></label>' +
+    '<label>Email<input id="acctUser" name="email" type="email" autocomplete="username email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="The email you gave your teacher" value="'+escapeAttr(acctDraftU)+'" oninput="acctDraftU=this.value" '+(acctBusy?'disabled':'')+'/></label>' +
     '<label>Password<span class="acct-pw"><input id="acctPass" name="password" type="'+(acctShowPw?'text':'password')+'" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="From your teacher" value="'+escapeAttr(acctDraftP)+'" oninput="acctDraftP=this.value" '+(acctBusy?'disabled':'')+'/>' +
       '<button type="button" class="acct-eye" onclick="acctTogglePw()" aria-label="'+(acctShowPw?'Hide':'Show')+' password">'+(acctShowPw?'Hide':'Show')+'</button></span></label>' +
     (acctErr ? '<div class="acct-err" role="alert">'+escapeHtml(acctErr)+'</div>' : '') +
     '<button class="btn primary full" type="submit" '+(acctBusy?'disabled':'')+'>'+(acctBusy ? 'Signing in…' : 'Sign in')+'</button>' +
-    '<div class="acct-fine">Your teacher gives you your username and password.</div>' +
+    '<div class="acct-fine">Your teacher gives you your password.</div>' +
   '</form>';
 }
 function acctTogglePw(){ acctShowPw = !acctShowPw; render(); const f = document.getElementById('acctPass'); if(f) f.focus(); }
@@ -22199,8 +22250,8 @@ function renderAcctSheet(){
   const title = locked ? (signedEnded ? 'Your full access has ended' : 'Sign in to open this') : 'Welcome to Inspire';
   const lead = locked
     ? (signedEnded ? escapeHtml(acctSheet.what || 'This') + ' is for students in the class. Your course has finished, so you have the free version now.'
-                   : escapeHtml(acctSheet.what || 'This') + ' is for students in the class. Sign in with the username and password from your teacher.')
-    : 'Students in the class: sign in with the username and password from your teacher. Everyone else can use the free version.';
+                   : escapeHtml(acctSheet.what || 'This') + ' is for students in the class. Sign in with your email and the password from your teacher.')
+    : 'Students in the class: sign in with your email and the password from your teacher. Everyone else can use the free version.';
   return '<div class="acct-scrim" onclick="if(event.target===this){acctSheet=null;render();}">' +
     '<div class="acct-sheet" role="dialog" aria-modal="true" aria-label="'+escapeAttr(title)+'"><span class="acct-grab" aria-hidden="true"></span>' +
       '<div class="acct-sheet-h">'+escapeHtml(title)+'</div><div class="acct-sheet-p">'+lead+'</div>' +
@@ -22217,7 +22268,7 @@ function acctTeacherSettingsHTML(){
     '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-indigo"><span class="ri">'+richTileSVG('g-indigo','lock')+'</span>'+iconHTML('lock')+'</div>' +
       '<div>Members-only features<div class="settings-hint">'+(membersOnlyOn()
         ? 'On. Students who aren’t signed in get the free version: '+escapeHtml(ACCT_FREE_LIST.join(', '))+'.'
-        : 'Off. Everyone has every feature. Turn on once your students have their logins from the Google Sheet.')+'</div></div></div>' +
+        : 'Off. Everyone has every feature. Turn on once your students have their passwords from the class register.')+'</div></div></div>' +
       '<div class="switch '+(membersOnlyOn()?'on':'')+'" onclick="acctSetMembersOnly('+(!membersOnlyOn())+')"><div class="knob"></div></div></div>' +
   '</div>';
 }
