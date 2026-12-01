@@ -11,10 +11,10 @@ On their birthday they get a "Happy birthday" card on Home.
 | Tab | What it's for |
 | --- | --- |
 | **Attendance** | Students down the side (filled in from Students automatically), one column per weekday, grouped by month. In each cell type the **hours absent**: `0` = there all day, `1` = missed one hour, `0.5` = half an hour, up to `4`. Type `L` for leave the school approved (a 1–3 week holiday, say); you can also shade those cells. Both are left out of the student's attendance. Days before a student started or after they finished turn grey. |
-| **Students** | Name, Email, Password, Start date, End date, Birthday, Note for student. *Status*, *App access* and *Last sync* fill themselves in. |
+| **Students** | Name, Email, Password, Start date, End date, Birthday, Note for student, Student number (from Stars, to match the test scores). *Status*, *App access* and *Last sync* fill themselves in. |
 | **Dashboard** | Live, no script needed: class days, hours expected, hours absent and attendance % for each student, with a coloured bar, next birthday, and a class summary (class attendance, students below 80%, hours missed this week, birthdays in the next 30 days). |
 | **Days off** | Days with no class for anyone (public holidays, school closures). NSW public holidays to March 2027 are already in. |
-| **Settings** | Hours per class day (4), class days (Mon–Fri), time zone, and the **link to the scores sheet**. |
+| **Settings** | Hours per class day (4), class days (Mon–Fri), time zone, and the **link to the test score workbook**. |
 
 ### Everyday use
 
@@ -30,10 +30,18 @@ On their birthday they get a "Happy birthday" card on Home.
 
 ### Weekly scores
 
-Put the link to the scores spreadsheet in **Settings → Scores spreadsheet link**. Each week has two scores out of 100:
-**Writing** and the written **Exam** (listening, reading, and so on). The script understands either headers like
-`Week 3 Writing` / `Week 3 Exam`, or a week (or date) on one row with `Writing` / `Exam` under it. A writing score that
-isn't marked yet shows as *Marking* in the app until it is. Without a link, the app keeps whatever scores it already has.
+Scores come from the college's test score workbook ("UPPER INTERMEDIATE 1 EVENING New Test Score Spreadsheet 2026.xlsx").
+Download it from SharePoint and upload it to Google Drive. **Settings → Scores spreadsheet link** points to it. When you upload a
+newer copy **with the same file name**, the register finds it by itself, so the link never needs changing.
+
+- Every "Test Scores <Month>" tab is read: each week's **Writing** % (W, out of 20) and **Exam** % (T, usually out of 50),
+  labelled with the unit number and the Friday date. A week marked `A` (absent) is left out.
+- A test score entered before the writing is marked shows as *Being marked* in the app until it's filled in.
+- Students are matched by **Student number** (the Students tab, last column). If that's empty, the script tries the full name,
+  then the first name if only one student has it. The sync message lists anyone it couldn't match.
+- The "Monthly Report" tabs and the strengths / areas-to-improve comments are **not** sent to the app.
+- Excel files are read through a temporary Google copy that's deleted straight away. The hourly sync only re-reads the
+  file when it has changed. *Sync to the app now* always re-reads it.
 
 ### Automatic updates
 
