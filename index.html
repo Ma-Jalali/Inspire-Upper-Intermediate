@@ -8151,6 +8151,215 @@
   .ins-steps{margin:6px 0 10px;padding-left:22px;line-height:1.7;font-size:15px;color:var(--ink);}
   .ins-steps li{margin:6px 0;}
   .ins-i{width:18px;height:18px;vertical-align:-3px;color:#3D90F0;}
+  /* ===== v137: student accounts ===== */
+  html #app .acct-pill{padding:3px 10px 3px 4px;}
+  html #app .acct-pill.on{padding:3px;}
+  html #app .acct-pill b{font-size:12.5px;white-space:nowrap;}
+  .acct-av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g-crimson);color:#fff;font:800 12.5px/1 var(--font-head);flex:none;}
+  .acct-av.big{width:52px;height:52px;font-size:22px;box-shadow:0 6px 16px rgba(var(--accent-rgb),.32);}
+  .acct-card{background:var(--surface);border:var(--edge);border-radius:var(--radius-md);box-shadow:var(--lift),var(--shadow-xs);padding:16px;margin-bottom:12px;color:var(--ink);}
+  .acct-id{display:flex;align-items:center;gap:14px;}
+  .acct-id-t{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;}
+  .acct-user{font:700 15px/1.2 var(--font-head);color:var(--ink-soft);overflow-wrap:anywhere;}
+  .acct-sub{font-size:13px;color:var(--ink-soft);line-height:1.4;}
+  .acct-badge{display:inline-block;padding:3px 10px;border-radius:999px;font:800 12px/1.5 var(--font-head);}
+  .acct-badge.full{background:rgba(31,164,99,.14);color:#137A48;}
+  .acct-badge.grace{background:rgba(240,144,48,.16);color:#9C540E;}
+  .acct-badge.free{background:rgba(106,123,160,.16);color:var(--ink-soft);}
+  html[data-theme="dark"] .acct-badge.full{color:#7BE3AA;}
+  html[data-theme="dark"] .acct-badge.grace{color:#FFC27A;}
+  .acct-note{font-size:13.5px;line-height:1.5;color:var(--ink);background:rgba(240,144,48,.1);border-radius:var(--radius-sm);padding:11px 13px;margin:-2px 0 12px;}
+  .acct-note.teacher{background:rgba(var(--accent-rgb),.08);}
+  .acct-note b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--crimson);margin-bottom:3px;}
+  .acct-empty{font-size:14px;color:var(--ink-soft);}
+  .acct-fine{font-size:12.5px;color:var(--ink-soft);line-height:1.45;margin:-4px 2px 14px;}
+  .acct-att{display:flex;align-items:center;gap:16px;--tone:var(--crimson);}
+  .acct-att.good{--tone:#1FA463;} .acct-att.ok{--tone:#E08A1E;} .acct-att.low{--tone:#D33560;}
+  .acct-ring{position:relative;width:92px;height:92px;flex:none;}
+  .acct-ring svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .acct-ring circle{fill:none;stroke-width:7;stroke-linecap:round;}
+  .acct-ring .ar-track{stroke:var(--line);}
+  .acct-ring .ar-fill{stroke:var(--tone);transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1);}
+  .acct-ring .ar-pct{position:absolute;inset:0;display:grid;place-items:center;font:800 24px/1 var(--font-display);color:var(--ink);}
+  .acct-ring .ar-pct small{font-size:13px;margin-left:1px;}
+  .acct-att-t{min-width:0;}
+  .acct-big{font:800 19px/1.2 var(--font-head);}
+  .acct-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+  .acct-chips span{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--paper);color:var(--ink-soft);}
+  .acct-chips .miss{background:rgba(211,53,96,.12);color:#C02B55;}
+  .acct-chips .good{background:rgba(31,164,99,.13);color:#137A48;}
+  html[data-theme="dark"] .acct-chips .miss{color:#FF8FAE;} html[data-theme="dark"] .acct-chips .good{color:#7BE3AA;}
+  .aw-row,.as-row{display:grid;grid-template-columns:minmax(78px,auto) 1fr 52px;align-items:center;gap:10px;padding:6px 0;font-size:13.5px;}
+  .aw-row + .aw-row,.as-row + .as-row{border-top:1px solid var(--line);}
+  .aw-l,.as-l{color:var(--ink-soft);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .aw-v,.as-v{text-align:right;font:800 14px/1 var(--font-head);}
+  .as-v small{font-size:11px;color:var(--ink-soft);font-weight:700;}
+  .aw-bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;--tone:var(--crimson);}
+  .aw-bar.good{--tone:#1FA463;} .aw-bar.ok{--tone:#E08A1E;} .aw-bar.low{--tone:#D33560;}
+  .aw-bar i{display:block;height:100%;border-radius:inherit;background:var(--tone);}
+  .as-avg{display:flex;align-items:baseline;gap:8px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--line);}
+  .as-avg b{font:800 28px/1 var(--font-display);}
+  .as-avg span{font-size:13px;color:var(--ink-soft);}
+  .acct-missed summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;}
+  .acct-missed summary::-webkit-details-marker{display:none;}
+  .acct-missed summary b{color:#C02B55;}
+  .am-row{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;border-top:1px solid var(--line);}
+  .am-row:first-of-type{margin-top:10px;}
+  .acct-out{margin:6px 0 20px;color:#C02B55;}
+  .acct-form{display:flex;flex-direction:column;gap:12px;}
+  .acct-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--ink-soft);}
+  .acct-form input{font:500 16px/1.3 var(--font-body);padding:12px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);width:100%;min-width:0;box-sizing:border-box;}
+  .acct-form input:focus{outline:none;border-color:var(--crimson);box-shadow:var(--focus-ring);}
+  .acct-pw{position:relative;display:block;}
+  .acct-pw input{padding-right:70px;}
+  .acct-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--crimson);font:700 13px var(--font-head);padding:8px 10px;cursor:pointer;}
+  .acct-err{font-size:13.5px;font-weight:600;color:#C02B55;background:rgba(211,53,96,.1);border-radius:var(--radius-sm);padding:9px 12px;}
+  .acct-form .acct-fine{margin:0;text-align:center;}
+  .acct-plans{display:grid;gap:10px;margin:4px 0 18px;}
+  .acct-plan{border:1.5px solid var(--line);border-radius:var(--radius-md);padding:13px 15px;}
+  .acct-plan.full{border-color:rgba(var(--accent-rgb),.4);background:rgba(var(--accent-rgb),.05);}
+  .acct-plan .ap-h{font:800 14px/1.3 var(--font-head);margin-bottom:6px;color:var(--ink);}
+  .acct-plan ul{margin:0 0 4px;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--ink);}
+  .acct-plan .acct-fine{margin:6px 0 0;}
+  .acct-scrim{position:fixed;inset:0;z-index:400;background:rgba(10,14,28,.45);display:flex;align-items:flex-end;justify-content:center;animation:acctFade .2s ease;}
+  .acct-sheet{background:var(--surface);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;box-shadow:var(--shadow-lg);animation:acctUp .32s cubic-bezier(.2,.9,.25,1);}
+  .acct-sheet .acct-card{box-shadow:none;padding:0;border:none;margin:14px 0 10px;}
+  .acct-sheet > .btn{margin-bottom:12px;}
+  .acct-grab{display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px;}
+  .acct-sheet-h{font:800 21px/1.25 var(--font-display);}
+  .acct-sheet-p{font-size:14.5px;line-height:1.5;color:var(--ink-soft);margin-top:6px;}
+  @media (min-width:700px){ .acct-scrim{align-items:center;} .acct-sheet{border-radius:26px;} }
+  @keyframes acctFade{from{opacity:0}}
+  @keyframes acctUp{from{transform:translateY(40px);opacity:0}}
+  @media (prefers-reduced-motion:reduce){ .acct-scrim,.acct-sheet{animation:none;} }
+  .unit-card .acct-lock{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 7px;border-radius:999px;background:rgba(10,14,28,.55);color:#fff;font:700 11px/1.4 var(--font-head);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+  .unit-card .acct-lock svg{width:12px;height:12px;}
+  .as-avgs{display:flex;gap:22px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--line);}
+  .as-avgs .as-avg{border:none;padding:0;margin:0;flex-direction:column;gap:2px;}
+  .as-week{padding:8px 0 4px;}
+  .as-week + .as-week{border-top:1px solid var(--line);}
+  .as-wl{font:800 14px/1.3 var(--font-head);margin-bottom:2px;}
+  .as-wl small{font-weight:600;color:var(--ink-soft);font-size:12px;margin-left:4px;}
+  .as-week .as-row{grid-template-columns:64px 1fr 60px;padding:4px 0;border:none;}
+  .as-v.as-wait{font:700 11.5px/1 var(--font-head);color:var(--ink-soft);}
+  .acct-note.bday{background:rgba(240,88,159,.12);}
+  .acct-note.bday b{color:#CE3A80;}
+  .bday-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:16px 44px 16px 16px;border-radius:var(--radius-md);background:linear-gradient(135deg,#FFE3F0,#FFF1D6);color:#5B1838;box-shadow:var(--shadow);}
+  html[data-theme="dark"] .bday-card{background:linear-gradient(135deg,#4A1A35,#4A3415);color:#FFE3F0;}
+  .bday-cake{font-size:36px;line-height:1;flex:none;animation:bdayBob 2.4s ease-in-out infinite;}
+  .bday-t{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .bday-t b{font:800 18px/1.2 var(--font-display);}
+  .bday-t span{font-size:13.5px;line-height:1.4;opacity:.85;}
+  .bday-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:none;border-radius:50%;background:rgba(255,255,255,.55);color:inherit;font-size:13px;cursor:pointer;}
+  .bday-confetti{position:absolute;inset:0;pointer-events:none;}
+  .bday-confetti i{position:absolute;top:-10px;width:7px;height:11px;border-radius:2px;opacity:.85;animation:bdayFall 3.2s linear infinite;}
+  .bday-confetti i:nth-child(1){left:8%;background:#F0589F;animation-delay:0s;} .bday-confetti i:nth-child(2){left:22%;background:#00C9D6;animation-delay:.6s;}
+  .bday-confetti i:nth-child(3){left:37%;background:#F09030;animation-delay:1.3s;} .bday-confetti i:nth-child(4){left:51%;background:#5B2BE8;animation-delay:.3s;}
+  .bday-confetti i:nth-child(5){left:64%;background:#31C87E;animation-delay:1.8s;} .bday-confetti i:nth-child(6){left:76%;background:#F4527C;animation-delay:.9s;}
+  .bday-confetti i:nth-child(7){left:88%;background:#FFC23D;animation-delay:2.2s;} .bday-confetti i:nth-child(8){left:95%;background:#3D90F0;animation-delay:1.5s;}
+  @keyframes bdayFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(140px) rotate(320deg);opacity:0}}
+  @keyframes bdayBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+  @media (prefers-reduced-motion:reduce){ .bday-confetti,.bday-cake{animation:none;} .bday-confetti{display:none;} }
+  /* ===== v139: My account, redesigned ===== */
+  html #app .app-scroll{padding-top:calc(18px + env(safe-area-inset-top, 0px));}
+  .ma-hero{display:flex;align-items:center;gap:14px;margin:8px 0 16px;}
+  .ma-who{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
+  .ma-name{margin:0;font:800 26px/1.1 var(--font-display);letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere;}
+  .ma-chip{display:inline-block;padding:4px 11px;border-radius:999px;font:700 12.5px/1.4 var(--font-head);}
+  .ma-chip.full{background:rgba(31,164,99,.13);color:#137A48;}
+  .ma-chip.grace{background:rgba(240,144,48,.15);color:#9C540E;}
+  .ma-chip.free{background:var(--line);color:var(--ink-soft);}
+  html[data-theme="dark"] .ma-chip.full{color:#7BE3AA;} html[data-theme="dark"] .ma-chip.grace{color:#FFC27A;}
+  .ma-note{font-size:14.5px;line-height:1.5;color:var(--ink);background:rgba(240,144,48,.1);border-radius:16px;padding:12px 14px;margin:0 0 10px;}
+  .ma-note.teacher{background:rgba(var(--accent-rgb),.08);}
+  .ma-note.teacher b{display:block;font:700 13px/1.4 var(--font-head);color:var(--crimson);margin-bottom:2px;}
+  .ma-note.bday{background:rgba(240,88,159,.12);font-weight:600;}
+  .ma-tabs{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 6px);z-index:6;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:16px 0 14px;border-radius:16px;
+    background:color-mix(in srgb, var(--surface) 82%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:var(--edge);box-shadow:var(--shadow-xs);}
+  .ma-tabs button{border:none;background:none;border-radius:12px;padding:11px 4px;font:700 14.5px/1.2 var(--font-head);color:var(--ink-soft);cursor:pointer;transition:background .2s,color .2s;}
+  .ma-tabs button.on{background:var(--crimson);color:#fff;box-shadow:0 4px 12px rgba(var(--accent-rgb),.3);}
+  .ma-card{background:var(--surface);border:var(--edge);border-radius:22px;padding:18px;margin:0 0 12px;color:var(--ink);box-shadow:var(--lift),var(--shadow-xs);}
+  .ma-empty{font-size:15px;line-height:1.55;color:var(--ink-soft);text-align:center;padding:26px 20px;}
+  .ma-h{margin:0 0 14px;font:800 17px/1.3 var(--font-head);color:var(--ink);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .ma-h small{font-weight:600;font-size:13.5px;color:var(--ink-soft);}
+  .ma-sub{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink-soft);}
+  .ma-sub b{color:var(--ink);}
+  .ma-fine{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--ink-soft);}
+  .ma-fine.center{text-align:center;margin:4px 8px 14px;}
+  /* attendance headline */
+  .ma-att{--tone:#1FA463;}
+  .ma-att.ok{--tone:#E08A1E;} .ma-att.low{--tone:#D33560;}
+  .ma-pct{font:800 64px/1 var(--font-display);letter-spacing:-.04em;color:var(--tone);}
+  .ma-pct span{font-size:30px;margin-left:2px;letter-spacing:0;}
+  .ma-say{margin:6px 0 14px;font:700 17px/1.4 var(--font-head);color:var(--ink);}
+  .ma-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;}
+  .ma-bar i{display:block;height:100%;border-radius:inherit;background:var(--tone);transition:width .8s cubic-bezier(.2,.8,.2,1);}
+  /* the six-week calendar */
+  .ma-cal{display:grid;grid-template-columns:auto repeat(var(--cols),1fr);gap:7px;align-items:center;}
+  .ma-dow{text-align:center;font:700 12px/1 var(--font-head);color:var(--ink-soft);padding-bottom:2px;}
+  .ma-wk{font:600 12px/1 var(--font-head);color:var(--ink-soft);white-space:nowrap;padding-right:4px;}
+  .ma-day{position:relative;display:grid;place-items:center;aspect-ratio:1;min-height:30px;border-radius:9px;border:none;padding:0;cursor:pointer;
+    background:var(--line);color:#fff;font:800 11px/1 var(--font-head);transition:transform .15s;}
+  .ma-day:active{transform:scale(.92);}
+  .ma-day.s-here{background:#1FA463;}
+  .ma-day.s-part{background:linear-gradient(135deg,#1FA463 0 50%,#F0A43C 50% 100%);}
+  .ma-day.s-part i{font-style:normal;background:rgba(0,0,0,.28);border-radius:6px;padding:3px 4px;}
+  .ma-day.s-away{background:#D33560;}
+  .ma-day.s-leave{background:transparent;box-shadow:inset 0 0 0 2px #3D90F0;}
+  .ma-day.s-off{background:transparent;box-shadow:inset 0 0 0 2px var(--line);}
+  .ma-day.s-off::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--ink-soft);opacity:.6;}
+  .ma-day.s-out,.ma-day.s-none{background:transparent;cursor:default;}
+  .ma-day.s-out::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--line);}
+  .ma-day.s-soon{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);cursor:default;}
+  .ma-day.today{outline:2.5px solid var(--crimson);outline-offset:2px;}
+  .ma-day.sel{outline:2.5px solid var(--ink);outline-offset:2px;}
+  .ma-daycap{margin:12px 0 10px;min-height:20px;font:600 14px/1.4 var(--font-head);color:var(--ink);text-align:center;}
+  .ma-legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-soft);}
+  .ma-legend span{display:inline-flex;align-items:center;gap:6px;}
+  .ma-legend .ma-day{width:14px;height:14px;min-height:0;border-radius:4px;cursor:default;}
+  .ma-legend .ma-day.s-off::after{width:3px;height:3px;}
+  /* plain list of facts */
+  .ma-list > div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;font-size:15px;}
+  .ma-list > div + div{border-top:1px solid var(--line);}
+  .ma-list > div:first-child{padding-top:0;}
+  .ma-list span{color:var(--ink-soft);}
+  .ma-list b{font:700 15px/1.35 var(--font-head);text-align:right;color:var(--ink);}
+  .ma-list b.wrap{overflow-wrap:anywhere;}
+  /* scores */
+  .ma-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .ma-tile{--tone:var(--ink-soft);display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--paper);}
+  .ma-tile.good{--tone:#1FA463;} .ma-tile.ok{--tone:#E08A1E;} .ma-tile.low{--tone:#D33560;}
+  .ma-tile-n{font:700 14px/1.2 var(--font-head);color:var(--ink-soft);}
+  .ma-tile-v{font:800 40px/1 var(--font-display);letter-spacing:-.03em;color:var(--tone);}
+  .ma-tile-v small{font:700 14px/1 var(--font-head);color:var(--ink-soft);margin-left:2px;letter-spacing:0;}
+  .ma-tile-wait{font:700 15px/1.3 var(--font-head);color:var(--ink-soft);padding:10px 0 6px;}
+  .ma-week{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;}
+  .ma-week + .ma-week{border-top:1px solid var(--line);}
+  .ma-week-l{font:700 14.5px/1.3 var(--font-head);display:flex;flex-direction:column;}
+  .ma-week-l small{font-weight:500;font-size:12.5px;color:var(--ink-soft);}
+  .ma-pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+  .ma-pill{--tone:var(--ink-soft);font-size:12.5px;color:var(--ink-soft);background:var(--paper);border-radius:999px;padding:5px 10px;white-space:nowrap;}
+  .ma-pill.good{--tone:#137A48;} .ma-pill.ok{--tone:#B46A10;} .ma-pill.low{--tone:#C02B55;}
+  html[data-theme="dark"] .ma-pill.good{--tone:#7BE3AA;} html[data-theme="dark"] .ma-pill.ok{--tone:#FFC27A;} html[data-theme="dark"] .ma-pill.low{--tone:#FF8FAE;}
+  .ma-pill b{font:800 13.5px/1 var(--font-head);color:var(--tone);margin-left:2px;}
+  .ma-pill em{font-style:normal;font-weight:600;}
+  .ma-out{margin:4px 0 24px;color:#C02B55;padding:14px;}
+  .ma-signin-h{margin:6px 0 14px;}
+  .ma-signin-h p{margin:6px 0 0;font-size:15px;color:var(--ink-soft);}
+  /* account card at the top of Settings */
+  .ma-set{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 16px;padding:16px;border-radius:22px;border:var(--edge);background:var(--surface);color:var(--ink);cursor:pointer;
+    box-shadow:var(--lift),var(--shadow);font:inherit;}
+  .ma-set:active{transform:scale(.99);}
+  .ma-set-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(var(--accent-rgb),.1);color:var(--crimson);flex:none;}
+  .ma-set-ico svg{width:24px;height:24px;}
+  .ma-set-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+  .ma-set-t > b{font:800 18px/1.2 var(--font-head);}
+  .ma-set-t > span{font-size:14px;color:var(--ink-soft);line-height:1.4;}
+  .ma-set-stats{display:flex;flex-wrap:wrap;gap:4px 14px;}
+  .ma-set-stats b{color:var(--ink);font-family:var(--font-head);}
+  .ma-set-go{flex:none;background:var(--crimson);color:#fff;font:700 14px/1 var(--font-head);padding:10px 14px;border-radius:12px;}
+  .ma-set-chev{width:20px;height:20px;color:var(--ink-soft);flex:none;}
+  @media (prefers-reduced-motion:reduce){ .ma-bar i,.ma-tabs button,.ma-day{transition:none;} }
 </style>
 </head>
 <body>
@@ -14313,6 +14522,7 @@ function render(){
   else if(selectedTab==='league') body = renderLeague();
   else if(selectedTab==='mission') body = renderMission();
   else if(selectedTab==='duel') body = renderDuel();
+  else if(selectedTab==='account') body = renderAccount();
   else body = renderSettings();
   app.classList.toggle('editing', !!editMode);
   app.innerHTML =
@@ -14328,7 +14538,8 @@ function render(){
     (showPinGateModal ? renderPinGateModal() : '') +
     (addMenuOpenFor ? renderAddMenu(addMenuOpenFor) : '') +
     (moveBlockId ? renderMoveModal() : '') +
-    (qbPickerFor ? renderQbPickerModal() : '');
+    (qbPickerFor ? renderQbPickerModal() : '') +
+    renderAcctSheet();
   paintLinkModal();
   fitHeroTitle();
   placeTabIndicator();
@@ -14722,6 +14933,7 @@ function unitCard(p, i){
   const locked = isLockedForViewer(p.id), hid = !locked && hiddenInPath(p.id);
   return '<div class="unit-card '+cls+(done?' is-done':'')+(locked?' is-locked':'')+'" style="--d:'+(i*0.045).toFixed(3)+'s" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+p.id+'\')')+'">' +
     (locked ? '<span class="lock-pill">'+iconHTML('lock')+'Opens soon</span>' : '') +
+    (!locked && memberLocked(p.id) ? '<span class="acct-lock">'+iconHTML('lock')+'Students</span>' : '') +
     (hid ? '<span class="hid-pill">'+iconHTML('lock')+'Hidden</span>' : '') +
     (hasCover ? '<div class="unit-card-inner"><div class="unit-thumb" style="background-image:url(\''+escapeAttr(convertDriveImageUrl(p.cover))+'\')"></div></div>' : '') +
     '<span class="unit-mesh" aria-hidden="true"></span>' +
@@ -15162,7 +15374,7 @@ function renderHomeGrid(){
       '</div>' +
       '<div class="hero-tagline" contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(state.tagline)+'</div>' +
     '</div>' +
-    announcementHTML() +
+    acctBirthdayHTML() + announcementHTML() +
     liveJoinCardHTML() + starHTML() + missionHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
     '<div class="section-label">Practice</div>' +
     quickGridHTML(pod) +
@@ -15818,6 +16030,7 @@ function renderSettings(){
   let html = '' +
     '<div class="eyebrow" style="margin-bottom:4px;">Configure</div>' +
     '<div class="big-title serif" style="margin-bottom:16px;">Settings</div>' +
+    acctSettingsCardHTML() +
     '<div class="settings-card">' +
       '<div class="set-group">You</div>' +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-sky"><span class="ri">'+richTileSVG('g-sky','person')+'</span>'+iconHTML('person')+'</div><div>Your name<div class="settings-hint">So your teacher can see your progress</div></div></div><input class="set-name" maxlength="40" placeholder="Name" value="'+escapeAttr(studentName())+'" onchange="setStudentName(this.value);showMiniToast(\'Saved\')"/></div>' +
@@ -15865,6 +16078,7 @@ function renderSettings(){
       '</div>';
     }
     html += restorePointsHTML();
+    html += acctTeacherSettingsHTML();
     html += '<div class="settings-card">' +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-sage"><span class="ri">'+richTileSVG('g-sage','flag')+'</span>'+iconHTML('flag')+'</div><div>Workspace name</div></div><input class="settings-input" type="text" value="'+escapeAttr(state.title)+'" onblur="onWorkspaceTitleInput(this.value)"/></div>' +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-crimson"><span class="ri">'+richTileSVG('g-crimson','person')+'</span>'+iconHTML('person')+'</div><div>Byline on Home</div></div><input class="settings-input" type="text" value="'+escapeAttr(state.byline)+'" onblur="onBylineInput(this.value)"/></div>' +
@@ -21287,7 +21501,7 @@ function statusPillsHTML(){
   const flame = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2 3.3 4.9 4.6 7.4 1.9 3.7.1 8.9-4.6 9.6-4.2.6-7.4-2.5-7-6.4.3-2.6 2-3.8 2.6-5.9.9 1.4 1.1 2.6 1 3.9 1.6-1.6 3.4-4.8 3.4-8.6z" fill="currentColor"/></svg>';
   const bolt = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z" fill="currentColor"/></svg>';
   const ch = challenge() && chActive() && deviceGet('ch-done','') !== challenge().id;
-  return '<span class="hd-pills">' +
+  return '<span class="hd-pills">' + acctPillHTML() +
     '<button class="hd-pill hd-streak'+(lit?' lit':'')+'" onclick="openBadges()" aria-label="'+n+'-day streak. My progress">'+flame+'<b>'+n+'</b></button>' +
     '<button class="hd-pill hd-xp" onclick="openLeague()" aria-label="'+weekXP()+' XP this week. Class league">'+bolt+'<b>'+weekXP()+'</b>'+(ch ? '<i class="hd-dot" aria-hidden="true"></i>' : '')+'</button>' +
   '</span>';
@@ -21880,9 +22094,370 @@ function pushNotify(kind){
   try{ fetch(PUSH_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify({action:'notify', kind:kind})}).catch(function(){}); }catch(e){}
 }
 
+
+/* ================= v137: student accounts — sign in, My account, free vs full access =================
+   Usernames and passwords are made in the teacher's Google Sheet (Inspire menu) and checked by the
+   private `account` edge function. This phone only keeps a random session token and a copy of the
+   student's own profile (attendance, weekly scores, access). Nobody else's data ever reaches it.
+
+   Full access: signed-in students while they study and for one month after their end date.
+   Free access: everyone else. The teacher turns the split on in Settings (Editing mode) with
+   "Members-only features"; until then everyone keeps full access, signed in or not. */
+const ACCT_FN = SUPABASE_URL + '/functions/v1/account';
+let acct = deviceGet('acct', null);          /* {token, profile, at} */
+let acctBusy = false, acctErr = '', acctSheet = null, acctShowPw = false, acctDraftU = '', acctDraftP = '';
+
+/* ---------- who can use what ---------- */
+function acctSignedIn(){ return !!(acct && acct.token && acct.profile); }
+function acctFull(){ return acctSignedIn() && !!(acct.profile.access && acct.profile.access.full); }
+function membersOnlyOn(){ return !!(state && state.membersOnly); }
+function fullAccess(){ return !membersOnlyOn() || editMode || teacherView || acctFull(); }
+/* free users get the first unit as a taster; every other course page needs an account */
+function freePageIds(){
+  const u = unitPages()[0];
+  return u ? [u.id] : [];
+}
+function memberLocked(pageId){
+  if(fullAccess()) return false;
+  const path = pathToRoot(pageId);
+  return !(path.length && freePageIds().indexOf(path[0]) >= 0);
+}
+const ACCT_FREE_LIST = ['Dictionary', 'Sounds and pronunciation', 'Grammar hub', 'Collocations', 'Unit 1'];
+const ACCT_FULL_LIST = ['Every unit and course page', 'Word practice and My mistakes', 'Speaking practice', 'Games, live quizzes, duels and the class league',
+                        'Daily mission', 'Your attendance and weekly scores'];
+
+function openMembersOnly(what){
+  acctSheet = {mode:'locked', what: what || ''}; acctErr = ''; render();
+}
+/* every members-only door goes through one check */
+(function acctWrapDoors(){
+  const doors = {startFlashcards:'Word practice', openReview:'My mistakes', openExams:'Speaking practice', openGames:'Games',
+    openLivePlayer:'Live quizzes', openLeague:'The class league', openDuels:'Duels', openMission:'Daily mission'};
+  Object.keys(doors).forEach(function(name){
+    const f = window[name];
+    if(typeof f !== 'function') return;
+    window[name] = function(){ if(!fullAccess()) return openMembersOnly(doors[name]); return f.apply(this, arguments); };
+  });
+  const _openPage = window.openPage, _openFromSearch = window.openFromSearch, _switchTab = window.switchTab;
+  window.openPage = function(id){ if(memberLocked(id)) return openMembersOnly('This page'); return _openPage.apply(this, arguments); };
+  window.openFromSearch = function(id){ if(memberLocked(id)) return openMembersOnly('This page'); return _openFromSearch.apply(this, arguments); };
+  window.switchTab = function(tab){ if(tab === 'cards' && !fullAccess()) return openMembersOnly('Your word cards'); return _switchTab.apply(this, arguments); };
+})();
+
+/* ---------- talking to the server ---------- */
+async function acctCall(body){
+  const res = await fetch(ACCT_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify(body)});
+  let data = {}; try{ data = await res.json(); }catch(e){}
+  if(!res.ok){ const e = new Error(data.error || 'Could not reach the app. Check your internet.'); e.status = res.status; throw e; }
+  return data;
+}
+function acctSave(){ deviceSet('acct', acct); }
+async function acctSignIn(){
+  const u = acctDraftU, p = acctDraftP;
+  if(!u.trim() || !p){ acctErr = 'Type your email and password.'; render(); return; }
+  acctBusy = true; acctErr = ''; render();
+  try{
+    const d = await acctCall({action:'login', username:u.trim(), password:p});
+    acct = {token:d.token, profile:d.profile, at:Date.now()}; acctSave();
+    if(!studentName() && d.profile.name) setStudentName(d.profile.name);
+    deviceSet('acct-welcome', 1);
+    acctSheet = null; acctBusy = false; acctDraftP = ''; acctDraftU = '';
+    if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
+    showMiniToast('Signed in. Welcome, ' + String(d.profile.name||'').split(' ')[0] + '!');
+    if(selectedTab !== 'account') openAccount(); else render();
+  }catch(e){
+    acctBusy = false; acctErr = e.status === 401 ? 'That email and password don\u2019t match. Check with your teacher.' : (e.message || 'Could not sign in.'); acctDraftP = ''; render();
+  }
+}
+async function acctRefresh(){
+  if(!acct || !acct.token || acctRefresh._busy) return;
+  acctRefresh._busy = true;
+  try{
+    const d = await acctCall({action:'me', token:acct.token});
+    acct.profile = d.profile; acct.at = Date.now(); acctSave();
+  }catch(e){
+    if(e.status === 401){ acct = null; acctSave(); showMiniToast('Please sign in again.'); }
+  }
+  acctRefresh._busy = false;
+  if(selectedTab === 'account' || membersOnlyOn()) render();
+}
+function acctSignOut(){
+  if(!confirm('Sign out on this phone?')) return;
+  const t = acct && acct.token;
+  acct = null; acctSave();
+  if(t) acctCall({action:'logout', token:t}).catch(function(){});
+  render(); showMiniToast('Signed out');
+}
+function acctContinueFree(){ deviceSet('acct-welcome', 1); acctSheet = null; render(); }
+function openAccount(){ acctSheet = null; navigate('push', function(){ selectedTab = 'account'; pageStack = []; render(); }); acctRefresh(); }
+function acctBoot(){
+  /* wait until the course has loaded, then refresh the profile and, if the teacher asks for
+     sign-in, greet new phones once with the choice between signing in and the free version */
+  if(!state || !state.pages){ setTimeout(acctBoot, 400); return; }
+  if(acct && acct.token && Date.now() - (acct.at || 0) > 5 * 60000) acctRefresh();
+  if(membersOnlyOn() && !acctSignedIn() && !deviceGet('acct-welcome', 0) && !editMode && !teacherView){
+    acctSheet = {mode:'welcome'}; render();
+  }
+}
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible' && acct && acct.token && Date.now() - (acct.at || 0) > 10 * 60000) acctRefresh();
+});
+
+/* ---------- small formatting helpers ---------- */
+function acctDate(iso, withYear){
+  if(!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('en-GB', withYear ? {day:'numeric', month:'short', year:'numeric'} : {weekday:'short', day:'numeric', month:'short'});
+}
+function acctHours(h){ h = Math.round(h * 100) / 100; return h + (h === 1 ? ' hour' : ' hours'); }
+function acctInitial(){ const n = (acct && acct.profile && acct.profile.name) || studentName() || '?'; return escapeHtml(n.trim().charAt(0).toUpperCase() || '?'); }
+function acctTone(pct){ return pct === null || pct === undefined ? '' : pct >= 90 ? 'good' : pct >= 80 ? 'ok' : 'low'; }
+
+/* ---------- birthdays ---------- */
+function acctBirthdayToday(){
+  if(!acctSignedIn() || !acct.profile.birthday) return false;
+  const d = new Date();
+  return acct.profile.birthday === String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function acctBirthdayHTML(){
+  if(!acctBirthdayToday() || editMode) return '';
+  const k = 'bday-closed-' + new Date().getFullYear();
+  if(deviceGet(k, 0)) return '';
+  const first = String(acct.profile.name || '').trim().split(' ')[0];
+  return '<div class="bday-card" role="status"><span class="bday-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
+    '<span class="bday-cake" aria-hidden="true">🎂</span><div class="bday-t"><b>Happy birthday, '+escapeHtml(first)+'!</b>' +
+    '<span>Everyone in Inspire wishes you a wonderful day. 🎉</span></div>' +
+    '<button class="bday-x" onclick="deviceSet(\''+k+'\',1);render()" aria-label="Close">✕</button></div>';
+}
+
+/* ---------- the home pill ---------- */
+function acctPillHTML(){
+  if(editMode) return '';
+  if(acctSignedIn()) return '<button class="hd-pill acct-pill on" onclick="openAccount()" aria-label="My account"><span class="acct-av">'+acctInitial()+'</span></button>';
+  if(!membersOnlyOn()) return '';
+  return '<button class="hd-pill acct-pill" onclick="openAccount()" aria-label="Sign in">'+iconHTML('person')+'<b>Sign in</b></button>';
+}
+
+/* ---------- the account page ----------
+   One question first: "am I doing OK?". A plain sentence and the hours, then the last six
+   weeks as a calendar (one square per class day), then Scores and My details on their own tabs. */
+let acctTab = deviceGet('acct-tab', 'att');
+function acctSetTab(t){ acctTab = t; deviceSet('acct-tab', t); render(); }
+const ACCT_DAY_WORDS = {here:'In class', part:'Missed some hours', away:'Missed the day', leave:'Approved leave', off:'No class (holiday)', out:'Not in your course dates', soon:'Coming up'};
+function acctPickDay(el){
+  const cap = document.getElementById('maDayCap'); if(!cap) return;
+  document.querySelectorAll('.ma-day.sel').forEach(function(x){ x.classList.remove('sel'); });
+  el.classList.add('sel');
+  const h = Number(el.getAttribute('data-h') || 0), s = el.getAttribute('data-s');
+  cap.textContent = acctDate(el.getAttribute('data-d'), false) + ': ' + (s === 'part' || s === 'away' ? 'missed ' + acctHours(h) : ACCT_DAY_WORDS[s] || '');
+}
+function acctSaying(pct){
+  if(pct >= 95) return 'Excellent attendance. Keep it up!';
+  if(pct >= 90) return 'Very good attendance. Keep coming to every class.';
+  if(pct >= 80) return 'Good, but try not to miss any more classes.';
+  return 'Your attendance is low. Please talk to your teacher.';
+}
+function acctScoreList(p){
+  return (p.scores || []).map(function(x){
+    if(x.writing === undefined && x.exam === undefined && x.score !== undefined) return {label:x.label, date:x.date, exam: x.max ? Math.round(x.score / x.max * 100) : x.score};
+    return x;
+  }).filter(function(x){ return x.writing !== undefined || x.exam !== undefined; });
+}
+function acctScoreTone(v){ return typeof v !== 'number' ? '' : v >= 80 ? 'good' : v >= 65 ? 'ok' : 'low'; }
+function acctNum(v){ return escapeHtml(String(Math.round(v * 10) / 10)); }
+
+function renderAccount(){
+  let h = '<button class="search-back" onclick="switchTab(\'home\')">← Back</button>';
+  if(!acctSignedIn()){
+    return h + '<div class="ma-signin-h"><div class="big-title serif">Sign in</div><p>See your attendance and your weekly scores.</p></div>' +
+      acctFormHTML() + acctPlansHTML();
+  }
+  const p = acct.profile, a = p.access || {};
+  const badge = a.state === 'ended' ? '<span class="ma-chip free">Free version</span>'
+    : a.state === 'grace' ? '<span class="ma-chip grace">Full access until '+escapeHtml(acctDate(a.until, true))+'</span>'
+    : '<span class="ma-chip full">Full access</span>';
+  h += '<header class="ma-hero"><span class="acct-av big">'+acctInitial()+'</span><div class="ma-who">' +
+      '<h1 class="ma-name">'+escapeHtml(p.name || 'My account')+'</h1>' + badge + '</div></header>';
+  if(acctBirthdayToday()) h += '<div class="ma-note bday">🎂 Happy birthday! Have a wonderful day.</div>';
+  if(a.state === 'ended') h += '<div class="ma-note">Your course has finished. You can still use the free parts of the app.</div>';
+  if(p.note) h += '<div class="ma-note teacher"><b>From your teacher</b>'+escapeHtml(p.note)+'</div>';
+
+  const tabs = [['att','Attendance'],['scores','Scores'],['me','My details']];
+  h += '<div class="ma-tabs" role="tablist">' + tabs.map(function(t){
+    const on = acctTab === t[0];
+    return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')">'+t[1]+'</button>';
+  }).join('') + '</div>';
+  h += '<div class="ma-panel" role="tabpanel">' + (acctTab === 'scores' ? acctScoresPanel(p) : acctTab === 'me' ? acctMePanel(p) : acctAttPanel(p)) + '</div>';
+  return h;
+}
+
+function acctAttPanel(p){
+  const att = p.attendance;
+  if(!att) return '<div class="ma-card ma-empty">Your attendance will show here once your teacher adds your start date.</div>';
+  if(att.percent === null) return '<div class="ma-card ma-empty">No class days to count yet. Check again after your first class.</div>';
+  const pct = att.percent, tone = pct >= 90 ? 'good' : pct >= 80 ? 'ok' : 'low';
+  let h = '<section class="ma-card ma-att '+tone+'">' +
+    '<div class="ma-pct">'+Math.round(pct)+'<span>%</span></div>' +
+    '<p class="ma-say">'+acctSaying(pct)+'</p>' +
+    '<div class="ma-bar"><i style="width:'+Math.max(0, Math.min(100, pct))+'%"></i></div>' +
+    '<p class="ma-sub">You were in class for <b>'+acctHours(att.attendedHours)+'</b> out of '+acctHours(att.expectedHours)+'.</p>' +
+  '</section>';
+
+  /* the calendar: one square per class day, Monday to Friday */
+  const days = p.days || [];
+  if(days.length){
+    const cols = (p.classDays || [1,2,3,4,5]).slice().sort();
+    const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const weeks = {};
+    days.forEach(function(d){ const dt = new Date(d.d + 'T00:00:00'); const m = new Date(dt); m.setDate(dt.getDate() - ((dt.getDay() + 6) % 7)); const k = m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0')+'-'+String(m.getDate()).padStart(2,'0'); (weeks[k] = weeks[k] || {})[dt.getDay()] = d; });
+    const today = p.today;
+    h += '<section class="ma-card"><h2 class="ma-h">The last six weeks</h2>' +
+      '<div class="ma-cal" style="--cols:'+cols.length+'"><span></span>' + cols.map(function(c){ return '<span class="ma-dow">'+names[c]+'</span>'; }).join('');
+    Object.keys(weeks).sort().forEach(function(k){
+      const wk = new Date(k + 'T00:00:00');
+      h += '<span class="ma-wk">'+wk.getDate()+' '+wk.toLocaleDateString('en-GB', {month:'short'})+'</span>';
+      cols.forEach(function(c){
+        const d = weeks[k][c];
+        if(!d){ h += '<span class="ma-day s-none"></span>'; return; }
+        const missed = (d.s === 'part') ? '<i>'+acctNum(d.h)+'</i>' : '';
+        h += '<button class="ma-day s-'+d.s+(d.d === today ? ' today' : '')+'" data-d="'+d.d+'" data-s="'+d.s+'" data-h="'+(d.h||0)+'" onclick="acctPickDay(this)" aria-label="'+escapeAttr(acctDate(d.d, false)+': '+(ACCT_DAY_WORDS[d.s]||''))+'">'+missed+'</button>';
+      });
+    });
+    h += '</div><p class="ma-daycap" id="maDayCap" aria-live="polite">Tap a day to see it.</p>' +
+      '<div class="ma-legend">' +
+        '<span><i class="ma-day s-here"></i>In class</span><span><i class="ma-day s-part"></i>Missed some hours</span>' +
+        '<span><i class="ma-day s-away"></i>Missed the day</span><span><i class="ma-day s-leave"></i>Approved leave</span>' +
+        '<span><i class="ma-day s-off"></i>Holiday</span>' +
+      '</div></section>';
+  }
+
+  h += '<section class="ma-card ma-list">' +
+    '<div><span>Class days counted</span><b>'+att.classDays+'</b></div>' +
+    '<div><span>Hours missed</span><b>'+(att.absentHours ? acctHours(att.absentHours) : 'None')+'</b></div>' +
+    (att.holidays ? '<div><span>Holidays (not counted)</span><b>'+att.holidays+'</b></div>' : '') +
+    (att.leaveDays ? '<div><span>Leave days (not counted)</span><b>'+att.leaveDays+'</b></div>' : '') +
+    '<p class="ma-fine">From '+escapeHtml(acctDate(att.from, true))+' to '+escapeHtml(acctDate(att.through, true))+'. Each class day is '+att.hoursPerDay+' hours.</p>' +
+  '</section>';
+  return h;
+}
+
+function acctScoresPanel(p){
+  const sc = acctScoreList(p);
+  if(!sc.length) return '<div class="ma-card ma-empty">No scores yet. Your Friday exam score shows here, and your writing score once your teacher has marked it.</div>';
+  const last = sc[sc.length - 1];
+  const tile = function(name, v){
+    return '<div class="ma-tile '+acctScoreTone(v)+'"><span class="ma-tile-n">'+name+'</span>' +
+      (typeof v === 'number' ? '<span class="ma-tile-v">'+acctNum(v)+'<small>/100</small></span>' : '<span class="ma-tile-wait">Being marked</span>') + '</div>';
+  };
+  const avg = function(k){ const v = sc.filter(function(x){ return typeof x[k] === 'number'; }); return v.length ? Math.round(v.reduce(function(t, x){ return t + x[k]; }, 0) / v.length) : null; };
+  const ae = avg('exam'), aw = avg('writing');
+  let h = '<section class="ma-card"><h2 class="ma-h">'+escapeHtml(last.label)+(last.date ? '<small>'+escapeHtml(acctDate(last.date, false))+'</small>' : '')+'</h2>' +
+    '<div class="ma-tiles">' + tile('Exam', last.exam) + tile('Writing', last.writing) + '</div>' +
+    ((ae !== null || aw !== null) && sc.length > 1 ? '<p class="ma-sub">Your average so far: '+(ae !== null ? 'Exam <b>'+ae+'</b>' : '')+(ae !== null && aw !== null ? ', ' : '')+(aw !== null ? 'Writing <b>'+aw+'</b>' : '')+'.</p>' : '') +
+  '</section>';
+  if(sc.length > 1){
+    const pill = function(name, v){ return '<span class="ma-pill '+acctScoreTone(v)+'">'+name+' '+(typeof v === 'number' ? '<b>'+acctNum(v)+'</b>' : '<em>marking</em>')+'</span>'; };
+    h += '<section class="ma-card ma-weeks"><h2 class="ma-h">Earlier weeks</h2>' +
+      sc.slice(0, -1).reverse().map(function(x){
+        return '<div class="ma-week"><span class="ma-week-l">'+escapeHtml(x.label)+(x.date ? '<small>'+escapeHtml(acctDate(x.date, false))+'</small>' : '')+'</span>' +
+          '<span class="ma-pills">'+pill('Exam', x.exam)+pill('Writing', x.writing)+'</span></div>';
+      }).join('') + '</section>';
+  }
+  h += '<p class="ma-fine center">Scores are out of 100. A score looks wrong? Tell your teacher.</p>';
+  return h;
+}
+
+function acctMePanel(p){
+  const a = p.access || {};
+  const bd = p.birthday ? (function(){ const m = p.birthday.split('-'); return new Date(2000, Number(m[0]) - 1, Number(m[1])).toLocaleDateString('en-GB', {day:'numeric', month:'long'}); })() : null;
+  const accessTxt = a.state === 'ended' ? 'Free version' : a.state === 'grace' ? 'Everything, until '+acctDate(a.until, true) : (a.until ? 'Everything, until '+acctDate(a.until, true) : 'Everything');
+  return '<section class="ma-card ma-list">' +
+      '<div><span>Name</span><b>'+escapeHtml(p.name || '')+'</b></div>' +
+      '<div><span>Email</span><b class="wrap">'+escapeHtml(p.email || '')+'</b></div>' +
+      (p.start ? '<div><span>Started</span><b>'+escapeHtml(acctDate(p.start, true))+'</b></div>' : '') +
+      (p.end ? '<div><span>'+(p.end < p.today ? 'Finished' : 'Finishes')+'</span><b>'+escapeHtml(acctDate(p.end, true))+'</b></div>' : '') +
+      (bd ? '<div><span>Birthday</span><b>'+escapeHtml(bd)+'</b></div>' : '') +
+      '<div><span>What you can use</span><b>'+escapeHtml(accessTxt)+'</b></div>' +
+    '</section>' +
+    '<p class="ma-fine center">Something wrong here? Tell your teacher. Updated '+escapeHtml(new Date(p.updated || Date.now()).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))+'.</p>' +
+    '<button class="btn full ma-out" onclick="acctSignOut()">Sign out on this phone</button>';
+}
+
+/* ---------- the account card at the top of Settings ---------- */
+function acctSettingsCardHTML(){
+  if(!acctSignedIn()){
+    return '<button class="ma-set" onclick="openAccount()"><span class="ma-set-ico">'+iconHTML('person')+'</span>' +
+      '<span class="ma-set-t"><b>My account</b><span>Sign in to see your attendance and scores</span></span><span class="ma-set-go">Sign in</span></button>';
+  }
+  const p = acct.profile, att = p.attendance, sc = acctScoreList(p), last = sc[sc.length - 1];
+  const stats = [];
+  if(att && att.percent !== null) stats.push('<span><b>'+Math.round(att.percent)+'%</b> attendance</span>');
+  if(last && typeof last.exam === 'number') stats.push('<span><b>'+acctNum(last.exam)+'</b> last exam</span>');
+  return '<button class="ma-set on" onclick="openAccount()"><span class="acct-av big">'+acctInitial()+'</span>' +
+    '<span class="ma-set-t"><b>'+escapeHtml(p.name || 'My account')+'</b>' + (stats.length ? '<span class="ma-set-stats">'+stats.join('')+'</span>' : '<span>Attendance and scores</span>') + '</span>' +
+    '<svg class="ma-set-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+}
+
+function acctFormHTML(){
+  return '<form class="acct-card acct-form" onsubmit="event.preventDefault();acctSignIn()" autocomplete="on">' +
+    '<label>Email<input id="acctUser" name="email" type="email" autocomplete="username email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="The email you gave your teacher" value="'+escapeAttr(acctDraftU)+'" oninput="acctDraftU=this.value" '+(acctBusy?'disabled':'')+'/></label>' +
+    '<label>Password<span class="acct-pw"><input id="acctPass" name="password" type="'+(acctShowPw?'text':'password')+'" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="From your teacher" value="'+escapeAttr(acctDraftP)+'" oninput="acctDraftP=this.value" '+(acctBusy?'disabled':'')+'/>' +
+      '<button type="button" class="acct-eye" onclick="acctTogglePw()" aria-label="'+(acctShowPw?'Hide':'Show')+' password">'+(acctShowPw?'Hide':'Show')+'</button></span></label>' +
+    (acctErr ? '<div class="acct-err" role="alert">'+escapeHtml(acctErr)+'</div>' : '') +
+    '<button class="btn primary full" type="submit" '+(acctBusy?'disabled':'')+'>'+(acctBusy ? 'Signing in…' : 'Sign in')+'</button>' +
+    '<div class="acct-fine">Your teacher gives you your password.</div>' +
+  '</form>';
+}
+function acctTogglePw(){ acctShowPw = !acctShowPw; render(); const f = document.getElementById('acctPass'); if(f) f.focus(); }
+function acctPlansHTML(){
+  const li = function(t){ return '<li>'+escapeHtml(t)+'</li>'; };
+  return '<div class="acct-plans">' +
+    '<div class="acct-plan"><div class="ap-h">Free</div><ul>'+ACCT_FREE_LIST.map(li).join('')+'</ul></div>' +
+    '<div class="acct-plan full"><div class="ap-h">Students with an account</div><ul>'+ACCT_FULL_LIST.map(li).join('')+'</ul>' +
+    '<div class="acct-fine">Students keep everything for one month after their course ends.</div></div>' +
+  '</div>';
+}
+
+/* ---------- the sheet: first-run welcome, and "this needs an account" ---------- */
+function renderAcctSheet(){
+  if(!acctSheet) return '';
+  const locked = acctSheet.mode === 'locked';
+  const signedEnded = acctSignedIn() && !acctFull();
+  const title = locked ? (signedEnded ? 'Your full access has ended' : 'Sign in to open this') : 'Welcome to Inspire';
+  const lead = locked
+    ? (signedEnded ? escapeHtml(acctSheet.what || 'This') + ' is for students in the class. Your course has finished, so you have the free version now.'
+                   : escapeHtml(acctSheet.what || 'This') + ' is for students in the class. Sign in with your email and the password from your teacher.')
+    : 'Students in the class: sign in with your email and the password from your teacher. Everyone else can use the free version.';
+  return '<div class="acct-scrim" onclick="if(event.target===this){acctSheet=null;render();}">' +
+    '<div class="acct-sheet" role="dialog" aria-modal="true" aria-label="'+escapeAttr(title)+'"><span class="acct-grab" aria-hidden="true"></span>' +
+      '<div class="acct-sheet-h">'+escapeHtml(title)+'</div><div class="acct-sheet-p">'+lead+'</div>' +
+      (signedEnded ? '' : acctFormHTML()) +
+      (locked ? '<button class="btn full" onclick="acctSheet=null;render()">'+(signedEnded ? 'OK' : 'Not now')+'</button>'
+              : '<button class="btn full" onclick="acctContinueFree()">Continue with the free version</button>' + acctPlansHTML()) +
+    '</div></div>';
+}
+
+/* ---------- teacher switch (Settings, Editing mode) ---------- */
+function acctTeacherSettingsHTML(){
+  return '<div class="settings-card">' +
+    '<div class="set-group">Student accounts</div>' +
+    '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-indigo"><span class="ri">'+richTileSVG('g-indigo','lock')+'</span>'+iconHTML('lock')+'</div>' +
+      '<div>Members-only features<div class="settings-hint">'+(membersOnlyOn()
+        ? 'On. Students who aren’t signed in get the free version: '+escapeHtml(ACCT_FREE_LIST.join(', '))+'.'
+        : 'Off. Everyone has every feature. Turn on once your students have their passwords from the class register.')+'</div></div></div>' +
+      '<div class="switch '+(membersOnlyOn()?'on':'')+'" onclick="acctSetMembersOnly('+(!membersOnlyOn())+')"><div class="knob"></div></div></div>' +
+  '</div>';
+}
+function acctSetMembersOnly(v){
+  if(v && !confirm('Turn on members-only features?\n\nStudents who are not signed in will only see the free version. Make sure they have their usernames and passwords first.')) return;
+  state.membersOnly = !!v; persist(); render();
+  showMiniToast(v ? 'Members-only features are on' : 'Everyone has every feature again');
+}
+
 loadState();
 xcolLoadMeta();
 armReminderTimer();
+acctBoot();
 </script>
 </body>
 </html>
