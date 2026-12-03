@@ -8415,13 +8415,13 @@
   /* scores use calmer colours than attendance: green for 80+, a calm sky blue for 65-79 and a warm,
      sunny gold under 65. Red reads as danger and makes students anxious about a single test. */
   /* fresh emerald, a clear modern blue and a soft sunshine yellow (dark text on it, so it reads well) */
-  #maPanel[aria-labelledby="maTab-scores"]{--good:#12B886;--good-a:#5BE0B0;--ok:#2E8FE0;--ok-a:#86C8F7;--low:#F5B93E;--low-a:#FFDC85;--low-ink:#6B4500;}
-  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"]{--good:#0CA678;--good-a:#2FCB98;--ok:#1E73C2;--ok-a:#4FA6EC;--low:#F0AE2E;--low-a:#FFD46E;--low-ink:#5A3A00;}
+  #maPanel[aria-labelledby="maTab-scores"]{--good:#12B886;--good-a:#5BE0B0;--ok:#2E8FE0;--ok-a:#86C8F7;--low:#E58A12;--low-a:#FFC062;--low-ink:#fff;}
+  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"]{--good:#0CA678;--good-a:#2FCB98;--ok:#1E73C2;--ok-a:#4FA6EC;--low:#F5A53B;--low-a:#FFC062;--low-ink:#fff;}
   html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.good b{color:#38D9A9;} html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.ok b{color:#8CCBF8;}
-  #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.low b{color:#C98A12;}
-  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.low b{color:#FCC453;}
-  .ma-key.k-great{background:#12B886;} .ma-key.k-good{background:#2E8FE0;} .ma-key.k-grow{background:#F5B93E;}
-  html[data-theme="dark"] .ma-key.k-great{background:#38D9A9;} html[data-theme="dark"] .ma-key.k-good{background:#5EB2F2;} html[data-theme="dark"] .ma-key.k-grow{background:#FCC453;}
+  #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.low b{color:#D97A0B;}
+  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.low b{color:#F5A53B;}
+  .ma-key.k-great{background:#12B886;} .ma-key.k-good{background:#2E8FE0;} .ma-key.k-grow{background:#E58A12;}
+  html[data-theme="dark"] .ma-key.k-great{background:#38D9A9;} html[data-theme="dark"] .ma-key.k-good{background:#5EB2F2;} html[data-theme="dark"] .ma-key.k-grow{background:#F5A53B;}
   .ma-key.k-great,.ma-key.k-good,.ma-key.k-grow{border-radius:50%;}
   /* the score chart: a calm violet for the exam and teal for writing, never red */
   #maPanel[aria-labelledby="maTab-scores"]{--c-exam:#7950F2;--c-wr:#15AABF;}
@@ -8735,7 +8735,7 @@
   .hw-tag{flex:none;font:700 12px/1 var(--font-head);color:var(--ink-soft);background:var(--paper);border-radius:999px;padding:7px 10px;}
   .hw-score{flex:none;font:600 13px/1 var(--font-head);color:var(--ink-soft);}
   .hw-score b{font:800 20px/1 var(--font-head);color:var(--tone, var(--ink));}
-  .hw-score.good{--tone:#0CA678;} .hw-score.ok{--tone:#2E8FE0;} .hw-score.low{--tone:#D9971F;}
+  .hw-score.good{--tone:#0CA678;} .hw-score.ok{--tone:#2E8FE0;} .hw-score.low{--tone:#E58A12;}
   .hw-month{display:flex;flex-direction:column;gap:10px;}
   .hw-month-t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font:500 14px/1.3 var(--font-head);color:var(--ink-soft);}
   .hw-month-t b{font:800 22px/1 var(--font-head);color:var(--ink);}
@@ -8817,7 +8817,7 @@
   .hw-result-n{flex:none;width:88px;height:88px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
     background:color-mix(in srgb, var(--tone) 12%, var(--surface));box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--tone) 40%, transparent);font:600 13px/1 var(--font-head);color:var(--ink-soft);}
   .hw-result-n b{font:800 32px/1 var(--font-head);color:var(--tone);}
-  .hw-result.good{--tone:#12B886;} .hw-result.ok{--tone:#2E8FE0;} .hw-result.low{--tone:#E0A126;}
+  .hw-result.good{--tone:#12B886;} .hw-result.ok{--tone:#2E8FE0;} .hw-result.low{--tone:#E58A12;}
   .hw-result-t{display:flex;flex-direction:column;gap:4px;font:500 13.5px/1.4 var(--font-head);color:var(--ink-soft);}
   .hw-result-t b{font:800 17px/1.3 var(--font-head);color:var(--ink);}
   .hw-err{color:#C98A12;font:600 14px/1.4 var(--font-head);margin:8px 0 0;}
