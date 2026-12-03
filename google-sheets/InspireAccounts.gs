@@ -209,9 +209,10 @@ function readAttendance(cfg, warn) {
   var dates = vals[hr].map(function (v) { return isoDate(v, tz); }), out = {}, bad = {};
   for (r = hr + 1; r < vals.length; r++) {
     var key = norm(vals[r][0]); if (!key) continue;
-    var rec = out[key] = { absences: {}, leave: [] };
+    var rec = out[key] = { absences: {}, leave: [], marked: '' };
     for (var c = 1; c < dates.length; c++) {
       var d = dates[c], v = vals[r][c]; if (!d) continue;
+      if (v !== '' && v !== null && d > rec.marked) rec.marked = d;   // the register is filled in up to here
       // what's typed always wins: L = leave, a number = hours absent (0 = there all day).
       // Only an empty cell the teacher shaded by hand counts as leave.
       if (norm(v) === 'l') { rec.leave.push(d); continue; }
@@ -261,8 +262,9 @@ function scoresFile(url) {
  *  row 4 = Exam / Writing, then one row per student in the same order as Students.
  *  "A" = absent that Friday. Typing "School test" in the unit row marks a whole-school test
  *  Friday: no Friday test that week and no score (the college keeps those results). */
-function readScoresTab(sh) {
+function readScoresTab(sh, warn) {
   var v = sh.getDataRange().getValues(), tz = tzOf(), out = { byNumber: {}, byName: {}, byFirst: {}, stamp: null };
+  if (v.length < SCORE_HEAD_ROWS) { warn.push('The Scores tab needs its 4 heading rows, so no scores were sent.'); return null; }
   var cols = [], date = null, unit = '', school = {};
   for (var c = 1; c < v[0].length; c++) {
     var d = isoDate(v[1][c], tz);
@@ -270,8 +272,9 @@ function readScoresTab(sh) {
     var kind = /exam/i.test(v[3][c]) ? 'exam' : /writ/i.test(v[3][c]) ? 'writing' : null;
     if (date && kind && !school[date]) cols.push({ c: c, kind: kind, date: date, unit: unit });
   }
+  if (!cols.length) { warn.push('Couldn\'t find any Friday dates in row 2 of Scores, so no scores were sent (the app keeps the old ones).'); return null; }
   out.school = Object.keys(school).sort();
-  for (var r = 4; r < v.length; r++) {
+  for (var r = SCORE_HEAD_ROWS; r < v.length; r++) {
     var name = String(v[r][0]).trim(); if (!name) continue;
     var weeks = {}, order = [];
     var week = function (col) {
@@ -299,7 +302,7 @@ function readScoresTab(sh) {
 
 function readScores(cfg, warn, force) {
   var tab = SpreadsheetApp.getActive().getSheetByName(TAB.scores);
-  if (tab) return readScoresTab(tab);              // the Scores tab in this register comes first
+  if (tab) return readScoresTab(tab, warn);              // the Scores tab in this register comes first
   if (!cfg.scoresUrl) return null;
   var file, tmp = null;
   try { file = scoresFile(cfg.scoresUrl); } catch (e) { warn.push('Couldn\'t open the scores file: ' + e.message); return null; }
@@ -396,7 +399,12 @@ function whiteToNull(bgs) { return bgs.map(function (r) { return r.map(function 
 
 function tidyRows() {
   var ss = SpreadsheetApp.getActive(), S = studentsSheet(), att = ss.getSheetByName(TAB.attendance);
-  var n = Math.min(S.sh.getMaxRows() - 1, att.getMaxRows() - HEAD_ROWS);
+  var n = S.sh.getLastRow() - 1;
+  if (n < 2) return false;
+  // every tab that follows the Students rows must have a row for every student before anything moves,
+  // or the marks would stay put while the names move (and land next to the wrong student)
+  var tabs = [[att, HEAD_ROWS], [ss.getSheetByName(TAB.scores), SCORE_HEAD_ROWS]].filter(function (p) { return p[0]; });
+  tabs.forEach(function (p) { var need = p[1] + n - p[0].getMaxRows(); if (need > 0) p[0].insertRowsAfter(p[0].getMaxRows(), need); });
   var tz = tzOf(ss), today = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
   var info = S.sh.getRange(2, 1, n, S.width).getValues().map(function (r, i) {
     var end = isoDate(r[S.ix['end date']], tz), name = String(r[S.ix['name']] || '').trim();
@@ -418,14 +426,17 @@ function tidyRows() {
     rg.setValues(cells); rg.setNotes(notes); rg.setBackgrounds(bgs);
   });
   // Attendance and Scores: the hours and marks (the names in column A follow the Students tab by themselves)
-  [[att, HEAD_ROWS], [ss.getSheetByName(TAB.scores), SCORE_HEAD_ROWS]].forEach(function (p) {
-    if (!p[0]) return;
-    var ar = p[0].getRange(p[1] + 1, 2, Math.min(n, p[0].getMaxRows() - p[1]), p[0].getLastColumn() - 1);
-    if (ar.getNumRows() < n) return;   // a tab without a row for every student is left alone
-    var av = perm(ar.getValues()), an = perm(ar.getNotes()), ab = perm(whiteToNull(ar.getBackgrounds()));
+  tabs.forEach(function (p) {
+    if (p[0].getLastColumn() < 2) return;
+    var ar = p[0].getRange(p[1] + 1, 2, n, p[0].getLastColumn() - 1);
+    var av = perm(cellsOf(ar)), an = perm(ar.getNotes()), ab = perm(whiteToNull(ar.getBackgrounds()));
     ar.setValues(av); ar.setNotes(an); ar.setBackgrounds(ab);
   });
   SpreadsheetApp.flush();
+  // rows hidden with "Hide finished students" stay with the students, not with the row numbers
+  var dash = ss.getSheetByName(TAB.dashboard);
+  var anyHidden = function (sh, top) { if (!sh) return false; for (var r = top; r < top + n; r++) if (sh.isRowHiddenByUser(r)) return true; return false; };
+  if (anyHidden(att, HEAD_ROWS + 1) || anyHidden(dash, 2)) applyHidden();
   return true;
 }
 function tidyNow() {
@@ -433,13 +444,17 @@ function tidyNow() {
 }
 
 /* hide finished students instead of keeping them at the bottom (menu only) */
-function hideFinishedNow() {
+function applyHidden() {
   var ss = SpreadsheetApp.getActive(), list = readStudents(studentsSheet()), att = ss.getSheetByName(TAB.attendance), dash = ss.getSheetByName(TAB.dashboard), n = 0;
   list.forEach(function (s) {
     if (!s.name) return;
     if (s.finished) n++;
     [[att, s.row + HEAD_ROWS - 1], [dash, s.row]].forEach(function (p) { if (p[0]) { if (s.finished) p[0].hideRows(p[1]); else p[0].showRows(p[1]); } });
   });
+  return n;
+}
+function hideFinishedNow() {
+  var n = applyHidden();
   SpreadsheetApp.getUi().alert(n ? n + ' finished student(s) hidden. Use View → Unhide rows (or this menu again after changing an end date) to bring them back.' : 'No one has finished yet.');
 }
 
@@ -456,6 +471,7 @@ function addMonth() {
   sh.insertColumnsAfter(lastCol, days.length);
   var first = lastCol + 1, rows = sh.getMaxRows();
   sh.getRange(1, lastCol, rows, 1).copyFormatToRange(sh, first, first + days.length - 1, 1, rows);
+  if (rows > HEAD_ROWS) sh.getRange(HEAD_ROWS + 1, first, rows - HEAD_ROWS, days.length).setBackground(null);   // not a student's leave shading
   sh.getRange(HEAD_ROWS, first, 1, days.length).setValues([days]);
   sh.getRange(2, first, 1, days.length).setFormulas([days.map(function (d, k) { return '=TEXT(' + sh.getRange(HEAD_ROWS, first + k).getA1Notation() + ',"ddd")'; })]);
   sh.getRange(1, first, 1, days.length).merge().setValue(Utilities.formatDate(days[0], tz, 'MMMM yyyy'));
@@ -530,20 +546,24 @@ function sync(quiet, forceScores) {
     var payload = list.map(function (s) {
       var k = norm(s.name), a = att[k] || { absences: {}, leave: [] };
       var p = { name: s.name, preferred: s.preferred, email: s.email, username: s.username, start: s.start, end: s.end, birthday: s.birthday,
-                note: s.note, absences: a.absences, leave: a.leave };
+                note: s.note, absences: a.absences, leave: a.leave, marked: a.marked || null };
       if (scores) {
         var mine = scoresFor(scores, s);
         // a whole-school test only belongs to students who were studying that Friday
         if (mine) p.scores = mine.filter(function (w) { return !w.school || ((!s.start || w.date >= s.start) && (!s.end || w.date <= s.end)); });
         else noScores.push(s.name);
       }
+      if (String(s.password).length < 6) warn.push(s.name + '\'s password is too short (6 letters or more), so they can\'t sign in.');
       var fp = sha(s.username + '\n' + s.password);
       if (props.getProperty('pw:' + s.username) !== fp) { p.password = s.password; p._fp = fp; }
       return p;
     });
+    var seenName = {}, twice = [];
+    all.forEach(function (s) { var k = norm(s.name); if (!k) return; if (seenName[k]) twice.push(s.name); seenName[k] = true; });
+    if (twice.length) warn.push('Two students have the same name (' + twice.join(', ') + '). Add a middle name or initial so their attendance and scores don\'t get mixed up.');
     if (!list.every(function (s) { return s.start; })) warn.push('Some students have no Start date, so their attendance can\'t be worked out yet.');
 
-    var results = {}, failed = [];
+    var results = {}, failed = [], noPw = [];
     for (var i = 0; i < payload.length; i += BATCH) {
       var chunk = payload.slice(i, i + BATCH);
       var send = chunk.map(function (p) { var c = {}; for (var k in p) if (k !== '_fp') c[k] = p[k]; return c; });
@@ -551,10 +571,13 @@ function sync(quiet, forceScores) {
       (body.results || []).forEach(function (r) { results[r.username] = r; });
       chunk.forEach(function (p) {
         var r = results[p.username];
-        if (r && r.ok && p._fp) props.setProperty('pw:' + p.username, p._fp);
+        if (r && r.ok && p._fp && r.hasPassword) props.setProperty('pw:' + p.username, p._fp);
+        // the app has no password for them (e.g. they were removed and added back): send it again next time
+        if (r && r.ok && r.hasPassword === false) { props.deleteProperty('pw:' + p.username); noPw.push(p.name); }
         if (!r || !r.ok) failed.push(p.name + (r && r.error ? ' (' + r.error + ')' : ''));
       });
     }
+    if (noPw.length) warn.push('No password in the app yet for: ' + noPw.join(', ') + '. Sync again; if it stays, check their password.');
     var pr = call({ action: 'prune', secret: key, keep: list.map(function (s) { return s.username; }) });
     if (scores && scores.stamp && !failed.length) props.setProperty('SCORES_STAMP', scores.stamp);
     if (noScores.length) warn.push('No scores found for: ' + noScores.join(', ') + '. Add their Student number in the Students tab.');

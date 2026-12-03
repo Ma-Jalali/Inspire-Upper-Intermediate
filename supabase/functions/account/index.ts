@@ -78,6 +78,9 @@ function todayIn(tz: string) {
   try { return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
   catch { return iso(new Date()); }
 }
+function validTz(tz: string) {
+  try { new Intl.DateTimeFormat("en-CA", { timeZone: tz }); return true; } catch { return false; }
+}
 const mondayOf = (s: string) => addDays(s, -((toDate(s).getUTCDay() + 6) % 7));
 
 /* ---------------- class settings ---------------- */
@@ -100,7 +103,7 @@ function cleanCfg(c: any): ClassCfg {
     hoursPerDay: hpd > 0 && hpd <= 12 ? hpd : DEFAULT_CFG.hoursPerDay,
     classDays: days.length ? [...new Set<number>(days)] : DEFAULT_CFG.classDays,
     daysOff, holidayNames,
-    tz: typeof c?.tz === "string" && c.tz.length < 64 ? c.tz : DEFAULT_CFG.tz,
+    tz: typeof c?.tz === "string" && c.tz.length < 64 && validTz(c.tz) ? c.tz : DEFAULT_CFG.tz,
   };
 }
 
@@ -108,13 +111,20 @@ function cleanCfg(c: any): ClassCfg {
 // deno-lint-ignore no-explicit-any
 type Student = any;
 
+/** The last day that counts: the end day, today, or the last day the register is filled in,
+ *  whichever comes first. A day nobody has marked yet (often today) isn't counted as "in class". */
+function countedTo(st: Student, today: string) {
+  let last = st.end_date && st.end_date < today ? st.end_date : today;
+  if (isIso(st.marked_to) && st.marked_to < last) last = st.marked_to;
+  return last;
+}
 /** Hours the student was expected in class, from their start day to their end day (or today),
  *  leaving out days that aren't class days, the class's days off and the student's own
  *  excused leave. Attendance = (expected - absent) / expected. */
 function attendance(st: Student, cfg: ClassCfg, today: string) {
   const start = isIso(st.start_date) ? st.start_date : null;
   if (!start) return null;
-  const last = st.end_date && st.end_date < today ? st.end_date : today;
+  const last = countedTo(st, today);
   const off = new Set(cfg.daysOff);
   const leave = new Set<string>(Array.isArray(st.leave_days) ? st.leave_days : []);
   const abs: Record<string, number> = st.absences ?? {};
@@ -142,7 +152,7 @@ function attendance(st: Student, cfg: ClassCfg, today: string) {
 }
 
 /** The last six weeks, one entry per class day, for the calendar on "My account":
- *  s = here | part | away | leave | off | out (before start / after end) | soon (later this week). */
+ *  s = here | part | away | leave | off | out (before start / after end) | wait (not filled in yet) | soon (later this week). */
 function recentDays(st: Student, cfg: ClassCfg, today: string) {
   const start = isIso(st.start_date) ? st.start_date : null;
   const off = new Set(cfg.daysOff);
@@ -153,9 +163,10 @@ function recentDays(st: Student, cfg: ClassCfg, today: string) {
   for (let d = first; d <= addDays(mondayOf(today), 6); d = addDays(d, 1)) {
     if (!cfg.classDays.includes(toDate(d).getUTCDay())) continue;
     let s: string, h: number | undefined;
-    if (d > today) s = "soon";
+    if (off.has(d) && start && d >= start && !(st.end_date && d > st.end_date)) s = "off";
+    else if (d > today) s = "soon";
     else if (!start || d < start || (st.end_date && d > st.end_date)) s = "out";
-    else if (off.has(d)) s = "off";
+    else if (d > countedTo(st, today)) s = "wait";   // not filled in yet
     else if (leave.has(d)) s = "leave";
     else {
       h = Math.max(0, Math.min(cfg.hoursPerDay, Number(abs[d]) || 0));
@@ -286,17 +297,22 @@ async function sync(body: any) {
       absences: cleanAbsences(s.absences),
       leave_days: Array.isArray(s.leave) ? [...new Set(s.leave.filter(isIso))].slice(0, 1000) : [],
       birthday: cleanBirthday(s.birthday),
+      marked_to: isIso(s.marked) ? s.marked : null,
       note: s.note ? String(s.note).slice(0, 300) : null,
       synced_at: new Date().toISOString(),
     };
     // scores come from a separate sheet: only replace them when the sheet sent some
     if (Array.isArray(s.scores)) row.scores = cleanScores(s.scores);
     if (typeof s.password === "string" && s.password.length >= 6) {
-      row.pass_hash = await hashPassword(s.password);
-      row.fail_count = 0; row.locked_until = null;
+      // the same password sent again ("Resend every password") keeps the student signed in
+      const { data: old } = await sb.from("acct_students").select("pass_hash").eq("username", username).maybeSingle();
+      if (!(await checkPassword(s.password, old?.pass_hash ?? null))) {
+        row.pass_hash = await hashPassword(s.password);
+        row.fail_count = 0; row.locked_until = null;
+      }
     }
-    // the email may have moved to a new username: free it first
-    await sb.from("acct_students").delete().eq("email", email).neq("username", username);
+    // the email may have moved to a new username: free it first (never a teacher's demo login)
+    await sb.from("acct_students").delete().eq("email", email).neq("username", username).not("username", "like", "demo:%");
     const { data: saved, error } = await sb.from("acct_students").upsert(row).select("*").single();
     if (error) { results.push({ username, ok: false, error: error.message }); continue; }
     if (row.pass_hash) await sb.from("acct_sessions").delete().eq("username", username); // new password signs old phones out
