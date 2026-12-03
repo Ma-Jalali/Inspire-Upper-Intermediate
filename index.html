@@ -22919,6 +22919,12 @@ function acctScoreList(p){
 /* every Friday in order, including the ones with no score: away (A in the register) and
    whole-school tests. Each Friday test also gets its round: the second time a student meets
    a unit (they started mid-book and went round again) is round 2. */
+/* the newest Friday that has an exam mark (a Friday with only a writing mark, or away, is skipped) */
+function acctLastExam(p){
+  const ev = acctScoreEvents(p);
+  for(let i = ev.length - 1; i >= 0; i--) if(typeof ev[i].exam === 'number') return ev[i];
+  return null;
+}
 function acctScoreEvents(p){
   const list = (p.scores || []).map(function(x){
     if(x.writing === undefined && x.exam === undefined && x.score !== undefined) return {label:x.label, date:x.date, exam: x.max ? Math.round(x.score / x.max * 100) : x.score};
@@ -22984,7 +22990,7 @@ function renderAccount(){
     return h + '<div class="ma-signin-h"><div class="big-title serif">Sign in</div><p>See your attendance and your weekly scores.</p></div>' +
       acctFormHTML() + acctPlansHTML();
   }
-  const p = acct.profile, a = p.access || {}, att = p.attendance, sc = acctScoreList(p), last = sc[sc.length - 1];
+  const p = acct.profile, a = p.access || {}, att = p.attendance, last = acctLastExam(p);
   const badge = a.state === 'ended' ? '<span class="ma-chip free">Free version</span>'
     : a.state === 'grace' ? '<span class="ma-chip grace">Full access until '+escapeHtml(acctDate(a.until, true))+'</span>'
     : '<span class="ma-chip full"><i></i>Full access</span>';
@@ -23443,7 +23449,7 @@ function acctSettingsCardHTML(){
     return '<button class="ma-set" onclick="openAccount()"><span class="ma-set-ico">'+iconHTML('person')+'</span>' +
       '<span class="ma-set-t"><b>My account</b><span>Sign in to see your attendance and scores</span></span><span class="ma-set-go">Sign in</span></button>';
   }
-  const p = acct.profile, att = p.attendance, sc = acctScoreList(p), last = sc[sc.length - 1];
+  const p = acct.profile, att = p.attendance, last = acctLastExam(p);
   const stats = [];
   if(att && att.percent !== null) stats.push('<span><b>'+Math.round(att.percent)+'%</b> attendance</span>');
   if(last && typeof last.exam === 'number') stats.push('<span><b>'+acctNum(last.exam)+'</b> last exam</span>');
