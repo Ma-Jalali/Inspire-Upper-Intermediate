@@ -650,6 +650,58 @@ function syncMessagesTab(key, tz, students, warn) {
   return list.length ? list.length + ' message(s) in the app.' : '';
 }
 
+
+/** The optional This week tab. Leave Unit empty and the app works it out (one unit a week from the last
+ *  Friday test); type a unit only when the class is on a different one. A note shows on the app's Home page. */
+function readWeekTab(tz) {
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('This week'), out = { units: {}, notes: {} };
+  if (!sh) {
+    sh = ss.insertSheet('This week');
+    sh.getRange(1, 1, 1, 3).setValues([['Week starting (Monday)', 'Unit (leave empty = automatic)', 'Note for students (optional)']])
+      .setFontWeight('bold').setBackground('#E7F2FC').setWrap(true);
+    sh.setFrozenRows(1); sh.setColumnWidth(1, 170); sh.setColumnWidth(2, 150); sh.setColumnWidth(3, 460); sh.setRowHeight(1, 40);
+    var d = new Date(), dow = d.getDay(), mon = new Date(d.getTime() - ((dow + 6) % 7) * 864e5), rows = [];
+    for (var i = 0; i < 8; i++) rows.push([new Date(mon.getTime() + i * 7 * 864e5), '', '']);
+    sh.getRange(2, 1, rows.length, 3).setValues(rows);
+    sh.getRange(2, 1, 60, 1).setNumberFormat('ddd d mmm yyyy');
+    sh.getRange('C:C').setWrap(true);
+    sh.getRange('A1').setNote('You don\'t have to fill this in. The app shows each week\'s unit, vocabulary, reading, grammar and Friday test by itself. ' +
+      'Type a unit (1 to 10) only if the class is on a different unit that week, and add a note if you want to tell the class something about the week.');
+  }
+  sh.getDataRange().getValues().slice(1).forEach(function (r) {
+    var day = isoDate(r[0], tz); if (!day) return;
+    var u = Number(r[1]); if (u >= 1 && u <= 10) out.units[day] = u;
+    var note = String(r[2] || '').trim(); if (note) out.notes[day] = /^[=+\-@]/.test(note) ? note.slice(1) : note;
+  });
+  return out;
+}
+
+
+/** Students' "I'll be away" notes, added to the Away tab (made the first time one arrives). */
+function copyAways(key, tz) {
+  var props = PropertiesService.getScriptProperties(), after = Number(props.getProperty('AWAY_LAST') || 0);
+  var body = call({ action: 'aways', secret: key, after: after });
+  var list = body.away || [];
+  if (!list.length) return 0;
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('Away');
+  if (!sh) {
+    sh = ss.insertSheet('Away');
+    sh.getRange(1, 1, 1, 6).setValues([['Sent', 'Student', 'From', 'To', 'Why', 'Your notes']]).setFontWeight('bold').setBackground('#E7F2FC');
+    sh.setFrozenRows(1);
+    sh.setColumnWidth(1, 130); sh.setColumnWidth(2, 190); sh.setColumnWidth(3, 120); sh.setColumnWidth(4, 120); sh.setColumnWidth(5, 320); sh.setColumnWidth(6, 240);
+    sh.getRange('E:E').setWrap(true);
+    sh.getRange('A1').setNote('Students tell you here, from the app, when they will miss class. This doesn\'t change their attendance: mark approved leave in the Attendance tab as usual.');
+  }
+  var plain = function (v) { v = String(v || ''); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+  var day = function (d) { return Utilities.formatDate(new Date(d + 'T12:00:00Z'), 'UTC', 'EEE d MMM yyyy'); };
+  var rows = list.map(function (x) {
+    return [Utilities.formatDate(new Date(x.created_at), tz, 'd MMM yyyy HH:mm'), plain(x.name || x.username), day(x.day_from), day(x.day_to), plain(x.reason), ''];
+  });
+  sh.getRange(sh.getLastRow() + 1, 1, rows.length, 6).setValues(rows);
+  props.setProperty('AWAY_LAST', String(list[list.length - 1].id));
+  return rows.length;
+}
+
 /** Sends everything to the app. Returns a one-line summary. */
 function sync(quiet, forceScores) {
   var props = PropertiesService.getScriptProperties();
@@ -666,7 +718,9 @@ function sync(quiet, forceScores) {
     var att = readAttendance(cfg, warn), scores = readScores(cfg, warn, forceScores || !quiet);
     var noScores = [];
     var off = readDaysOff();
-    var config = { hoursPerDay: cfg.hoursPerDay, classDays: cfg.classDays, tz: cfg.tz, daysOff: off.dates, holidayNames: off.names };
+    var wk = { units: {}, notes: {} };
+    try { wk = readWeekTab(cfg.tz); } catch (e) { warn.push('Couldn\'t read the This week tab: ' + e.message); }
+    var config = { hoursPerDay: cfg.hoursPerDay, classDays: cfg.classDays, tz: cfg.tz, daysOff: off.dates, holidayNames: off.names, weekUnits: wk.units, weekNotes: wk.notes };
     var payload = list.map(function (s) {
       var k = norm(s.name), a = att[k] || { absences: {}, leave: [] };
       var p = { name: s.name, preferred: s.preferred, email: s.email, username: s.username, start: s.start, end: s.end, birthday: s.birthday,
@@ -704,6 +758,8 @@ function sync(quiet, forceScores) {
     var ideas = 0;
     try { ideas = copyIdeas(key, cfg.tz); } catch (e) { warn.push('Couldn\'t fetch students\' ideas: ' + e.message); }
     try { copyHomework(key, cfg.tz, list.filter(function (s) { return !s.finished; })); } catch (e) { warn.push('Couldn\'t fetch homework: ' + e.message); }
+    var aways = 0;
+    try { aways = copyAways(key, cfg.tz); } catch (e) { warn.push('Couldn\'t fetch away notes: ' + e.message); }
     var msgNote = '';
     try { msgNote = syncMessagesTab(key, cfg.tz, list.filter(function (s) { return !s.finished; }), warn); } catch (e) { warn.push('Couldn\'t send messages: ' + e.message); }
     if (noPw.length) warn.push('No password in the app yet for: ' + noPw.join(', ') + '. Sync again; if it stays, check their password.');
@@ -722,6 +778,7 @@ function sync(quiet, forceScores) {
     var msg = 'Synced ' + (list.length - failed.length) + ' student(s) to the app.';
     if (ideas) msg += ' ' + ideas + ' new idea(s) from students: see the Ideas tab.';
     if (msgNote) msg += ' ' + msgNote;
+    if (aways) msg += ' ' + aways + ' new away note(s) from students: see the Away tab.';
     if (pr.removed && pr.removed.length) msg += ' Removed from the app: ' + pr.removed.length + '.';
     if (failed.length) msg += ' Not synced: ' + failed.join('; ') + '.';
     if (warn.length) msg += '\n\n' + warn.join('\n');

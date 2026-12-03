@@ -90,6 +90,22 @@ Pick **All** or a student's name from the list in column A, write the message in
 - What is in the tab is what students see: edit a message and sync to change it; delete the row and sync to remove it.
 - **Sent** and **Seen** are filled in by each sync ("Seen by 9 of 12", or when one student read it). The hidden column E is the message's id; leave it.
 
+### This week in class (optional tab)
+
+The app's Home page shows **This week in class** by itself: the unit, its vocabulary topics, the reading, the two grammar
+points and the Friday test, taken from the unit pages (one unit a week, counting on from the last Friday test).
+The register's **This week** tab (made on the first sync) is only for changes: type a **Unit** (1 to 10) when the class is on a
+different unit that week, and a **Note for students** if you want to tell the class something. The same unit is used for homework.
+
+### What students can do in My account
+
+- **My goal**: they choose one goal (Friday exam average, attendance, or homework) and see how close they are.
+- **My course journey**: week of the course, start and last day, units studied, Friday tests and homework done.
+- **Achievements**: small badges for homework, attendance and exams, with the next one to aim for.
+- **I'll be away**: they tell you which days they'll miss. Each sync adds new notes to the register's **Away** tab.
+  It doesn't change attendance: mark approved leave in the Attendance tab as usual.
+- **Just for you**: practice made from their own homework mistakes (only practice; nothing is recorded).
+
 ### Automatic updates
 
 **Inspire → Turn on automatic sync (every hour)**. Every hour the register sends new attendance, new scores

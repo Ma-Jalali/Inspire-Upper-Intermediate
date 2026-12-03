@@ -8694,6 +8694,88 @@
   .ma-idea-p b{color:var(--ink);font-weight:800;}
 
 
+
+  /* this week in class */
+  .wk-card{margin:10px 0 8px;padding:16px 16px 8px;border-radius:22px;background:var(--surface);color:var(--ink);
+    box-shadow:0 0 0 .5px rgba(17,22,38,0.07), 0 18px 32px -22px rgba(17,22,38,0.30);}
+  .wk-head{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;}
+  .wk-k{font:800 17px/1.3 var(--font-head);}
+  .wk-unit{align-self:flex-start;border:0;background:none;padding:0;font:600 13.5px/1.4 var(--font-head);color:var(--ink-soft);cursor:pointer;text-align:left;}
+  .wk-rows{display:flex;flex-direction:column;}
+  .wk-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);}
+  .wk-row.link{cursor:pointer;}
+  .wk-row.link:active{opacity:.7;}
+  .wk-day{flex:none;width:40px;height:30px;border-radius:10px;display:grid;place-items:center;font:800 12px/1 var(--font-head);color:var(--ink-soft);background:var(--paper);}
+  .wk-row.now .wk-day{background:#2E8FE0;color:#fff;}
+  .wk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .wk-t small{font:700 11.5px/1.3 var(--font-head);color:var(--ink-soft);}
+  .wk-row.now .wk-t small{color:#1E73C2;}
+  .wk-t b{font:700 14.5px/1.35 var(--font-head);color:var(--ink);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+  .wk-chev{flex:none;width:18px;height:18px;color:var(--ink-soft);opacity:.6;}
+  .wk-note{display:flex;gap:10px;align-items:flex-start;margin:4px 0 8px;padding:12px;border-radius:16px;background:color-mix(in srgb, #2E8FE0 8%, var(--surface));}
+  .wk-note .msg-face{width:30px;height:30px;font-size:14px;}
+  .wk-note p{margin:0;font:500 14.5px/1.5 var(--font-head);color:var(--ink);}
+  html[data-theme="dark"] .wk-row.now .wk-t small{color:#86C8F7;}
+  /* my goal */
+  .goal-card .ma-h{display:flex;align-items:center;justify-content:space-between;}
+  .goal-change,.goal-back{border:0;background:none;padding:4px 0;font:700 13.5px/1 var(--font-head);color:#1E73C2;cursor:pointer;}
+  .goal-row{display:flex;align-items:center;gap:16px;}
+  .goal-ring{--p:0;flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#2E8FE0 calc(var(--p) * 1%), var(--line) 0);position:relative;}
+  .goal-ring::before{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--surface);}
+  .goal-ring b{position:relative;font:800 24px/1 var(--font-head);color:var(--ink);}
+  .goal-ring small{font-size:12px;color:var(--ink-soft);}
+  .goal-card.reached .goal-ring{background:conic-gradient(#12B886 100%, var(--line) 0);}
+  .goal-t{display:flex;flex-direction:column;gap:4px;font:500 14px/1.45 var(--font-head);color:var(--ink-soft);}
+  .goal-t b{font:800 16px/1.3 var(--font-head);color:var(--ink);}
+  .goal-q{margin:-4px 0 10px;font:600 14.5px/1.4 var(--font-head);color:var(--ink);}
+  .goal-q small{color:var(--ink-soft);font-weight:500;}
+  .goal-opts{display:flex;flex-direction:column;gap:8px;}
+  .goal-opt{text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:13px 14px;font:700 15px/1.3 var(--font-head);color:var(--ink);cursor:pointer;}
+  .goal-opt:active{border-color:#2E8FE0;background:color-mix(in srgb, #2E8FE0 8%, var(--surface));}
+  .goal-back{margin-top:10px;}
+  /* my course journey */
+  .jr-big{display:flex;align-items:baseline;gap:8px;margin:-2px 0 12px;font:600 15px/1 var(--font-head);color:var(--ink-soft);}
+  .jr-big b{font:800 30px/1 var(--font-head);color:var(--ink);}
+  .jr-track{position:relative;height:10px;border-radius:99px;background:var(--line);}
+  .jr-track .ma-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#86C8F7,#2E8FE0);}
+  .jr-dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 4px #2E8FE0, 0 4px 10px -4px rgba(30,115,194,.8);}
+  .jr-ends{display:flex;justify-content:space-between;margin-top:10px;font:600 12.5px/1.3 var(--font-head);color:var(--ink-soft);}
+  .jr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}
+  .jr-stats div{display:flex;flex-direction:column;gap:3px;font:600 12px/1.3 var(--font-head);color:var(--ink-soft);}
+  .jr-stats b{font:800 22px/1 var(--font-head);color:var(--ink);}
+  /* achievements */
+  .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;}
+  .ach-card .ma-h{display:flex;align-items:baseline;gap:8px;justify-content:flex-start;}
+  .ach-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px;border:0;border-radius:16px;background:var(--paper);cursor:pointer;font:inherit;}
+  .ach-item b{font:800 12.5px/1.25 var(--font-head);color:var(--ink);}
+  .ach-item small{font:500 11px/1.3 var(--font-head);color:var(--ink-soft);}
+  .ach-ico{flex:none;font-size:24px;line-height:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%, #fff, color-mix(in srgb, #F5B93E 30%, var(--surface)));box-shadow:0 6px 14px -8px rgba(229,138,18,.7);}
+  .ach-ico.dim{filter:grayscale(1);opacity:.45;box-shadow:none;background:var(--paper);}
+  .ach-next{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+  .ach-next > div{display:flex;flex-direction:column;gap:2px;font:500 13px/1.35 var(--font-head);color:var(--ink-soft);}
+  .ach-next small{font:700 11px/1 var(--font-head);letter-spacing:.03em;}
+  .ach-next b{font:800 14.5px/1.3 var(--font-head);color:var(--ink);}
+  /* I'll be away */
+  .away-p{margin:-6px 0 12px;}
+  .away-btn{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:11px 18px;font:800 14.5px/1 var(--font-head);color:var(--ink);cursor:pointer;}
+  .away-list{display:flex;flex-direction:column;gap:8px;margin:-4px 0 12px;}
+  .away-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb, #2E8FE0 7%, var(--surface));}
+  .away-item > div{flex:1;display:flex;flex-direction:column;font:500 13px/1.35 var(--font-head);color:var(--ink-soft);}
+  .away-item b{font:700 14.5px/1.3 var(--font-head);color:var(--ink);}
+  .away-x{border:0;background:none;color:var(--ink-soft);font-size:14px;cursor:pointer;padding:6px;}
+  .away-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .away-form label{display:flex;flex-direction:column;gap:5px;font:700 12.5px/1 var(--font-head);color:var(--ink-soft);}
+  .away-form label.wide,.away-form .away-actions,.away-form .hw-err{grid-column:1 / -1;}
+  .away-form input{font:600 15px/1.2 var(--font-head);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px;min-width:0;}
+  .away-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:4px;}
+  /* just for you */
+  .jfy-card{display:flex;align-items:center;gap:14px;cursor:pointer;}
+  .jfy-card.done{cursor:default;}
+  .jfy-ico{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:color-mix(in srgb, #2E8FE0 10%, var(--surface));}
+  .jfy-card > div{flex:1;display:flex;flex-direction:column;gap:3px;font:500 13.5px/1.4 var(--font-head);color:var(--ink-soft);}
+  .jfy-card b{font:800 16px/1.3 var(--font-head);color:var(--ink);}
+  .ma-root .jfy-card .hwh-btn{flex:none;border:0;border-radius:999px;padding:10px 16px;font:800 14px/1 var(--font-head);color:#fff;background:#2E8FE0;cursor:pointer;}
+  html[data-theme="dark"] .goal-change,html[data-theme="dark"] .goal-back{color:#86C8F7;}
   /* messages from Mark */
   .msg-card{margin:14px 0 8px;padding:16px 16px 12px;border-radius:22px;background:var(--surface);color:var(--ink);overflow:hidden;
     box-shadow:0 0 0 .5px rgba(17,22,38,0.07), 0 18px 32px -22px rgba(17,22,38,0.30), inset 3px 0 0 #2E8FE0;animation:msgIn .55s cubic-bezier(.22,1,.36,1) both;}
@@ -16099,9 +16181,9 @@ function renderHomeGrid(){
       '<div class="hero-tagline" contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(state.tagline)+'</div>' +
     '</div>' +
     acctBirthdayHTML() + announcementHTML() +
-    liveJoinCardHTML() + starHTML() + homeMsgHTML() + homeHwHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
+    liveJoinCardHTML() + starHTML() + homeMsgHTML() + homeHwHTML() + (homeWeekHTML() || weekPlanHTML()) + homeworkHTML() + exitTicketHTML() +
     '<div class="section-label">Practice</div>' +
-    quickGridHTML(pod) + missionHTML() +
+    quickGridHTML(pod) +
     (generals.length ? ('<div class="section-label">Course</div>' + courseRowHTML(generals)) : '') +
     (units.length ? ('<div class="section-label">Units<span class="sl-count">'+units.length+'</span></div><div class="unit-grid">' + units.map(function(p,i){ return unitCard(p,i); }).join('') + '</div>') : '') +
     installCardHTML() +
@@ -23544,6 +23626,7 @@ function acctAttPanel(p){
 
   h += acctWeekBarsHTML(att);
   h += acctDaysOffSoonHTML(p);
+  h += acctAwayHTML(p);
   const off = (att.leaveDays || 0) + (att.holidays || 0);
   h += '<details class="ma-card ma-how" ontoggle="acctHowToggle(this)"><summary><span>How your attendance is counted</span><i aria-hidden="true"></i></summary><div class="ma-how-b">' +
     '<div class="ma-how-row"><b>'+acctCount(att.classDays)+'</b><span>class days since '+escapeHtml(acctDate(att.from, true))+', '+escapeHtml(String(att.hoursPerDay))+' hours each</span></div>' +
@@ -23789,7 +23872,7 @@ function acctScoresPanel(p){
 }
 
 function acctMePanel(p){
-  return acctMsgsHTML(p) + acctMePanelRest(p);
+  return acctMsgsHTML(p) + acctGoalHTML(p) + acctJourneyHTML(p) + acctBadgesHTML(p) + acctMePanelRest(p);
 }
 function acctMePanelRest(p){
   const a = p.access || {};
@@ -23865,6 +23948,200 @@ function acctMsgsHTML(p){
     return '<article class="msg-item'+(m.seen ? '' : ' new')+'">'+acctMsgFace()+'<div><div class="msg-who"><b>'+ACCT_TEACHER+'</b><span>'+(m.all ? 'To the class' : 'To you')+' · '+escapeHtml(acctMsgWhen(m.at))+'</span></div>' +
       '<p class="msg-text">'+annLinkify(m.t)+'</p></div></article>';
   }).join('') + '</section>';
+}
+
+/* ---------- My goal, my journey, achievements, "I'll be away", Just for you ---------- */
+const GOALS = {
+  exam:     {name:'Friday exams', unit:'', vals:[70, 80, 90], say:function(v){ return 'Score '+v+' or more in my Friday exams'; }},
+  attend:   {name:'Attendance', unit:'%', vals:[90, 95, 100], say:function(v){ return 'Come to '+v+'% of my classes'; }},
+  homework: {name:'Homework', unit:'%', vals:[80, 90, 100], say:function(v){ return v === 100 ? 'Do all my homework' : 'Do '+v+'% of my homework'; }}
+};
+let acctGoalPick = null, acctGoalEditing = false;
+function acctGoalNow(p, k){
+  if(k === 'exam'){
+    const ex = acctScoreEvents(p).filter(function(x){ return typeof x.exam === 'number'; }).slice(-3);
+    return ex.length ? {v:Math.round(ex.reduce(function(a, x){ return a + x.exam; }, 0) / ex.length), what:'Your last '+(ex.length > 1 ? ex.length + ' Fridays' : 'Friday')} : null;
+  }
+  if(k === 'attend') return p.attendance && p.attendance.percent !== null ? {v:Math.round(p.attendance.percent), what:'Your attendance'} : null;
+  const m = p.hw && p.hw.month;
+  return m && m.set ? {v:Math.round(m.done / m.set * 100), what:'Homework done this month'} : null;
+}
+function acctGoalHTML(p){
+  const g = p.goal;
+  if(g && GOALS[g.k] && !acctGoalEditing){
+    const G = GOALS[g.k], now = acctGoalNow(p, g.k);
+    const pc = now ? Math.min(100, Math.round(now.v / g.v * 100)) : 0, reached = now && now.v >= g.v;
+    const say = !now ? 'We’ll show your progress here soon.'
+      : reached ? 'You’ve reached your goal. Well done!'
+      : now.what + ': ' + now.v + G.unit + '. Only ' + (g.v - now.v) + G.unit + ' to go!';
+    return '<section class="ma-card goal-card'+(reached ? ' reached' : '')+'"><div class="ma-h"><h2>My goal</h2><button class="goal-change" onclick="acctGoalEditing=true;acctGoalPick=null;acctGoalRedraw()">Change</button></div>' +
+      '<div class="goal-row"><span class="goal-ring" style="--p:'+pc+'"><b>'+(now ? '<span class="ma-count" data-to="'+now.v+'">'+now.v+'</span>' : '–')+'<small>'+G.unit+'</small></b></span>' +
+      '<div class="goal-t"><b>'+escapeHtml(G.say(g.v))+'</b><span>'+escapeHtml(say)+'</span></div></div></section>';
+  }
+  let h = '<section class="ma-card goal-card pick"><div class="ma-h"><h2>My goal</h2>'+(g ? '<button class="goal-change" onclick="acctGoalEditing=false;acctGoalPick=null;acctGoalRedraw()">Cancel</button>' : '')+'</div>';
+  if(!acctGoalPick){
+    h += '<p class="goal-q">'+(g ? 'Choose a new goal.' : 'Set yourself a goal. What would you like to work on?')+'</p><div class="goal-opts">' + Object.keys(GOALS).map(function(k){
+      return '<button class="goal-opt" onclick="acctGoalPick=\''+k+'\';acctGoalRedraw()">'+GOALS[k].name+'</button>';
+    }).join('') + '</div>';
+  }else{
+    const G = GOALS[acctGoalPick], now = acctGoalNow(p, acctGoalPick);
+    h += '<p class="goal-q">'+escapeHtml(G.name)+': choose your goal'+(now ? ' <small>(now: '+now.v+G.unit+')</small>' : '')+'</p><div class="goal-opts">' + G.vals.map(function(v){
+      return '<button class="goal-opt" onclick="acctGoalSave(\''+acctGoalPick+'\','+v+')">'+escapeHtml(G.say(v))+'</button>';
+    }).join('') + '</div><button class="goal-back" onclick="acctGoalPick=null;acctGoalRedraw()">Back</button>';
+  }
+  return h + '</section>';
+}
+function acctGoalRedraw(){
+  const el = document.querySelector('.goal-card'); if(!el) return;
+  const t = document.createElement('div'); t.innerHTML = acctGoalHTML(acct.profile);
+  const fresh = t.firstChild; el.replaceWith(fresh);
+  maAnim(fresh, [{opacity:.4, transform:'translateY(4px)'}, {opacity:1, transform:'none'}], {duration:320, fill:'none'});
+  fresh.querySelectorAll('.ma-count').forEach(function(c){ acctCountUp(c, 120); });
+}
+async function acctGoalSave(k, v){
+  const old = acct.profile.goal;
+  acct.profile.goal = {k:k, v:v}; acctGoalPick = null; acctGoalEditing = false; acctSave(); acctGoalRedraw();
+  if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
+  try{ const d = await acctCall({action:'goal', token:acct.token, goal:{k:k, v:v}}); acct.profile.goal = d.goal; acctSave(); }
+  catch(e){ acct.profile.goal = old; acctGoalRedraw(); showMiniToast('Could not save your goal. Check your internet.'); }
+}
+
+/* my course journey: from the first day to the last, with this class */
+function acctJourneyHTML(p){
+  if(!p.start) return '';
+  const day = function(s){ return new Date(s + 'T00:00:00'); };
+  const today = day(p.today), start = day(p.start), end = p.end ? day(p.end) : null;
+  const wk = Math.max(1, Math.floor((today - start) / (7 * 864e5)) + 1);
+  const total = end ? Math.max(wk, Math.ceil((end - start + 864e5) / (7 * 864e5))) : null;
+  const units = {}; acctScoreEvents(p).forEach(function(x){ if(x.u) units[x.u] = 1; });
+  const nUnits = Object.keys(units).length;
+  const fridays = acctScoreEvents(p).filter(function(x){ return typeof x.exam === 'number' || typeof x.writing === 'number'; }).length;
+  const hwDone = (p.hw && p.hw.ever && p.hw.ever.done) || 0;
+  const pc = total ? Math.min(100, Math.round(wk / total * 100)) : null;
+  const fmt = function(d){ return d.toLocaleDateString('en-GB', {day:'numeric', month:'short'}); };
+  return '<section class="ma-card jr-card"><div class="ma-h"><h2>My course journey</h2></div>' +
+    '<div class="jr-big"><b>Week <span class="ma-count" data-to="'+wk+'">'+wk+'</span></b>'+(total ? '<span>of '+total+'</span>' : '')+'</div>' +
+    (total ? '<div class="jr-track"><i class="ma-bar-fill" style="width:'+Math.max(4, pc)+'%"></i><span class="jr-dot" style="left:'+pc+'%"></span></div>' +
+      '<div class="jr-ends"><span>Started '+fmt(start)+'</span><span>'+(end < today ? 'Finished ' : 'Last day ')+fmt(end)+'</span></div>'
+      : '<p class="ma-fine">Started on '+fmt(start)+'.</p>') +
+    '<div class="jr-stats"><div><b><span class="ma-count" data-to="'+nUnits+'">'+nUnits+'</span></b><span>units studied</span></div><div><b><span class="ma-count" data-to="'+fridays+'">'+fridays+'</span></b><span>Friday tests</span></div>' +
+      '<div><b><span class="ma-count" data-to="'+hwDone+'">'+hwDone+'</span></b><span>homework done</span></div></div></section>';
+}
+
+/* small achievements: earned ones in colour, and the next one to aim for */
+function acctBadges(p){
+  const ex = acctScoreEvents(p).filter(function(x){ return typeof x.exam === 'number'; });
+  const best = ex.reduce(function(a, x){ return Math.max(a, x.exam); }, 0);
+  const gain = ex.length > 1 ? Math.round(ex[ex.length - 1].exam - ex[0].exam) : 0;
+  const weeks = ((p.attendance && p.attendance.weeks) || []).slice().reverse();
+  let run = 0, bestRun = 0; weeks.forEach(function(w){ if(w.expected && !w.absent){ run++; bestRun = Math.max(bestRun, run); } else run = 0; });
+  const fr = acctScoreEvents(p).filter(function(x){ return !x.school; });
+  const missed = fr.filter(function(x){ return typeof x.exam !== 'number' && typeof x.writing !== 'number' && (x.examAbsent || x.writingAbsent); }).length;
+  const hw = (p.hw && p.hw.ever) || {done:0, onTime:0, perfect:0};
+  const streak = acctStreak(p.days || []);
+  return [
+    {ico:'📝', t:'First homework', d:'You sent your first homework', ok:hw.done >= 1},
+    {ico:'⏰', t:'Always on time', d:'5 homework sent on time', ok:hw.onTime >= 5, prog:[hw.onTime, 5]},
+    {ico:'💯', t:'Perfect homework', d:'Every answer right in one homework', ok:hw.perfect >= 1},
+    {ico:'📚', t:'Homework hero', d:'20 homework done', ok:hw.done >= 20, prog:[hw.done, 20]},
+    {ico:'✅', t:'Full week', d:'A whole week without missing a class', ok:bestRun >= 1},
+    {ico:'🗓️', t:'Month of classes', d:'4 full weeks in a row', ok:bestRun >= 4, prog:[bestRun, 4]},
+    {ico:'🔥', t:'On a roll', d:'10 class days in a row', ok:streak >= 10, prog:[streak, 10]},
+    {ico:'🎯', t:'Every Friday', d:'4 Friday tests and none missed', ok:fr.length >= 4 && !missed},
+    {ico:'⭐', t:'Great exam', d:'80 or more in a Friday exam', ok:best >= 80},
+    {ico:'🏆', t:'Top score', d:'90 or more in a Friday exam', ok:best >= 90},
+    {ico:'📈', t:'Big step up', d:'10 points better than your first exam', ok:gain >= 10, prog:[Math.max(0, gain), 10]}
+  ];
+}
+function acctBadgesHTML(p){
+  const all = acctBadges(p), got = all.filter(function(b){ return b.ok; });
+  const next = all.filter(function(b){ return !b.ok && b.prog; }).sort(function(a, b){ return b.prog[0] / b.prog[1] - a.prog[0] / a.prog[1]; })[0] || all.filter(function(b){ return !b.ok; })[0];
+  return '<section class="ma-card ach-card"><div class="ma-h"><h2>Achievements</h2><small>'+got.length+' of '+all.length+'</small></div>' +
+    (got.length ? '<div class="ach-grid">' + got.map(function(b){ return '<button class="ach-item" title="'+escapeAttr(b.d)+'" onclick="showMiniToast(this.title)"><span class="ach-ico" aria-hidden="true">'+b.ico+'</span><b>'+escapeHtml(b.t)+'</b></button>'; }).join('') + '</div>'
+      : '<p class="ma-fine">Your first achievement is close. Do your homework or come to every class this week.</p>') +
+    (next ? '<div class="ach-next"><span class="ach-ico dim" aria-hidden="true">'+next.ico+'</span><div><small>Next</small><b>'+escapeHtml(next.t)+'</b><span>'+escapeHtml(next.d)+
+      (next.prog ? ' · '+Math.min(next.prog[0], next.prog[1])+' of '+next.prog[1] : '')+'</span></div></div>' : '') + '</section>';
+}
+
+/* "I'll be away": tell Mark ahead of time */
+let acctAwayOpen = false, acctAwayBusy = false, acctAwayErr = '';
+function acctAwayHTML(p){
+  const list = p.away || [];
+  const fmt = function(s){ return new Date(s + 'T00:00:00').toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}); };
+  let h = '<section class="ma-card away-card" id="maAway"><div class="ma-h"><h2>Going to be away?</h2></div>';
+  if(list.length) h += '<div class="away-list">' + list.map(function(a){
+    return '<div class="away-item"><span class="away-ico" aria-hidden="true">✈️</span><div><b>'+(a.from === a.to ? fmt(a.from) : fmt(a.from) + ' to ' + fmt(a.to))+'</b><span>'+(a.why ? escapeHtml(a.why) + ' · ' : '')+ACCT_TEACHER+' knows</span></div>' +
+      '<button class="away-x" onclick="acctAwayRemove('+a.id+')" aria-label="Remove">✕</button></div>';
+  }).join('') + '</div>';
+  if(!acctAwayOpen){
+    h += '<p class="ma-fine away-p">Let '+ACCT_TEACHER+' know before you miss a class.</p><button class="away-btn" onclick="acctAwayOpen=true;acctAwayErr=\'\';acctAwayRedraw()">I’ll be away</button>';
+  }else{
+    const t = p.today;
+    h += '<div class="away-form"><label><span>From</span><input type="date" id="awFrom" min="'+t+'" value="'+t+'" onchange="var o=document.getElementById(\'awTo\');if(o.value<this.value)o.value=this.value;o.min=this.value"></label>' +
+      '<label><span>To</span><input type="date" id="awTo" min="'+t+'" value="'+t+'"></label>' +
+      '<label class="wide"><span>Why? (you don’t have to say)</span><input type="text" id="awWhy" maxlength="300" placeholder="e.g. doctor’s appointment"></label>' +
+      (acctAwayErr ? '<p class="hw-err">'+escapeHtml(acctAwayErr)+'</p>' : '') +
+      '<div class="away-actions"><button class="hw-send ghost" onclick="acctAwayOpen=false;acctAwayRedraw()">Cancel</button><button class="hw-send" onclick="acctAwaySend()"'+(acctAwayBusy ? ' disabled' : '')+'>'+(acctAwayBusy ? 'Sending…' : 'Send to '+ACCT_TEACHER)+'</button></div></div>';
+  }
+  return h + '</section>';
+}
+function acctAwayRedraw(){
+  const el = document.getElementById('maAway'); if(!el) return;
+  const t = document.createElement('div'); t.innerHTML = acctAwayHTML(acct.profile); el.replaceWith(t.firstChild);
+}
+async function acctAwaySend(){
+  const f = document.getElementById('awFrom').value, to = document.getElementById('awTo').value, why = document.getElementById('awWhy').value;
+  acctAwayBusy = true; acctAwayErr = ''; acctAwayRedraw();
+  try{
+    const d = await acctCall({action:'away', token:acct.token, from:f, to:to, why:why});
+    acct.profile.away = d.away; acctSave(); acctAwayOpen = false; acctAwayBusy = false; acctAwayRedraw();
+    showMiniToast('Sent. ' + ACCT_TEACHER + ' will see it.');
+  }catch(e){ acctAwayBusy = false; acctAwayErr = e.message || 'Could not send. Check your internet.'; acctAwayRedraw(); }
+}
+async function acctAwayRemove(id){
+  if(!confirm('Remove this?')) return;
+  try{ const d = await acctCall({action:'away', token:acct.token, remove:id}); acct.profile.away = d.away; acctSave(); acctAwayRedraw(); }
+  catch(e){ showMiniToast('Could not remove it. Check your internet.'); }
+}
+
+/* Just for you: practice from their own homework mistakes, in the homework screen (checked on the phone) */
+function acctPracticeHTML(p){
+  const pr = p.practice; if(!pr || !(p.hw && p.hw.ever && p.hw.ever.done)) return '';
+  if(!pr.count) return '<section class="ma-card jfy-card done"><span class="jfy-ico" aria-hidden="true">✨</span><div><b>Just for you</b><span>No mistakes to practise. Great work!</span></div></section>';
+  return '<section class="ma-card jfy-card" role="button" tabindex="0" onclick="acctPracticeOpen()"><span class="jfy-ico" aria-hidden="true">🎯</span><div><b>Just for you</b>' +
+    '<span>'+Math.min(pr.count, 12)+' question'+(pr.count === 1 ? '' : 's')+' from your homework mistakes. Try them again.</span></div><button class="hwh-btn" onclick="event.stopPropagation();acctPracticeOpen()">Practise</button></section>';
+}
+async function acctPracticeOpen(){
+  acctHw = {day:'practice', data:null, answers:[], busy:true, err:'', practice:true, confirm:false, jfy:true};
+  acctHwMount(); acctHwPaint();
+  try{
+    const d = await acctCall({action:'practice', token:acct.token});
+    if(!d.items.length){ acctHw.busy = false; acctHw.err = 'No mistakes to practise. Great work!'; acctHwPaint(); return; }
+    acctHw.data = {day:'practice', title:'Just for you', unit:'', items:d.items, result:{res:d.items.map(function(it){ return {right:it.right, explain:it.explain}; })}};
+    acctHw.answers = d.items.map(acctHwBlank); acctHw.busy = false;
+    acctHwPaint(true);
+  }catch(e){ acctHw.busy = false; acctHw.err = e.message || 'Could not open your practice.'; acctHwPaint(); }
+}
+
+/* ---------- Home: this week in class, worked out from the unit pages (the register can add a note) ---------- */
+const WEEK_KIND = {vocab:'Vocabulary', reading:'Reading', grammar:'Grammar', test:'Friday test'};
+function homeWeekHTML(){
+  if(editMode || teacherView || !acctSignedIn()) return '';
+  const w = acct.profile.week; if(!w || !w.parts || !w.parts.length) return '';
+  const todayDow = new Date((acct.profile.today || '') + 'T00:00:00').getDay();
+  const thisWeek = w.monday <= (acct.profile.today || '');
+  const dayIx = {Mon:1, Tue:2, Wed:3, Thu:4, Fri:5};
+  const rows = w.parts.map(function(x){
+    const now = thisWeek && dayIx[x.day] === todayDow;
+    const go = x.page ? ' role="button" tabindex="0" onclick="openFromSearch(\''+x.page+'\')"' : '';
+    return '<div class="wk-row'+(now ? ' now' : '')+(x.page ? ' link' : '')+'"'+go+'><span class="wk-day">'+x.day+'</span>' +
+      '<span class="wk-t"><small>'+WEEK_KIND[x.k]+(now ? ' · today' : '')+'</small><b>'+escapeHtml(x.t)+'</b></span>' +
+      (x.page ? '<span class="wk-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : '') + '</div>';
+  }).join('');
+  return '<section class="wk-card"><div class="wk-head"><span class="wk-k">'+(thisWeek ? 'This week in class' : 'Next week in class')+'</span>' +
+    '<button class="wk-unit" onclick="openFromSearch(\''+w.unitPage+'\')">Unit '+w.unit+(w.name ? ' · ' + escapeHtml(w.name) : '')+'</button></div>' +
+    '<div class="wk-rows">'+rows+'</div>' +
+    (w.note ? '<div class="wk-note">'+acctMsgFace()+'<p><b>'+ACCT_TEACHER+':</b> '+annLinkify(w.note)+'</p></div>' : '') + '</section>';
 }
 
 /* ---------- Home: today's homework, the first thing a student sees ---------- */
@@ -23952,6 +24229,7 @@ function acctHwPanel(p){
   }
   if(week.length || !hw.startsOn) h += '<section class="ma-card hwk-card"><div class="ma-h"><h2>This week</h2><small>Unit '+escapeHtml(String(hw.unit || ''))+'</small></div>' +
     (week.length ? '<div class="hw-list">' + week.map(function(e){ return acctHwRow(e, p.today); }).join('') + '</div>' : '<p class="ma-fine">No homework this week.</p>') + '</section>';
+  h += acctPracticeHTML(p);
   const m = hw.month || {done:0, set:0};
   if(m.set){
     const pc = Math.round(m.done / m.set * 100);
@@ -24065,7 +24343,8 @@ function acctHwPaint(intro){
   const dayName = HW_DAY_NAMES[new Date(d.day + 'T00:00:00').getDay()];
   const n = d.items.length, done = acctHwAnswered(), sentRes = d.result && !acctHw.practice ? d.result : null;
   const practiceRes = acctHw.practice && acctHw.checked ? acctHw.checked : null;
-  h += '<div class="hw-top-t"><b>'+escapeHtml(dayName)+' homework</b><span>'+escapeHtml(d.title)+' · Unit '+escapeHtml(String(d.unit))+'</span></div></div>';
+  h += acctHw.jfy ? '<div class="hw-top-t"><b>Just for you</b><span>Questions you found hard in your homework</span></div></div>'
+    : '<div class="hw-top-t"><b>'+escapeHtml(dayName)+' homework</b><span>'+escapeHtml(d.title)+' · Unit '+escapeHtml(String(d.unit))+'</span></div></div>';
   h += '<div class="hwk-body">';
   if(sentRes){
     const pc = sentRes.total ? Math.round(sentRes.correct / sentRes.total * 100) : 0, tone = acctScoreTone(pc);

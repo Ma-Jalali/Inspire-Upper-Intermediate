@@ -13,6 +13,10 @@
 //   POST { action: "homework", secret, after }       -> { homework } (Google Sheet only: everyone's results since `after`)
 //   POST { action: "messages", secret, messages }    -> { messages } (Google Sheet only: the whole Messages tab; returns who has seen each)
 //   POST { action: "msgSeen",  token, ids }          -> { ok }       (a student has read these messages)
+//   POST { action: "goal",     token, goal }         -> { goal }     (the student's own goal, or null to clear it)
+//   POST { action: "away",     token, from, to, why } / { remove: id } -> { away } ("I'll be away")
+//   POST { action: "aways",    secret, after }       -> { away }     (Google Sheet only: away notes newer than id `after`)
+//   POST { action: "practice", token }               -> { items }    (Just for you: practice from their homework mistakes)
 //
 // All data lives in private tables (acct_students, acct_sessions, acct_config) that the
 // app's public key cannot read. Passwords are kept as PBKDF2 hashes; the phone only ever
@@ -91,7 +95,7 @@ function validTz(tz: string) {
 const mondayOf = (s: string) => addDays(s, -((toDate(s).getUTCDay() + 6) % 7));
 
 /* ---------------- class settings ---------------- */
-type ClassCfg = { hoursPerDay: number; classDays: number[]; daysOff: string[]; holidayNames: Record<string, string>; tz: string; weekUnits?: Record<string, number> };
+type ClassCfg = { hoursPerDay: number; classDays: number[]; daysOff: string[]; holidayNames: Record<string, string>; tz: string; weekUnits?: Record<string, number>; weekNotes?: Record<string, string> };
 const DEFAULT_CFG: ClassCfg = { hoursPerDay: 4, classDays: [1, 2, 3, 4, 5], daysOff: [], holidayNames: {}, tz: "Australia/Sydney" };
 async function classCfg(): Promise<ClassCfg> {
   const { data } = await sb.from("acct_config").select("value").eq("id", "class").maybeSingle();
@@ -111,10 +115,15 @@ function cleanCfg(c: any): ClassCfg {
   if (c?.weekUnits && typeof c.weekUnits === "object") for (const [k, v] of Object.entries(c.weekUnits)) {
     const n = Number(v); if (isIso(k) && n >= 1 && n <= 10) weekUnits[mondayOf(k)] = n;
   }
+  /* a note for the class for that week (also from "This week") */
+  const weekNotes: Record<string, string> = {};
+  if (c?.weekNotes && typeof c.weekNotes === "object") for (const [k, v] of Object.entries(c.weekNotes)) {
+    const t = String(v ?? "").trim().slice(0, 400); if (isIso(k) && t) weekNotes[mondayOf(k)] = t;
+  }
   return {
     hoursPerDay: hpd > 0 && hpd <= 12 ? hpd : DEFAULT_CFG.hoursPerDay,
     classDays: days.length ? [...new Set<number>(days)] : DEFAULT_CFG.classDays,
-    daysOff, holidayNames, weekUnits,
+    daysOff, holidayNames, weekUnits, weekNotes,
     tz: typeof c?.tz === "string" && c.tz.length < 64 && validTz(c.tz) ? c.tz : DEFAULT_CFG.tz,
   };
 }
@@ -466,7 +475,10 @@ async function homeworkSummary(st: Student, cfg: ClassCfg) {
     for (const it of items || []) if (it.quiz) locks.add(it.quiz);
   }
   const startsOn = isIso((cfg as any).hwFrom) ? (cfg as any).hwFrom : HW_FROM;
-  return { unit: await weekUnit(cfg as any, monday), week, lastWeek, month: { done, set }, locks: [...locks],
+  const { data: allRows } = await sb.from("acct_hw").select("late,correct,total").eq("username", st.username).not("submitted_at", "is", null);
+  const ever = { done: (allRows ?? []).length, onTime: (allRows ?? []).filter((r) => !r.late).length,
+    perfect: (allRows ?? []).filter((r) => r.total && r.correct === r.total).length };
+  return { unit: await weekUnit(cfg as any, monday), week, lastWeek, month: { done, set }, ever, locks: [...locks],
     startsOn: String(st.username).startsWith("demo:") || now.day >= startsOn ? null : startsOn };
 }
 
@@ -602,6 +614,111 @@ async function markSeen(st: Student, ids: unknown) {
   return { ok: true };
 }
 
+/* ---------------- this week in class ----------------
+   Worked out from the unit pages, so it needs no typing: the unit, its vocabulary topics, the reading
+   this student will meet, the two grammar points and the Friday test. The register's "This week" tab can
+   set a different unit or add a note. Each part carries the page it comes from, so the app can open it. */
+const cleanTitle = (t: unknown) => String(t ?? "").replace(/<[^>]+>/g, "").replace(/^\s*\d+\.\s*/, "").trim();
+async function weekInfo(st: Student, cfg: ClassCfg) {
+  const now = nowIn(cfg.tz);
+  /* from Friday after class, show next week */
+  let monday = mondayOf(now.day);
+  const dow = toDate(now.day).getUTCDay();
+  if (dow === 6 || dow === 0 || (dow === 5 && now.min >= 21 * 60)) monday = addDays(monday, 7);
+  const unit = await weekUnit(cfg as any, monday);
+  const tree = await pageTree(), up = unitPage(tree, unit);
+  if (!up) return null;
+  const parts = String(up.title || "").split(/\s+[—–-]\s+/);
+  const out: any = { monday, unit, name: parts.slice(1).join(" – ") || "", unitPage: up.id, note: cfg.weekNotes?.[monday] || null, parts: [] };
+  const vp = childPage(up, /Vocabulary/i);
+  if (vp) {
+    let topics = (vp.children || []).map((c: any) => cleanTitle(c.title)).filter(Boolean);
+    if (!topics.length) topics = (vp.blocks || []).filter((b: any) => b?.type === "heading" && (!b.level || b.level <= 2))
+      .map((b: any) => cleanTitle(b.text).replace(/^Group\s*\d+\s*[–-]\s*/i, "")).filter(Boolean);
+    out.parts.push({ k: "vocab", day: "Mon", t: topics.slice(0, 3).join(" · ") || "New words for the unit", page: vp.id });
+  }
+  const rp = childPage(up, /Reading/i);
+  if (rp) {
+    const rs = (rp.blocks || []).filter((b: any) => b?.type === "reading");
+    const round = (Array.isArray(st.scores) ? st.scores : []).filter((s: any) => Number(s?.unit) === unit && isIso(s?.date) && s.date < monday).length;
+    const rb = rs.length ? rs[round % rs.length] : null;
+    out.parts.push({ k: "reading", day: "Tue", t: rb ? cleanTitle(rb.title) : "Extra reading", page: rp.id });
+  }
+  const gp = childPage(up, /Grammar/i);
+  if (gp) {
+    const heads = (gp.blocks || []).filter((b: any) => b?.type === "heading" && (!b.level || b.level <= 2)).map((b: any) => cleanTitle(b.text)).filter(Boolean);
+    if (heads[0]) out.parts.push({ k: "grammar", day: "Wed", t: heads[0], page: gp.id });
+    if (heads.length > 1) out.parts.push({ k: "grammar", day: "Thu", t: heads.slice(1).join(" · "), page: gp.id });
+  }
+  out.parts.push({ k: "test", day: "Fri", t: "Unit " + unit + " test", page: null });
+  return out;
+}
+
+/* ---------------- my goal ----------------
+   The student picks one goal; the app shows how close they are. exam = Friday exam average,
+   attend = attendance %, homework = share of homework done this month. */
+const GOAL_RANGE: Record<string, [number, number]> = { exam: [50, 100], attend: [70, 100], homework: [50, 100] };
+async function setGoal(st: Student, g: any) {
+  let goal: any = null;
+  if (g && typeof g === "object") {
+    const r = GOAL_RANGE[String(g.k)]; const v = Math.round(Number(g.v));
+    if (!r || !(v >= r[0] && v <= r[1])) return { error: "Choose a goal from the list.", status: 400 };
+    goal = { k: String(g.k), v, set: iso(new Date()) };
+  }
+  await sb.from("acct_students").update({ goal }).eq("username", st.username);
+  return { ok: true, goal };
+}
+
+/* ---------------- "I'll be away" ----------------
+   A student tells the teacher ahead of time; it lands in the register's Away tab on the next sync. */
+async function myAways(username: string, today: string) {
+  const { data } = await sb.from("acct_away").select("id,day_from,day_to,reason,created_at").eq("username", username).gte("day_to", today).order("day_from").limit(10);
+  return (data ?? []).map((r) => ({ id: r.id, from: r.day_from, to: r.day_to, why: r.reason || "" }));
+}
+async function addAway(st: Student, from: unknown, to: unknown, why: unknown) {
+  const cfg = await classCfg(); const today = todayIn(cfg.tz);
+  if (!isIso(from) || !isIso(to) || to < from) return { error: "Choose the days you'll be away.", status: 400 };
+  if (from < today) return { error: "Choose today or a day after today.", status: 400 };
+  if ((toDate(to).getTime() - toDate(from).getTime()) / 864e5 > 60) return { error: "That's more than two months. Please talk to your teacher.", status: 400 };
+  const since = new Date(Date.now() - 864e5).toISOString();
+  const { count } = await sb.from("acct_away").select("id", { count: "exact", head: true }).eq("username", st.username).gte("created_at", since);
+  if ((count ?? 0) >= 5) return { error: "You've sent a few already today. Talk to your teacher.", status: 429 };
+  await sb.from("acct_away").insert({ username: st.username, name: st.name, day_from: from, day_to: to, reason: String(why ?? "").replace(/\s+/g, " ").trim().slice(0, 300) || null });
+  return { ok: true, away: await myAways(st.username, today) };
+}
+async function removeAway(st: Student, id: unknown) {
+  await sb.from("acct_away").delete().eq("username", st.username).eq("id", Number(id));
+  const cfg = await classCfg();
+  return { ok: true, away: await myAways(st.username, todayIn(cfg.tz)) };
+}
+async function listAways(after: unknown) {
+  const { data } = await sb.from("acct_away").select("id,username,name,day_from,day_to,reason,created_at").gt("id", Number(after) || 0).order("id").limit(200);
+  return { ok: true, away: data ?? [] };
+}
+
+/* ---------------- just for you ----------------
+   Practice made from the student's own homework mistakes (newest first). It is only practice: the
+   answers come with it and nothing is recorded. */
+async function hwMistakes(username: string) {
+  const since = addDays(iso(new Date()), -70);
+  const { data } = await sb.from("acct_hw").select("day,unit,kind,items,answers").eq("username", username).not("submitted_at", "is", null).gte("day", since).order("day", { ascending: false }).limit(40);
+  const out: any[] = [], seen = new Set<string>();
+  for (const r of data ?? []) {
+    const list = Array.isArray(r.items) ? r.items : (r.items?.list || []);
+    const res = hwResults(list, r.answers || []).res;
+    list.forEach((it: any, i: number) => {
+      if (res[i].ok.every(Boolean) || seen.has(it.qid)) return;
+      seen.add(it.qid);
+      out.push({ ...it.pub, instr: it.instr, pts: it.pts, right: res[i].right, explain: res[i].explain, unit: r.unit, kind: r.kind, day: r.day });
+    });
+  }
+  return out;
+}
+async function practiceSet(st: Student) {
+  const all = await hwMistakes(st.username);
+  return { ok: true, items: all.slice(0, 12), more: Math.max(0, all.length - 12) };
+}
+
 async function profile(st: Student) {
   const cfg = await classCfg();
   const today = todayIn(cfg.tz);
@@ -619,6 +736,10 @@ async function profile(st: Student) {
     note: st.note || null,
     ideas: await myIdeas(st.username),
     msgs: await myMessages(st.username).catch(() => []),
+    week: await weekInfo(st, cfg).catch((e) => { console.error(e); return null; }),
+    goal: st.goal || null,
+    away: await myAways(st.username, today).catch(() => []),
+    practice: await hwMistakes(st.username).then((x) => ({ count: x.length, units: [...new Set(x.map((i) => i.unit))] })).catch(() => ({ count: 0, units: [] })),
     hw: await homeworkSummary(st, cfg).catch((e) => { console.error(e); return null; }),
     updated: st.synced_at,
   };
@@ -821,6 +942,27 @@ Deno.serve(async (req) => {
         if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);
         const r: any = await syncMessages(body.messages);
         return r.error ? json({ error: r.error }, r.status) : json(r);
+      }
+      case "goal": {
+        const st = await studentForToken(body.token);
+        if (!st) return json({ error: "signed-out" }, 401);
+        const r: any = await setGoal(st, body.goal);
+        return r.error ? json({ error: r.error }, r.status) : json(r);
+      }
+      case "away": {
+        const st = await studentForToken(body.token);
+        if (!st) return json({ error: "signed-out" }, 401);
+        const r: any = body.remove ? await removeAway(st, body.remove) : await addAway(st, body.from, body.to, body.why);
+        return r.error ? json({ error: r.error }, r.status) : json(r);
+      }
+      case "aways": {
+        if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);
+        return json(await listAways(body.after));
+      }
+      case "practice": {
+        const st = await studentForToken(body.token);
+        if (!st) return json({ error: "signed-out" }, 401);
+        return json(await practiceSet(st));
       }
       case "homework": {
         if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);
