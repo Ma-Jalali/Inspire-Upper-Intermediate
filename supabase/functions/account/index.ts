@@ -185,8 +185,18 @@ function recentDays(st: Student, cfg: ClassCfg, today: string) {
 /** Days off in the next three weeks, so students know about a holiday before it comes. */
 function daysOffSoon(cfg: ClassCfg, today: string) {
   const until = addDays(today, 21);
-  return [...new Set(cfg.daysOff)].filter((d) => d > today && d <= until && cfg.classDays.includes(toDate(d).getUTCDay()))
-    .sort().slice(0, 12).map((d) => (cfg.holidayNames?.[d] ? { d, n: cfg.holidayNames[d] } : { d }));
+  const off = new Set(cfg.daysOff);
+  const isClass = (d: string) => cfg.classDays.includes(toDate(d).getUTCDay());
+  const picked = [...off].filter((d) => d > today && d <= until && isClass(d)).sort();
+  // a closure that starts inside the window (24 Dec to 3 Jan) is shown whole, even past the window
+  let last = picked[picked.length - 1];
+  while (last) {
+    let next = addDays(last, 1);
+    for (let i = 0; i < 7 && !isClass(next); i++) next = addDays(next, 1);
+    if (!off.has(next) || !isClass(next)) break;
+    picked.push(next); last = next;
+  }
+  return picked.slice(0, 20).map((d) => (cfg.holidayNames?.[d] ? { d, n: cfg.holidayNames[d] } : { d }));
 }
 
 /** Full access while studying and for one month after the end day. */
