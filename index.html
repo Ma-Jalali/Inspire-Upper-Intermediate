@@ -24458,13 +24458,18 @@ function acctMsgDay(at){
   return d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
 }
 function acctMsgTime(at){ return new Date(at).toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit', hour12:true}).replace(' ', ' '); }
-let acctMsgsAll = false;
+/* a small noticeboard, not a chat: a message shows for 2 weeks, and only the newest 3 at a time */
+const MSG_SHOW_DAYS = 14, MSG_SHOW_MAX = 3;
+function acctMsgList(p){
+  const since = Date.now() - MSG_SHOW_DAYS * 864e5;
+  return ((p && p.msgs) || []).filter(function(m){ return new Date(m.at).getTime() >= since; }).slice(0, MSG_SHOW_MAX);
+}
 function acctMsgsHTML(p){
-  const list = p.msgs || []; if(!list.length && !p.note) return '';
+  const list = acctMsgList(p); if(!list.length && !p.note) return '';
   const unseen = list.filter(function(m){ return !m.seen; }).map(function(m){ return m.id; });
   if(unseen.length) setTimeout(function(){ acctMsgSeen(unseen); }, 1800);   /* on screen: they have been read */
   /* oldest at the top, newest at the bottom, like any chat */
-  const show = (acctMsgsAll ? list : list.slice(0, 3)).slice().reverse();
+  const show = list.slice().reverse();
   const tick = '<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1.5 6.5l3 3 6-7M7.5 9.5l1 0 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   let lastDay = '', h = '';
   show.forEach(function(m, i){
@@ -24481,7 +24486,7 @@ function acctMsgsHTML(p){
       (unseen.length ? '<span class="mt-count">'+unseen.length+' new</span>' : '') + '</header>' +
     '<div class="mt-thread">' +
       (p.note ? '<article class="mt-msg you mt-pin"><span class="mt-tag">\uD83D\uDCCC Pinned \u00B7 just for you</span><div class="mt-bubble"><p>'+annLinkify(p.note)+'</p><span class="mt-meta">\u2014 '+ACCT_TEACHER+'</span></div></article>' : '') +
-      (list.length > 3 && !acctMsgsAll ? '<button class="mt-older" onclick="acctMsgsAll=true;render()">Show '+(list.length - 3)+' earlier message'+(list.length - 3 === 1 ? '' : 's')+'</button>' : '')+h+'</div></section>';
+      h+'</div></section>';
 }
 
 /* ---------- my course journey: a road from the first day to the last, and the course as a calendar ---------- */
@@ -24717,7 +24722,7 @@ function acctJourneyHTML(p){
 
 
 /* ---------- messages from Mark: written in the register, shown on Home until read, kept in My account > Me ---------- */
-function acctMsgUnread(p){ return ((p && p.msgs) || []).filter(function(m){ return !m.seen; }); }
+function acctMsgUnread(p){ return acctMsgList(p).filter(function(m){ return !m.seen; }); }
 function acctMsgWhen(at){
   const d = new Date(at), now = new Date();
   const day = d.toDateString() === now.toDateString() ? 'Today' : (new Date(now - 864e5)).toDateString() === d.toDateString() ? 'Yesterday' : d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});

@@ -557,7 +557,7 @@ async function listHomework(after: unknown) {
    Written in the register's Messages tab: To ("All" or a student) and the message. Each sync sends the
    whole tab, so the tab is the one place a message is written, changed or removed. The app shows new
    messages on Home; who has read each one goes back to the register's "Seen" column. */
-const MSG_DAYS = 120;
+const MSG_DAYS = 14;   // a noticeboard: each message shows for 2 weeks
 async function syncMessages(list: unknown) {
   if (!Array.isArray(list)) return { error: "No messages", status: 400 };
   const { data: studs } = await sb.from("acct_students").select("username,start_date,end_date").not("username", "like", "demo:%");

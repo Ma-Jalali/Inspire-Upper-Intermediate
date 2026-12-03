@@ -86,7 +86,8 @@ Write messages in the register's **Messages** tab (made on the first sync):
 
 Pick **All** or a student's name from the list in column A, write the message in column B, then **Inspire → Sync to the app now**.
 - Students see the newest unread message at the top of the app's **Home** page, from **Mark**, with a "Got it" button.
-  All messages stay in **My account → Me**. If they turned notifications on, it also arrives on their phone.
+  Messages also show in **My account → Me** like a small noticeboard: each message stays for **2 weeks** after you send it,
+  and students see only the **newest 3**. If they turned notifications on, it also arrives on their phone.
 - What is in the tab is what students see: edit a message and sync to change it; delete the row and sync to remove it.
 - **Sent** and **Seen** are filled in by each sync ("Seen by 9 of 12", or when one student read it). The hidden column E is the message's id; leave it.
 
