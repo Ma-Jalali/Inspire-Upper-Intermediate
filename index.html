@@ -8630,6 +8630,69 @@
   .ma-weekcap small{font-size:12.5px;}
   .ma-weekcap b.good{color:var(--good);} .ma-weekcap b.ok{color:var(--ok);} .ma-weekcap b.low{color:var(--low);}
   .ma-weekcap em{font-style:normal;}
+  /* streak under the attendance ring */
+  .ma-streak{display:inline-flex;align-items:center;gap:7px;margin:10px 0 0;padding:6px 11px 6px 8px;border-radius:999px;background:rgba(242,163,58,.13);font:500 13px/1.3 var(--font-head);color:var(--ink);}
+  .ma-streak b{font-weight:800;}
+  .ma-streak-ico{font-size:15px;display:inline-block;transform-origin:50% 80%;}
+  /* attendance week by week: one soft column per week, the 90% goal as a dashed line */
+  .ma-wkbars{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;height:150px;align-items:end;padding:0 0 22px;}
+  .ma-wk-goal{position:absolute;z-index:2;left:0;right:0;bottom:calc(22px + (100% - 22px) * .9);border-top:1.5px dashed var(--line);pointer-events:none;}
+  .ma-wk-goal small{position:absolute;right:0;top:-17px;font:700 10.5px/1 var(--font-head);color:var(--ink-soft);}
+  .ma-wkbar{--tone:var(--good);--tone-a:var(--good-a);position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .ma-wkbar.ok{--tone:var(--ok);--tone-a:var(--ok-a);} .ma-wkbar.low{--tone:var(--low);--tone-a:var(--low-a);}
+  .ma-wkbar-t{position:relative;width:100%;max-width:30px;height:100%;border-radius:10px;background:var(--paper);overflow:hidden;display:flex;align-items:flex-end;}
+  .ma-wkbar-f{display:block;width:100%;border-radius:10px;background:linear-gradient(180deg,var(--tone-a),var(--tone));transform-origin:50% 100%;transition:filter .2s;}
+  .ma-wkbar small{position:absolute;bottom:-20px;font:600 10.5px/1 var(--font-head);color:var(--ink-soft);white-space:nowrap;}
+  .ma-wkbar.pick .ma-wkbar-t{box-shadow:0 0 0 2px var(--tone);}
+  .ma-wkbar.pick small{color:var(--ink);font-weight:800;}
+  .ma-wkbar:focus-visible{outline:2px solid var(--tone);outline-offset:3px;border-radius:10px;}
+  #maWkCap{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 12px;}
+  #maWkCap b.good{color:var(--good);} #maWkCap b.ok{color:var(--ok);} #maWkCap b.low{color:var(--low);}
+  /* folded cards: "How your attendance is counted" and the rounds in Earlier weeks */
+  .ma-root details > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .ma-root details > summary::-webkit-details-marker{display:none;}
+  .ma-root details > summary > i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--paper);position:relative;transition:transform .35s cubic-bezier(.22,1,.36,1);}
+  .ma-root details > summary > i::before{content:'';position:absolute;left:10px;top:8px;width:7px;height:7px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(45deg);}
+  .ma-root details[open] > summary > i{transform:rotate(180deg);}
+  .ma-root details > summary:focus-visible{outline:2px solid var(--ink-soft);outline-offset:4px;border-radius:10px;}
+  .ma-how > summary span{font:700 15px/1.3 var(--font-head);color:var(--ink);}
+  .ma-how-b{padding-top:12px;}
+  .ma-how-row{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line);}
+  .ma-how-row b{min-width:44px;font:800 22px/1 var(--font-display);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .ma-how-row > span{font:500 14px/1.4 var(--font-head);color:var(--ink-soft);}
+  .ma-round{border-top:1px solid var(--line);}
+  .ma-round:first-of-type{border-top:0;}
+  .ma-round > summary{padding:12px 0;}
+  .ma-round > summary > span{display:flex;flex-direction:column;gap:3px;}
+  .ma-round > summary b{font:800 15px/1.2 var(--font-head);color:var(--ink);}
+  .ma-round > summary small{font:500 12.5px/1.3 var(--font-head);color:var(--ink-soft);}
+  /* Your Fridays: one calm row that scrolls sideways and starts at the newest */
+  .ma-root .ma-fri-row{flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:2px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 6px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 6px),transparent 100%);}
+  .ma-root .ma-fri-row::-webkit-scrollbar{display:none;}
+  .ma-root .ma-fri{flex:none;scroll-snap-align:end;}
+  /* ideas for the app */
+  .ma-idea-p{margin:-6px 0 12px;font:500 14px/1.45 var(--font-head);color:var(--ink-soft);}
+  .ma-idea-box{display:block;}
+  .ma-idea-box textarea{display:block;width:100%;box-sizing:border-box;min-height:84px;resize:vertical;padding:12px 14px;border-radius:16px;border:1.5px solid transparent;background:var(--paper);color:var(--ink);font:500 15px/1.45 var(--font-head);transition:border-color .2s, background .2s;}
+  .ma-idea-box textarea::placeholder{color:var(--ink-soft);opacity:.8;}
+  .ma-idea-box textarea:focus{outline:none;border-color:var(--crimson);background:var(--surface);}
+  .ma-idea-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;}
+  .ma-idea-n{font:600 12px/1 var(--font-head);color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .ma-idea-send{position:relative;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:0;border-radius:999px;background:var(--crimson);color:#fff;font:700 14.5px/1 var(--font-head);cursor:pointer;transition:background .3s, opacity .2s, transform .15s;}
+  .ma-idea-send:active{transform:scale(.97);}
+  .ma-idea-send:disabled{opacity:.4;cursor:default;}
+  .ma-idea-send .ok{width:0;height:18px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:width .3s, stroke-dashoffset .45s .15s;}
+  .ma-idea-send.busy{opacity:.7;}
+  .ma-idea-send.done{background:var(--good);opacity:1;}
+  .ma-idea-send.done .ok{width:18px;stroke-dashoffset:0;}
+  .ma-idea-err{margin:8px 0 0;min-height:0;font:600 13px/1.4 var(--font-head);color:var(--low);}
+  .ma-idea-err:empty{display:none;}
+  .ma-idea-lh{display:block;margin:16px 0 6px;font:700 12.5px/1 var(--font-head);color:var(--ink-soft);}
+  .ma-idea-item{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line);}
+  .ma-idea-q{font:500 14px/1.45 var(--font-head);color:var(--ink);overflow-wrap:anywhere;}
+  .ma-idea-item small{flex:none;font:600 11.5px/1 var(--font-head);color:var(--ink-soft);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+  @media (prefers-reduced-motion: reduce){ .ma-root details > summary > i,.ma-idea-send,.ma-idea-send .ok{transition:none;} }
   .ma-insights{display:grid;grid-template-columns:repeat(auto-fit, minmax(80px,1fr));gap:10px;padding-top:14px;border-top:1px solid var(--line);}
   .ma-insights > div{display:flex;flex-direction:column;gap:3px;}
   .ma-insights b{font:800 24px/1 var(--font-display);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;}
@@ -23035,6 +23098,7 @@ function acctPanelHTML(p){ return acctTab === 'scores' ? acctScoresPanel(p) : ac
 /* everything that moves when a panel arrives: the cards ease up one after another, numbers
    count up, the ring and the chart draw themselves, and the calendar fills in like a wave */
 function acctPlay(root, intro){
+  if(root) root.querySelectorAll('.ma-fri-row').forEach(function(el){ el.scrollLeft = el.scrollWidth; });
   if(!root || !motionOK()) return;
   const base = intro ? 260 : 90;
   /* on arrival the screen slides in already drawn, like iOS; only a new panel's cards ease up */
@@ -23052,7 +23116,18 @@ function acctPlay(root, intro){
     maAnim(el, [{opacity:0, transform:'scale(0)'}, {opacity:1, transform:'scale(1)'}], {duration:520, delay:base + 300 + i * 45, fill:'backwards'});
   });
   root.querySelectorAll('.ma-bar-fill').forEach(function(el, i){
+    if(el.closest('details:not([open])')) return;
     maAnim(el, [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], {duration:900, delay:base + 200 + i * 35, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  });
+  root.querySelectorAll('.ma-wkbar-f').forEach(function(el, i){
+    maAnim(el, [{transform:'scaleY(0)'}, {transform:'scaleY(1)'}], {duration:900, delay:base + 260 + i * 60, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  });
+  root.querySelectorAll('.ma-fri').forEach(function(el, i, all){
+    const k = all.length - 1 - i; if(k > 10) return;   /* only the ones in view, newest first */
+    maAnim(el, [{opacity:0, transform:'translateY(8px) scale(.85)'}, {opacity:1, transform:'none'}], {duration:520, delay:base + 200 + k * 50, fill:'backwards'});
+  });
+  root.querySelectorAll('.ma-streak-ico').forEach(function(el){
+    maAnim(el, [{transform:'scale(.4) rotate(-12deg)'}, {transform:'scale(1.25) rotate(6deg)', offset:.6}, {transform:'none'}], {duration:800, delay:base + 700, fill:'backwards'});
   });
   root.querySelectorAll('.ma-day').forEach(function(el){
     const k = Number(el.getAttribute('data-k') || 0);
@@ -23092,6 +23167,7 @@ function acctAttPanel(p){
     '</div>' +
     '<div class="ma-att-t"><p class="ma-say">'+acctSaying(pct)+'</p>' +
       '<p class="ma-sub">In class for <b>'+acctHours(att.attendedHours)+'</b> of '+acctHours(att.expectedHours)+'.</p>' +
+      acctStreakHTML(p.days || []) +
       '<p class="ma-goal"><i style="left:'+Math.min(100, pct)+'%"></i><span>Aim for 90% or more</span></p></div>' +
   '</section>';
 
@@ -23124,15 +23200,70 @@ function acctAttPanel(p){
       '</div></section>';
   }
 
+  h += acctWeekBarsHTML(att);
   h += acctDaysOffSoonHTML(p);
-  const fact = function(ico, v, label){ return '<div class="ma-fact"><span class="ma-fact-ico" aria-hidden="true">'+ico+'</span><b>'+v+'</b><span>'+label+'</span></div>'; };
-  h += '<section class="ma-facts">' +
-    fact('📅', acctCount(att.classDays), 'class days') +
-    fact('⏱️', att.absentHours ? acctCount(Math.round(att.absentHours * 10) / 10) : '0', 'hours missed') +
-    fact('🌴', acctCount(att.leaveDays + att.holidays), 'days off, not counted') +
-  '</section>' +
-  '<p class="ma-fine center">From '+escapeHtml(acctDate(att.from, true))+' to '+escapeHtml(acctDate(att.through, true))+'. Each class day is '+att.hoursPerDay+' hours.</p>';
+  const off = (att.leaveDays || 0) + (att.holidays || 0);
+  h += '<details class="ma-card ma-how" ontoggle="acctHowToggle(this)"><summary><span>How your attendance is counted</span><i aria-hidden="true"></i></summary><div class="ma-how-b">' +
+    '<div class="ma-how-row"><b>'+acctCount(att.classDays)+'</b><span>class days since '+escapeHtml(acctDate(att.from, true))+', '+escapeHtml(String(att.hoursPerDay))+' hours each</span></div>' +
+    '<div class="ma-how-row"><b>'+(att.absentHours ? acctCount(Math.round(att.absentHours * 10) / 10) : '0')+'</b><span>hours missed</span></div>' +
+    '<div class="ma-how-row"><b>'+acctCount(off)+'</b><span>holidays and approved leave. These aren\'t counted.</span></div>' +
+    '<p class="ma-fine">Counted up to '+escapeHtml(acctDate(att.through, true))+'. A day your teacher hasn\'t filled in yet isn\'t counted.</p>' +
+  '</div></details>';
   return h;
+}
+
+/* class days in a row with no hours missed, counting back from the newest marked day */
+function acctStreak(days){
+  let n = 0;
+  for(let i = days.length - 1; i >= 0; i--){
+    const s = days[i].s;
+    if(s === 'soon' || s === 'wait' || s === 'off' || s === 'leave') continue;
+    if(s === 'here'){ n++; continue; }
+    break;
+  }
+  return n;
+}
+function acctStreakHTML(days){
+  const n = acctStreak(days);
+  if(n < 3) return '';
+  return '<p class="ma-streak" title="Class days in a row without missing an hour"><span class="ma-streak-ico" aria-hidden="true">🔥</span><span><b>'+n+' class days</b> in a row</span></p>';
+}
+/* the last eight weeks as bars: how much of each week the student was in class */
+function acctWeekBarsHTML(att){
+  const ws = (att.weeks || []).filter(function(w){ return w.expected > 0; }).slice(0, 8).reverse();
+  if(ws.length < 2) return '';
+  acctWeekBarsHTML._w = ws;
+  return '<section class="ma-card ma-wks"><div class="ma-h"><h2>Your weeks</h2></div>' +
+    '<div class="ma-wkbars" style="--n:'+ws.length+'"><span class="ma-wk-goal" aria-hidden="true"><small>90%</small></span>' +
+    ws.map(function(w, i){
+      const v = Math.round((w.expected - w.absent) / w.expected * 100), t = acctTone(v);
+      const dt = new Date(w.week + 'T00:00:00');
+      return '<button class="ma-wkbar '+t+'" data-i="'+i+'" onclick="acctPickWeekBar(this)" aria-label="'+escapeAttr('Week of '+acctDate(w.week, false)+': '+v+' percent')+'">' +
+        '<span class="ma-wkbar-t"><i class="ma-wkbar-f" style="height:'+Math.max(3, v)+'%"></i></span>' +
+        '<small>'+dt.getDate()+' '+escapeHtml(dt.toLocaleDateString('en-GB', {month:'short'}))+'</small></button>';
+    }).join('') + '</div>' +
+    '<p class="ma-weekcap" id="maWkCap" aria-live="polite">Tap a week to see its hours.</p></section>';
+}
+function acctPickWeekBar(el){
+  const w = (acctWeekBarsHTML._w || [])[Number(el.getAttribute('data-i'))], cap = document.getElementById('maWkCap');
+  if(!w || !cap) return;
+  document.querySelectorAll('.ma-wkbar.pick').forEach(function(b){ b.classList.remove('pick'); });
+  el.classList.add('pick');
+  const v = Math.round((w.expected - w.absent) / w.expected * 100);
+  cap.innerHTML = '<b>Week of '+escapeHtml(acctDate(w.week, false))+'</b><span>In class '+escapeHtml(String(Math.round((w.expected - w.absent) * 10) / 10))+' of '+escapeHtml(String(w.expected))+' hours</span><b class="'+acctTone(v)+'">'+v+'%</b>';
+  maAnim(cap, [{opacity:0, transform:'translateY(4px)'}, {opacity:1, transform:'none'}], {duration:300});
+  if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
+}
+/* open and close a folded card smoothly instead of jumping */
+function acctHowToggle(d){
+  const b = d.querySelector('.ma-how-b, .ma-round-b'); if(!b || !motionOK()) return;
+  if(d.open){
+    maAnim(b, [{opacity:0, transform:'translateY(-6px)'}, {opacity:1, transform:'none'}], {duration:360, easing:'cubic-bezier(.22,1,.36,1)'});
+    b.querySelectorAll('.ma-count').forEach(function(el){ acctCountUp(el, 60); });
+    b.querySelectorAll('.ma-bar-fill').forEach(function(el, i){
+      maAnim(el, [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], {duration:700, delay:80 + i * 30, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+    });
+  }
 }
 
 /* weekly scores as a line chart: Exam and Writing, with the 65 and 80 lines behind them */
@@ -23271,11 +23402,23 @@ function acctScoresPanel(p){
     let rnd = 1; const roundOf = new Map();
     ev.forEach(function(x){ if(x.round) rnd = x.round; roundOf.set(x, x.round || rnd); });
     const multi = ev.some(function(x){ return x.round > 1; });
-    let cur = null;
+    let cur = null, firstGroup = true;
+    const roundName = function(r){ return r === 1 ? 'First time through the book' : r === 2 ? 'Second time round' : 'Round ' + r; };
+    const roundSum = function(r){
+      const xs = rest.filter(function(x){ return roundOf.get(x) === r && !x.school; });
+      const ex = xs.filter(function(x){ return typeof x.exam === 'number'; });
+      const a = ex.length ? Math.round(ex.reduce(function(t, x){ return t + x.exam; }, 0) / ex.length) : null;
+      return xs.length + (xs.length === 1 ? ' Friday' : ' Fridays') + (a !== null ? ', exam average ' + a : '');
+    };
     h += '<section class="ma-card ma-weeks"><div class="ma-h"><h2>Earlier weeks</h2></div>';
     rest.slice().reverse().forEach(function(x){
       const r = roundOf.get(x);
-      if(multi && r !== cur){ cur = r; h += '<div class="ma-round-h">'+(r === 1 ? 'First time through the book' : r === 2 ? 'Second time round' : 'Round ' + r)+'</div>'; }
+      if(multi && r !== cur){
+        if(cur !== null) h += '</div></details>';
+        cur = r;
+        h += '<details class="ma-round"'+(firstGroup ? ' open' : '')+' ontoggle="acctHowToggle(this)"><summary><span><b>'+roundName(r)+'</b><small>'+escapeHtml(roundSum(r))+'</small></span><i aria-hidden="true"></i></summary><div class="ma-round-b">';
+        firstGroup = false;
+      }
       const lab = '<span class="ma-week-l"><b>'+escapeHtml(x.school ? 'School test' : x.label)+'</b>'+(x.date ? '<small>'+escapeHtml(acctDate(x.date, false))+'</small>' : '')+'</span>';
       if(x.school){
         h += '<div class="ma-week school">'+lab+'<span class="ma-week-msg"><span aria-hidden="true">🏫</span>Whole-school test. No Friday test this week, and the college keeps the results.</span></div>';
@@ -23285,6 +23428,7 @@ function acctScoresPanel(p){
         h += '<div class="ma-week">'+lab+'<span class="ma-week-bars">'+bar(x, 'exam', 'Exam')+bar(x, 'writing', 'Writing')+'</span></div>';
       }
     });
+    if(multi && cur !== null) h += '</div></details>';
     h += '</section>';
   }
   h += '<p class="ma-fine center">Scores are out of 100: green 80 and above, amber 65 to 79. Fridays you missed and whole-school tests don\'t count in your averages. A score looks wrong? Tell your teacher.</p>';
@@ -23308,8 +23452,57 @@ function acctMePanel(p){
       (bd ? row('🎂', 'Birthday', bd) : '') +
       row('🔓', 'What you can use', accessTxt) +
     '</section>' +
+    acctIdeasHTML(p) +
     '<p class="ma-fine center">Something wrong here? Tell your teacher. Updated '+escapeHtml(new Date(p.updated || Date.now()).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))+'.</p>' +
     '<button class="ma-out" onclick="acctSignOut()">Sign out on this phone</button>';
+}
+
+/* ---------- ideas for the app: a student writes what they'd like, the teacher reads it in the register ---------- */
+let acctIdeaDraft = '', acctIdeaBusy = false;
+function acctIdeasHTML(p){
+  const sent = (p.ideas || []).slice(0, 5);
+  return '<section class="ma-card ma-idea" id="maIdea"><div class="ma-h"><h2>Ideas for the app</h2></div>' +
+    '<p class="ma-idea-p">Is something missing, or hard to use? Write it here and your teacher will read it.</p>' +
+    '<label class="ma-idea-box"><span class="sr-only">Your idea</span><textarea id="maIdeaT" rows="3" maxlength="500" placeholder="I would like the app to…" oninput="acctIdeaInput(this)">'+escapeHtml(acctIdeaDraft)+'</textarea></label>' +
+    '<div class="ma-idea-f"><span class="ma-idea-n" id="maIdeaN">'+(acctIdeaDraft.length ? acctIdeaDraft.length + ' / 500' : '')+'</span>' +
+      '<button class="ma-idea-send" id="maIdeaSend" onclick="acctSendIdea()"'+(acctIdeaDraft.trim().length < 3 || acctIdeaBusy ? ' disabled' : '')+'><span class="lbl">Send to my teacher</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>' +
+    '<p class="ma-idea-err" id="maIdeaErr" aria-live="polite"></p>' +
+    '<div class="ma-idea-list" id="maIdeaList">' + (sent.length ? '<small class="ma-idea-lh">You sent</small>' + sent.map(acctIdeaItem).join('') : '') + '</div>' +
+  '</section>';
+}
+function acctIdeaItem(x){
+  return '<div class="ma-idea-item"><span class="ma-idea-q">'+escapeHtml(x.t || '')+'</span><small>'+escapeHtml(acctDate(String(x.at || '').slice(0, 10), false))+'</small></div>';
+}
+function acctIdeaInput(t){
+  acctIdeaDraft = t.value;
+  const n = document.getElementById('maIdeaN'), b = document.getElementById('maIdeaSend');
+  if(n) n.textContent = t.value.length ? t.value.length + ' / 500' : '';
+  if(b) b.disabled = acctIdeaBusy || t.value.trim().length < 3;
+}
+async function acctSendIdea(){
+  const text = acctIdeaDraft.trim(), b = document.getElementById('maIdeaSend'), err = document.getElementById('maIdeaErr');
+  if(text.length < 3 || acctIdeaBusy || !acct || !acct.token) return;
+  acctIdeaBusy = true; if(b){ b.disabled = true; b.classList.add('busy'); } if(err) err.textContent = '';
+  try{
+    const d = await acctCall({action:'idea', token:acct.token, text:text});
+    acct.profile.ideas = d.ideas || [{t:text, at:new Date().toISOString()}].concat(acct.profile.ideas || []);
+    acctSave(); acctIdeaDraft = ''; acctIdeaBusy = false;
+    const t = document.getElementById('maIdeaT'); if(t) t.value = '';
+    const n = document.getElementById('maIdeaN'); if(n) n.textContent = '';
+    if(b){ b.classList.remove('busy'); b.classList.add('done'); b.querySelector('.lbl').textContent = 'Sent. Thank you!'; }
+    const list = document.getElementById('maIdeaList');
+    if(list){
+      list.innerHTML = '<small class="ma-idea-lh">You sent</small>' + acct.profile.ideas.slice(0, 5).map(acctIdeaItem).join('');
+      const first = list.querySelector('.ma-idea-item');
+      if(first) maAnim(first, [{opacity:0, transform:'translateY(-10px) scale(.96)'}, {opacity:1, transform:'none'}], {duration:520, easing:'cubic-bezier(.22,1,.36,1)'});
+    }
+    if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
+    setTimeout(function(){ const bb = document.getElementById('maIdeaSend'); if(bb){ bb.classList.remove('done'); bb.querySelector('.lbl').textContent = 'Send to my teacher'; bb.disabled = true; } }, 2600);
+  }catch(e){
+    acctIdeaBusy = false;
+    if(b){ b.classList.remove('busy'); b.disabled = false; }
+    if(err) err.textContent = e.status === 429 ? 'You\'ve sent a lot of ideas today. Try again tomorrow.' : e.status === 401 ? 'Please sign in again, then send your idea.' : 'Couldn\'t send it. Check your internet and try again.';
+  }
 }
 
 /* ---------- the picture picker: a sheet that slides up, follows your finger and springs back ---------- */

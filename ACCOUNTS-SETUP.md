@@ -50,6 +50,12 @@ test score file. Each week, copy the new marks across from SharePoint:
 The register sends the scores to the app at the next sync, every hour once automatic sync is on.
 (The script can still read the college's Excel file through **Settings**, but the Scores tab comes first.)
 
+### Ideas from students
+
+Students can write an idea for the app in **My account → Me → Ideas for the app**. Each sync copies new ideas
+into the register's **Ideas** tab (made the first time one arrives): when it was sent, who sent it, and the idea.
+Only new ideas are added, so you can write in the **Your notes** column freely.
+
 ### Automatic updates
 
 **Inspire → Turn on automatic sync (every hour)**. Every hour the register sends new attendance, new scores

@@ -526,6 +526,30 @@ function call(payload) {
   return body;
 }
 
+/** Copies ideas students sent from the app into the Ideas tab (newest at the bottom).
+ *  Only new ones are added, so the teacher can write in the Reply/notes column freely. */
+function copyIdeas(key, tz) {
+  var props = PropertiesService.getScriptProperties(), after = Number(props.getProperty('IDEAS_LAST') || 0);
+  var body = call({ action: 'ideas', secret: key, after: after });
+  var list = body.ideas || [];
+  if (!list.length) return 0;
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('Ideas');
+  if (!sh) {
+    sh = ss.insertSheet('Ideas');
+    sh.getRange(1, 1, 1, 4).setValues([['Sent', 'Student', 'Idea', 'Your notes']]).setFontWeight('bold').setBackground('#EEEAFF');
+    sh.setFrozenRows(1);
+    sh.setColumnWidth(1, 130); sh.setColumnWidth(2, 200); sh.setColumnWidth(3, 460); sh.setColumnWidth(4, 260);
+    sh.getRange('C:C').setWrap(true);
+  }
+  var rows = list.map(function (x) {
+    var plain = function (v) { v = String(v || ''); return /^[=+\-@]/.test(v) ? "'" + v : v; };   // never run a student's text as a formula
+    return [Utilities.formatDate(new Date(x.created_at), tz, 'd MMM yyyy HH:mm'), plain(x.name || x.username), plain(x.text), ''];
+  });
+  sh.getRange(sh.getLastRow() + 1, 1, rows.length, 4).setValues(rows);
+  props.setProperty('IDEAS_LAST', String(list[list.length - 1].id));
+  return rows.length;
+}
+
 /** Sends everything to the app. Returns a one-line summary. */
 function sync(quiet, forceScores) {
   var props = PropertiesService.getScriptProperties();
@@ -577,6 +601,8 @@ function sync(quiet, forceScores) {
         if (!r || !r.ok) failed.push(p.name + (r && r.error ? ' (' + r.error + ')' : ''));
       });
     }
+    var ideas = 0;
+    try { ideas = copyIdeas(key, cfg.tz); } catch (e) { warn.push('Couldn\'t fetch students\' ideas: ' + e.message); }
     if (noPw.length) warn.push('No password in the app yet for: ' + noPw.join(', ') + '. Sync again; if it stays, check their password.');
     var pr = call({ action: 'prune', secret: key, keep: list.map(function (s) { return s.username; }) });
     if (scores && scores.stamp && !failed.length) props.setProperty('SCORES_STAMP', scores.stamp);
@@ -591,6 +617,7 @@ function sync(quiet, forceScores) {
       S.sh.getRange(s.row, S.ix['last sync'] + 1).setValue(now);
     });
     var msg = 'Synced ' + (list.length - failed.length) + ' student(s) to the app.';
+    if (ideas) msg += ' ' + ideas + ' new idea(s) from students: see the Ideas tab.';
     if (pr.removed && pr.removed.length) msg += ' Removed from the app: ' + pr.removed.length + '.';
     if (failed.length) msg += ' Not synced: ' + failed.join('; ') + '.';
     if (warn.length) msg += '\n\n' + warn.join('\n');
