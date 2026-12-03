@@ -8525,8 +8525,11 @@
   .ma-root .ma-day.s-part i{font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.25);font-size:12px;}
   .ma-root .ma-day.s-away{background:linear-gradient(160deg, var(--low-a), var(--low));box-shadow:inset 0 1px 0 rgba(255,255,255,.25);}
   .ma-root .ma-day.s-leave{background:repeating-linear-gradient(135deg, rgba(61,144,240,.22) 0 4px, rgba(61,144,240,.08) 4px 8px);box-shadow:inset 0 0 0 2px #3D90F0;}
-  .ma-root .ma-day.s-off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);}
-  .ma-root .ma-day.s-off::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--ink-soft);opacity:.5;}
+  /* holidays: their own teal colour, so a public holiday never looks like a missed day */
+  .ma-root .ma-day.s-off{--hol:#2B9982;background:repeating-linear-gradient(135deg, rgba(43,153,130,.26) 0 4px, rgba(43,153,130,.1) 4px 8px);box-shadow:inset 0 0 0 2px var(--hol);color:var(--hol);}
+  .ma-root .ma-day.s-off::after{content:none;}
+  .ma-root .ma-day.s-off em{color:var(--hol);}
+  html[data-theme="dark"] .ma-root .ma-day.s-off{--hol:#5CCFB6;}
   .ma-root .ma-day.s-out,.ma-root .ma-day.s-none{background:transparent;cursor:default;box-shadow:none;}
   .ma-root .ma-day.s-out::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--line);}
   .ma-root .ma-day.s-soon{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);cursor:default;}
@@ -8539,7 +8542,33 @@
   .ma-legend span{display:inline-flex;align-items:center;gap:6px;}
   .ma-key{display:inline-block;width:13px;height:13px;border-radius:4px;}
   .ma-key.s-here{background:var(--good);} .ma-key.s-part{background:var(--ok);} .ma-key.s-away{background:var(--low);}
-  .ma-key.s-leave{box-shadow:inset 0 0 0 2px #3D90F0;} .ma-key.s-off{box-shadow:inset 0 0 0 1.5px var(--ink-soft);opacity:.6;}
+  .ma-key.s-leave{box-shadow:inset 0 0 0 2px #3D90F0;} .ma-key.s-off{background:rgba(43,153,130,.25);box-shadow:inset 0 0 0 2px #2B9982;}
+  /* holidays coming up, and friendly notes in Scores */
+  .ma-soon{display:flex;flex-direction:column;gap:8px;}
+  .ma-soon-row{display:flex;align-items:center;gap:12px;}
+  .ma-soon-d{flex:none;width:44px;height:44px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(43,153,130,.13);color:#21806C;font:800 17px/1 var(--font-head);}
+  .ma-soon-d small{font:700 10.5px/1.2 var(--font-head);text-transform:uppercase;letter-spacing:.04em;}
+  html[data-theme="dark"] .ma-soon-d{color:#5CCFB6;}
+  .ma-soon-t{display:flex;flex-direction:column;font:500 13.5px/1.35 var(--font-head);color:var(--ink-soft);}
+  .ma-soon-t b{font:700 14.5px/1.3 var(--font-head);color:var(--ink);}
+  .ma-root .ma-week.away .ma-week-l b,.ma-root .ma-week.school .ma-week-l b{color:var(--ink-soft);}
+  .ma-week-msg{flex:1;min-width:0;display:flex;gap:9px;align-items:center;padding:9px 11px;border-radius:13px;font:500 13.5px/1.4 var(--font-head);color:var(--ink-soft);background:var(--line-soft, rgba(127,127,127,.08));}
+  .ma-week.school .ma-week-msg{background:rgba(120,100,220,.1);}
+  .ma-week-msg > span{flex:none;font-size:17px;}
+  .ma-round-h{display:flex;align-items:center;gap:8px;margin:16px 0 2px;font:800 12px/1 var(--font-head);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+  .ma-round-h:first-of-type{margin-top:4px;}
+  .ma-round-h::after{content:'';flex:1;height:1px;background:var(--line);}
+  .ma-rep{display:flex;flex-direction:column;gap:2px;}
+  .ma-rep-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;padding:10px 0;}
+  .ma-rep-row + .ma-rep-row{border-top:1px solid var(--line);}
+  .ma-rep-row > b{font:700 14.5px/1.2 var(--font-head);color:var(--ink);}
+  .ma-rep-v{display:flex;align-items:center;gap:8px;font:800 15px/1 var(--font-head);font-variant-numeric:tabular-nums;}
+  .ma-rep-v .first{color:var(--ink-soft);font-weight:700;}
+  .ma-rep-v .arrow{color:var(--ink-soft);font-weight:500;}
+  .ma-rep-v .good{color:var(--good);} .ma-rep-v .ok{color:var(--ok);} .ma-rep-v .low{color:var(--low);}
+  .ma-rep-d{font:800 12.5px/1 var(--font-head);padding:5px 8px;border-radius:99px;background:var(--line);color:var(--ink-soft);}
+  .ma-rep-d.up{background:rgba(31,164,99,.14);color:var(--good);} .ma-rep-d.down{background:rgba(211,53,96,.12);color:var(--low);}
   /* three facts in a row */
   .ma-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 6px;}
   .ma-fact{display:flex;flex-direction:column;gap:3px;padding:14px 12px 13px;border-radius:20px;background:var(--surface);border:var(--edge);box-shadow:var(--lift),var(--shadow-xs);}
@@ -8704,7 +8733,7 @@
   .ma-dayinfo-card{--t:var(--ink-soft);--ta:var(--ink-soft);flex:1;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;
     background:color-mix(in srgb, var(--t) 8%, var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--t) 20%, transparent);}
   .ma-dayinfo-card.s-here{--t:var(--good);--ta:var(--good-a);} .ma-dayinfo-card.s-part{--t:var(--ok);--ta:var(--ok-a);}
-  .ma-dayinfo-card.s-away{--t:var(--low);--ta:var(--low-a);} .ma-dayinfo-card.s-leave{--t:#3D90F0;--ta:#7DB5F7;}
+  .ma-dayinfo-card.s-away{--t:var(--low);--ta:var(--low-a);} .ma-dayinfo-card.s-leave{--t:#3D90F0;--ta:#7DB5F7;} .ma-dayinfo-card.s-off{--t:#2B9982;--ta:#5CCFB6;}
   .ma-dayinfo-date{flex:none;width:48px;height:54px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;
     background:linear-gradient(160deg, var(--ta), var(--t));box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 6px 14px -8px var(--t);}
   .ma-dayinfo-date small{font:700 10.5px/1 var(--font-head);opacity:.9;}
@@ -22847,7 +22876,7 @@ function acctPickDay(el){
     : s === 'part' ? 'In class for ' + acctHours(inClass) + '. You missed ' + acctHours(h) + '.'
     : s === 'away' ? 'You missed the whole day (' + acctHours(h) + ').'
     : s === 'leave' ? 'Approved leave. This day isn\'t counted.'
-    : s === 'off' ? 'No class today. This day isn\'t counted.'
+    : s === 'off' ? (el.getAttribute('data-n') ? el.getAttribute('data-n') + '. No class, so this day isn\'t counted.' : 'No class today. This day isn\'t counted.')
     : (ACCT_DAY_WORDS[s] || '') + '.';
   cap.innerHTML = '<div class="ma-dayinfo-card s-'+s+'">' +
     '<span class="ma-dayinfo-date"><small>'+escapeHtml(dt.toLocaleDateString('en-GB', {weekday:'short'}))+'</small><b>'+dt.getDate()+'</b></span>' +
@@ -22869,6 +22898,35 @@ function acctScoreList(p){
     if(x.writing === undefined && x.exam === undefined && x.score !== undefined) return {label:x.label, date:x.date, exam: x.max ? Math.round(x.score / x.max * 100) : x.score};
     return x;
   }).filter(function(x){ return x.writing !== undefined || x.exam !== undefined; });
+}
+/* every Friday in order, including the ones with no score: away (A in the register) and
+   whole-school tests. Each Friday test also gets its round: the second time a student meets
+   a unit (they started mid-book and went round again) is round 2. */
+function acctScoreEvents(p){
+  const list = (p.scores || []).map(function(x){
+    if(x.writing === undefined && x.exam === undefined && x.score !== undefined) return {label:x.label, date:x.date, exam: x.max ? Math.round(x.score / x.max * 100) : x.score};
+    return Object.assign({}, x);
+  }).filter(function(x){ return x.school || x.examAbsent || x.writingAbsent || x.writing !== undefined || x.exam !== undefined; });
+  list.sort(function(a, b){ return String(a.date || '') < String(b.date || '') ? -1 : String(a.date || '') > String(b.date || '') ? 1 : 0; });
+  const seen = {};
+  list.forEach(function(x){
+    if(x.school) return;
+    const u = x.unit || (/^Unit (\d+)$/.exec(x.label || '') || [])[1];
+    if(!u) return;
+    x.u = u; seen[u] = (seen[u] || 0) + 1; x.round = seen[u];
+  });
+  return list;
+}
+/* the Friday is over and there's no number for this part: away, or still being marked */
+function acctPartState(x, k){ return typeof x[k] === 'number' ? 'num' : x[k + 'Absent'] ? 'away' : 'wait'; }
+function acctDaysOffSoonHTML(p){
+  const list = p.daysOffSoon || [];
+  if(!list.length) return '';
+  return '<section class="ma-card"><div class="ma-h"><h2>No class coming up</h2></div><div class="ma-soon">' + list.map(function(o){
+    const dt = new Date(o.d + 'T00:00:00');
+    return '<div class="ma-soon-row"><span class="ma-soon-d"><small>'+escapeHtml(dt.toLocaleDateString('en-GB', {weekday:'short'}))+'</small>'+dt.getDate()+'</span>' +
+      '<span class="ma-soon-t"><b>'+escapeHtml(o.n || 'No class')+'</b>'+escapeHtml(acctDate(o.d, true))+'. Not counted in your attendance.</span></div>';
+  }).join('') + '</div></section>';
 }
 function acctScoreTone(v){ return typeof v !== 'number' ? '' : v >= 80 ? 'good' : v >= 65 ? 'ok' : 'low'; }
 function acctNum(v){ return escapeHtml(String(Math.round(v * 10) / 10)); }
@@ -23008,7 +23066,7 @@ function acctAttPanel(p){
         if(!d){ h += '<span class="ma-day s-none"></span>'; return; }
         const missed = (d.s === 'part' || d.s === 'away') && d.h ? '<i>'+acctNum(d.h)+'<small>h</small></i>' : '';
         const dnum = (d.s !== 'out') ? '<em aria-hidden="true">'+Number(d.d.slice(8))+'</em>' : '';
-        h += '<button class="ma-day s-'+d.s+(d.d === today ? ' today' : '')+'" data-k="'+(row + ci)+'" data-d="'+d.d+'" data-s="'+d.s+'" data-h="'+(d.h||0)+'" data-hpd="'+hpd+'" onclick="acctPickDay(this)" aria-label="'+escapeAttr(acctDate(d.d, false)+': '+(ACCT_DAY_WORDS[d.s]||''))+'">'+dnum+missed+'</button>';
+        h += '<button class="ma-day s-'+d.s+(d.d === today ? ' today' : '')+'" data-k="'+(row + ci)+'" data-d="'+d.d+'" data-s="'+d.s+'" data-h="'+(d.h||0)+'" data-hpd="'+hpd+'"'+(d.n ? ' data-n="'+escapeAttr(d.n)+'"' : '')+' onclick="acctPickDay(this)" aria-label="'+escapeAttr(acctDate(d.d, false)+': '+(d.n || ACCT_DAY_WORDS[d.s]||''))+'">'+dnum+missed+'</button>';
       });
     });
     h += '</div><div class="ma-dayinfo" id="maDayCap" aria-live="polite"><span class="ma-dayinfo-hint">Tap a day to see its hours.</span></div>' +
@@ -23019,6 +23077,7 @@ function acctAttPanel(p){
       '</div></section>';
   }
 
+  h += acctDaysOffSoonHTML(p);
   const fact = function(ico, v, label){ return '<div class="ma-fact"><span class="ma-fact-ico" aria-hidden="true">'+ico+'</span><b>'+v+'</b><span>'+label+'</span></div>'; };
   h += '<section class="ma-facts">' +
     fact('📅', acctCount(att.classDays), 'class days') +
@@ -23066,7 +23125,7 @@ function acctChartHTML(sc){
 }
 function acctPickWeek(i){
   const sc = acctScoreList(acct.profile), x = sc[i], cap = document.getElementById('maWeekCap'); if(!x || !cap) return;
-  const part = function(k, name){ return typeof x[k] === 'number' ? name + ' <b class="'+acctScoreTone(x[k])+'">'+acctNum(x[k])+'</b>' : name + ' <em>being marked</em>'; };
+  const part = function(k, name){ const st = acctPartState(x, k); return st === 'num' ? name + ' <b class="'+acctScoreTone(x[k])+'">'+acctNum(x[k])+'</b>' : name + ' <em>'+(st === 'away' ? 'away' : 'being marked')+'</em>'; };
   cap.innerHTML = '<b>'+escapeHtml(x.label)+'</b>'+(x.date ? ' <small>'+escapeHtml(acctDate(x.date, false))+'</small>' : '')+'<span>'+part('exam','Exam')+'</span><span>'+part('writing','Writing')+'</span>';
   maAnim(cap, [{opacity:.2, transform:'translateY(4px)'}, {opacity:1, transform:'none'}], {duration:360, fill:'none'});
   document.querySelectorAll('.ma-dot.pick').forEach(function(d){ d.classList.remove('pick'); });
@@ -23077,24 +23136,36 @@ function acctPickWeek(i){
 }
 
 function acctScoresPanel(p){
-  const sc = acctScoreList(p);
-  if(!sc.length) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">📝</span>No scores yet. Your Friday exam score shows here, and your writing score once your teacher has marked it.</div>';
-  const last = sc[sc.length - 1];
-  const R = 26, gauge = function(name, v){
-    const t = acctScoreTone(v), num = typeof v === 'number';
+  const sc = acctScoreList(p), ev = acctScoreEvents(p);
+  if(!ev.length) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">📝</span>No scores yet. Your Friday exam score shows here, and your writing score once your teacher has marked it.</div>';
+  let last = null;
+  for(let i = ev.length - 1; i >= 0 && !last; i--) if(typeof ev[i].exam === 'number' || typeof ev[i].writing === 'number') last = ev[i];
+  const R = 26, gauge = function(name, x, k){
+    const v = x[k], t = acctScoreTone(v), num = typeof v === 'number', away = !num && x[k + 'Absent'];
     return '<div class="ma-tile '+t+'">' +
       '<svg class="ma-gauge" viewBox="0 0 64 64" aria-hidden="true"><circle class="ma-ring-track" cx="32" cy="32" r="'+R+'"/>' +
         (num ? '<circle class="ma-ring-fill" cx="32" cy="32" r="'+R+'" pathLength="1" stroke-dasharray="'+(Math.max(0, Math.min(100, v)) / 100)+' 2" data-len="'+(Math.max(0, Math.min(100, v)) / 100)+'"/>' : '') + '</svg>' +
       '<div class="ma-tile-t"><span class="ma-tile-n">'+name+'</span>' +
-        (num ? '<span class="ma-tile-v">'+acctCount(Math.round(v * 10) / 10)+'<small>/100</small></span>' : '<span class="ma-tile-wait"><i></i>Being marked</span>') + '</div></div>';
+        (num ? '<span class="ma-tile-v">'+acctCount(Math.round(v * 10) / 10)+'<small>/100</small></span>'
+          : away ? '<span class="ma-tile-wait away">Away</span>' : '<span class="ma-tile-wait"><i></i>Being marked</span>') + '</div></div>';
   };
   const avg = function(k){ const v = sc.filter(function(x){ return typeof x[k] === 'number'; }); return v.length ? Math.round(v.reduce(function(t, x){ return t + x[k]; }, 0) / v.length) : null; };
   const firstOf = function(k){ for(let i = 0; i < sc.length; i++) if(typeof sc[i][k] === 'number') return sc[i][k]; return null; };
   const lastOf = function(k){ for(let i = sc.length - 1; i >= 0; i--) if(typeof sc[i][k] === 'number') return sc[i][k]; return null; };
   const best = sc.reduce(function(b, x){ return typeof x.exam === 'number' && (!b || x.exam > b.exam) ? x : b; }, null);
   const ae = avg('exam'), aw = avg('writing');
-  let h = '<section class="ma-card ma-latest"><div class="ma-h"><h2>'+escapeHtml(last.label)+'</h2>'+(last.date ? '<small>'+escapeHtml(acctDate(last.date, false))+'</small>' : '')+'<span class="ma-tag">Latest</span></div>' +
-    '<div class="ma-tiles">' + gauge('Exam', last.exam) + gauge('Writing', last.writing) + '</div></section>';
+  const newest = ev[ev.length - 1];
+  let h = '';
+  /* the most recent Friday had no score: say why, kindly, before anything else */
+  if(newest !== last && (newest.school || (newest.examAbsent && typeof newest.exam !== 'number'))){
+    h += newest.school
+      ? '<div class="ma-note"><span aria-hidden="true">🏫</span><div><b>Whole-school test</b>'+escapeHtml(acctDate(newest.date, false))+' was the college\'s whole-school test, so there was no Friday test that week. The college keeps these results, so there is no score here.</div></div>'
+      : '<div class="ma-note"><span aria-hidden="true">💙</span><div><b>You missed the Friday test</b>You were away on '+escapeHtml(acctDate(newest.date, false))+', so there is no score for '+escapeHtml(newest.label)+'. It isn\'t counted in your average. Ask your teacher if you\'d like to see the test.</div></div>';
+  }
+  if(last){
+    h += '<section class="ma-card ma-latest"><div class="ma-h"><h2>'+escapeHtml(last.label)+'</h2>'+(last.date ? '<small>'+escapeHtml(acctDate(last.date, false))+'</small>' : '')+'<span class="ma-tag">Latest</span></div>' +
+      '<div class="ma-tiles">' + gauge('Exam', last, 'exam') + gauge('Writing', last, 'writing') + '</div></section>';
+  }
   if(sc.length > 1){
     const up = (lastOf('exam') !== null && firstOf('exam') !== null) ? Math.round(lastOf('exam') - firstOf('exam')) : null;
     h += '<section class="ma-card ma-trend"><div class="ma-h"><h2>Week by week</h2>' +
@@ -23108,18 +23179,54 @@ function acctScoresPanel(p){
       '</div>' +
       (best ? '<p class="ma-best"><span aria-hidden="true">🏆</span>Your best exam: <b>'+acctNum(best.exam)+'</b> in '+escapeHtml(best.label)+'.</p>' : '') +
     '</section>';
-    const bar = function(name, v){
-      return '<div class="ma-wbar '+acctScoreTone(v)+'"><span class="ma-wbar-n">'+name+'</span>' +
-        '<span class="ma-wbar-t">'+(typeof v === 'number' ? '<i class="ma-bar-fill" style="width:'+Math.max(4, Math.min(100, v))+'%"></i>' : '')+'</span>' +
-        '<b>'+(typeof v === 'number' ? acctNum(v) : '<em>marking</em>')+'</b></div>';
-    };
-    h += '<section class="ma-card ma-weeks"><div class="ma-h"><h2>Earlier weeks</h2></div>' +
-      sc.slice(0, -1).reverse().map(function(x){
-        return '<div class="ma-week"><span class="ma-week-l"><b>'+escapeHtml(x.label)+'</b>'+(x.date ? '<small>'+escapeHtml(acctDate(x.date, false))+'</small>' : '')+'</span>' +
-          '<span class="ma-week-bars">'+bar('Exam', x.exam)+bar('Writing', x.writing)+'</span></div>';
-      }).join('') + '</section>';
   }
-  h += '<p class="ma-fine center">Scores are out of 100: green 80 and above, amber 65 to 79. A score looks wrong? Tell your teacher.</p>';
+  /* second time through the book: the same unit's exam, then and now */
+  const firsts = {}, reps = [];
+  ev.forEach(function(x){
+    if(!x.u || typeof x.exam !== 'number') return;
+    if(x.round === 1) firsts[x.u] = x;
+    else if(firsts[x.u]) reps.push({u:x.u, a:firsts[x.u].exam, b:x.exam});
+  });
+  if(reps.length){
+    h += '<section class="ma-card"><div class="ma-h"><h2>Second time round</h2></div>' +
+      '<p class="ma-fine" style="margin:0 0 6px">You\'ve studied these units twice, with a new test each time. Here is how your exam changed.</p><div class="ma-rep">' +
+      reps.slice().reverse().map(function(r){
+        const d = Math.round(r.b - r.a);
+        return '<div class="ma-rep-row"><b>Unit '+escapeHtml(r.u)+'</b>' +
+          '<span class="ma-rep-v"><span class="first">'+acctNum(r.a)+'</span><span class="arrow" aria-label="then">→</span><span class="'+acctScoreTone(r.b)+'">'+acctNum(r.b)+'</span></span>' +
+          '<span class="ma-rep-d '+(d > 0 ? 'up' : d < 0 ? 'down' : '')+'">'+(d > 0 ? '+' + d : d < 0 ? '−' + Math.abs(d) : 'same')+'</span></div>';
+      }).join('') + '</div></section>';
+  }
+  /* every earlier Friday, newest first, split into rounds when the student has gone round the book again */
+  const rest = ev.filter(function(x){ return x !== last; });
+  if(rest.length){
+    const bar = function(x, k, name){
+      const v = x[k], st = acctPartState(x, k);
+      return '<div class="ma-wbar '+acctScoreTone(v)+'"><span class="ma-wbar-n">'+name+'</span>' +
+        '<span class="ma-wbar-t">'+(st === 'num' ? '<i class="ma-bar-fill" style="width:'+Math.max(4, Math.min(100, v))+'%"></i>' : '')+'</span>' +
+        '<b>'+(st === 'num' ? acctNum(v) : '<em>'+(st === 'away' ? 'away' : 'marking')+'</em>')+'</b></div>';
+    };
+    /* a Friday's round: its own, or for a whole-school test the round of the Friday before it */
+    let rnd = 1; const roundOf = new Map();
+    ev.forEach(function(x){ if(x.round) rnd = x.round; roundOf.set(x, x.round || rnd); });
+    const multi = ev.some(function(x){ return x.round > 1; });
+    let cur = null;
+    h += '<section class="ma-card ma-weeks"><div class="ma-h"><h2>Earlier weeks</h2></div>';
+    rest.slice().reverse().forEach(function(x){
+      const r = roundOf.get(x);
+      if(multi && r !== cur){ cur = r; h += '<div class="ma-round-h">'+(r === 1 ? 'First time through the book' : r === 2 ? 'Second time round' : 'Round ' + r)+'</div>'; }
+      const lab = '<span class="ma-week-l"><b>'+escapeHtml(x.school ? 'School test' : x.label)+'</b>'+(x.date ? '<small>'+escapeHtml(acctDate(x.date, false))+'</small>' : '')+'</span>';
+      if(x.school){
+        h += '<div class="ma-week school">'+lab+'<span class="ma-week-msg"><span aria-hidden="true">🏫</span>Whole-school test. No Friday test this week, and the college keeps the results.</span></div>';
+      } else if(acctPartState(x, 'exam') === 'away' && acctPartState(x, 'writing') !== 'num'){
+        h += '<div class="ma-week away">'+lab+'<span class="ma-week-msg"><span aria-hidden="true">💙</span>You were away this Friday, so there\'s no score. It isn\'t counted in your average.</span></div>';
+      } else {
+        h += '<div class="ma-week">'+lab+'<span class="ma-week-bars">'+bar(x, 'exam', 'Exam')+bar(x, 'writing', 'Writing')+'</span></div>';
+      }
+    });
+    h += '</section>';
+  }
+  h += '<p class="ma-fine center">Scores are out of 100: green 80 and above, amber 65 to 79. Fridays you missed and whole-school tests don\'t count in your averages. A score looks wrong? Tell your teacher.</p>';
   return h;
 }
 
