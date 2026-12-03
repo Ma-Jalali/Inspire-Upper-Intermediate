@@ -12,7 +12,7 @@ On their birthday they get a "Happy birthday" card on Home.
 | --- | --- |
 | **Attendance** | Students down the side (filled in from Students automatically), one column per class day: the month on top, then the weekday (Mon–Fri), then the date. In each cell type the **hours absent**: `0` = there all day, `1` = missed one hour, `0.5` = half an hour, up to `4`. Type `L` for leave the school approved (you can also shade those cells). Colours: **yellow** = a past class day still to fill in, grey = before a student started or after they finished, blue = leave, orange/red = hours missed, purple column = today. |
 | **Scores** | Exam and Writing scores (out of 100) for each Friday. See *Weekly scores* below. |
-| **Students** | Name, Email, Password, Start date, End date, Birthday, Note for student, Student number (from Stars, to match the test scores). *Status*, *App access* and *Last sync* fill themselves in. |
+| **Students** | Name, Email, Password, Start date, End date, Birthday, Note for student, Student number (from Stars, to match the test scores), Preferred name (a nickname such as *Janey*; the app greets the student by it, or by their first name if it's empty). *Status*, *App access* and *Last sync* fill themselves in. |
 | **Dashboard** | Live, no script needed: class days, hours expected, hours absent and attendance % for each student, with a coloured bar, next birthday, and a class summary (class attendance, students below 80%, hours missed this week, birthdays in the next 30 days). |
 | **Days off** | Days with no class for anyone (public holidays, school closures). NSW public holidays to March 2027 are already in. |
 | **Settings** | Hours per class day (4), class days (Mon–Fri), time zone, and the **link to the test score workbook**. |

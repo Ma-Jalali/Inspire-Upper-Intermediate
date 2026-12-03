@@ -172,7 +172,7 @@ async function profile(st: Student) {
   const cfg = await classCfg();
   const today = todayIn(cfg.tz);
   return {
-    username: st.username, name: st.name, email: st.email,
+    username: st.username, name: st.name, preferred: st.preferred || null, email: st.email,
     start: st.start_date, end: st.end_date, today,
     access: access(st, today),
     attendance: attendance(st, cfg, today),
@@ -245,6 +245,7 @@ async function sync(body: any) {
     const row: Record<string, unknown> = {
       username, email,
       name: String(s.name ?? "").trim().slice(0, 80) || username,
+      preferred: String(s.preferred ?? "").trim().slice(0, 40) || null,
       start_date: isIso(s.start) ? s.start : null,
       end_date: isIso(s.end) ? s.end : null,
       absences: cleanAbsences(s.absences),

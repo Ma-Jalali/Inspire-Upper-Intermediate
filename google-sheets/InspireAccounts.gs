@@ -122,6 +122,7 @@ function readStudents(S) {
     var email = norm(r[S.ix['email']]), bd = r[S.ix['birthday']];
     return {
       row: i + 2, name: String(r[S.ix['name']] || '').trim(), email: email,
+      preferred: S.ix['preferred name'] === undefined ? '' : String(r[S.ix['preferred name']] || '').trim(),
       username: email.indexOf('@') > 0 ? usernameFor(email) : '',
       password: String(r[S.ix['password']] || '').trim(),
       start: isoDate(r[S.ix['start date']], tz), end: isoDate(r[S.ix['end date']], tz),
@@ -485,7 +486,7 @@ function sync(quiet, forceScores) {
     var config = { hoursPerDay: cfg.hoursPerDay, classDays: cfg.classDays, tz: cfg.tz, daysOff: readDaysOff() };
     var payload = list.map(function (s) {
       var k = norm(s.name), a = att[k] || { absences: {}, leave: [] };
-      var p = { name: s.name, email: s.email, username: s.username, start: s.start, end: s.end, birthday: s.birthday,
+      var p = { name: s.name, preferred: s.preferred, email: s.email, username: s.username, start: s.start, end: s.end, birthday: s.birthday,
                 note: s.note, absences: a.absences, leave: a.leave };
       if (scores) { var mine = scoresFor(scores, s); if (mine) p.scores = mine; else noScores.push(s.name); }
       var fp = sha(s.username + '\n' + s.password);
