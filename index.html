@@ -8718,6 +8718,77 @@
   .ma-hours b{position:absolute;top:0;left:0;right:0;height:7px;border-radius:4px;background:linear-gradient(90deg, var(--ta), var(--t));transform-origin:left;transform:scaleX(var(--f));}
   .ma-hours span{display:block;font:700 10px/1 var(--font-head);color:var(--ink-soft);opacity:.75;}
 
+
+  /* ===== v143: a stronger student card, a new birthday card, finer six-week squares ===== */
+  /* the student card: a clearer wash of the picture's colour, so it stands out from the page */
+  .ma-root .ma-card-id{
+    background:
+      radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--av-glow) 24%, transparent) 0%, transparent 62%),
+      linear-gradient(165deg, color-mix(in srgb, var(--av-glow) 13%, var(--surface)) 0%, color-mix(in srgb, var(--av-glow) 4%, var(--surface)) 70%);
+    border:1px solid color-mix(in srgb, var(--av-glow) 22%, transparent);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 1px 2px rgba(17,24,40,.05), 0 18px 38px -22px color-mix(in srgb, var(--av-glow) 60%, rgba(17,24,40,.4));}
+  .ma-root .ma-stats{border-top-color:color-mix(in srgb, var(--av-glow) 18%, transparent);}
+  .ma-root .ma-stat + .ma-stat{border-left-color:color-mix(in srgb, var(--av-glow) 18%, transparent);}
+  html[data-theme="dark"] .ma-root .ma-card-id{
+    background:
+      radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--av-glow) 30%, transparent) 0%, transparent 62%),
+      linear-gradient(165deg, color-mix(in srgb, var(--av-glow) 16%, var(--surface)) 0%, var(--surface) 75%);
+    border-color:color-mix(in srgb, var(--av-glow) 28%, transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 18px 38px -22px rgba(0,0,0,.8);}
+
+  /* the birthday card */
+  .bday2{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:22px;margin:0 0 12px;padding:20px 18px 20px 24px;border-radius:24px;color:#4A1430;
+    background:linear-gradient(120deg, #FFEAF3 0%, #FFF1E6 55%, #FFF7DC 100%);
+    border:1px solid rgba(240,88,159,.18);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(91,24,56,.05), 0 14px 30px -20px rgba(240,88,159,.55);}
+  .bday2::before{content:'';position:absolute;z-index:-1;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(255,255,255,.85), transparent);}
+  .bday2-confetti{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;pointer-events:none;overflow:visible;}
+  .bday2-confetti > *{transform-box:fill-box;transform-origin:center;animation:bday2PopR .7s cubic-bezier(.34,1.56,.64,1) backwards;}
+  @keyframes bday2PopR{from{opacity:0;scale:0}}
+  .bday2-badge{flex:none;position:relative;width:54px;height:54px;border-radius:50%;padding:2.5px;
+    background:conic-gradient(from 210deg, #F0589F, #F5B83D, #8B6CF0, #2EC4B6, #F0589F);
+    box-shadow:0 8px 18px -8px rgba(240,88,159,.6);}
+  .bday2-badge > span{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;font-size:27px;line-height:1;
+    box-shadow:inset 0 0 0 3px #fff, inset 0 -6px 12px rgba(240,88,159,.08);animation:bdayBob 3s ease-in-out infinite;}
+  .bday2-t{position:relative;min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;}
+  .bday2-when{font:700 12px/1.3 var(--font-head);color:#C93A7C;letter-spacing:.01em;}
+  .bday2-t > b{font:800 19px/1.2 var(--font-display);letter-spacing:-.02em;color:#3E0F28;}
+  .bday2-msg{font:500 13.5px/1.4 var(--font-head);color:#7A3A58;}
+  .bday2 .bday-x{position:absolute;top:10px;right:10px;width:28px;height:28px;border:none;border-radius:50%;cursor:pointer;
+    background:rgba(255,255,255,.75);color:#7A3A58;font-size:12px;box-shadow:0 1px 3px rgba(91,24,56,.12);}
+  .bday2:has(.bday-x){padding-right:46px;}
+  html[data-theme="dark"] .bday2{color:#FFE3F0;background:linear-gradient(120deg, #3A1428 0%, #35201A 55%, #33290F 100%);border-color:rgba(240,88,159,.25);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 14px 30px -20px rgba(0,0,0,.7);}
+  html[data-theme="dark"] .bday2::before{background:radial-gradient(closest-side, rgba(255,255,255,.06), transparent);}
+  html[data-theme="dark"] .bday2-badge > span{background:#2A1620;box-shadow:inset 0 0 0 3px #2A1620;}
+  html[data-theme="dark"] .bday2-when{color:#FF8FC0;}
+  html[data-theme="dark"] .bday2-t > b{color:#FFF0F6;}
+  html[data-theme="dark"] .bday2-msg{color:#E9B8CE;}
+  html[data-theme="dark"] .bday2 .bday-x{background:rgba(255,255,255,.1);color:#FFE3F0;}
+  @media (prefers-reduced-motion:reduce){ .bday2-confetti > *,.bday2-badge > span{animation:none;} }
+
+  /* the six-week squares: a soft glossy top, a fine inner edge and neater hour badges */
+  .ma-root .ma-day{overflow:hidden;}
+  .ma-root .ma-day.s-here,.ma-root .ma-day.s-part,.ma-root .ma-day.s-away{
+    background-image:linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 52%), linear-gradient(160deg, var(--a), var(--b));}
+  .ma-root .ma-day.s-here{--a:var(--good-a);--b:var(--good);}
+  .ma-root .ma-day.s-part{--a:var(--ok-a);--b:var(--ok);}
+  .ma-root .ma-day.s-away{--a:var(--low-a);--b:var(--low);}
+  .ma-root .ma-day.s-here,.ma-root .ma-day.s-part,.ma-root .ma-day.s-away{
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.07), 0 3px 8px -4px color-mix(in srgb, var(--b) 75%, transparent);}
+  .ma-root .ma-day.today{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--ink);}
+  .ma-root .ma-day.sel{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16), 0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--crimson), 0 8px 16px -6px color-mix(in srgb, var(--b, #000) 70%, rgba(0,0,0,.3));}
+  /* the hours missed: a small white badge with the number and "h" */
+  .ma-root .ma-day.s-part i,.ma-root .ma-day.s-away i{display:inline-flex;align-items:baseline;gap:1px;padding:3px 5px 3px 6px;border-radius:7px;font-style:normal;
+    background:rgba(255,255,255,.94);color:color-mix(in srgb, var(--b) 75%, #000);text-shadow:none;
+    font:800 11.5px/1 var(--font-head);font-variant-numeric:tabular-nums;letter-spacing:-.02em;box-shadow:0 1px 3px rgba(0,0,0,.14);}
+  .ma-root .ma-day i small{font-size:8.5px;font-weight:800;opacity:.75;}
+  .ma-root .ma-day.s-away i{background:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);}
+  /* the date in the corner, small and quiet */
+  .ma-root .ma-day > em{position:absolute;top:4px;left:5px;font:700 8.5px/1 var(--font-head);font-style:normal;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;}
+  .ma-root .ma-day.s-off > em,.ma-root .ma-day.s-soon > em,.ma-root .ma-day.s-leave > em{color:var(--ink-soft);opacity:.75;}
+  .ma-root .ma-day.s-leave > em{color:#2A6FD1;opacity:.9;}
+  @media (max-width:370px){ .ma-root .ma-day > em{display:none;} }
 </style>
 </head>
 <body>
@@ -22585,6 +22656,27 @@ function acctInitial(){ const n = (acct && acct.profile && acctCallName()) || st
 function acctTone(pct){ return pct === null || pct === undefined ? '' : pct >= 90 ? 'good' : pct >= 80 ? 'ok' : 'low'; }
 
 /* ---------- birthdays ---------- */
+/* the birthday card, on Home and on My account: a soft card, the cake in a ringed badge and a little confetti */
+function acctBdayCardHTML(name, closeHTML){
+  const d = new Date();
+  const when = d.toLocaleDateString('en-GB', {day:'numeric', month:'long'});
+  /* confetti in a loose ring around the cake */
+  const cols = ['#F0589F','#F5B83D','#8B6CF0','#2EC4B6'];
+  const bits = [[-150,40,'r'],[-118,36,'c'],[-84,41,'r'],[-52,37,'c'],[-20,42,'r'],[14,38,'c'],[48,41,'r'],[86,37,'c'],[122,42,'r'],[160,38,'c'],[196,36,'r']];
+  const svg = '<svg class="bday2-confetti" viewBox="0 0 100 100" aria-hidden="true">' + bits.map(function(b, i){
+    const a = b[0] * Math.PI / 180, x = Math.round((50 + Math.cos(a) * b[1]) * 10) / 10, y = Math.round((50 + Math.sin(a) * b[1]) * 10) / 10, col = cols[i % 4];
+    const st = 'style="animation-delay:'+(150 + i * 50)+'ms"';
+    return b[2] === 'c' ? '<circle '+st+' cx="'+x+'" cy="'+y+'" r="2.2" fill="'+col+'"/>'
+      : '<line '+st+' x1="'+(x - Math.sin(a) * 3.5).toFixed(1)+'" y1="'+(y + Math.cos(a) * 3.5).toFixed(1)+'" x2="'+(x + Math.sin(a) * 3.5).toFixed(1)+'" y2="'+(y - Math.cos(a) * 3.5).toFixed(1)+'" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/>';
+  }).join('') + '</svg>';
+  return '<div class="bday2" role="status">' +
+    '<span class="bday2-badge" aria-hidden="true">' + svg + '<span>🎂</span></span>' +
+    '<div class="bday2-t"><span class="bday2-when">Today, '+escapeHtml(when)+'</span>' +
+      '<b>Happy birthday, '+escapeHtml(name || 'friend')+'!</b>' +
+      '<span class="bday2-msg">Everyone at Inspire wishes you a wonderful day.</span></div>' +
+    (closeHTML || '') + '</div>';
+}
+
 function acctBirthdayToday(){
   if(!acctSignedIn() || !acct.profile.birthday) return false;
   const d = new Date();
@@ -22595,10 +22687,7 @@ function acctBirthdayHTML(){
   const k = 'bday-closed-' + new Date().getFullYear();
   if(deviceGet(k, 0)) return '';
   const first = acctCallName();
-  return '<div class="bday-card" role="status"><span class="bday-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
-    '<span class="bday-cake" aria-hidden="true">🎂</span><div class="bday-t"><b>Happy birthday, '+escapeHtml(first)+'!</b>' +
-    '<span>Everyone in Inspire wishes you a wonderful day. 🎉</span></div>' +
-    '<button class="bday-x" onclick="deviceSet(\''+k+'\',1);render()" aria-label="Close">✕</button></div>';
+  return acctBdayCardHTML(first, '<button class="bday-x" onclick="deviceSet(\''+k+'\',1);render()" aria-label="Close">✕</button>');
 }
 
 /* ---------- v141: motion helpers ----------
@@ -22823,7 +22912,7 @@ function renderAccount(){
         stat(wk ? acctCount(wk) : '–', 'Course week') +
       '</div>' +
     '</header>';
-  if(acctBirthdayToday()) h += '<div class="ma-note bday"><span aria-hidden="true">🎂</span><div><b>Happy birthday, '+escapeHtml(acctCallName(p))+'!</b>Have a wonderful day.</div></div>';
+  if(acctBirthdayToday()) h += acctBdayCardHTML(acctCallName(p));
   if(a.state === 'ended') h += '<div class="ma-note"><span aria-hidden="true">📘</span><div>Your course has finished. You can still use the free parts of the app.</div></div>';
   if(p.note) h += '<div class="ma-note teacher"><span aria-hidden="true">✉️</span><div><b>From your teacher</b>'+escapeHtml(p.note)+'</div></div>';
 
@@ -22920,8 +23009,9 @@ function acctAttPanel(p){
       cols.forEach(function(c, ci){
         const d = weeks[k][c];
         if(!d){ h += '<span class="ma-day s-none"></span>'; return; }
-        const missed = (d.s === 'part') ? '<i>'+acctNum(d.h)+'</i>' : '';
-        h += '<button class="ma-day s-'+d.s+(d.d === today ? ' today' : '')+'" data-k="'+(row + ci)+'" data-d="'+d.d+'" data-s="'+d.s+'" data-h="'+(d.h||0)+'" data-hpd="'+hpd+'" onclick="acctPickDay(this)" aria-label="'+escapeAttr(acctDate(d.d, false)+': '+(ACCT_DAY_WORDS[d.s]||''))+'">'+missed+'</button>';
+        const missed = (d.s === 'part' || d.s === 'away') && d.h ? '<i>'+acctNum(d.h)+'<small>h</small></i>' : '';
+        const dnum = (d.s !== 'out') ? '<em aria-hidden="true">'+Number(d.d.slice(8))+'</em>' : '';
+        h += '<button class="ma-day s-'+d.s+(d.d === today ? ' today' : '')+'" data-k="'+(row + ci)+'" data-d="'+d.d+'" data-s="'+d.s+'" data-h="'+(d.h||0)+'" data-hpd="'+hpd+'" onclick="acctPickDay(this)" aria-label="'+escapeAttr(acctDate(d.d, false)+': '+(ACCT_DAY_WORDS[d.s]||''))+'">'+dnum+missed+'</button>';
       });
     });
     h += '</div><div class="ma-dayinfo" id="maDayCap" aria-live="polite"><span class="ma-dayinfo-hint">Tap a day to see its hours.</span></div>' +
