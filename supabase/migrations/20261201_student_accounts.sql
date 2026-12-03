@@ -48,3 +48,6 @@ revoke all on public.acct_config  from anon, authenticated;
 
 -- v138: birthday (month and day only, "MM-DD") for the happy-birthday card in the app
 alter table public.acct_students add column if not exists birthday text;
+
+-- v140: preferred name or nickname (e.g. "Janey"), used to greet the student in the app
+alter table public.acct_students add column if not exists preferred text;

@@ -22159,11 +22159,11 @@ async function acctSignIn(){
   try{
     const d = await acctCall({action:'login', username:u.trim(), password:p});
     acct = {token:d.token, profile:d.profile, at:Date.now()}; acctSave();
-    if(!studentName() && d.profile.name) setStudentName(d.profile.name);
+    if(!studentName() && d.profile.name) setStudentName(d.profile.preferred ? d.profile.preferred : d.profile.name);
     deviceSet('acct-welcome', 1);
     acctSheet = null; acctBusy = false; acctDraftP = ''; acctDraftU = '';
     if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
-    showMiniToast('Signed in. Welcome, ' + String(d.profile.name||'').split(' ')[0] + '!');
+    showMiniToast('Signed in. Welcome, ' + acctCallName(d.profile) + '!');
     if(selectedTab !== 'account') openAccount(); else render();
   }catch(e){
     acctBusy = false; acctErr = e.status === 401 ? 'That email and password don\u2019t match. Check with your teacher.' : (e.message || 'Could not sign in.'); acctDraftP = ''; render();
@@ -22210,7 +22210,9 @@ function acctDate(iso, withYear){
   return d.toLocaleDateString('en-GB', withYear ? {day:'numeric', month:'short', year:'numeric'} : {weekday:'short', day:'numeric', month:'short'});
 }
 function acctHours(h){ h = Math.round(h * 100) / 100; return h + (h === 1 ? ' hour' : ' hours'); }
-function acctInitial(){ const n = (acct && acct.profile && acct.profile.name) || studentName() || '?'; return escapeHtml(n.trim().charAt(0).toUpperCase() || '?'); }
+/* v140: what to call the student - their preferred name from the register, else their first name */
+function acctCallName(p){ p = p || (acct && acct.profile) || {}; return String(p.preferred || '').trim() || String(p.name || '').trim().split(/\s+/)[0] || ''; }
+function acctInitial(){ const n = (acct && acct.profile && acctCallName()) || studentName() || '?'; return escapeHtml(n.trim().charAt(0).toUpperCase() || '?'); }
 function acctTone(pct){ return pct === null || pct === undefined ? '' : pct >= 90 ? 'good' : pct >= 80 ? 'ok' : 'low'; }
 
 /* ---------- birthdays ---------- */
@@ -22223,7 +22225,7 @@ function acctBirthdayHTML(){
   if(!acctBirthdayToday() || editMode) return '';
   const k = 'bday-closed-' + new Date().getFullYear();
   if(deviceGet(k, 0)) return '';
-  const first = String(acct.profile.name || '').trim().split(' ')[0];
+  const first = acctCallName();
   return '<div class="bday-card" role="status"><span class="bday-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
     '<span class="bday-cake" aria-hidden="true">🎂</span><div class="bday-t"><b>Happy birthday, '+escapeHtml(first)+'!</b>' +
     '<span>Everyone in Inspire wishes you a wonderful day. 🎉</span></div>' +
