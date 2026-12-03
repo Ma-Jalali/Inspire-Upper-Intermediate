@@ -75,6 +75,21 @@ Each sync rebuilds the register's **Homework** tab: one row per student, the las
 `90%` is their first-try score, `late` means sent after the next class started, `⚡` means finished very fast for the number of questions,
 and an empty cell means not done yet. Hover over a score to see when it was sent and how long it took.
 
+### Messages to students
+
+Write messages in the register's **Messages** tab (made on the first sync):
+
+| To | Message |
+|---|---|
+| All | Bring your book on Monday please. We start Unit 5. |
+| Jungsoo | Great improvement this week! |
+
+Pick **All** or a student's name from the list in column A, write the message in column B, then **Inspire → Sync to the app now**.
+- Students see the newest unread message at the top of the app's **Home** page, from **Mark**, with a "Got it" button.
+  All messages stay in **My account → Me**. If they turned notifications on, it also arrives on their phone.
+- What is in the tab is what students see: edit a message and sync to change it; delete the row and sync to remove it.
+- **Sent** and **Seen** are filled in by each sync ("Seen by 9 of 12", or when one student read it). The hidden column E is the message's id; leave it.
+
 ### Automatic updates
 
 **Inspire → Turn on automatic sync (every hour)**. Every hour the register sends new attendance, new scores
