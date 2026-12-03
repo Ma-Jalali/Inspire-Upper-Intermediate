@@ -8799,8 +8799,9 @@
   html[data-theme="dark"] .msg-text a,html[data-theme="dark"] .msg-more{color:#86C8F7;}
   @media (prefers-reduced-motion: reduce){ .msg-card{animation:none;} }
   /* Home: homework card (same family as the mission row, its own calm blue) */
-  html #app .qa-hw .qa-ico{background:linear-gradient(155deg,#86C8F7 0%,#3C9BE8 52%,#1E73C2 100%);box-shadow:0 10px 22px -12px rgba(30,115,194,.7);}
+  html #app .qa-hw .qa-ico{--qc:30,115,194;background:linear-gradient(155deg,#9AD4FB 0%,#3C9BE8 48%,#1B5FA8 100%);box-shadow:0 10px 22px -12px rgba(30,115,194,.7), inset 0 1px 0 rgba(255,255,255,.35);}
   html #app .hwh{margin:14px 0 8px;}
+  html #app .hwh .qa-ico svg{width:50px;height:50px;}
   html #app .hwh .msn-k{font-size:17px;}
   html #app .hwh-btn{flex:none;border:0;border-radius:999px;padding:10px 18px;font:800 14.5px/1 var(--font-head);color:#fff;background:#2E8FE0;cursor:pointer;
     box-shadow:0 8px 16px -10px rgba(30,115,194,.9);transition:transform .15s;}
@@ -13967,6 +13968,32 @@ function qaArtSVG(id){
   const o = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + QA_DEFS, c = '</svg>';
   const G = '<g class="qds" filter="url(#qaDs)">', g = '</g>';
   switch(id){
+    case 'hw': return o +
+      /* a clipboard with a checklist, a pencil leaning on it */
+      G + '<g transform="rotate(-6 31 34)">' +
+        '<rect'+QW+' x="14" y="12" width="33" height="43" rx="6.5"/>' +
+        '<rect x="23" y="7.5" width="15" height="9" rx="3.2" fill="#1B5FA8"/>' +
+        '<rect x="26.5" y="5" width="8" height="5" rx="2.5" fill="none" stroke="#1B5FA8" stroke-width="2.4"/>' +
+      '</g>' +
+      '<g transform="rotate(38 46 42)"><rect x="43" y="22" width="7.5" height="27" rx="1.4" fill="#FFB547"/>' +
+        '<rect x="43" y="19" width="7.5" height="4.2" rx="1.4" fill="#FF8FA8"/><rect x="43" y="22.6" width="7.5" height="2.6" fill="#C9D2E3"/>' +
+        '<path d="M43 49h7.5l-3.75 7z" fill="#F7DDB3"/><path d="M45.6 53.9h2.3l-1.15 2.1z" fill="#3B4252"/></g>' + g +
+      '<g transform="rotate(-6 31 34)">' +
+        '<path class="qsd" d="M30.5 12h10a6.5 6.5 0 0 1 6.5 6.5v30a6.5 6.5 0 0 1-6.5 6.5h-10z" fill="#000" opacity=".045"/>' +
+        '<path class="qsd" d="M14.6 19a6.5 6.5 0 0 1 6.5-6.5h2" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>' +
+        '<rect x="24.5" y="9" width="12" height="2" rx="1" fill="#fff" opacity=".35"/>' +
+        /* the checklist: two done, one still to do */
+        '<rect x="19" y="22" width="7" height="7" rx="2" fill="#2E8FE0"/><path d="M20.6 25.6l1.6 1.6 3-3.4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<rect x="29" y="23.4" width="13" height="2.4" rx="1.2" fill="#1B5FA8" opacity=".38"/><rect class="qsd" x="29" y="27" width="8" height="1.8" rx=".9" fill="#1B5FA8" opacity=".16"/>' +
+        '<rect x="19" y="33" width="7" height="7" rx="2" fill="#2E8FE0"/><path d="M20.6 36.6l1.6 1.6 3-3.4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<rect x="29" y="34.4" width="11" height="2.4" rx="1.2" fill="#1B5FA8" opacity=".38"/><rect class="qsd" x="29" y="38" width="9" height="1.8" rx=".9" fill="#1B5FA8" opacity=".16"/>' +
+        '<rect x="19.6" y="44.6" width="5.8" height="5.8" rx="1.8" fill="none" stroke="#2E8FE0" stroke-width="1.6" stroke-dasharray="2.2 1.6"/>' +
+        '<rect x="29" y="45.4" width="9" height="2.4" rx="1.2" fill="#1B5FA8" opacity=".22"/>' +
+      '</g>' +
+      '<g transform="rotate(38 46 42)"><rect class="qsd" x="47" y="22.6" width="3.5" height="26.4" fill="#E58A12" opacity=".45"/>' +
+        '<rect class="qsd" x="43.8" y="23.2" width="1.3" height="25" rx=".6" fill="#fff" opacity=".55"/></g>' +
+      '<ellipse class="qsd" cx="31" cy="57.5" rx="15" ry="2.2" fill="#000" opacity=".08"/>' +
+      sp(11,12,3.4) + sp(53,11,2.6) + sp(55,30,2,.7) + c;
     case 'prog': return o + G +
       '<path'+QW+' d="M19 13h26v13a13 13 0 0 1-26 0z"/>' +
       '<path d="M19 17h-4.5a3.5 3.5 0 0 0-3.5 3.5c0 5.2 3.6 8.5 8.5 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' +
@@ -16181,7 +16208,7 @@ function renderHomeGrid(){
       '<div class="hero-tagline" contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(state.tagline)+'</div>' +
     '</div>' +
     acctBirthdayHTML() + announcementHTML() +
-    liveJoinCardHTML() + starHTML() + homeMsgHTML() + homeHwHTML() + (homeWeekHTML() || weekPlanHTML()) + homeworkHTML() + exitTicketHTML() +
+    liveJoinCardHTML() + starHTML() + homeMsgHTML() + homeHwHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
     '<div class="section-label">Practice</div>' +
     quickGridHTML(pod) +
     (generals.length ? ('<div class="section-label">Course</div>' + courseRowHTML(generals)) : '') +
@@ -24152,9 +24179,7 @@ function homeHwFocus(hw){
 }
 function homeHwHTML(){
   if(editMode || teacherView) return '';
-  const art = '<span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path d="M20 12h20l8 8v30a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="rgba(255,255,255,.18)"/><path d="M40 12v8h8"/>' +
-    '<path d="M24 31l5 5 10-11"/><path d="M24 44h16" opacity=".7"/></g></svg></span>';
+  const art = '<span class="qa-ico" aria-hidden="true">' + qaArtSVG('hw') + '</span>';
   const row = function(sub, btn, cls, go, dots){
     return '<div class="msn-row qa-hw hwh'+(cls ? ' ' + cls : '')+'" role="button" tabindex="0" onclick="'+go+'" onkeydown="if(event.key===\'Enter\')'+go.replace(/"/g,'&quot;')+'">' + art +
       '<span class="msn-t"><span class="msn-k">Homework</span><span class="msn-s">'+sub+'</span>'+(dots || '')+'</span>' + (btn || '<span class="msn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>') + '</div>';
