@@ -9211,6 +9211,9 @@ const TEXTCOLORS = [
 /* ================= state ================= */
 let state = null;
 let selectedTab = 'home';
+/* after an automatic update the app opens again on the tab the student was using */
+let appJustUpdated = false;
+try{ const t = sessionStorage.getItem('inspire-updated-tab'); if(t){ sessionStorage.removeItem('inspire-updated-tab'); selectedTab = t; appJustUpdated = true; } }catch(e){}
 let pageStack = [];
 let editMode = false;
 let darkMode = false;
@@ -22577,9 +22580,41 @@ const PUSH_FN = SUPABASE_URL + '/functions/v1/push';
 function isStandalone(){ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
 function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); installEvt = e; if(selectedTab === 'home' && !pageStack.length) render(); });
+if(appJustUpdated) setTimeout(function(){ try{ showMiniToast('Updated to the newest version'); }catch(e){} }, 900);
 window.addEventListener('appinstalled', function(){ installEvt = null; deviceSet('installed', 1); showMiniToast('Installed! Open it from your home screen'); render(); });
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  /* Automatic updates. When a new version is published, the app picks it up by itself:
+     it checks when opened or brought back to the screen (and every 30 minutes), and reloads
+     straight away if the student has only just opened it, or else quietly the next time the
+     app goes to the background. Nobody has to close the app by hand. */
+  let swReg = null, swLastCheck = 0, swShownAt = Date.now(), swReloadPending = false, swReloading = false;
+  const hadController = !!navigator.serviceWorker.controller;
+  const swCheck = function(){
+    if(!swReg || Date.now() - swLastCheck < 60000) return;
+    swLastCheck = Date.now(); swReg.update().catch(function(){});
+  };
+  const swReload = function(){
+    if(swReloading) return; swReloading = true;
+    try{ sessionStorage.setItem('inspire-updated-tab', selectedTab); }catch(e){}
+    location.reload();
+  };
+  const swBusy = function(){
+    const a = document.activeElement;
+    return !!(a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(button|checkbox|radio)$/i.test(a.type)) || a.isContentEditable) && a.value !== '');
+  };
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').then(function(r){ swReg = r; swLastCheck = Date.now(); }).catch(function(){});
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', function(){
+    if(!hadController) return;   // the very first install isn't an update
+    if(document.hidden || (Date.now() - swShownAt < 20000 && !swBusy())) swReload();
+    else swReloadPending = true;
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ if(swReloadPending) swReload(); return; }
+    swShownAt = Date.now(); swCheck();
+  });
+  setInterval(function(){ if(!document.hidden) swCheck(); }, 30 * 60000);
 }
 function canInstall(){ return !isStandalone() && (!!installEvt || isIOS()); }
 async function installApp(){
