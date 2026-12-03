@@ -8414,10 +8414,15 @@
   html[data-theme="dark"] .ma-root{--good:#3DCB7E;--ok:#F5A53B;--low:#FF5C84;--c-wr:#74A9FF;}
   /* scores use calmer colours than attendance: green for 80+, a calm sky blue for 65-79 and a warm,
      sunny gold under 65. Red reads as danger and makes students anxious about a single test. */
-  #maPanel[aria-labelledby="maTab-scores"]{--ok:#2F8BD6;--ok-a:#86C3F2;--low:#D99A2B;--low-a:#F6CF73;}
-  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"]{--ok:#62AEEF;--ok-a:#9DD0F8;--low:#F0B84E;--low-a:#F9D98A;}
-  .ma-key.k-great{background:var(--good);} .ma-key.k-good{background:#2F8BD6;} .ma-key.k-grow{background:#D99A2B;}
-  html[data-theme="dark"] .ma-key.k-good{background:#62AEEF;} html[data-theme="dark"] .ma-key.k-grow{background:#F0B84E;}
+  /* fresh emerald, a clear modern blue and a soft sunshine yellow (dark text on it, so it reads well) */
+  #maPanel[aria-labelledby="maTab-scores"]{--good:#12B886;--good-a:#5BE0B0;--ok:#4C6EF5;--ok-a:#8EA9FF;--low:#F5B93E;--low-a:#FFDC85;--low-ink:#6B4500;}
+  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"]{--good:#0CA678;--good-a:#2FCB98;--ok:#3B5BDB;--ok-a:#6C8BF5;--low:#F0AE2E;--low-a:#FFD46E;--low-ink:#5A3A00;}
+  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.good b{color:#38D9A9;} html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.ok b{color:#91A7FF;}
+  #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.low b{color:#C98A12;}
+  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.low b{color:#FCC453;}
+  .ma-key.k-great{background:#12B886;} .ma-key.k-good{background:#4C6EF5;} .ma-key.k-grow{background:#F5B93E;}
+  html[data-theme="dark"] .ma-key.k-great{background:#38D9A9;} html[data-theme="dark"] .ma-key.k-good{background:#748FFC;} html[data-theme="dark"] .ma-key.k-grow{background:#FCC453;}
+  .ma-key.k-great,.ma-key.k-good,.ma-key.k-grow{border-radius:50%;}
   /* the student card */
   .ma-card-id{--av-glow:#E0453C;position:relative;overflow:hidden;isolation:isolate;margin:6px 0 14px;padding:22px 20px 18px;border-radius:30px;color:#fff;
     background:
@@ -8647,7 +8652,8 @@
   .ma-wkbar{--tone:var(--good);--tone-a:var(--good-a);position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .ma-wkbar.ok{--tone:var(--ok);--tone-a:var(--ok-a);} .ma-wkbar.low{--tone:var(--low);--tone-a:var(--low-a);}
   .ma-wkbar-t{position:relative;width:100%;max-width:30px;height:100%;border-radius:10px;background:var(--paper);overflow:hidden;display:flex;align-items:flex-end;}
-  .ma-wkbar-f{display:block;width:100%;border-radius:10px;background:linear-gradient(180deg,var(--tone-a),var(--tone));transform-origin:50% 100%;transition:filter .2s;}
+  .ma-wkbar-f{position:relative;overflow:hidden;display:block;width:100%;border-radius:10px;background:linear-gradient(180deg,var(--tone-a),var(--tone));transform-origin:50% 100%;transition:filter .2s;}
+  .ma-wk-sheen{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(0deg,transparent,rgba(255,255,255,.6),transparent);opacity:0;pointer-events:none;}
   .ma-wkbar small{position:absolute;bottom:-20px;font:600 10.5px/1 var(--font-head);color:var(--ink-soft);white-space:nowrap;}
   .ma-wkbar.pick .ma-wkbar-t{box-shadow:0 0 0 2px var(--tone);}
   .ma-wkbar.pick small{color:var(--ink);font-weight:800;}
@@ -8673,9 +8679,12 @@
   .ma-round > summary b{font:800 15px/1.2 var(--font-head);color:var(--ink);}
   .ma-round > summary small{font:500 12.5px/1.3 var(--font-head);color:var(--ink-soft);}
   /* Your Fridays: one calm row that scrolls sideways and starts at the newest */
-  .ma-root .ma-fri-row{flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:2px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 6px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 6px),transparent 100%);}
-  .ma-root .ma-fri-row::-webkit-scrollbar{display:none;}
-  .ma-root .ma-fri{flex:none;scroll-snap-align:end;}
+  /* all the Fridays at once, in rows: nothing to scroll sideways, so a swipe always changes the tab */
+  .ma-root .ma-fri-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:10px 8px;padding:2px 0 4px;}
+  .ma-root .ma-fri{width:auto;}
+  .ma-root .ma-fri b{width:100%;max-width:48px;height:38px;border-radius:12px;}
+  .ma-root .ma-fri.good b{box-shadow:0 4px 12px -7px var(--good);} .ma-root .ma-fri.ok b{box-shadow:0 4px 12px -7px var(--ok);} .ma-root .ma-fri.low b{box-shadow:0 4px 12px -7px var(--low);}
+  .ma-root .ma-fri.low b{color:var(--low-ink,#fff);}
   /* ideas for the app */
   .ma-idea-p{margin:-6px 0 12px;font:500 14px/1.45 var(--font-head);color:var(--ink-soft);}
   .ma-idea-p b{color:var(--ink);font-weight:800;}
@@ -22971,7 +22980,7 @@ function acctSwipeStart(e){ const t = e.touches[0]; _maSw = t.clientX < 28 ? nul
 function acctSwipeEnd(e){
   if(!_maSw) return; const t = e.changedTouches[0], dx = t.clientX - _maSw.x, dy = t.clientY - _maSw.y; const sw = _maSw; _maSw = null;
   if(Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - sw.t > 600) return;
-  if(e.target.closest && e.target.closest('.ma-chart-wrap')) return;
+  if(e.target.closest && e.target.closest('.ma-chart-wrap, .ma-fri-row, .ma-wkbars')) return;
   const n = acctTabIndex(acctTab) + (dx < 0 ? 1 : -1);
   if(n >= 0 && n < ACCT_TABS.length) acctSetTab(ACCT_TABS[n][0], true);
 }
@@ -23155,7 +23164,6 @@ function acctPanelHTML(p){ return acctTab === 'scores' ? acctScoresPanel(p) : ac
 /* everything that moves when a panel arrives: the cards ease up one after another, numbers
    count up, the ring and the chart draw themselves, and the calendar fills in like a wave */
 function acctPlay(root, intro){
-  if(root) root.querySelectorAll('.ma-fri-row').forEach(function(el){ el.scrollLeft = el.scrollWidth; });
   if(!root || !motionOK()) return;
   const base = intro ? 260 : 90;
   /* on arrival the screen slides in already drawn, like iOS; only a new panel's cards ease up */
@@ -23178,11 +23186,15 @@ function acctPlay(root, intro){
     acctGrowBar(el, base + 200 + Math.min(bi++, 14) * 45);
   });
   root.querySelectorAll('.ma-wkbar-f').forEach(function(el, i){
-    maAnim(el, [{transform:'scaleY(0)'}, {transform:'scaleY(1)'}], {duration:900, delay:base + 260 + i * 60, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+    const d = base + 260 + i * 70;
+    maAnim(el, [{transform:'scaleY(0)'}, {transform:'scaleY(1.04)', offset:.7}, {transform:'scaleY(1)'}], {duration:1000, delay:d, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+    const sh = el.querySelector('.ma-wk-sheen');
+    if(sh) maAnim(sh, [{transform:'translateY(100%)', opacity:0}, {opacity:.85, offset:.4}, {transform:'translateY(-240%)', opacity:0}], {duration:1000, delay:d + 700, easing:'cubic-bezier(.45,0,.2,1)', fill:'backwards'});
   });
-  root.querySelectorAll('.ma-fri').forEach(function(el, i, all){
-    const k = all.length - 1 - i; if(k > 10) return;   /* only the ones in view, newest first */
-    maAnim(el, [{opacity:0, transform:'translateY(8px) scale(.85)'}, {opacity:1, transform:'none'}], {duration:520, delay:base + 200 + k * 50, fill:'backwards'});
+  root.querySelectorAll('.ma-fri').forEach(function(el, i){
+    /* the Fridays pop in one after another, like a little wave, oldest first */
+    const d = base + 200 + Math.min(i, 24) * 40;
+    maAnim(el, [{opacity:0, transform:'translateY(10px) scale(.7)'}, {opacity:1, transform:'translateY(-2px) scale(1.06)', offset:.65}, {opacity:1, transform:'none'}], {duration:620, delay:d, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
   });
   root.querySelectorAll('.ma-streak-ico').forEach(function(el){
     maAnim(el, [{transform:'scale(.4) rotate(-12deg)'}, {transform:'scale(1.25) rotate(6deg)', offset:.6}, {transform:'none'}], {duration:800, delay:base + 700, fill:'backwards'});
@@ -23297,7 +23309,7 @@ function acctWeekBarsHTML(att){
       const v = Math.round((w.expected - w.absent) / w.expected * 100), t = acctTone(v);
       const dt = new Date(w.week + 'T00:00:00');
       return '<button class="ma-wkbar '+t+'" data-i="'+i+'" onclick="acctPickWeekBar(this)" aria-label="'+escapeAttr('Week of '+acctDate(w.week, false)+': '+v+' percent')+'">' +
-        '<span class="ma-wkbar-t"><i class="ma-wkbar-f" style="height:'+Math.max(3, v)+'%"></i></span>' +
+        '<span class="ma-wkbar-t"><i class="ma-wkbar-f" style="height:'+Math.max(3, v)+'%"><s class="ma-wk-sheen" aria-hidden="true"></s></i></span>' +
         '<small>'+dt.getDate()+' '+escapeHtml(dt.toLocaleDateString('en-GB', {month:'short'}))+'</small></button>';
     }).join('') + '</div>' +
     '<p class="ma-weekcap" id="maWkCap" aria-live="polite">Tap a week to see its hours.</p></section>';
@@ -23307,6 +23319,8 @@ function acctPickWeekBar(el){
   if(!w || !cap) return;
   document.querySelectorAll('.ma-wkbar.pick').forEach(function(b){ b.classList.remove('pick'); });
   el.classList.add('pick');
+  const f = el.querySelector('.ma-wkbar-f');
+  if(f) maAnim(f, [{transform:'scaleY(1)'}, {transform:'scaleY(.9) scaleX(1.06)', offset:.3}, {transform:'scaleY(1.05)', offset:.65}, {transform:'scaleY(1)'}], {duration:520, easing:'ease-out'});
   const v = Math.round((w.expected - w.absent) / w.expected * 100);
   cap.innerHTML = '<b>Week of '+escapeHtml(acctDate(w.week, false))+'</b><span>In class '+escapeHtml(String(Math.round((w.expected - w.absent) * 10) / 10))+' of '+escapeHtml(String(w.expected))+' hours</span><b class="'+acctTone(v)+'">'+v+'%</b>';
   maAnim(cap, [{opacity:0, transform:'translateY(4px)'}, {opacity:1, transform:'none'}], {duration:300});
