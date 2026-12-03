@@ -8716,6 +8716,59 @@
   .wk-note .msg-face{width:30px;height:30px;font-size:14px;}
   .wk-note p{margin:0;font:500 14.5px/1.5 var(--font-head);color:var(--ink);}
   html[data-theme="dark"] .wk-row.now .wk-t small{color:#86C8F7;}
+
+  /* My details button on the top card, its sheet, and the quiet link at the end of Me */
+  .ma-root .ma-id-top{position:relative;}
+  .ma-det-btn{position:absolute;top:-4px;right:-4px;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
+    color:var(--ink-soft);background:color-mix(in srgb, var(--surface) 70%, transparent);box-shadow:0 2px 8px -4px rgba(15,25,60,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+  .ma-det-btn svg{width:19px;height:19px;}
+  .ma-det-btn:active{transform:scale(.92);}
+  .dt-link{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 12px;padding:14px 16px;border:0;border-radius:18px;background:var(--surface);
+    font:700 15px/1.2 var(--font-head);color:var(--ink);text-align:left;cursor:pointer;box-shadow:var(--shadow-xs);}
+  .dt-link > span:nth-child(2){flex:1;}
+  .dt-link > i{width:8px;height:8px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(-45deg);}
+  .dt-link .ma-row-ico svg{width:18px;height:18px;}
+  .dt-body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px);}
+  .dt-pic{display:flex;flex-direction:column;align-items:center;gap:10px;margin:4px 0 14px;}
+  .dt-pic-btn{border:0;background:none;font:700 14px/1 var(--font-head);color:#1E73C2;cursor:pointer;padding:6px;}
+  .dt-rows{background:var(--surface);border-radius:20px;padding:4px 16px;margin-bottom:10px;}
+  .dt-body .ma-out{display:block;width:100%;margin:6px 0 0;padding:15px;border:0;border-radius:16px;background:var(--surface);
+    font:800 15px/1 var(--font-head);color:var(--crimson);cursor:pointer;box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--crimson) 22%, transparent);}
+  /* messages from Mark: a small conversation */
+  .mc-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .mc-head .msg-face{width:44px;height:44px;font-size:19px;box-shadow:0 0 0 3px var(--surface), 0 0 0 5px color-mix(in srgb, #2E8FE0 35%, transparent), 0 8px 16px -8px rgba(30,115,194,.8);}
+  .mc-who{display:flex;flex-direction:column;gap:2px;font:500 13px/1.3 var(--font-head);color:var(--ink-soft);}
+  .mc-who b{font:800 17px/1.25 var(--font-head);color:var(--ink);}
+  .mc-who em{font-style:normal;font-weight:800;color:#1E73C2;}
+  .mc-thread{display:flex;flex-direction:column;gap:14px;padding-left:10px;border-left:2px solid color-mix(in srgb, #2E8FE0 18%, transparent);margin-left:21px;}
+  .mc-msg{position:relative;padding-left:12px;}
+  .mc-msg::before{content:'';position:absolute;left:-17px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2px color-mix(in srgb, #2E8FE0 45%, transparent);}
+  .mc-msg.new::before{background:#2E8FE0;box-shadow:0 0 0 4px color-mix(in srgb, #2E8FE0 20%, transparent);}
+  .mc-bubble{position:relative;padding:12px 14px;border-radius:4px 18px 18px 18px;background:linear-gradient(160deg, color-mix(in srgb, #2E8FE0 9%, var(--surface)), color-mix(in srgb, #2E8FE0 4%, var(--surface)));
+    box-shadow:inset 0 0 0 1px color-mix(in srgb, #2E8FE0 14%, transparent);}
+  .mc-msg.new .mc-bubble{box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #2E8FE0 40%, transparent), 0 8px 18px -14px rgba(30,115,194,.8);}
+  .mc-bubble p{margin:0;font:500 15px/1.55 var(--font-read, var(--font-head));color:var(--ink);overflow-wrap:anywhere;}
+  .mc-bubble a{color:#1E73C2;}
+  .mc-meta{display:flex;align-items:center;gap:8px;margin-top:6px;font:600 12px/1 var(--font-head);color:var(--ink-soft);}
+  .mc-pill{padding:4px 8px;border-radius:999px;background:var(--paper);font-weight:700;}
+  .mc-pill.you{background:color-mix(in srgb, #F5B93E 20%, var(--surface));color:#8A5A00;}
+  .mc-dot{width:7px;height:7px;border-radius:50%;background:#2E8FE0;}
+  .mc-more{margin:12px 0 0 33px;border:0;background:none;padding:4px 0;font:700 13.5px/1 var(--font-head);color:#1E73C2;cursor:pointer;}
+  html[data-theme="dark"] .mc-who em,html[data-theme="dark"] .mc-more,html[data-theme="dark"] .mc-bubble a,html[data-theme="dark"] .dt-pic-btn{color:#86C8F7;}
+  html[data-theme="dark"] .mc-pill.you{color:#FCD38A;}
+  /* achievement medals */
+  .ach-medal{width:70px;height:70px;display:block;filter:drop-shadow(0 6px 8px rgba(15,25,60,.18));}
+  .ach-medal.dim{filter:grayscale(1);opacity:.42;}
+  .ma-root .ach-item{padding:12px 4px 10px;background:linear-gradient(180deg, var(--paper), color-mix(in srgb, var(--paper) 60%, var(--surface)));}
+  .ma-root .ach-item b{font:800 12.5px/1.25 var(--font-head);color:var(--ink);}
+  .ach-next{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  .ach-next .ach-medal{width:54px;height:54px;flex:none;}
+  .ach-next > div{flex:1;display:flex;flex-direction:column;gap:3px;font:500 13px/1.35 var(--font-head);color:var(--ink-soft);}
+  .ach-next small{font:700 11.5px/1 var(--font-head);color:var(--ink-soft);}
+  .ach-next b{font:800 15px/1.3 var(--font-head);color:var(--ink);}
+  .ach-prog{display:block;height:6px;margin-top:6px;border-radius:99px;background:var(--line);overflow:hidden;}
+  .ach-prog .ma-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#FDE68A,#E0A00B);}
+  .ach-pn{font:700 12px/1 var(--font-head);}
   /* my goal */
   .goal-card .ma-h{display:flex;align-items:center;justify-content:space-between;}
   .goal-change,.goal-back{border:0;background:none;padding:4px 0;font:700 13.5px/1 var(--font-head);color:#1E73C2;cursor:pointer;}
@@ -23466,6 +23519,7 @@ function renderAccount(){
         '<button class="ma-av-btn" onclick="acctOpenAvatar()" aria-label="Change your picture">'+acctAvatarHTML('xl')+
           '<span class="ma-av-edit" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span></button>' +
         '<div class="ma-who"><span class="ma-hi">Hi, '+escapeHtml(acctCallName(p) || 'there')+'</span><h1 class="ma-name">'+escapeHtml(p.name || 'My account')+'</h1>' + badge + '</div>' +
+        '<button class="ma-det-btn" onclick="acctOpenDetails()" aria-label="My details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>' +
       '</div>' +
       '<div class="ma-stats">' +
         stat(pct !== null ? acctCount(pct, '<small>%</small>') : '–', 'Attendance', acctTone(pct)) +
@@ -23899,27 +23953,60 @@ function acctScoresPanel(p){
 }
 
 function acctMePanel(p){
-  return acctMsgsHTML(p) + acctGoalHTML(p) + acctJourneyHTML(p) + acctBadgesHTML(p) + acctMePanelRest(p);
+  return acctMsgsHTML(p) + acctJourneyHTML(p) + acctGoalHTML(p) + acctBadgesHTML(p) + acctIdeasHTML(p) +
+    '<button class="dt-link" onclick="acctOpenDetails()"><span class="ma-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="11" r="2.3"/><path d="M5.8 16.2c.7-1.6 1.8-2.4 3.2-2.4s2.5.8 3.2 2.4M14.5 10h3.5M14.5 13.5h2.5"/></svg></span><span>My details and sign out</span><i aria-hidden="true"></i></button>';
 }
-function acctMePanelRest(p){
+
+/* ---------- achievement medals: small drawings, one colour per kind ---------- */
+const ACH_ART = {
+  hw:      {a:'#7CC4F7', b:'#1E73C2', g:function(t){ return '<rect x="6" y="3.5" width="12.5" height="17" rx="2.6" fill="#fff"/><path d="M8.6 8h7.4M8.6 10.8h5" stroke="'+t+'" stroke-width="1.4" stroke-linecap="round" opacity=".45"/><path d="M8.8 14.6l2 2 4.2-4.6" fill="none" stroke="'+t+'" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>'; }},
+  clock:   {a:'#7DE3D2', b:'#0E9C8A', g:function(t){ return '<circle cx="12" cy="12.5" r="8.4" fill="#fff"/><path d="M12 8v4.8l3 2" fill="none" stroke="'+t+'" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 4.8l2.2-1.6M18.5 4.8l-2.2-1.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'; }},
+  perfect: {a:'#F5A3D8', b:'#C2368F', g:function(t){ return '<text x="12" y="16.4" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-weight="900" font-size="11.5" fill="#fff" letter-spacing="-.4">100</text><path d="M5 19.4c4.6 1.4 9.4 1.4 14 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'; }},
+  books:   {a:'#A5B4FC', b:'#4F46E5', g:function(t){ return '<rect x="4.5" y="6" width="4.6" height="14" rx="1.2" fill="#fff"/><rect x="10.2" y="4" width="4.6" height="16" rx="1.2" fill="#fff" opacity=".9"/><rect x="15.6" y="7.2" width="4.4" height="13" rx="1.2" fill="#fff" transform="rotate(10 17.8 13.7)"/><path d="M5.8 9h2M11.5 7h2M5.8 16.5h2M11.5 16.8h2" stroke="'+t+'" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>'; }},
+  week:    {a:'#86EFAC', b:'#15A05A', g:function(t){ return '<circle cx="12" cy="12" r="8.6" fill="#fff"/><path d="M7.8 12.2l2.8 2.8 5.6-6" fill="none" stroke="'+t+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'; }},
+  month:   {a:'#93D5FD', b:'#0B84C6', g:function(t){ return '<rect x="4" y="5.5" width="16" height="14.5" rx="2.8" fill="#fff"/><path d="M4 9.6h16" stroke="'+t+'" stroke-width="2.4"/><path d="M8 3.5v3.6M16 3.5v3.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g fill="'+t+'" opacity=".55"><circle cx="8" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="16" cy="13" r="1.1"/><circle cx="8" cy="16.6" r="1.1"/></g><path d="M11 16.4l1.2 1.2 2.6-2.8" fill="none" stroke="'+t+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'; }},
+  flame:   {a:'#FDBA74', b:'#EA6A0C', g:function(t){ return '<path d="M12 3c.8 3.4 5.8 5.8 5.8 10.6A5.8 5.8 0 0 1 6.2 13.6c0-2.4 1.2-4 2.6-5.2.2 1.8 1 2.9 2.1 3.4C10.4 8.8 10.6 5.6 12 3z" fill="#fff"/><path d="M12 11.4c.4 1.8 2.8 2.8 2.8 5a2.8 2.8 0 0 1-5.6 0c0-1.2.6-2 1.3-2.6.1.8.5 1.3 1 1.5-.2-1.4 0-2.8.5-3.9z" fill="'+t+'" opacity=".85"/>'; }},
+  target:  {a:'#FCA5A5', b:'#DC4C64', g:function(t){ return '<circle cx="11.5" cy="12.5" r="8.4" fill="#fff"/><circle cx="11.5" cy="12.5" r="5.4" fill="none" stroke="'+t+'" stroke-width="1.8" opacity=".55"/><circle cx="11.5" cy="12.5" r="2.4" fill="'+t+'"/><path d="M12.5 11.5l7-7M16.5 4.5h3v3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'; }},
+  star:    {a:'#FDE68A', b:'#E0A00B', g:function(t){ return '<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 7.6l1.3 2.7 2.9.4-2.1 2 .5 2.9L12 14.2" fill="none" stroke="'+t+'" stroke-width="1.1" opacity=".4"/>'; }},
+  trophy:  {a:'#FCD34D', b:'#C27C0E', g:function(t){ return '<path d="M7 4h10v5.4a5 5 0 0 1-10 0z" fill="#fff"/><path d="M7 6H4.6a1.6 1.6 0 0 0-1.6 1.6c0 2.4 1.8 4 4.3 4.2M17 6h2.4A1.6 1.6 0 0 1 21 7.6c0 2.4-1.8 4-4.3 4.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><rect x="10.6" y="14.2" width="2.8" height="3" fill="#fff" opacity=".85"/><rect x="7.6" y="17.2" width="8.8" height="2.8" rx="1.2" fill="#fff"/><path d="M12 6.6l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.2 1.8-.3z" fill="'+t+'"/>'; }},
+  chart:   {a:'#D8B4FE', b:'#8B3FD1', g:function(t){ return '<rect x="4" y="13.5" width="3.6" height="6.5" rx="1" fill="#fff" opacity=".75"/><rect x="9.4" y="10.5" width="3.6" height="9.5" rx="1" fill="#fff" opacity=".85"/><rect x="14.8" y="7" width="3.6" height="13" rx="1" fill="#fff"/><path d="M4.2 10.4l5-4 3.4 2.6 6-5.2M15.4 3.6h3.4V7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'; }}
+};
+function achMedalSVG(kind, dim){
+  const A = ACH_ART[kind] || ACH_ART.star, id = 'am' + kind + (dim ? 'd' : '');
+  return '<svg class="ach-medal'+(dim ? ' dim' : '')+'" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<defs><linearGradient id="'+id+'" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="'+A.a+'"/><stop offset="1" stop-color="'+A.b+'"/></linearGradient></defs>' +
+    /* ribbon tails */
+    '<path d="M22 40l-5.5 18 6-3.4 4 5.4 4.6-16z" fill="'+A.b+'" opacity=".8"/><path d="M42 40l5.5 18-6-3.4-4 5.4-4.6-16z" fill="'+A.b+'" opacity=".8"/>' +
+    '<path d="M22 40l-5.5 18 6-3.4" fill="none" stroke="#fff" stroke-width=".9" opacity=".35"/>' +
+    /* the medal */
+    '<circle cx="32" cy="28" r="22" fill="'+A.b+'" opacity=".35"/>' +
+    '<circle cx="32" cy="27" r="21" fill="url(#'+id+')"/>' +
+    '<circle cx="32" cy="27" r="21" fill="none" stroke="#fff" stroke-width="1.6" opacity=".55"/>' +
+    '<circle cx="32" cy="27" r="16.2" fill="#fff" opacity=".13"/><circle cx="32" cy="27" r="16.2" fill="none" stroke="#fff" stroke-width="1" opacity=".4" stroke-dasharray="2 2.4"/>' +
+    '<ellipse cx="24" cy="15" rx="9" ry="4.6" fill="#fff" opacity=".28" transform="rotate(-28 24 15)"/>' +
+    '<g transform="translate(20 15)">' + A.g(A.b) + '</g>' +
+    '<path d="M53 9l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="#fff" opacity=".9"/>' +
+  '</svg>';
+}
+
+/* ---------- My details: everything about the account, in its own sheet (opened from the top card) ---------- */
+function acctDetailsBodyHTML(p){
   const a = p.access || {};
   const bd = p.birthday ? (function(){ const m = p.birthday.split('-'); return new Date(2000, Number(m[0]) - 1, Number(m[1])).toLocaleDateString('en-GB', {day:'numeric', month:'long'}); })() : null;
   const accessTxt = a.state === 'ended' ? 'Free version' : a.state === 'grace' ? 'Everything, until '+acctDate(a.until, true) : (a.until ? 'Everything, until '+acctDate(a.until, true) : 'Everything');
   const I = function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; };
   const ICO = {
     name:I('<circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5"/>'),
-    hi:I('<path d="M5 12.5c2.5-.2 4.3-1.4 5.5-3.5"/><circle cx="12" cy="12" r="8"/><path d="M9 14.5c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5"/><path d="M9.2 10h.01M14.8 10h.01"/>'),
+    hi:I('<circle cx="12" cy="12" r="8"/><path d="M9 14.5c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5"/><path d="M9.2 10h.01M14.8 10h.01"/>'),
     mail:I('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/>'),
     start:I('<path d="M6 20.5V4"/><path d="M6 4.5h10.5l-2 3.5 2 3.5H6"/>'),
     end:I('<path d="m3 9.5 9-4.5 9 4.5-9 4.5z"/><path d="M7 11.5v4c1.3 1.3 3 2 5 2s3.7-.7 5-2v-4"/>'),
-    cake:I('<path d="M4.5 20h15v-6.5a2 2 0 0 0-2-2h-11a2 2 0 0 0-2 2z"/><path d="M4.5 15.5c1.3 1 2.5 1 3.8 0s2.5-1 3.7 0 2.5 1 3.7 0 2.5-1 3.8 0"/><path d="M12 11.5V8.5"/><path d="M12 6.5c-.8-.7-.8-1.6 0-2.5.8.9.8 1.8 0 2.5z"/>'),
+    cake:I('<path d="M4.5 20h15v-6.5a2 2 0 0 0-2-2h-11a2 2 0 0 0-2 2z"/><path d="M4.5 15.5c1.3 1 2.5 1 3.8 0s2.5-1 3.7 0 2.5 1 3.7 0 2.5-1 3.8 0"/><path d="M12 11.5V8.5"/>'),
     key:I('<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2"/><path d="M12 14.5v2"/>')
   };
   const row = function(ico, label, v, cls){ return '<div class="ma-row"><span class="ma-row-ico" aria-hidden="true">'+ico+'</span><span class="ma-row-l">'+label+'</span><b'+(cls ? ' class="'+cls+'"' : '')+'>'+escapeHtml(v)+'</b></div>'; };
-  return '<section class="ma-card ma-pic">' + acctAvatarHTML('lg') +
-      '<div class="ma-pic-t"><b>Your picture</b><span>Choose an avatar or use a photo. Your teacher sees it too.</span></div>' +
-      '<button class="ma-pic-btn" onclick="acctOpenAvatar()">Change</button></section>' +
-    '<section class="ma-card ma-rows">' +
+  return '<div class="dt-pic">'+acctAvatarHTML('xl')+'<button class="dt-pic-btn" onclick="acctCloseDetails(acctOpenAvatar)">Change picture</button></div>' +
+    '<section class="ma-rows dt-rows">' +
       row(ICO.name, 'Name', p.name || '') +
       (p.preferred ? row(ICO.hi, 'We call you', p.preferred) : '') +
       row(ICO.mail, 'Email', p.email || '', 'wrap') +
@@ -23928,9 +24015,38 @@ function acctMePanelRest(p){
       (bd ? row(ICO.cake, 'Birthday', bd) : '') +
       row(ICO.key, 'What you can use', accessTxt) +
     '</section>' +
-    acctIdeasHTML(p) +
-    '<p class="ma-fine center">Something wrong here? Tell your teacher. Updated '+escapeHtml(new Date(p.updated || Date.now()).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))+'.</p>' +
-    '<button class="ma-out" onclick="acctSignOut()">Sign out on this phone</button>';
+    '<p class="ma-fine center">Something wrong here? Tell '+ACCT_TEACHER+'. Updated '+escapeHtml(new Date(p.updated || Date.now()).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))+'.</p>' +
+    '<button class="ma-out" onclick="acctCloseDetails(acctSignOut)">Sign out on this phone</button>';
+}
+function acctOpenDetails(){
+  if(!acctSignedIn() || document.querySelector('.av-scrim')) return;
+  const scrim = document.createElement('div');
+  scrim.className = 'av-scrim dt-scrim';
+  scrim.innerHTML = '<div class="av-sheet dt-sheet" role="dialog" aria-modal="true" aria-label="My details">' +
+    '<div class="av-grab-zone"><span class="av-grab" aria-hidden="true"></span></div>' +
+    '<div class="av-head"><span></span><b>My details</b><button class="av-save" onclick="acctCloseDetails()">Done</button></div>' +
+    '<div class="av-body dt-body">' + acctDetailsBodyHTML(acct.profile) + '</div></div>';
+  scrim.addEventListener('click', function(e){ if(e.target === scrim) acctCloseDetails(); });
+  document.body.appendChild(scrim);
+  document.documentElement.classList.add('av-open');
+  const sheet = scrim.querySelector('.av-sheet');
+  maAnim(scrim, [{opacity:0}, {opacity:1}], {duration:320, easing:'ease-out', fill:'none'});
+  maAnim(sheet, [{transform:'translate3d(0,100%,0)'}, {transform:'translate3d(0,0,0)'}], {duration:560, fill:'none'});
+  if(typeof acctSheetDrag === 'function') acctSheetDrag(sheet, acctCloseDetails);
+  document.addEventListener('keydown', acctDetailsKey);
+}
+function acctDetailsKey(e){ if(e.key === 'Escape') acctCloseDetails(); }
+function acctCloseDetails(then){
+  const scrim = document.querySelector('.dt-scrim'); if(!scrim || scrim.classList.contains('closing')) return;
+  scrim.classList.add('closing');
+  document.removeEventListener('keydown', acctDetailsKey);
+  const sheet = scrim.querySelector('.av-sheet');
+  const from = sheet.style.transform || 'translate3d(0,0,0)';
+  const done = function(){ scrim.remove(); document.documentElement.classList.remove('av-open'); if(typeof then === 'function') setTimeout(then, 40); };
+  if(!motionOK() || !sheet.animate){ done(); return; }
+  sheet.animate([{transform:from}, {transform:'translate3d(0,105%,0)'}], {duration:360, easing:MA_EASE_OUT, fill:'forwards'});
+  const a = scrim.animate([{opacity:1}, {opacity:0}], {duration:360, easing:'ease', fill:'forwards'});
+  a.onfinish = done;
 }
 
 /* ---------- messages from Mark: written in the register, shown on Home until read, kept in My account > Me ---------- */
@@ -23967,14 +24083,18 @@ function acctMsgGotIt(id){
   if(a) a.onfinish = done; else done();
 }
 function acctMsgAll(){ acctTab = 'me'; deviceSet('acct-tab', 'me'); openAccount(); }
+let acctMsgsAll = false;
 function acctMsgsHTML(p){
   const list = p.msgs || []; if(!list.length) return '';
   const unseen = list.filter(function(m){ return !m.seen; }).map(function(m){ return m.id; });
-  if(unseen.length) setTimeout(function(){ acctMsgSeen(unseen); }, 1200);   /* on screen: they have been read */
-  return '<section class="ma-card msg-list"><div class="ma-h"><h2>Messages from '+ACCT_TEACHER+'</h2></div>' + list.slice(0, 10).map(function(m){
-    return '<article class="msg-item'+(m.seen ? '' : ' new')+'">'+acctMsgFace()+'<div><div class="msg-who"><b>'+ACCT_TEACHER+'</b><span>'+(m.all ? 'To the class' : 'To you')+' · '+escapeHtml(acctMsgWhen(m.at))+'</span></div>' +
-      '<p class="msg-text">'+annLinkify(m.t)+'</p></div></article>';
-  }).join('') + '</section>';
+  if(unseen.length) setTimeout(function(){ acctMsgSeen(unseen); }, 1600);   /* on screen: they have been read */
+  const show = acctMsgsAll ? list : list.slice(0, 3);
+  return '<section class="ma-card mc-card"><div class="mc-head">'+acctMsgFace()+'<div class="mc-who"><b>Messages from '+ACCT_TEACHER+'</b><span>Your teacher'+(unseen.length ? ' · <em>'+unseen.length+' new</em>' : '')+'</span></div></div>' +
+    '<div class="mc-thread">' + show.map(function(m, i){
+      return '<article class="mc-msg'+(m.seen ? '' : ' new')+'" style="--i:'+i+'"><div class="mc-bubble"><p>'+annLinkify(m.t)+'</p></div>' +
+        '<div class="mc-meta"><span class="mc-pill'+(m.all ? '' : ' you')+'">'+(m.all ? 'To the class' : 'Just for you')+'</span><span>'+escapeHtml(acctMsgWhen(m.at))+'</span>'+(m.seen ? '' : '<i class="mc-dot" aria-label="New"></i>')+'</div></article>';
+    }).join('') + '</div>' +
+    (list.length > 3 ? '<button class="mc-more" onclick="acctMsgsAll=!acctMsgsAll;render()">'+(acctMsgsAll ? 'Show fewer' : 'Show all '+list.length+' messages')+'</button>' : '') + '</section>';
 }
 
 /* ---------- My goal, my journey, achievements, "I'll be away", Just for you ---------- */
@@ -24067,27 +24187,27 @@ function acctBadges(p){
   const hw = (p.hw && p.hw.ever) || {done:0, onTime:0, perfect:0};
   const streak = acctStreak(p.days || []);
   return [
-    {ico:'📝', t:'First homework', d:'You sent your first homework', ok:hw.done >= 1},
-    {ico:'⏰', t:'Always on time', d:'5 homework sent on time', ok:hw.onTime >= 5, prog:[hw.onTime, 5]},
-    {ico:'💯', t:'Perfect homework', d:'Every answer right in one homework', ok:hw.perfect >= 1},
-    {ico:'📚', t:'Homework hero', d:'20 homework done', ok:hw.done >= 20, prog:[hw.done, 20]},
-    {ico:'✅', t:'Full week', d:'A whole week without missing a class', ok:bestRun >= 1},
-    {ico:'🗓️', t:'Month of classes', d:'4 full weeks in a row', ok:bestRun >= 4, prog:[bestRun, 4]},
-    {ico:'🔥', t:'On a roll', d:'10 class days in a row', ok:streak >= 10, prog:[streak, 10]},
-    {ico:'🎯', t:'Every Friday', d:'4 Friday tests and none missed', ok:fr.length >= 4 && !missed},
-    {ico:'⭐', t:'Great exam', d:'80 or more in a Friday exam', ok:best >= 80},
-    {ico:'🏆', t:'Top score', d:'90 or more in a Friday exam', ok:best >= 90},
-    {ico:'📈', t:'Big step up', d:'10 points better than your first exam', ok:gain >= 10, prog:[Math.max(0, gain), 10]}
+    {art:'hw', t:'First homework', d:'You sent your first homework', ok:hw.done >= 1},
+    {art:'clock', t:'Always on time', d:'5 homework sent on time', ok:hw.onTime >= 5, prog:[hw.onTime, 5]},
+    {art:'perfect', t:'Perfect homework', d:'Every answer right in one homework', ok:hw.perfect >= 1},
+    {art:'books', t:'Homework hero', d:'20 homework done', ok:hw.done >= 20, prog:[hw.done, 20]},
+    {art:'week', t:'Full week', d:'A whole week without missing a class', ok:bestRun >= 1},
+    {art:'month', t:'Month of classes', d:'4 full weeks in a row', ok:bestRun >= 4, prog:[bestRun, 4]},
+    {art:'flame', t:'On a roll', d:'10 class days in a row', ok:streak >= 10, prog:[streak, 10]},
+    {art:'target', t:'Every Friday', d:'4 Friday tests and none missed', ok:fr.length >= 4 && !missed},
+    {art:'star', t:'Great exam', d:'80 or more in a Friday exam', ok:best >= 80},
+    {art:'trophy', t:'Top score', d:'90 or more in a Friday exam', ok:best >= 90},
+    {art:'chart', t:'Big step up', d:'10 points better than your first exam', ok:gain >= 10, prog:[Math.max(0, gain), 10]}
   ];
 }
 function acctBadgesHTML(p){
   const all = acctBadges(p), got = all.filter(function(b){ return b.ok; });
   const next = all.filter(function(b){ return !b.ok && b.prog; }).sort(function(a, b){ return b.prog[0] / b.prog[1] - a.prog[0] / a.prog[1]; })[0] || all.filter(function(b){ return !b.ok; })[0];
   return '<section class="ma-card ach-card"><div class="ma-h"><h2>Achievements</h2><small>'+got.length+' of '+all.length+'</small></div>' +
-    (got.length ? '<div class="ach-grid">' + got.map(function(b){ return '<button class="ach-item" title="'+escapeAttr(b.d)+'" onclick="showMiniToast(this.title)"><span class="ach-ico" aria-hidden="true">'+b.ico+'</span><b>'+escapeHtml(b.t)+'</b></button>'; }).join('') + '</div>'
+    (got.length ? '<div class="ach-grid">' + got.map(function(b, i){ return '<button class="ach-item" style="--i:'+i+'" title="'+escapeAttr(b.d)+'" onclick="showMiniToast(this.title)">'+achMedalSVG(b.art)+'<b>'+escapeHtml(b.t)+'</b></button>'; }).join('') + '</div>'
       : '<p class="ma-fine">Your first achievement is close. Do your homework or come to every class this week.</p>') +
-    (next ? '<div class="ach-next"><span class="ach-ico dim" aria-hidden="true">'+next.ico+'</span><div><small>Next</small><b>'+escapeHtml(next.t)+'</b><span>'+escapeHtml(next.d)+
-      (next.prog ? ' · '+Math.min(next.prog[0], next.prog[1])+' of '+next.prog[1] : '')+'</span></div></div>' : '') + '</section>';
+    (next ? '<div class="ach-next">'+achMedalSVG(next.art, true)+'<div><small>Next to unlock</small><b>'+escapeHtml(next.t)+'</b><span>'+escapeHtml(next.d)+'</span>' +
+      (next.prog ? '<span class="ach-prog"><i class="ma-bar-fill" style="width:'+Math.max(6, Math.round(Math.min(next.prog[0], next.prog[1]) / next.prog[1] * 100))+'%"></i></span><span class="ach-pn">'+Math.min(next.prog[0], next.prog[1])+' of '+next.prog[1]+'</span>' : '') + '</div></div>' : '') + '</section>';
 }
 
 /* "I'll be away": tell Mark ahead of time */
