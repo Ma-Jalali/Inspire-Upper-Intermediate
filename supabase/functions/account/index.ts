@@ -557,7 +557,8 @@ async function listHomework(after: unknown) {
    Written in the register's Messages tab: To ("All" or a student) and the message. Each sync sends the
    whole tab, so the tab is the one place a message is written, changed or removed. The app shows new
    messages on Home; who has read each one goes back to the register's "Seen" column. */
-const MSG_DAYS = 14;   // a noticeboard: each message shows for 2 weeks
+const MSG_DAYS = 30;   // the longest a message can stay; each one has its own Days (1 to 30, 14 if not set)
+const msgDays = (v: unknown) => { const n = Math.round(Number(v)); return n >= 1 && n <= 30 ? n : 14; };
 async function syncMessages(list: unknown) {
   if (!Array.isArray(list)) return { error: "No messages", status: 400 };
   const { data: studs } = await sb.from("acct_students").select("username,start_date,end_date").not("username", "like", "demo:%");
@@ -567,16 +568,17 @@ async function syncMessages(list: unknown) {
     const ref = String(m?.ref ?? "").trim().slice(0, 64);
     const text = String(m?.text ?? "").replace(/\r\n?/g, "\n").trim().slice(0, 1000);
     const to = String(m?.to ?? "").trim().toLowerCase();
+    const days = msgDays(m?.days);
     if (!ref || !text) continue;
     if (to !== "all" && !names.has(to)) { skipped.push(ref); continue; }
     keep.push(ref);
-    const { data: old } = await sb.from("acct_msgs").select("id,text,to_user").eq("ref", ref).maybeSingle();
+    const { data: old } = await sb.from("acct_msgs").select("id,text,to_user,days").eq("ref", ref).maybeSingle();
     const to_user = to === "all" ? null : to;
-    if (!old) await sb.from("acct_msgs").insert({ ref, text, to_user });
-    else if (old.text !== text || old.to_user !== to_user) await sb.from("acct_msgs").update({ text, to_user, updated_at: new Date().toISOString() }).eq("id", old.id);
+    if (!old) await sb.from("acct_msgs").insert({ ref, text, to_user, days });
+    else if (old.text !== text || old.to_user !== to_user || old.days !== days) await sb.from("acct_msgs").update({ text, to_user, days, updated_at: new Date().toISOString() }).eq("id", old.id);
   }
   /* a row deleted in the register is removed from the app too */
-  const { data: all } = await sb.from("acct_msgs").select("id,ref,to_user,created_at,pushed");
+  const { data: all } = await sb.from("acct_msgs").select("id,ref,to_user,created_at,pushed,days");
   const gone = (all ?? []).filter((r) => !keep.includes(r.ref) && !skipped.includes(r.ref)).map((r) => r.id);
   if (gone.length) await sb.from("acct_msgs").delete().in("id", gone);
   /* who has read what, for the register's Seen column */
@@ -587,9 +589,10 @@ async function syncMessages(list: unknown) {
   const stats: Record<string, unknown> = {};
   for (const r of live) {
     const mine = (seen ?? []).filter((x) => x.msg_id === r.id);
+    const until = new Date(new Date(r.created_at).getTime() + msgDays(r.days) * 864e5).toISOString();
     stats[r.ref] = r.to_user
-      ? { to: r.to_user, at: r.created_at, seen: mine[0]?.seen_at ?? null }
-      : { to: "all", at: r.created_at, seenBy: mine.length, of: active };
+      ? { to: r.to_user, at: r.created_at, until, seen: mine[0]?.seen_at ?? null }
+      : { to: "all", at: r.created_at, until, seenBy: mine.length, of: active };
   }
   /* new messages go out as phone notifications straight away (the push function's own timer is the backup) */
   if (live.some((r) => !r.pushed)) {
@@ -601,12 +604,15 @@ async function syncMessages(list: unknown) {
 }
 async function myMessages(username: string) {
   const since = new Date(Date.now() - MSG_DAYS * 864e5).toISOString();
-  const { data } = await sb.from("acct_msgs").select("id,text,to_user,created_at,updated_at")
-    .or(`to_user.is.null,to_user.eq."${username}"`).gte("created_at", since).order("created_at", { ascending: false }).limit(20);
-  const ids = (data ?? []).map((r) => r.id);
+  const { data: rows } = await sb.from("acct_msgs").select("id,text,to_user,created_at,updated_at,days")
+    .or(`to_user.is.null,to_user.eq."${username}"`).gte("created_at", since).order("created_at", { ascending: false }).limit(40);
+  /* each message stays for the number of days the teacher chose */
+  const now = Date.now();
+  const data = (rows ?? []).filter((r) => new Date(r.created_at).getTime() + msgDays(r.days) * 864e5 > now).slice(0, 20);
+  const ids = data.map((r) => r.id);
   const { data: seen } = ids.length ? await sb.from("acct_msg_seen").select("msg_id").eq("username", username).in("msg_id", ids) : { data: [] };
   const read = new Set((seen ?? []).map((r) => r.msg_id));
-  return (data ?? []).map((r) => ({ id: r.id, t: r.text, at: r.created_at, all: !r.to_user, seen: read.has(r.id) }));
+  return data.map((r) => ({ id: r.id, t: r.text, at: r.created_at, days: msgDays(r.days), all: !r.to_user, seen: read.has(r.id) }));
 }
 async function markSeen(st: Student, ids: unknown) {
   const list = (Array.isArray(ids) ? ids : []).map(Number).filter((n) => Number.isInteger(n) && n > 0).slice(0, 50);
