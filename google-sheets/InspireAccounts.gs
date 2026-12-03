@@ -80,9 +80,26 @@ function isoDate(v, tz) {
   }
   return null;
 }
+/** The register's own automatic colours (yellow = to fill in, orange/red = hours missed, blue = L,
+ *  teal/grey = day off, purple = today, grey = outside course dates). Google sometimes stores these
+ *  in the cells themselves when rows are moved, so they must never be read as the teacher's shading. */
+var AUTO_COLOURS = ['#fff1c2', '#fce7c7', '#f8c4cf', '#d7e8ff', '#ddf3ed', '#e2e7ef', '#eceef4', '#eeeaff', '#f0f1f6',
+  '#fadde3', '#fceed5', '#ddf4e6', '#e8e6fa', '#e8e5fa'];   // the last five: Scores tab colours
+function isAutoColour(bg) { return AUTO_COLOURS.indexOf(String(bg || '').toLowerCase()) >= 0; }
 function isShaded(bg) {
   bg = String(bg || '').toLowerCase();
-  return bg && bg !== '#ffffff' && bg !== 'white' && bg !== '#fff';
+  return !!bg && bg !== '#ffffff' && bg !== 'white' && bg !== '#fff' && !isAutoColour(bg);
+}
+/** Removes automatic colours that were stored in Attendance and Scores cells, keeping the teacher's own shading. */
+function clearStoredAutoColours() {
+  var ss = SpreadsheetApp.getActive(), fixed = 0;
+  [[TAB.attendance, HEAD_ROWS], [TAB.scores, SCORE_HEAD_ROWS]].forEach(function (p) {
+    var sh = ss.getSheetByName(p[0]); if (!sh || sh.getLastRow() <= p[1] || sh.getLastColumn() < 2) return;
+    var rg = sh.getRange(p[1] + 1, 2, sh.getLastRow() - p[1], sh.getLastColumn() - 1), bgs = rg.getBackgrounds(), dirty = false;
+    var out = bgs.map(function (row) { return row.map(function (b) { if (isAutoColour(b)) { dirty = true; fixed++; return null; } return isShaded(b) ? b : null; }); });
+    if (dirty) rg.setBackgrounds(out);
+  });
+  return fixed;
 }
 function sha(s) {
   return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)
@@ -195,8 +212,10 @@ function readAttendance(cfg, warn) {
     var rec = out[key] = { absences: {}, leave: [] };
     for (var c = 1; c < dates.length; c++) {
       var d = dates[c], v = vals[r][c]; if (!d) continue;
-      if (norm(v) === 'l' || isShaded(bgs[r][c])) { rec.leave.push(d); continue; }
-      if (v === '' || v === null) continue;
+      // what's typed always wins: L = leave, a number = hours absent (0 = there all day).
+      // Only an empty cell the teacher shaded by hand counts as leave.
+      if (norm(v) === 'l') { rec.leave.push(d); continue; }
+      if (v === '' || v === null) { if (isShaded(bgs[r][c])) rec.leave.push(d); continue; }
       var h = Number(v);
       if (isNaN(h)) { bad[String(v)] = true; continue; }
       if (h > 0) rec.absences[d] = Math.min(cfg.hoursPerDay, h);
@@ -371,7 +390,9 @@ function cellsOf(range) {
   var f = range.getFormulas(), v = range.getValues();
   return v.map(function (row, r) { return row.map(function (x, c) { return f[r][c] || x; }); });
 }
-function whiteToNull(bgs) { return bgs.map(function (r) { return r.map(function (b) { return /^#?f{6}$|^white$/i.test(b) ? null : b; }); }); }
+/** Keep only colours the teacher chose: white and the register's automatic colours become "no colour",
+ *  so moving rows never stamps the automatic colours into the cells. */
+function whiteToNull(bgs) { return bgs.map(function (r) { return r.map(function (b) { return /^#?f{6}$|^white$/i.test(b) || isAutoColour(b) ? null : b; }); }); }
 
 function tidyRows() {
   var ss = SpreadsheetApp.getActive(), S = studentsSheet(), att = ss.getSheetByName(TAB.attendance);
@@ -498,6 +519,7 @@ function sync(quiet, forceScores) {
   if (!lock.tryLock(30000)) return 'Another sync is running. Try again in a minute.';
   try {
     tidyRows();
+    clearStoredAutoColours();
     var cfg = settings(), warn = [], S = studentsSheet(), all = readStudents(S);
     var list = all.filter(function (s) { return s.username && s.password; });
     if (!list.length) return 'No students with an email and password yet.';
