@@ -24702,7 +24702,7 @@ function acctJourneyHTML(p){
   const total = mEnd ? Math.max(wk, Math.round((mEnd - m0) / (7 * 864e5)) + 1) : null;
   const left = total ? Math.max(0, total - wk) : null;
   const fmt = function(d){ return d.toLocaleDateString('en-GB', {day:'numeric', month:'short'}); };
-  const nUnits = acctScoreEvents(p).filter(function(x){ return !x.school && x.u; }).length;
+  const nUnits = wk;   /* one unit a week: week 14 means 14 units */
   const fridays = acctScoreEvents(p).filter(function(x){ return typeof x.exam === 'number' || typeof x.writing === 'number'; }).length;
   const hours = p.attendance ? Math.round(p.attendance.attendedHours || 0) : 0;
   const sub = 'Since ' + fmt(new Date(p.start + 'T00:00:00')) + (end ? (end < today ? ' · finished ' + fmt(end) : left ? ' · last day ' + fmt(end) : ' · your last week!') : '');
@@ -24711,7 +24711,7 @@ function acctJourneyHTML(p){
       '<div class="jr-wkbig"><b>'+wk+'</b><small>week</small></div></div>' +
     acctJourneyScene(wk, total) +
     (total && left ? '<p class="jr-left"><b>'+left+'</b> week'+(left === 1 ? '' : 's')+' to go</p>' : '') +
-    '<div class="jr-stats"><div><b><span class="ma-count" data-to="'+nUnits+'">'+nUnits+'</span></b><span>unit weeks</span></div><div><b><span class="ma-count" data-to="'+fridays+'">'+fridays+'</span></b><span>Friday tests taken</span></div>' +
+    '<div class="jr-stats"><div><b><span class="ma-count" data-to="'+nUnits+'">'+nUnits+'</span></b><span>units studied</span></div><div><b><span class="ma-count" data-to="'+fridays+'">'+fridays+'</span></b><span>Friday tests taken</span></div>' +
       '<div><b><span class="ma-count" data-to="'+hours+'">'+hours+'</span></b><span>hours in class</span></div></div></section>';
 }
 
