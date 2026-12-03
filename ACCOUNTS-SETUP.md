@@ -86,7 +86,10 @@ Write messages in the register's **Messages** tab (made on the first sync):
 
 Pick **All** or a student's name in column A, write the message in column B, choose in column C how many days it stays
 in the app (1, 2, 3, 5, 7, 14 or 30; empty = 14), then **Inspire → Sync to the app now**.
-- Students see the newest unread message at the top of the app's **Home** page, from **Mark**, with a "Got it" button.
+- When a student opens the app and has a message they haven't read, it **opens by itself** as a postcard coming out of an
+  envelope, with a **Got it** button (several unread messages show one after another). Tapping **Got it** marks it as
+  read in your register. **Later** closes it, and it opens again the next time they open the app.
+- Students also see the newest unread message at the top of the app's **Home** page, from **Mark**, with a "Got it" button.
   Messages also show in **My account → Me** as postcards: students see only the **newest 3**, and each one disappears
   by itself when its days are up. Students don't see how many days are left; that is only for you.
   If they turned notifications on, a new message also arrives on their phone.
