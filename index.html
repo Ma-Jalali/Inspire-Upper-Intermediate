@@ -8311,6 +8311,7 @@
   .ma-day.s-out,.ma-day.s-none{background:transparent;cursor:default;}
   .ma-day.s-out::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--line);}
   .ma-day.s-soon{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);cursor:default;}
+  .ma-day.s-wait{background:transparent;outline:1.5px dashed var(--line);outline-offset:-1.5px;}
   .ma-day.today{outline:2.5px solid var(--crimson);outline-offset:2px;}
   .ma-day.sel{outline:2.5px solid var(--ink);outline-offset:2px;}
   .ma-daycap{margin:12px 0 10px;min-height:20px;font:600 14px/1.4 var(--font-head);color:var(--ink);text-align:center;}
@@ -8533,6 +8534,7 @@
   .ma-root .ma-day.s-out,.ma-root .ma-day.s-none{background:transparent;cursor:default;box-shadow:none;}
   .ma-root .ma-day.s-out::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--line);}
   .ma-root .ma-day.s-soon{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);cursor:default;}
+  .ma-root .ma-day.s-wait{background:transparent;box-shadow:none;outline:1.5px dashed var(--line);outline-offset:-1.5px;}
   .ma-root .ma-day.today{box-shadow:0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--ink);}
   .ma-root .ma-day.sel{transform:scale(1.08);box-shadow:0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--crimson), 0 6px 14px -4px rgba(0,0,0,.3);z-index:1;}
   .ma-root .ma-day:focus-visible{box-shadow:0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--crimson);}
@@ -8542,7 +8544,7 @@
   .ma-legend span{display:inline-flex;align-items:center;gap:6px;}
   .ma-key{display:inline-block;width:13px;height:13px;border-radius:4px;}
   .ma-key.s-here{background:var(--good);} .ma-key.s-part{background:var(--ok);} .ma-key.s-away{background:var(--low);}
-  .ma-key.s-leave{box-shadow:inset 0 0 0 2px #3D90F0;} .ma-key.s-off{background:rgba(43,153,130,.25);box-shadow:inset 0 0 0 2px #2B9982;}
+  .ma-key.s-leave{box-shadow:inset 0 0 0 2px #3D90F0;} .ma-key.s-off{background:rgba(43,153,130,.25);box-shadow:inset 0 0 0 2px #2B9982;} .ma-key.s-wait{background:transparent;outline:1.5px dashed var(--ink-soft);outline-offset:-1.5px;}
   /* holidays coming up, and friendly notes in Scores */
   .ma-soon{display:flex;flex-direction:column;gap:8px;}
   .ma-soon-row{display:flex;align-items:center;gap:12px;}
@@ -8829,7 +8831,7 @@
   .ma-root .ma-day.s-away i{background:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);}
   /* the date in the corner, small and quiet */
   .ma-root .ma-day > em{position:absolute;top:4px;left:5px;font:700 8.5px/1 var(--font-head);font-style:normal;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;}
-  .ma-root .ma-day.s-off > em,.ma-root .ma-day.s-soon > em,.ma-root .ma-day.s-leave > em{color:var(--ink-soft);opacity:.75;}
+  .ma-root .ma-day.s-off > em,.ma-root .ma-day.s-soon > em,.ma-root .ma-day.s-leave > em,.ma-root .ma-day.s-wait > em{color:var(--ink-soft);opacity:.75;}
   .ma-root .ma-day.s-leave > em{color:#2A6FD1;opacity:.9;}
   @media (max-width:370px){ .ma-root .ma-day > em{display:none;} }
 </style>
@@ -22868,7 +22870,7 @@ function acctSwipeEnd(e){
   if(n >= 0 && n < ACCT_TABS.length) acctSetTab(ACCT_TABS[n][0], true);
 }
 
-const ACCT_DAY_WORDS = {here:'In class', part:'Missed some hours', away:'Missed the day', leave:'Approved leave', off:'No class (holiday)', out:'Not in your course dates', soon:'Coming up'};
+const ACCT_DAY_WORDS = {here:'In class', part:'Missed some hours', away:'Missed the day', leave:'Approved leave', off:'No class (holiday)', out:'Not in your course dates', wait:'Not filled in yet. It counts once your teacher marks it', soon:'Coming up'};
 function acctPickDay(el){
   const cap = document.getElementById('maDayCap'); if(!cap) return;
   const was = el.classList.contains('sel');
@@ -22944,7 +22946,7 @@ function acctScoreEvents(p){
    S for a whole-school test, so missed Fridays are as easy to see as good ones */
 function acctFridaysHTML(ev){
   if(!ev.length) return '';
-  const missed = ev.filter(function(x){ return !x.school && acctPartState(x, 'exam') === 'away' && acctPartState(x, 'writing') !== 'num'; }).length;
+  const missed = ev.filter(function(x){ return !x.school && typeof x.exam !== 'number' && typeof x.writing !== 'number' && (x.examAbsent || x.writingAbsent); }).length;
   const taken = ev.filter(function(x){ return typeof x.exam === 'number' || typeof x.writing === 'number'; }).length;
   const sq = ev.map(function(x){
     const away = !x.school && typeof x.exam !== 'number' && typeof x.writing !== 'number' && (x.examAbsent || x.writingAbsent);
@@ -22978,7 +22980,7 @@ function acctNum(v){ return escapeHtml(String(Math.round(v * 10) / 10)); }
 function acctCourseWeek(p){
   if(!p.start || !p.today) return null;
   const a = new Date(p.start + 'T00:00:00'), b = new Date((p.end && p.end < p.today ? p.end : p.today) + 'T00:00:00');
-  const d = Math.floor((b - a) / 864e5);
+  const d = Math.round((b - a) / 864e5);
   return d < 0 ? null : Math.floor(d / 7) + 1;
 }
 /* a number that counts up when the panel plays */
@@ -23079,7 +23081,7 @@ function acctAttPanel(p){
   const att = p.attendance;
   if(!att) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">🗓️</span>Your attendance will show here once your teacher adds your start date.</div>';
   if(att.percent === null) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">🗓️</span>No class days to count yet. Check again after your first class.</div>';
-  const pct = att.percent, tone = acctTone(pct) || 'good';
+  const pct = Math.round(att.percent), tone = acctTone(pct) || 'good';
   const R = 52, C = 2 * Math.PI * R;
   let h = '<section class="ma-card ma-att '+tone+'">' +
     '<div class="ma-ring" role="img" aria-label="Attendance '+Math.round(pct)+' percent">' +
@@ -23118,7 +23120,7 @@ function acctAttPanel(p){
       '<div class="ma-legend">' +
         '<span><i class="ma-key s-here"></i>In class</span><span><i class="ma-key s-part"></i>Missed some hours</span>' +
         '<span><i class="ma-key s-away"></i>Missed the day</span><span><i class="ma-key s-leave"></i>Approved leave</span>' +
-        '<span><i class="ma-key s-off"></i>Holiday</span>' +
+        '<span><i class="ma-key s-off"></i>Holiday</span>' + (days.some(function(d){ return d.s === 'wait'; }) ? '<span><i class="ma-key s-wait"></i>Not filled in yet</span>' : '') +
       '</div></section>';
   }
 
