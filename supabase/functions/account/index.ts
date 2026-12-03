@@ -6,6 +6,8 @@
 //   POST { action: "avatar", token, avatar }       -> { profile }   (the student's own picture)
 //   POST { action: "sync",   secret, config?, students: [...] } -> { results }   (Google Sheet only)
 //   POST { action: "prune",  secret, keep: [usernames] }       -> { removed }    (Google Sheet only)
+//   POST { action: "idea",   token, text }         -> { ideas }     (a student's idea for the app)
+//   POST { action: "ideas",  secret, after }       -> { ideas }     (Google Sheet only: ideas newer than id `after`)
 //
 // All data lives in private tables (acct_students, acct_sessions, acct_config) that the
 // app's public key cannot read. Passwords are kept as PBKDF2 hashes; the phone only ever
@@ -196,6 +198,27 @@ function access(st: Student, today: string) {
   return { full: false, state: "ended", until };
 }
 
+const MAX_IDEAS_A_DAY = 10;
+async function myIdeas(username: string) {
+  const { data } = await sb.from("acct_ideas").select("text,created_at").eq("username", username).order("created_at", { ascending: false }).limit(5);
+  return (data ?? []).map((r) => ({ t: r.text, at: r.created_at }));
+}
+async function addIdea(st: Student, text: unknown) {
+  const t = String(text ?? "").replace(/\s+/g, " ").trim().slice(0, 500);
+  if (t.length < 3) return { error: "Write a little more, then send it.", status: 400 };
+  const since = new Date(Date.now() - 864e5).toISOString();
+  const { count } = await sb.from("acct_ideas").select("id", { count: "exact", head: true }).eq("username", st.username).gte("created_at", since);
+  if ((count ?? 0) >= MAX_IDEAS_A_DAY) return { error: "Too many ideas today.", status: 429 };
+  const { error } = await sb.from("acct_ideas").insert({ username: st.username, name: st.name, text: t });
+  if (error) throw error;
+  return { ideas: await myIdeas(st.username) };
+}
+async function listIdeas(after: unknown) {
+  const a = Number(after) || 0;
+  const { data } = await sb.from("acct_ideas").select("id,username,name,text,created_at").gt("id", a).order("id").limit(200);
+  return { ok: true, ideas: data ?? [] };
+}
+
 async function profile(st: Student) {
   const cfg = await classCfg();
   const today = todayIn(cfg.tz);
@@ -211,6 +234,7 @@ async function profile(st: Student) {
     birthday: st.birthday || null,
     avatar: st.avatar || null,
     note: st.note || null,
+    ideas: await myIdeas(st.username),
     updated: st.synced_at,
   };
 }
@@ -383,6 +407,17 @@ Deno.serve(async (req) => {
         const { data: saved, error } = await sb.from("acct_students").update({ avatar: av }).eq("username", st.username).select("*").single();
         if (error) throw error;
         return json({ profile: await profile(saved) });
+      }
+      case "idea": {
+        const st = await studentForToken(body.token);
+        if (!st) return json({ error: "signed-out" }, 401);
+        const r = await addIdea(st, body.text);
+        if ("error" in r) return json({ error: r.error }, r.status);
+        return json(r);
+      }
+      case "ideas": {
+        if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);
+        return json(await listIdeas(body.after));
       }
       case "sync": {
         if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);
