@@ -8726,30 +8726,28 @@
       radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--av-glow) 24%, transparent) 0%, transparent 62%),
       linear-gradient(165deg, color-mix(in srgb, var(--av-glow) 13%, var(--surface)) 0%, color-mix(in srgb, var(--av-glow) 4%, var(--surface)) 70%);
     border:1px solid color-mix(in srgb, var(--av-glow) 22%, transparent);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 1px 2px rgba(17,24,40,.05), 0 18px 38px -22px color-mix(in srgb, var(--av-glow) 60%, rgba(17,24,40,.4));}
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 1px 2px rgba(17,24,40,.06), 0 4px 12px -6px rgba(17,24,40,.12);}
   .ma-root .ma-stats{border-top-color:color-mix(in srgb, var(--av-glow) 18%, transparent);}
   .ma-root .ma-stat + .ma-stat{border-left-color:color-mix(in srgb, var(--av-glow) 18%, transparent);}
   html[data-theme="dark"] .ma-root .ma-card-id{
     background:
       radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--av-glow) 30%, transparent) 0%, transparent 62%),
       linear-gradient(165deg, color-mix(in srgb, var(--av-glow) 16%, var(--surface)) 0%, var(--surface) 75%);
-    border-color:color-mix(in srgb, var(--av-glow) 28%, transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 18px 38px -22px rgba(0,0,0,.8);}
+    border-color:color-mix(in srgb, var(--av-glow) 28%, transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 4px 12px -6px rgba(0,0,0,.5);}
 
   /* the birthday card */
   .bday2{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:22px;margin:0 0 12px;padding:20px 18px 20px 24px;border-radius:24px;color:#4A1430;
     background:linear-gradient(120deg, #FFEAF3 0%, #FFF1E6 55%, #FFF7DC 100%);
     border:1px solid rgba(240,88,159,.18);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(91,24,56,.05), 0 14px 30px -20px rgba(240,88,159,.55);}
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(17,24,40,.06), 0 4px 12px -6px rgba(17,24,40,.12);}
   .bday2::before{content:'';position:absolute;z-index:-1;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;
     background:radial-gradient(closest-side, rgba(255,255,255,.85), transparent);}
   .bday2-confetti{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;pointer-events:none;overflow:visible;}
   .bday2-confetti > *{transform-box:fill-box;transform-origin:center;animation:bday2PopR .7s cubic-bezier(.34,1.56,.64,1) backwards;}
   @keyframes bday2PopR{from{opacity:0;scale:0}}
-  .bday2-badge{flex:none;position:relative;width:54px;height:54px;border-radius:50%;padding:2.5px;
-    background:conic-gradient(from 210deg, #F0589F, #F5B83D, #8B6CF0, #2EC4B6, #F0589F);
-    box-shadow:0 8px 18px -8px rgba(240,88,159,.6);}
-  .bday2-badge > span{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;font-size:27px;line-height:1;
-    box-shadow:inset 0 0 0 3px #fff, inset 0 -6px 12px rgba(240,88,159,.08);animation:bdayBob 3s ease-in-out infinite;}
+  .bday2-badge{flex:none;position:relative;width:54px;height:54px;}
+  .bday2-badge > span{position:relative;display:grid;place-items:center;width:100%;height:100%;font-size:44px;line-height:1;
+    filter:drop-shadow(0 3px 4px rgba(17,24,40,.14));animation:bdayBob 3s ease-in-out infinite;}
   .bday2-t{position:relative;min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;}
   .bday2-when{font:700 12px/1.3 var(--font-head);color:#C93A7C;letter-spacing:.01em;}
   .bday2-t > b{font:800 19px/1.2 var(--font-display);letter-spacing:-.02em;color:#3E0F28;}
@@ -8758,9 +8756,8 @@
     background:rgba(255,255,255,.75);color:#7A3A58;font-size:12px;box-shadow:0 1px 3px rgba(91,24,56,.12);}
   .bday2:has(.bday-x){padding-right:46px;}
   html[data-theme="dark"] .bday2{color:#FFE3F0;background:linear-gradient(120deg, #3A1428 0%, #35201A 55%, #33290F 100%);border-color:rgba(240,88,159,.25);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 14px 30px -20px rgba(0,0,0,.7);}
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 4px 12px -6px rgba(0,0,0,.5);}
   html[data-theme="dark"] .bday2::before{background:radial-gradient(closest-side, rgba(255,255,255,.06), transparent);}
-  html[data-theme="dark"] .bday2-badge > span{background:#2A1620;box-shadow:inset 0 0 0 3px #2A1620;}
   html[data-theme="dark"] .bday2-when{color:#FF8FC0;}
   html[data-theme="dark"] .bday2-t > b{color:#FFF0F6;}
   html[data-theme="dark"] .bday2-msg{color:#E9B8CE;}
