@@ -9037,11 +9037,6 @@
   .sy-lori .flap{transform-origin:1.6px -.6px;animation:syWing .22s ease-in-out infinite alternate;} @keyframes syWing{to{transform:scaleY(-.7);}}
   .js-strap{fill:none;stroke:#1B5FA8;stroke-width:1.1;stroke-linecap:round;}
   .js-scene.sy .js-leg{fill:none;stroke-linejoin:round;}
-  /* the teacher's register note, pinned at the top of the chat */
-  .mt-pin{margin:0 0 2px;}
-  .mt-pin .mt-bubble{background:linear-gradient(170deg, #FFF8E6, color-mix(in srgb, #F5B93E 14%, #fff));box-shadow:0 1px 1px rgba(17,22,38,.05), 0 6px 14px -10px rgba(17,22,38,.35), inset 0 0 0 1px color-mix(in srgb, #F5B93E 35%, transparent);}
-  .mt-pin .mt-bubble p{font:italic 500 16px/1.55 'Source Serif 4', Georgia, serif;}
-  html[data-theme="dark"] .mt-pin .mt-bubble{background:linear-gradient(170deg, color-mix(in srgb, #F5B93E 18%, var(--surface)), color-mix(in srgb, #F5B93E 8%, var(--surface)));}
   /* ---- a note from Mark ---- */
   .nt-card{position:relative;margin:0 0 12px;padding:16px 16px 14px;border-radius:22px;overflow:hidden;color:var(--ink);
     background:linear-gradient(170deg, color-mix(in srgb, #FFF6DF 70%, var(--surface)), var(--surface) 70%);
@@ -9063,37 +9058,84 @@
   .nt-sign span::before{content:'\2014\00a0';}
   .nt-sign svg{width:84px;height:12px;margin-top:-6px;opacity:.6;}
   html[data-theme="dark"] .nt-sign,html[data-theme="dark"] .nt-paper a{color:#86C8F7;}
-  /* ---- messages from Mark: a quiet chat ---- */
-  .ma-root .mt-card{padding:0;overflow:hidden;}
-  .mt-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);
-    background:linear-gradient(180deg, color-mix(in srgb, #2E8FE0 6%, var(--surface)), var(--surface));}
-  .mt-face{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 19px/1 var(--font-head);color:#fff;
-    background:radial-gradient(circle at 30% 25%, #B7E0FD, #3C9BE8 45%, #1B5FA8);box-shadow:0 0 0 2.5px var(--surface), 0 0 0 4.5px color-mix(in srgb, #2E8FE0 30%, transparent), 0 8px 16px -8px rgba(30,115,194,.9);}
-  .mt-face i{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:#12B886;display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--surface);}
-  .mt-face i svg{width:11px;height:11px;}
-  .mt-who{flex:1;display:flex;flex-direction:column;gap:1px;font:600 12.5px/1.3 var(--font-head);color:var(--ink-soft);}
-  .mt-who b{font:800 17px/1.2 var(--font-head);color:var(--ink);}
-  .mt-count{flex:none;padding:6px 10px;border-radius:999px;background:#2E8FE0;color:#fff;font:800 12px/1 var(--font-head);box-shadow:0 6px 12px -8px rgba(30,115,194,.9);}
-  .mt-thread{display:flex;flex-direction:column;gap:10px;padding:12px 14px 16px;
-    background-image:radial-gradient(color-mix(in srgb, #2E8FE0 10%, transparent) 1px, transparent 1.2px);background-size:16px 16px;}
-  .mt-older{align-self:center;border:0;background:var(--surface);border-radius:999px;padding:7px 12px;font:700 12.5px/1 var(--font-head);color:#1E73C2;cursor:pointer;box-shadow:var(--shadow-xs);}
-  .mt-day{display:flex;justify-content:center;margin:4px 0 0;}
-  .mt-day span{padding:4px 10px;border-radius:999px;background:var(--surface);font:700 11.5px/1.2 var(--font-head);color:var(--ink-soft);box-shadow:0 0 0 1px var(--line);}
-  .mt-msg{display:flex;flex-direction:column;align-items:flex-start;max-width:88%;}
-  .mt-tag{margin:0 0 4px 12px;font:800 11px/1 var(--font-head);letter-spacing:.02em;color:#B26B00;}
-  .mt-bubble{position:relative;padding:10px 13px 8px;border-radius:18px 18px 18px 6px;
-    background:linear-gradient(160deg, #FFFFFF, color-mix(in srgb, #2E8FE0 7%, #fff));box-shadow:0 1px 1px rgba(17,22,38,.05), 0 6px 14px -10px rgba(17,22,38,.35), inset 0 0 0 1px color-mix(in srgb, #2E8FE0 12%, transparent);}
-  .mt-bubble::before{content:'';position:absolute;left:-5px;bottom:0;width:12px;height:12px;background:inherit;clip-path:path('M12 0C12 6 9 10 0 12H12Z');}
-  .mt-msg.you .mt-bubble{background:linear-gradient(160deg, #FFFDF6, color-mix(in srgb, #F5B93E 16%, #fff));box-shadow:0 1px 1px rgba(17,22,38,.05), 0 6px 14px -10px rgba(17,22,38,.35), inset 0 0 0 1px color-mix(in srgb, #F5B93E 30%, transparent);}
-  html[data-theme="dark"] .mt-bubble{background:linear-gradient(160deg, color-mix(in srgb, #2E8FE0 16%, var(--surface)), color-mix(in srgb, #2E8FE0 9%, var(--surface)));}
-  html[data-theme="dark"] .mt-msg.you .mt-bubble{background:linear-gradient(160deg, color-mix(in srgb, #F5B93E 16%, var(--surface)), color-mix(in srgb, #F5B93E 8%, var(--surface)));}
-  html[data-theme="dark"] .mt-tag{color:#FCD38A;}
-  .mt-bubble p{margin:0;font:500 15px/1.5 var(--font-read, var(--font-head));color:var(--ink);overflow-wrap:anywhere;}
-  .mt-bubble a{color:#1E73C2;}
-  .mt-meta{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:3px;font:600 11px/1 var(--font-head);color:var(--ink-soft);}
-  .mt-seen{display:inline-flex;color:#2E8FE0;} .mt-seen svg{width:16px;height:11px;}
-  .mt-newdot{width:7px;height:7px;border-radius:50%;background:#2E8FE0;box-shadow:0 0 0 0 rgba(46,143,224,.6);animation:mtPulse 2s ease-out infinite;}
-  .mt-msg.new .mt-bubble{box-shadow:0 1px 1px rgba(17,22,38,.05), 0 8px 18px -10px rgba(30,115,194,.55), inset 0 0 0 1.5px color-mix(in srgb, #2E8FE0 40%, transparent);}
+  /* ---- notes from Mark: postcards on a quiet board ---- */
+  .ma-root .mn-card{padding:16px 16px 18px;overflow:hidden;}
+  .mn-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;}
+  .mn-head h2{margin:0;font:800 17px/1.3 var(--font-head);color:var(--ink);}
+  .mn-sub{display:block;margin-top:2px;font:600 12.5px/1.3 var(--font-head);color:var(--ink-soft);}
+  .mn-env{position:relative;flex:none;width:66px;height:50px;}
+  .mn-env svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(30,115,194,.18));}
+  .mn-env-back{fill:#DCEBFA;} .mn-env-front{fill:#F3F8FE;stroke:#C7DDF4;stroke-width:1;stroke-linejoin:round;}
+  .mn-env-fold{fill:none;stroke:#C7DDF4;stroke-width:1;stroke-linecap:round;}
+  .mn-env-paper{fill:#fff;stroke:#E3E8F0;stroke-width:.8;} .mn-env-line{stroke:#C9D3E6;stroke-width:1.4;stroke-linecap:round;}
+  .mn-env-heart{fill:#F5B93E;}
+  .mn-env-letter{animation:mnPeek 3.6s ease-in-out infinite;} @keyframes mnPeek{0%,100%{translate:0 2px;}50%{translate:0 -3px;}}
+  html[data-theme="dark"] .mn-env-back{fill:#2A3E5E;} html[data-theme="dark"] .mn-env-front{fill:#33496C;stroke:#4B6390;} html[data-theme="dark"] .mn-env-fold{stroke:#4B6390;}
+  .mn-badge{position:absolute;right:-4px;top:4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;display:grid;place-items:center;background:#2E8FE0;color:#fff;
+    font:800 11.5px/1 var(--font-head);box-shadow:0 0 0 2.5px var(--surface), 0 6px 10px -6px rgba(30,115,194,.9);animation:mnBadge 2.4s ease-in-out infinite;}
+  @keyframes mnBadge{0%,100%{scale:1;}50%{scale:1.1;}}
+  .mn-spark{position:absolute;width:6px;height:6px;background:#F5B93E;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:mnTw 2.8s ease-in-out infinite;}
+  .mn-spark.s1{left:-6px;top:6px;} .mn-spark.s2{left:4px;top:-4px;width:4px;height:4px;background:#2E8FE0;animation-delay:1.3s;}
+  @keyframes mnTw{0%,100%{opacity:.2;scale:.6;}50%{opacity:1;scale:1.1;}}
+  .mn-list{display:flex;flex-direction:column;gap:14px;}
+  /* each note is a postcard: ruled paper, a stamp and a postmark in the corner */
+  .mn-note,.mn-pin{position:relative;rotate:var(--tilt);padding:14px 14px 12px 26px;border-radius:14px;color:var(--ink);
+    background:
+      linear-gradient(90deg, transparent 17px, color-mix(in srgb, #E58A12 30%, transparent) 17px 18.4px, transparent 18.4px),
+      linear-gradient(175deg, #FFFFFF, color-mix(in srgb, #2E8FE0 4%, #fff));
+    box-shadow:0 0 0 .5px rgba(17,22,38,.08), 0 1px 1px rgba(17,22,38,.04), 0 16px 26px -20px rgba(17,22,38,.45);}
+  .mn-note.you{background:
+      linear-gradient(90deg, transparent 17px, color-mix(in srgb, #E58A12 30%, transparent) 17px 18.4px, transparent 18.4px),
+      linear-gradient(175deg, #FFFDF7, color-mix(in srgb, #F5B93E 11%, #fff));}
+  html[data-theme="dark"] .mn-note,html[data-theme="dark"] .mn-pin{background:
+      linear-gradient(90deg, transparent 17px, color-mix(in srgb, #E58A12 40%, transparent) 17px 18.4px, transparent 18.4px),
+      linear-gradient(175deg, color-mix(in srgb, #2E8FE0 10%, var(--surface)), var(--surface));box-shadow:0 0 0 1px var(--line), 0 16px 26px -20px rgba(0,0,0,.7);}
+  html[data-theme="dark"] .mn-note.you{background:
+      linear-gradient(90deg, transparent 17px, color-mix(in srgb, #E58A12 40%, transparent) 17px 18.4px, transparent 18.4px),
+      linear-gradient(175deg, color-mix(in srgb, #F5B93E 12%, var(--surface)), var(--surface));}
+  .mn-note.new{box-shadow:0 0 0 1.5px color-mix(in srgb, #2E8FE0 45%, transparent), 0 16px 28px -18px rgba(30,115,194,.6);}
+  .mn-top{display:flex;align-items:center;gap:8px;min-height:22px;}
+  .mn-to{display:inline-flex;align-items:center;gap:5px;font:700 12px/1 var(--font-head);color:#1E73C2;}
+  .mn-to svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+  .mn-note.you .mn-to{color:#B26B00;} .mn-note.you .mn-to svg{fill:currentColor;stroke:none;}
+  html[data-theme="dark"] .mn-to{color:#86C8F7;} html[data-theme="dark"] .mn-note.you .mn-to{color:#FCD38A;}
+  .mn-new{display:inline-flex;align-items:center;gap:5px;padding:4px 8px 4px 7px;border-radius:999px;background:color-mix(in srgb, #2E8FE0 12%, transparent);font:800 11px/1 var(--font-head);color:#1E73C2;}
+  .mn-new::before{content:'';width:6px;height:6px;border-radius:50%;background:#2E8FE0;animation:mtPulse 2s ease-out infinite;}
+  html[data-theme="dark"] .mn-new{color:#B9DEFA;}
+  /* the stamp sits in the top corner; the postmark lands half on it */
+  .mn-post{position:relative;float:right;width:72px;height:52px;margin:-4px -2px 2px 8px;}
+  .mn-stamp{position:absolute;right:0;top:0;width:40px;height:48px;rotate:4deg;filter:drop-shadow(0 2px 2px rgba(17,22,38,.18));}
+  .mn-val{font:800 5.4px/1 var(--font-head);fill:#1B2438;text-anchor:end;}
+  .mn-pm{position:absolute;left:-12px;top:8px;width:64px;height:32px;rotate:-14deg;overflow:visible;mix-blend-mode:multiply;}
+  html[data-theme="dark"] .mn-pm{mix-blend-mode:normal;}
+  .mn-pm-w{fill:none;stroke:#1E73C2;stroke-width:1.2;stroke-linecap:round;opacity:.5;}
+  .mn-pm-r{fill:none;stroke:#1E73C2;stroke-width:1.3;opacity:.62;} .mn-pm-r.thin{stroke-width:.6;}
+  .mn-pm-d{font:800 11px/1 var(--font-head);fill:#1E73C2;opacity:.75;text-anchor:middle;}
+  .mn-pm-m{font:800 6.4px/1 var(--font-head);fill:#1E73C2;opacity:.7;text-anchor:middle;letter-spacing:.04em;} .mn-pm-m.sm{font-size:4.4px;}
+  html[data-theme="dark"] .mn-pm-w,html[data-theme="dark"] .mn-pm-r{stroke:#86C8F7;} html[data-theme="dark"] .mn-pm-d,html[data-theme="dark"] .mn-pm-m{fill:#86C8F7;}
+  .mn-text{margin:10px 0 0;font:italic 500 16.5px/1.5 'Source Serif 4', Georgia, serif;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty;}
+  .mn-pin .mn-text{margin-right:0;}
+  .mn-text a{color:#1E73C2;} html[data-theme="dark"] .mn-text a{color:#86C8F7;}
+  .mn-foot{clear:both;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:8px;}
+  .mn-sign{display:inline-flex;flex-direction:column;font:italic 600 15px/1.1 'Source Serif 4', Georgia, serif;color:var(--ink);}
+  .mn-sign svg{width:46px;height:8px;margin-top:1px;fill:none;stroke:#2E8FE0;stroke-width:1.4;stroke-linecap:round;opacity:.65;}
+  .mn-meta{display:inline-flex;align-items:center;gap:5px;font:600 11px/1 var(--font-head);color:var(--ink-soft);white-space:nowrap;}
+  .mn-seen{display:inline-flex;color:#2E8FE0;} .mn-seen svg{width:15px;height:10px;}
+  /* how long the note stays: a thin line that shortens day by day */
+  .mn-life{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed color-mix(in srgb, var(--ink-soft) 25%, transparent);}
+  .mn-life i{position:relative;flex:1;height:3px;border-radius:3px;background:color-mix(in srgb, var(--ink-soft) 14%, transparent);overflow:hidden;}
+  .mn-life i::after{content:'';position:absolute;inset:0;border-radius:inherit;transform-origin:0 50%;transform:scaleX(var(--k));
+    background:linear-gradient(90deg, #12B886, #2E8FE0);}
+  .mn-life span{flex:none;font:600 11px/1 var(--font-head);color:var(--ink-soft);}
+  /* the register note: a yellow card held up by a strip of tape */
+  .mn-pin{margin-top:6px;padding-top:18px;background:
+      linear-gradient(90deg, transparent 17px, color-mix(in srgb, #E58A12 35%, transparent) 17px 18.4px, transparent 18.4px),
+      linear-gradient(175deg, #FFF6D8, color-mix(in srgb, #F5B93E 22%, #fff));}
+  html[data-theme="dark"] .mn-pin{background:linear-gradient(175deg, color-mix(in srgb, #F5B93E 20%, var(--surface)), color-mix(in srgb, #F5B93E 9%, var(--surface)));}
+  .mn-pin .mn-to{color:#B26B00;} .mn-pin .mn-to svg{fill:currentColor;stroke:none;} html[data-theme="dark"] .mn-pin .mn-to{color:#FCD38A;}
+  .mn-tape{position:absolute;top:-8px;left:50%;width:62px;height:18px;translate:-50% 0;rotate:3deg;border-radius:2px;
+    background:repeating-linear-gradient(135deg, rgba(46,143,224,.32) 0 5px, rgba(46,143,224,.2) 5px 10px);box-shadow:0 1px 2px rgba(17,22,38,.12);
+    -webkit-mask:linear-gradient(90deg, transparent 0 1px, #000 1px calc(100% - 1px), transparent 0), radial-gradient(circle at 0 50%, #000 1px, transparent 1.5px) 0 0/2px 4px;}
   @keyframes mtPulse{0%{box-shadow:0 0 0 0 rgba(46,143,224,.55);}70%,100%{box-shadow:0 0 0 7px rgba(46,143,224,0);}}
   /* ---- my course journey ---- */
   .jr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
@@ -9142,7 +9184,7 @@
   .jr-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font:600 12px/1.2 var(--font-head);color:var(--ink-soft);}
   .jr-key span{display:inline-flex;align-items:center;gap:6px;}
   .jr-key .jr-wk{width:12px;height:12px;border-radius:4px;}
-  @media (prefers-reduced-motion: reduce){ .jr-pulse,.mt-newdot{animation:none;} }
+  @media (prefers-reduced-motion: reduce){ .jr-pulse,.mt-newdot,.mn-env-letter,.mn-badge,.mn-spark,.mn-new::before{animation:none;} }
   /* my goal */
   .goal-card .ma-h{display:flex;align-items:center;justify-content:space-between;}
   .goal-change,.goal-back{border:0;background:none;padding:4px 0;font:700 13.5px/1 var(--font-head);color:#1E73C2;cursor:pointer;}
@@ -24017,8 +24059,17 @@ function acctPlayNow(root, intro, swiped){
   root.querySelectorAll('.nt-card').forEach(function(el){
     maAnim(el, [{opacity:0, transform:'perspective(700px) rotateX(-18deg) translateY(-6px)'}, {opacity:1, transform:'none'}], {duration:800, delay:base + 150, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
   });
-  root.querySelectorAll('.mt-msg').forEach(function(el, i){
-    maAnim(el, [{opacity:0, transform:'translateY(10px) scale(.97)'}, {opacity:1, transform:'none'}], {duration:520, delay:base + 200 + i * 110, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  root.querySelectorAll('.mn-note,.mn-pin').forEach(function(el, i){
+    const d = base + 200 + i * 160;
+    maAnim(el, [{opacity:0, transform:'translateY(-16px) rotate(4deg) scale(.96)'}, {opacity:1, transform:'translateY(2px) rotate(-.6deg)', offset:.7}, {opacity:1, transform:'none'}], {duration:760, delay:d, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+    const st = el.querySelector('.mn-stamp'), pm = el.querySelector('.mn-pm'), bar = el.querySelector('.mn-life i'), tape = el.querySelector('.mn-tape');
+    if(st) maAnim(st, [{opacity:0, transform:'translate(6px,-6px) rotate(14deg)'}, {opacity:1, transform:'none'}], {duration:520, delay:d + 300, easing:'cubic-bezier(.34,1.4,.5,1)', fill:'backwards'});
+    if(pm) maAnim(pm, [{opacity:0, transform:'scale(1.6)'}, {opacity:1, transform:'scale(.94)', offset:.55}, {opacity:1, transform:'none'}], {duration:520, delay:d + 620, easing:'cubic-bezier(.2,.9,.3,1)', fill:'backwards'});
+    if(bar) maAnim(bar, [{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0 0 0)'}], {duration:900, delay:d + 700, easing:'cubic-bezier(.35,.05,.2,1)', fill:'backwards'});
+    if(tape) maAnim(tape, [{opacity:0, transform:'scaleX(.2)'}, {opacity:1, transform:'none'}], {duration:420, delay:d + 360, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  });
+  root.querySelectorAll('.mn-env-letter').forEach(function(el){
+    maAnim(el, [{transform:'translateY(18px)'}, {transform:'translateY(-4px)', offset:.7}, {transform:'none'}], {duration:900, delay:base + 250, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
   });
   root.querySelectorAll('.ma-streak-ico').forEach(function(el){
     maAnim(el, [{transform:'scale(.4) rotate(-12deg)'}, {transform:'scale(1.25) rotate(6deg)', offset:.6}, {transform:'none'}], {duration:800, delay:base + 700, fill:'backwards'});
@@ -24450,7 +24501,7 @@ function acctNoteHTML(note){
     '<div class="nt-sign"><span>'+ACCT_TEACHER+'</span><svg viewBox="0 0 90 14" aria-hidden="true"><path d="M2 9c12-6 22 4 34-1s18-6 30-2 14 2 22-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div></div></section>';
 }
 
-/* ---------- messages from Mark: a quiet conversation ---------- */
+/* ---------- notes from Mark: a small noticeboard of postcards ---------- */
 function acctMsgDay(at){
   const d = new Date(at), now = new Date();
   if(d.toDateString() === now.toDateString()) return 'Today';
@@ -24464,29 +24515,94 @@ function acctMsgList(p){
   const since = Date.now() - MSG_SHOW_DAYS * 864e5;
   return ((p && p.msgs) || []).filter(function(m){ return new Date(m.at).getTime() >= since; }).slice(0, MSG_SHOW_MAX);
 }
+/* a postage stamp with a tiny Sydney picture; the edge is punched with a mask */
+function acctMsgStamp(k, id){
+  const mid = 'mnSt' + id;
+  let holes = '';
+  for(let x = 2; x <= 38; x += 4){ holes += '<circle cx="'+x+'" cy="0" r="1.5"/><circle cx="'+x+'" cy="48" r="1.5"/>'; }
+  for(let y = 2; y <= 46; y += 4){ holes += '<circle cx="0" cy="'+y+'" r="1.5"/><circle cx="40" cy="'+y+'" r="1.5"/>'; }
+  const art = [
+    /* the Opera House at dawn */
+    '<rect x="4" y="4" width="32" height="40" fill="#FFE3C2"/><circle cx="27" cy="13" r="4.4" fill="#FFB347"/>' +
+    '<path d="M4 33h32v11H4z" fill="#4A9BE8"/><path d="M4 35.5q4-1.4 8 0t8 0 8 0 8 0" fill="none" stroke="#BFE1FF" stroke-width=".8"/>' +
+    '<path d="M8 32.4C9 24 13 20 17 18.6c-.6 5 .4 10 2 13.8z" fill="#fff" stroke="#C9D3E6" stroke-width=".5"/>' +
+    '<path d="M15 32.4c1.6-7 5.6-11 10-12.4-.4 5 .8 9.4 2.6 12.4z" fill="#fff" stroke="#C9D3E6" stroke-width=".5"/>' +
+    '<path d="M23 32.4c1.6-5 4.6-7.6 8-8.4-.2 3.4.6 6.2 1.8 8.4z" fill="#fff" stroke="#C9D3E6" stroke-width=".5"/>' +
+    '<path d="M6 32.4h29v1.4H6z" fill="#C99A5B"/>',
+    /* the Harbour Bridge at sunset */
+    '<rect x="4" y="4" width="32" height="40" fill="#FFD9C9"/><rect x="4" y="4" width="32" height="18" fill="#FFC7B0"/><circle cx="20" cy="27" r="6" fill="#FF9F68"/>' +
+    '<path d="M4 31h32v13H4z" fill="#3E86D6"/><path d="M8 38q4-1.2 8 0t8 0 8 0" fill="none" stroke="#A9D2FF" stroke-width=".8"/>' +
+    '<path d="M6 30q14-17 28 0" fill="none" stroke="#3A4A6B" stroke-width="1.6"/><path d="M9.6 26.4v3.6M13.4 23v7M17 21.3v8.7M20 20.8v9.2M23 21.3v8.7M26.6 23v7M30.4 26.4v3.6" stroke="#3A4A6B" stroke-width=".55"/>' +
+    '<path d="M4 30h32v1.4H4z" fill="#3A4A6B"/><rect x="5" y="25" width="3" height="6" fill="#C99A5B"/><rect x="32" y="25" width="3" height="6" fill="#C99A5B"/>',
+    /* a koala in a gum tree */
+    '<rect x="4" y="4" width="32" height="40" fill="#DDF3E4"/><path d="M27 44C25 30 26 16 30 4h3c-3 12-3 26-1 40z" fill="#B08455"/>' +
+    '<path d="M30 12q-8-4-14 1 7 1 14-1zM31 22q7-5 5-11-5 5-5 11zM29 31q-8-3-13 2 7 1 13-2z" fill="#5FB878"/>' +
+    '<circle cx="21.6" cy="22" r="6.4" fill="#9AA5B4"/><circle cx="16.4" cy="18" r="3" fill="#9AA5B4"/><circle cx="16.4" cy="18" r="1.5" fill="#F3D5DC"/>' +
+    '<circle cx="26.6" cy="17.4" r="3" fill="#9AA5B4"/><circle cx="26.6" cy="17.4" r="1.5" fill="#F3D5DC"/><ellipse cx="21.8" cy="23.4" rx="1.6" ry="2" fill="#2A3142"/>' +
+    '<circle cx="19.2" cy="21" r=".7" fill="#1B2438"/><circle cx="24.4" cy="21" r=".7" fill="#1B2438"/><path d="M17 30q4 4 9 1l1 6q-6 3-10-1z" fill="#8B97A8"/>',
+    /* a wave at Bondi */
+    '<rect x="4" y="4" width="32" height="40" fill="#E3F2FF"/><circle cx="11" cy="12" r="3.6" fill="#FFD43B"/>' +
+    '<path d="M4 29c6-9 15-11 22-6-4-.4-6 1.4-5.6 4.4 3-2.2 9-2 15 1.6V44H4z" fill="#2E8FE0"/>' +
+    '<path d="M4 34c8-3 20-3 32 0v10H4z" fill="#1E73C2"/><path d="M4 39h32v5H4z" fill="#F1E1B8"/>' +
+    '<path d="M20.4 27.4c1-1.6 3-2.4 5-2" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round"/>' +
+    '<path d="M27 40.2l6-6.4" stroke="#E58A12" stroke-width="1.6" stroke-linecap="round"/>'
+  ][k % 4];
+  return '<svg class="mn-stamp" viewBox="-1 -1 42 50" aria-hidden="true"><defs><mask id="'+mid+'"><rect x="-1" y="-1" width="42" height="50" fill="#fff"/><g fill="#000">'+holes+'</g></mask></defs>' +
+    '<g mask="url(#'+mid+')"><rect width="40" height="48" fill="#fff"/>'+art+'<rect x="4" y="4" width="32" height="40" fill="none" stroke="rgba(17,22,38,.12)" stroke-width=".5"/></g>' +
+    '<text x="34" y="10.4" class="mn-val">$1</text></svg>';
+}
+/* the round postmark that lands on the stamp: two rings, the date, and three wavy lines */
+function acctMsgPostmark(at){
+  const d = new Date(at);
+  const day = d.getDate(), mon = d.toLocaleDateString('en-GB', {month:'short'});
+  return '<svg class="mn-pm" viewBox="0 0 80 40" aria-hidden="true">' +
+    '<path d="M0 13q5-3 10 0t10 0 10 0M0 20q5-3 10 0t10 0 10 0M0 27q5-3 10 0t10 0 10 0" class="mn-pm-w"/>' +
+    '<circle cx="52" cy="20" r="16" class="mn-pm-r"/><circle cx="52" cy="20" r="12.6" class="mn-pm-r thin"/>' +
+    '<text x="52" y="21" class="mn-pm-d">'+day+'</text><text x="52" y="28.6" class="mn-pm-m">'+escapeHtml(mon)+'</text>' +
+    '</svg>';
+}
+/* an envelope with a letter peeking out, for the card header */
+function acctMsgEnvelope(n){
+  return '<div class="mn-env" aria-hidden="true"><svg viewBox="0 0 76 58">' +
+    '<path d="M8 22L38 4l30 18z" class="mn-env-back"/>' +
+    '<g class="mn-env-letter"><rect x="15" y="9" width="46" height="34" rx="3" class="mn-env-paper"/>' +
+      '<path d="M21 17h26M21 22h34M21 27h30" class="mn-env-line"/><path d="M45 31.4c1.6-2 4.6-1 3.4 1.2L45 36l-3.4-3.4c-1.2-2.2 1.8-3.2 3.4-1.2z" class="mn-env-heart"/></g>' +
+    '<path d="M8 22v30a3 3 0 0 0 3 3h54a3 3 0 0 0 3-3V22L38 41z" class="mn-env-front"/>' +
+    '<path d="M8 53l24-17M68 53L44 36" class="mn-env-fold"/>' +
+    '</svg>' + (n ? '<b class="mn-badge">'+n+'</b>' : '') + '<i class="mn-spark s1"></i><i class="mn-spark s2"></i></div>';
+}
 function acctMsgsHTML(p){
   const list = acctMsgList(p); if(!list.length && !p.note) return '';
   const unseen = list.filter(function(m){ return !m.seen; }).map(function(m){ return m.id; });
   if(unseen.length) setTimeout(function(){ acctMsgSeen(unseen); }, 1800);   /* on screen: they have been read */
-  /* oldest at the top, newest at the bottom, like any chat */
-  const show = list.slice().reverse();
   const tick = '<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1.5 6.5l3 3 6-7M7.5 9.5l1 0 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  let lastDay = '', h = '';
-  show.forEach(function(m, i){
-    const day = acctMsgDay(m.at);
-    if(day !== lastDay){ h += '<div class="mt-day"><span>'+escapeHtml(day)+'</span></div>'; lastDay = day; }
-    h += '<article class="mt-msg'+(m.all ? '' : ' you')+(m.seen ? '' : ' new')+'">' +
-      (m.all ? '' : '<span class="mt-tag">✦ Just for you</span>') +
-      '<div class="mt-bubble"><p>'+annLinkify(m.t)+'</p><span class="mt-meta">'+escapeHtml(acctMsgTime(m.at)) +
-        (m.seen ? '<i class="mt-seen" title="Seen">'+tick+'</i>' : '<i class="mt-newdot" aria-label="New"></i>') + '</span></div></article>';
+  const everyone = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.4" cy="5.6" r="2.3"/><circle cx="10.8" cy="5.6" r="2.3"/><path d="M1 13.4c.4-2.6 2.2-4 4.4-4s4 1.4 4.4 4M6.6 13.4c.4-2.6 2-4 4.2-4s3.8 1.4 4.2 4"/></svg>';
+  const you = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.6 3.6 3.9.4-2.9 2.6.8 3.9L8 10.7l-3.4 2 .8-3.9-2.9-2.6 3.9-.4z"/></svg>';
+  const tilts = ['-.7deg', '.5deg', '-.3deg'];
+  let h = '';
+  list.forEach(function(m, i){
+    const age = Math.floor((Date.now() - new Date(m.at).getTime()) / 864e5);
+    const left = Math.max(1, MSG_SHOW_DAYS - age);
+    h += '<article class="mn-note'+(m.seen ? '' : ' new')+(m.all ? '' : ' you')+'" style="--tilt:'+tilts[i % 3]+'">' +
+      '<div class="mn-post">'+acctMsgStamp(m.id, m.id)+acctMsgPostmark(m.at)+'</div>' +
+      '<div class="mn-top"><span class="mn-to">'+(m.all ? everyone + 'For everyone' : you + 'Just for you')+'</span>' +
+        (m.seen ? '' : '<span class="mn-new">New</span>') + '</div>' +
+      '<p class="mn-text">'+annLinkify(m.t)+'</p>' +
+      '<footer class="mn-foot"><span class="mn-sign">'+ACCT_TEACHER+'<svg viewBox="0 0 60 10" aria-hidden="true"><path d="M2 6c8-4 14 3 22-1s12-4 20-1 9 1 14-1"/></svg></span>' +
+        '<span class="mn-meta">'+escapeHtml(acctMsgDay(m.at))+' · '+escapeHtml(acctMsgTime(m.at)) +
+        (m.seen ? '<i class="mn-seen" title="Seen">'+tick+'</i>' : '') + '</span></footer>' +
+      '<div class="mn-life" title="This note disappears after 2 weeks"><i style="--k:'+(left / MSG_SHOW_DAYS).toFixed(3)+'"></i>' +
+        '<span>'+(left <= 1 ? 'Last day here' : 'Here for '+left+' more days')+'</span></div>' +
+    '</article>';
   });
-  return '<section class="ma-card mt-card">' +
-    '<header class="mt-head"><span class="mt-face" aria-hidden="true">'+ACCT_TEACHER.charAt(0)+'<i><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>' +
-      '<div class="mt-who"><b>'+ACCT_TEACHER+'</b><span>Your teacher</span></div>' +
-      (unseen.length ? '<span class="mt-count">'+unseen.length+' new</span>' : '') + '</header>' +
-    '<div class="mt-thread">' +
-      (p.note ? '<article class="mt-msg you mt-pin"><span class="mt-tag">\uD83D\uDCCC Pinned \u00B7 just for you</span><div class="mt-bubble"><p>'+annLinkify(p.note)+'</p><span class="mt-meta">\u2014 '+ACCT_TEACHER+'</span></div></article>' : '') +
-      h+'</div></section>';
+  const pin = p.note ? '<article class="mn-pin" style="--tilt:-1deg"><i class="mn-tape" aria-hidden="true"></i>' +
+      '<span class="mn-to"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.2 1.6l4.2 4.2-2 .6-2.6 2.6.2 3-1.4 1.4-2.6-2.6L2 14.8l-.8-.8 4-4-2.6-2.6L4 6l3 .2 2.6-2.6z"/></svg>Pinned for you</span>' +
+      '<p class="mn-text">'+annLinkify(p.note)+'</p><footer class="mn-foot"><span class="mn-sign">'+ACCT_TEACHER+'<svg viewBox="0 0 60 10" aria-hidden="true"><path d="M2 6c8-4 14 3 22-1s12-4 20-1 9 1 14-1"/></svg></span>' +
+      '<span class="mn-meta">Stays until Mark changes it</span></footer></article>' : '';
+  return '<section class="ma-card mn-card">' +
+    '<header class="mn-head"><div><h2>Notes from '+ACCT_TEACHER+'</h2><span class="mn-sub">'+(unseen.length ? unseen.length + ' new · ' : '')+'each note stays for 2 weeks</span></div>' +
+      acctMsgEnvelope(unseen.length) + '</header>' +
+    '<div class="mn-list">' + pin + h + '</div></section>';
 }
 
 /* ---------- my course journey: a road from the first day to the last, and the course as a calendar ---------- */
