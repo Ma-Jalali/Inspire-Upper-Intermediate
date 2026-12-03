@@ -81,8 +81,8 @@ function todayIn(tz: string) {
 const mondayOf = (s: string) => addDays(s, -((toDate(s).getUTCDay() + 6) % 7));
 
 /* ---------------- class settings ---------------- */
-type ClassCfg = { hoursPerDay: number; classDays: number[]; daysOff: string[]; tz: string };
-const DEFAULT_CFG: ClassCfg = { hoursPerDay: 4, classDays: [1, 2, 3, 4, 5], daysOff: [], tz: "Australia/Sydney" };
+type ClassCfg = { hoursPerDay: number; classDays: number[]; daysOff: string[]; holidayNames: Record<string, string>; tz: string };
+const DEFAULT_CFG: ClassCfg = { hoursPerDay: 4, classDays: [1, 2, 3, 4, 5], daysOff: [], holidayNames: {}, tz: "Australia/Sydney" };
 async function classCfg(): Promise<ClassCfg> {
   const { data } = await sb.from("acct_config").select("value").eq("id", "class").maybeSingle();
   return { ...DEFAULT_CFG, ...(data?.value ?? {}) };
@@ -90,10 +90,16 @@ async function classCfg(): Promise<ClassCfg> {
 function cleanCfg(c: any): ClassCfg {
   const hpd = Number(c?.hoursPerDay);
   const days = Array.isArray(c?.classDays) ? c.classDays.map(Number).filter((n: number) => n >= 0 && n <= 6) : [];
+  const daysOff: string[] = Array.isArray(c?.daysOff) ? c.daysOff.filter(isIso).slice(0, 2000) : [];
+  const holidayNames: Record<string, string> = {};
+  for (const d of daysOff) {
+    const n = c?.holidayNames?.[d];
+    if (typeof n === "string" && n.trim()) holidayNames[d] = n.trim().slice(0, 60);
+  }
   return {
     hoursPerDay: hpd > 0 && hpd <= 12 ? hpd : DEFAULT_CFG.hoursPerDay,
     classDays: days.length ? [...new Set<number>(days)] : DEFAULT_CFG.classDays,
-    daysOff: Array.isArray(c?.daysOff) ? c.daysOff.filter(isIso).slice(0, 2000) : [],
+    daysOff, holidayNames,
     tz: typeof c?.tz === "string" && c.tz.length < 64 ? c.tz : DEFAULT_CFG.tz,
   };
 }
@@ -142,7 +148,7 @@ function recentDays(st: Student, cfg: ClassCfg, today: string) {
   const off = new Set(cfg.daysOff);
   const leave = new Set<string>(Array.isArray(st.leave_days) ? st.leave_days : []);
   const abs: Record<string, number> = st.absences ?? {};
-  const out: { d: string; s: string; h?: number }[] = [];
+  const out: { d: string; s: string; h?: number; n?: string }[] = [];
   const first = addDays(mondayOf(today), -35);
   for (let d = first; d <= addDays(mondayOf(today), 6); d = addDays(d, 1)) {
     if (!cfg.classDays.includes(toDate(d).getUTCDay())) continue;
@@ -155,9 +161,19 @@ function recentDays(st: Student, cfg: ClassCfg, today: string) {
       h = Math.max(0, Math.min(cfg.hoursPerDay, Number(abs[d]) || 0));
       s = h === 0 ? "here" : h >= cfg.hoursPerDay ? "away" : "part";
     }
-    out.push(h ? { d, s, h } : { d, s });
+    const e: { d: string; s: string; h?: number; n?: string } = { d, s };
+    if (h) e.h = h;
+    if (off.has(d) && cfg.holidayNames?.[d]) e.n = cfg.holidayNames[d];
+    out.push(e);
   }
   return out;
+}
+
+/** Days off in the next three weeks, so students know about a holiday before it comes. */
+function daysOffSoon(cfg: ClassCfg, today: string) {
+  const until = addDays(today, 21);
+  return [...new Set(cfg.daysOff)].filter((d) => d > today && d <= until && cfg.classDays.includes(toDate(d).getUTCDay()))
+    .sort().slice(0, 12).map((d) => (cfg.holidayNames?.[d] ? { d, n: cfg.holidayNames[d] } : { d }));
 }
 
 /** Full access while studying and for one month after the end day. */
@@ -178,6 +194,7 @@ async function profile(st: Student) {
     access: access(st, today),
     attendance: attendance(st, cfg, today),
     days: recentDays(st, cfg, today),
+    daysOffSoon: daysOffSoon(cfg, today),
     classDays: cfg.classDays,
     scores: Array.isArray(st.scores) ? st.scores : [],
     birthday: st.birthday || null,
@@ -239,8 +256,11 @@ function cleanScores(a: unknown) {
     const o: Record<string, unknown> = { label: String(s?.label ?? "").slice(0, 60) };
     if (isIso(s?.date)) o.date = s.date;
     for (const k of ["writing", "exam", "score", "max"]) { const n = num(s?.[k]); if (n !== null) o[k] = n; }
+    if (/^\d{1,2}$/.test(String(s?.unit ?? ""))) o.unit = String(s.unit);
+    for (const k of ["examAbsent", "writingAbsent", "school"]) if (s?.[k] === true) o[k] = true;
     return o;
-  }).filter((o) => o.label && (o.writing !== undefined || o.exam !== undefined || o.score !== undefined));
+  }).filter((o) => o.label && (o.writing !== undefined || o.exam !== undefined || o.score !== undefined ||
+    o.examAbsent || o.writingAbsent || o.school));
 }
 const cleanBirthday = (b: unknown) => (typeof b === "string" && /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(b) ? b : null);
 

@@ -4,10 +4,11 @@
  * Works with the "Inspire Upper-Intermediate 1E — Class register" spreadsheet:
  *   Attendance  students down the side, one column per weekday; each cell = hours absent (0–4, 0.5 = half an hour),
  *               L = leave the school approved (a shaded cell counts as leave too)
- *   Scores      the same students, two columns per Friday: Exam and Writing (out of 100), A = absent
+ *   Scores      the same students, two columns per Friday: Exam and Writing (out of 100), A = absent;
+ *               "School test" in the unit row = a whole-school test Friday (no Friday test, no score)
  *   Students    Name, Email, Password, Start date, End date, Birthday, Note for student, Status, App access, Last sync, Student number
  *   Dashboard   live attendance % per student (formulas, no script needed)
- *   Days off    days with no class for anyone
+ *   Days off    days with no class for anyone: the date, and the reason (shown to students in the app)
  *   Settings    hours per class day, time zone, link to the scores sheet
  *
  * The Inspire menu:
@@ -206,9 +207,14 @@ function readAttendance(cfg, warn) {
   return out;
 }
 
+/** {dates: [yyyy-mm-dd], names: {date: "Good Friday"}} from the Days off tab (date, reason). */
 function readDaysOff() {
-  var sh = SpreadsheetApp.getActive().getSheetByName(TAB.daysOff), tz = tzOf(), out = [];
-  if (sh) sh.getDataRange().getValues().slice(1).forEach(function (r) { var d = isoDate(r[0], tz); if (d) out.push(d); });
+  var sh = SpreadsheetApp.getActive().getSheetByName(TAB.daysOff), tz = tzOf(), out = { dates: [], names: {} };
+  if (sh) sh.getDataRange().getValues().slice(1).forEach(function (r) {
+    var d = isoDate(r[0], tz); if (!d) return;
+    out.dates.push(d);
+    var why = String(r[1] || '').trim(); if (why) out.names[d] = why.slice(0, 60);
+  });
   return out;
 }
 
@@ -233,24 +239,38 @@ function scoresFile(url) {
 }
 
 /** The Scores tab: row 2 = Friday (one date over each Exam/Writing pair), row 3 = unit,
- *  row 4 = Exam / Writing, then one row per student in the same order as Students. */
+ *  row 4 = Exam / Writing, then one row per student in the same order as Students.
+ *  "A" = absent that Friday. Typing "School test" in the unit row marks a whole-school test
+ *  Friday: no Friday test that week and no score (the college keeps those results). */
 function readScoresTab(sh) {
   var v = sh.getDataRange().getValues(), tz = tzOf(), out = { byNumber: {}, byName: {}, byFirst: {}, stamp: null };
-  var cols = [], date = null, unit = '';
+  var cols = [], date = null, unit = '', school = {};
   for (var c = 1; c < v[0].length; c++) {
     var d = isoDate(v[1][c], tz);
-    if (d) { date = d; unit = String(v[2][c]).trim(); }
+    if (d) { date = d; unit = String(v[2][c]).trim(); if (/school/i.test(unit)) school[d] = true; }
     var kind = /exam/i.test(v[3][c]) ? 'exam' : /writ/i.test(v[3][c]) ? 'writing' : null;
-    if (date && kind) cols.push({ c: c, kind: kind, date: date, unit: unit });
+    if (date && kind && !school[date]) cols.push({ c: c, kind: kind, date: date, unit: unit });
   }
+  out.school = Object.keys(school).sort();
   for (var r = 4; r < v.length; r++) {
     var name = String(v[r][0]).trim(); if (!name) continue;
     var weeks = {}, order = [];
+    var week = function (col) {
+      if (!weeks[col.date]) {
+        var n = (String(col.unit).match(/\d+/) || [])[0];
+        weeks[col.date] = { label: n ? 'Unit ' + n : 'Weekly test', date: col.date };
+        if (n) weeks[col.date].unit = n;
+        order.push(col.date);
+      }
+      return weeks[col.date];
+    };
     cols.forEach(function (col) {
-      var x = v[r][col.c]; if (x === '' || x === null || isNaN(Number(x))) return;   // empty or A
-      if (!weeks[col.date]) { weeks[col.date] = { label: col.unit ? 'Unit ' + col.unit : 'Weekly test', date: col.date }; order.push(col.date); }
-      weeks[col.date][col.kind] = Math.round(Number(x) * 10) / 10;
+      var x = v[r][col.c];
+      if (norm(x) === 'a') { week(col)[col.kind + 'Absent'] = true; return; }   // away that Friday
+      if (x === '' || x === null || isNaN(Number(x))) return;                   // not marked yet
+      week(col)[col.kind] = Math.round(Number(x) * 10) / 10;
     });
+    out.school.forEach(function (d) { week({ date: d, unit: '' }).school = true; weeks[d].label = 'Whole-school test'; });
     var key = 'row:' + norm(name);
     out.byNumber[key] = order.sort().map(function (d) { return weeks[d]; });
     out.byName[norm(name)] = key;
@@ -483,12 +503,18 @@ function sync(quiet, forceScores) {
     if (!list.length) return 'No students with an email and password yet.';
     var att = readAttendance(cfg, warn), scores = readScores(cfg, warn, forceScores || !quiet);
     var noScores = [];
-    var config = { hoursPerDay: cfg.hoursPerDay, classDays: cfg.classDays, tz: cfg.tz, daysOff: readDaysOff() };
+    var off = readDaysOff();
+    var config = { hoursPerDay: cfg.hoursPerDay, classDays: cfg.classDays, tz: cfg.tz, daysOff: off.dates, holidayNames: off.names };
     var payload = list.map(function (s) {
       var k = norm(s.name), a = att[k] || { absences: {}, leave: [] };
       var p = { name: s.name, preferred: s.preferred, email: s.email, username: s.username, start: s.start, end: s.end, birthday: s.birthday,
                 note: s.note, absences: a.absences, leave: a.leave };
-      if (scores) { var mine = scoresFor(scores, s); if (mine) p.scores = mine; else noScores.push(s.name); }
+      if (scores) {
+        var mine = scoresFor(scores, s);
+        // a whole-school test only belongs to students who were studying that Friday
+        if (mine) p.scores = mine.filter(function (w) { return !w.school || ((!s.start || w.date >= s.start) && (!s.end || w.date <= s.end)); });
+        else noScores.push(s.name);
+      }
       var fp = sha(s.username + '\n' + s.password);
       if (props.getProperty('pw:' + s.username) !== fp) { p.password = s.password; p._fp = fp; }
       return p;

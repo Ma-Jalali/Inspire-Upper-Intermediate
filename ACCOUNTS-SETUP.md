@@ -14,7 +14,7 @@ On their birthday they get a "Happy birthday" card on Home.
 | **Scores** | Exam and Writing scores (out of 100) for each Friday. See *Weekly scores* below. |
 | **Students** | Name, Email, Password, Start date, End date, Birthday, Note for student, Student number (from Stars, to match the test scores), Preferred name (a nickname such as *Janey*; the app greets the student by it, or by their first name if it's empty). *Status*, *App access* and *Last sync* fill themselves in. |
 | **Dashboard** | Live, no script needed: class days, hours expected, hours absent and attendance % for each student, with a coloured bar, next birthday, and a class summary (class attendance, students below 80%, hours missed this week, birthdays in the next 30 days). |
-| **Days off** | Days with no class for anyone (public holidays, school closures). NSW public holidays to March 2027 are already in. |
+| **Days off** | Days with no class for anyone (public holidays, college closures): the date, and the reason. NSW public holidays to January 2028 and the 2026 Christmas closure (24 Dec – 3 Jan) are already in. The reason is what students see in the app ("Good Friday"), holiday columns in Attendance turn teal, and these days never count towards attendance. |
 | **Settings** | Hours per class day (4), class days (Mon–Fri), time zone, and the **link to the test score workbook**. |
 
 ### Everyday use
@@ -38,9 +38,13 @@ Scores live in the register's own **Scores** tab: the same students as Attendanc
 for each Friday, **Exam** and **Writing**, out of 100. September to November are already filled in from the college's
 test score file. Each week, copy the new marks across from SharePoint:
 
-- type the score out of 100 (for example `86`), or `A` if the student was absent
+- type the score out of 100 (for example `86`), or `A` if the student was absent. The app then tells them kindly that
+  they were away that Friday and that it doesn't count in their average
 - leave Writing empty until it's marked: the app shows *Being marked* until you fill it in
-- the unit number goes in the row under the Friday date
+- the unit number goes in the row under the Friday date. When a student studies a unit for the second time (they
+  started mid-book and went round again), the app shows their scores in rounds and compares the two exams for that unit
+- **Whole-school test:** type `School test` in that Friday's unit row instead of a unit number and leave the marks empty.
+  The column turns purple, and students see "Whole-school test, no Friday test this week" instead of a missing score
 - colours: green 80 and above, amber 65–79, red below 65, grey = absent, **yellow = still to fill in**
 
 The register sends the scores to the app at the next sync, every hour once automatic sync is on.
