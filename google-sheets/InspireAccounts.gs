@@ -602,50 +602,68 @@ function copyHomework(key, tz, students) {
 }
 
 
-/** The Messages tab: To ("All" or a student's name) and Message. Each sync sends the whole tab, so what is
- *  in the tab is what students see: change a message by editing it, remove it by deleting its row.
- *  Sent and Seen are filled in by the app. Returns a short note for the sync summary. */
-var MSG_HEAD = ['To', 'Message', 'Sent', 'Seen', 'id (leave this)'];
+/** The Messages tab: To ("All" or a student's name), Message and Days (how long it stays in the app).
+ *  Each sync sends the whole tab, so what is in the tab is what students see: change a message by editing it,
+ *  remove it by deleting its row. Sent and Seen are filled in by the app. Returns a short note for the sync summary. */
+var MSG_HEAD = ['To', 'Message', 'Days', 'Sent', 'Seen', 'id (leave this)'];
+var MSG_DAY_CHOICES = ['1', '2', '3', '5', '7', '14', '30'];
 function messagesSheet(students) {
   var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('Messages');
   if (!sh) {
     sh = ss.insertSheet('Messages');
-    sh.getRange(1, 1, 1, 5).setValues([MSG_HEAD]).setFontWeight('bold').setBackground('#E7F2FC');
+    sh.getRange(1, 1, 1, 6).setValues([MSG_HEAD]).setFontWeight('bold').setBackground('#E7F2FC');
     sh.setFrozenRows(1);
-    sh.setColumnWidth(1, 190); sh.setColumnWidth(2, 460); sh.setColumnWidth(3, 150); sh.setColumnWidth(4, 170); sh.setColumnWidth(5, 90);
+    sh.setColumnWidth(1, 190); sh.setColumnWidth(2, 460); sh.setColumnWidth(3, 70); sh.setColumnWidth(4, 260); sh.setColumnWidth(5, 170); sh.setColumnWidth(6, 90);
     sh.getRange('B:B').setWrap(true);
-    sh.getRange('A1').setNote('Choose All for the whole class, or one student\'s name. Write the message in column B, then use Inspire → Sync to the app now. ' +
-      'Students see it at the top of the app\'s Home page (and as a phone notification if they turned notifications on). ' +
-      'To change a message, edit it and sync. To remove it from the app, delete the row and sync.');
-    sh.hideColumns(5);
+    sh.hideColumns(6);
+  } else if (String(sh.getRange(1, 3).getValue()).trim() !== 'Days') {
+    /* a tab made before the Days column: add it, and keep the old messages at 14 days */
+    sh.insertColumnBefore(3);
+    sh.getRange(1, 3).setValue('Days').setFontWeight('bold').setBackground('#E7F2FC');
+    sh.setColumnWidth(3, 70); sh.setColumnWidth(4, 260);
+    var n = sh.getLastRow() - 1;
+    if (n > 0) {
+      var old = sh.getRange(2, 2, n, 1).getValues();
+      sh.getRange(2, 3, n, 1).setValues(old.map(function (r) { return [String(r[0] || '').trim() ? 14 : '']; }));
+    }
   }
+  sh.getRange('A1').setNote('Choose All for the whole class, or one student\'s name. Write the message in column B, ' +
+    'choose in column C how many days it stays in the app (empty = 14), then use Inspire → Sync to the app now. ' +
+    'Students see it at the top of the app\'s Home page and in My account → Me (and as a phone notification if they turned notifications on). ' +
+    'To change a message, edit it and sync. To remove it from the app early, delete the row and sync.');
+  sh.getRange('C1').setNote('How many days the message stays in the app, counted from when it was first sent. Empty = 14 days. Students don\'t see this number.');
   var names = ['All'].concat(students.map(function (s) { return s.name; }).filter(String));
-  var rule = SpreadsheetApp.newDataValidation().requireValueInList(names, true).setAllowInvalid(true).build();
-  sh.getRange(2, 1, Math.max(sh.getMaxRows() - 1, 1), 1).setDataValidation(rule);
+  var rows = Math.max(sh.getMaxRows() - 1, 1);
+  sh.getRange(2, 1, rows, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(names, true).setAllowInvalid(true).build());
+  sh.getRange(2, 3, rows, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(MSG_DAY_CHOICES, true).setAllowInvalid(true).build())
+    .setHorizontalAlignment('center');
   return sh;
 }
 function syncMessagesTab(key, tz, students, warn) {
   var sh = messagesSheet(students), last = sh.getLastRow();
-  var rows = last >= 2 ? sh.getRange(2, 1, last - 1, 5).getValues() : [];
+  var rows = last >= 2 ? sh.getRange(2, 1, last - 1, 6).getValues() : [];
   var byName = {}; students.forEach(function (s) { if (s.username) byName[norm(s.name)] = s.username; });
   var list = [], unknown = [], idsChanged = false;
   rows.forEach(function (r, i) {
     var to = String(r[0] || '').trim(), text = String(r[1] || '').trim();
     if (!text) return;
-    if (!r[4]) { r[4] = Utilities.getUuid().slice(0, 18); idsChanged = true; }
+    if (!r[5]) { r[5] = Utilities.getUuid().slice(0, 18); idsChanged = true; }
+    var days = Math.round(Number(r[2])); if (!(days >= 1 && days <= 30)) days = 14;
     var user = norm(to) === 'all' || !to ? 'all' : byName[norm(to)];
-    if (!user) { unknown.push(to); r[2] = 'Not sent: no student called "' + to + '"'; return; }
-    list.push({ ref: String(r[4]), to: user, text: text, row: i });
+    if (!user) { unknown.push(to); r[3] = 'Not sent: no student called "' + to + '"'; return; }
+    list.push({ ref: String(r[5]), to: user, text: text, days: days, row: i });
   });
-  if (idsChanged) sh.getRange(2, 5, rows.length, 1).setValues(rows.map(function (r) { return [r[4]]; }));
-  var body = call({ action: 'messages', secret: key, messages: list.map(function (m) { return { ref: m.ref, to: m.to, text: m.text }; }) });
-  var st = body.messages || {}, out = rows.map(function (r) { return [r[2], r[3]]; }), fmt = function (d) { return Utilities.formatDate(new Date(d), tz, 'EEE d MMM, h:mm a'); };
+  if (idsChanged) sh.getRange(2, 6, rows.length, 1).setValues(rows.map(function (r) { return [r[5]]; }));
+  var body = call({ action: 'messages', secret: key, messages: list.map(function (m) { return { ref: m.ref, to: m.to, text: m.text, days: m.days }; }) });
+  var st = body.messages || {}, out = rows.map(function (r) { return [r[3], r[4]]; }), fmt = function (d) { return Utilities.formatDate(new Date(d), tz, 'EEE d MMM, h:mm a'); };
+  var now = Date.now();
   list.forEach(function (m) {
     var x = st[m.ref]; if (!x) return;
-    out[m.row][0] = 'Sent ' + fmt(x.at);
+    var until = x.until ? new Date(x.until) : null;
+    out[m.row][0] = 'Sent ' + fmt(x.at) + (until ? (until.getTime() > now ? ' · in the app until ' + Utilities.formatDate(until, tz, 'EEE d MMM') : ' · no longer in the app') : '');
     out[m.row][1] = x.to === 'all' ? ('Seen by ' + x.seenBy + ' of ' + x.of) : (x.seen ? 'Seen ' + fmt(x.seen) : 'Not seen yet');
   });
-  if (rows.length) sh.getRange(2, 3, rows.length, 2).setValues(out);
+  if (rows.length) sh.getRange(2, 4, rows.length, 2).setValues(out);
   if (unknown.length) warn.push('Messages tab: no student called ' + unknown.join(', ') + '. Choose a name from the list in column A.');
   return list.length ? list.length + ' message(s) in the app.' : '';
 }

@@ -79,17 +79,24 @@ and an empty cell means not done yet. Hover over a score to see when it was sent
 
 Write messages in the register's **Messages** tab (made on the first sync):
 
-| To | Message |
-|---|---|
-| All | Bring your book on Monday please. We start Unit 5. |
-| Jungsoo | Great improvement this week! |
+| To | Message | Days |
+|---|---|---|
+| All | Bring your book on Monday please. We start Unit 5. | 3 |
+| Jungsoo | Great improvement this week! | 7 |
 
-Pick **All** or a student's name from the list in column A, write the message in column B, then **Inspire → Sync to the app now**.
-- Students see the newest unread message at the top of the app's **Home** page, from **Mark**, with a "Got it" button.
-  Messages also show in **My account → Me** like a small noticeboard: each message stays for **2 weeks** after you send it,
-  and students see only the **newest 3**. If they turned notifications on, it also arrives on their phone.
-- What is in the tab is what students see: edit a message and sync to change it; delete the row and sync to remove it.
-- **Sent** and **Seen** are filled in by each sync ("Seen by 9 of 12", or when one student read it). The hidden column E is the message's id; leave it.
+Pick **All** or a student's name in column A, write the message in column B, choose in column C how many days it stays
+in the app (1, 2, 3, 5, 7, 14 or 30; empty = 14), then **Inspire → Sync to the app now**.
+- When a student opens the app and has a message they haven't read, it **opens by itself** as a postcard coming out of an
+  envelope, with a **Got it** button (several unread messages show one after another). Tapping **Got it** marks it as
+  read in your register. **Later** closes it, and it opens again the next time they open the app.
+- Students also see the newest unread message at the top of the app's **Home** page, from **Mark**, with a "Got it" button.
+  Messages also show in **My account → Me** as postcards: students see only the **newest 3**, and each one disappears
+  by itself when its days are up. Students don't see how many days are left; that is only for you.
+  If they turned notifications on, a new message also arrives on their phone.
+- What is in the tab is what students see: edit a message and sync to change it; delete the row and sync to remove it early.
+- **Sent** and **Seen** are filled in by each sync: when it was sent and until when it is in the app, then
+  "Seen by 9 of 12" or when one student read it. The hidden column F is the message's id; leave it.
+- A Messages tab made before the Days column gets the column by itself on the next sync, with 14 days for the old messages.
 
 ### This week in class (optional tab)
 
