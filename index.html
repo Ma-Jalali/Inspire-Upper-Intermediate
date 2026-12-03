@@ -8692,20 +8692,41 @@
   /* ideas for the app */
   .ma-idea-p{margin:-6px 0 12px;font:500 14px/1.45 var(--font-head);color:var(--ink-soft);}
   .ma-idea-p b{color:var(--ink);font-weight:800;}
+
+  /* Home: homework card (same family as the mission row, its own calm blue) */
+  html #app .qa-hw .qa-ico{background:linear-gradient(155deg,#8EA9FF 0%,#5C7CFA 52%,#3B5BDB 100%);box-shadow:0 10px 22px -12px rgba(59,91,219,.7);}
+  html #app .hwh{margin:14px 0 8px;}
+  html #app .hwh .msn-k{font-size:17px;}
+  html #app .hwh-btn{flex:none;border:0;border-radius:999px;padding:10px 18px;font:800 14.5px/1 var(--font-head);color:#fff;background:#4C6EF5;cursor:pointer;
+    box-shadow:0 8px 16px -10px rgba(59,91,219,.9);transition:transform .15s;}
+  html #app .hwh-btn.soft{background:var(--paper);color:var(--ink);box-shadow:none;border:1.5px solid var(--line);}
+  html #app .hwh-btn:active{transform:scale(.95);}
+  html #app .hwh.due .qa-ico{animation:hwhNudge 3.6s ease-in-out infinite;}
+  @keyframes hwhNudge{0%,86%,100%{transform:none;}90%{transform:rotate(-7deg) scale(1.05);}95%{transform:rotate(5deg) scale(1.05);}}
+  html #app .hwh-dots{display:flex;gap:6px;margin-top:7px;}
+  html #app .hwh-dots i{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;font:800 10.5px/1 var(--font-head);font-style:normal;color:var(--ink-soft);background:var(--paper);}
+  html #app .hwh-dots i b{font-weight:800;}
+  html #app .hwh-dots i.d-done{background:#12B886;color:#fff;}
+  html #app .hwh-dots i.d-open,html #app .hwh-dots i.d-started{background:color-mix(in srgb, #4C6EF5 14%, var(--surface));color:#3B5BDB;box-shadow:inset 0 0 0 1.5px #4C6EF5;}
+  html #app .hwh-dots i.d-late{background:color-mix(in srgb, #F5B93E 22%, var(--surface));color:#9A6A08;}
+  html #app .hwh-dots i.d-off,html #app .hwh-dots i.d-leave{opacity:.45;}
+  html[data-theme="dark"] #app .hwh-dots i.d-open,html[data-theme="dark"] #app .hwh-dots i.d-started{color:#A9BCFF;}
+  html[data-theme="dark"] #app .hwh-dots i.d-late{color:#FCC453;}
+  @media (prefers-reduced-motion: reduce){ html #app .hwh.due .qa-ico{animation:none;} }
   /* ---------- homework ---------- */
   .ma-root .ma-tabs button{white-space:nowrap;}
   .ma-root .ma-tabs[style*="--n:4"] button{font-size:13.5px;padding-left:2px;padding-right:2px;}
   .ma-tab-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--crimson);margin-left:5px;vertical-align:3px;}
   .hw-list{display:flex;flex-direction:column;}
-  .hw-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);}
-  .hw-row:first-child{border-top:0;padding-top:2px;}
+  .hwk-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);}
+  .hwk-row:first-child{border-top:0;padding-top:2px;}
   .hw-day{flex:none;width:44px;height:44px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;
     font:800 17px/1 var(--font-head);color:var(--ink);background:var(--paper);}
   .hw-day small{font:700 10.5px/1.3 var(--font-head);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
-  .hw-row.s-done .hw-day{background:color-mix(in srgb, #12B886 14%, var(--surface));color:#0C8A64;}
-  html[data-theme="dark"] .hw-row.s-done .hw-day{color:#38D9A9;}
-  .hw-row.s-open .hw-day,.hw-row.s-started .hw-day{background:color-mix(in srgb, var(--crimson) 12%, var(--surface));color:var(--crimson);}
-  .hw-row.s-off .hw-day,.hw-row.s-leave .hw-day,.hw-row.s-soon .hw-day{opacity:.6;}
+  .hwk-row.s-done .hw-day{background:color-mix(in srgb, #12B886 14%, var(--surface));color:#0C8A64;}
+  html[data-theme="dark"] .hwk-row.s-done .hw-day{color:#38D9A9;}
+  .hwk-row.s-open .hw-day,.hwk-row.s-started .hw-day{background:color-mix(in srgb, var(--crimson) 12%, var(--surface));color:var(--crimson);}
+  .hwk-row.s-off .hw-day,.hwk-row.s-leave .hw-day,.hwk-row.s-soon .hw-day{opacity:.6;}
   .hw-t{flex:1;min-width:0;display:flex;flex-direction:column;font:500 13px/1.35 var(--font-head);color:var(--ink-soft);}
   .hw-t b{font:700 15px/1.3 var(--font-head);color:var(--ink);}
   .hw-go{flex:none;border:0;border-radius:999px;padding:9px 16px;font:800 14px/1 var(--font-head);color:#fff;background:var(--crimson);cursor:pointer;box-shadow:0 6px 14px -8px var(--crimson);}
@@ -8734,7 +8755,7 @@
   .hw-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;box-shadow:var(--shadow-xs);}
   .hw-top-t{display:flex;flex-direction:column;font:500 13px/1.3 var(--font-head);color:var(--ink-soft);}
   .hw-top-t b{font:800 17px/1.25 var(--font-head);color:var(--ink);}
-  .hw-body{flex:1;width:100%;max-width:640px;margin:0 auto;padding:16px 16px 8px;box-sizing:border-box;}
+  .hwk-body{flex:1;width:100%;max-width:640px;margin:0 auto;padding:16px 16px 8px;box-sizing:border-box;}
   .hw-note{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--surface);font:500 14px/1.45 var(--font-head);color:var(--ink-soft);box-shadow:var(--shadow-xs);}
   .hw-note b{color:var(--ink);}
   .hw-q{background:var(--surface);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:var(--shadow-xs);border:1.5px solid transparent;}
@@ -16055,9 +16076,9 @@ function renderHomeGrid(){
       '<div class="hero-tagline" contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(state.tagline)+'</div>' +
     '</div>' +
     acctBirthdayHTML() + announcementHTML() +
-    liveJoinCardHTML() + starHTML() + missionHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
+    liveJoinCardHTML() + starHTML() + homeHwHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
     '<div class="section-label">Practice</div>' +
-    quickGridHTML(pod) +
+    quickGridHTML(pod) + missionHTML() +
     (generals.length ? ('<div class="section-label">Course</div>' + courseRowHTML(generals)) : '') +
     (units.length ? ('<div class="section-label">Units<span class="sl-count">'+units.length+'</span></div><div class="unit-grid">' + units.map(function(p,i){ return unitCard(p,i); }).join('') + '</div>') : '') +
     installCardHTML() +
@@ -22888,7 +22909,9 @@ async function acctRefresh(){
   try{
     const d = await acctCall({action:'me', token:acct.token});
     const same = JSON.stringify(d.profile) === JSON.stringify(acct.profile);
+    const hwChanged = JSON.stringify(d.profile && d.profile.hw) !== JSON.stringify(acct.profile && acct.profile.hw);
     acct.profile = d.profile; acct.at = Date.now(); acctSave();
+    if(hwChanged && selectedTab === 'home' && !pageStack.length && !acctHw){ acctRefresh._busy = false; render(); return; }
     acctRefresh._busy = false;
     /* nothing changed: leave the screen alone instead of redrawing it */
     if(same) return;
@@ -23774,6 +23797,46 @@ function acctMePanel(p){
     '<button class="ma-out" onclick="acctSignOut()">Sign out on this phone</button>';
 }
 
+/* ---------- Home: today's homework, the first thing a student sees ---------- */
+function homeHwFocus(hw){
+  const all = (hw.week || []).concat(hw.lastWeek || []);
+  const pick = function(st){ return all.filter(function(e){ return st.indexOf(e.s) >= 0; }).sort(function(a, b){ return a.d < b.d ? 1 : -1; })[0]; };
+  return pick(['started','open']) || pick(['late']) || null;
+}
+function homeHwHTML(){
+  if(editMode || teacherView) return '';
+  const art = '<span class="qa-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M20 12h20l8 8v30a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="rgba(255,255,255,.18)"/><path d="M40 12v8h8"/>' +
+    '<path d="M24 31l5 5 10-11"/><path d="M24 44h16" opacity=".7"/></g></svg></span>';
+  const row = function(sub, btn, cls, go, dots){
+    return '<div class="msn-row qa-hw hwh'+(cls ? ' ' + cls : '')+'" role="button" tabindex="0" onclick="'+go+'" onkeydown="if(event.key===\'Enter\')'+go.replace(/"/g,'&quot;')+'">' + art +
+      '<span class="msn-t"><span class="msn-k">Homework</span><span class="msn-s">'+sub+'</span>'+(dots || '')+'</span>' + (btn || '<span class="msn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>') + '</div>';
+  };
+  if(!acctSignedIn()) return row('Sign in to see your homework', '<button class="hwh-btn soft" onclick="event.stopPropagation();openAccount()">Sign in</button>', '', 'openAccount()');
+  const hw = acct.profile.hw; if(!hw) return '';
+  const toTab = "acctTab='hw';deviceSet('acct-tab','hw');openAccount()";
+  if(hw.startsOn){
+    const on = new Date(hw.startsOn + 'T00:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
+    return row('Starts on ' + escapeHtml(on), '', 'calm', toTab);
+  }
+  const week = (hw.week || []).filter(function(e){ return e.s !== 'out'; });
+  const dots = week.length ? '<span class="hwh-dots">' + week.map(function(e){
+    const n = HW_DAY_NAMES[new Date(e.d + 'T00:00:00').getDay()].slice(0, 3);
+    return '<i class="d-'+e.s+'" title="'+escapeAttr(n + ': ' + (e.s === 'done' ? 'done' : e.s === 'off' || e.s === 'leave' ? 'no homework' : e.s === 'soon' ? 'not open yet' : e.s === 'missed' ? 'not done' : 'to do'))+'"><b>'+n.charAt(0)+'</b></i>';
+  }).join('') + '</span>' : '';
+  const f = homeHwFocus(hw);
+  if(f){
+    const day = HW_DAY_NAMES[new Date(f.d + 'T00:00:00').getDay()];
+    const sub = f.s === 'late' ? escapeHtml(day) + ' · late, you can still do it'
+      : escapeHtml(day) + ' · ' + escapeHtml(f.title);
+    return row(sub, '<button class="hwh-btn'+(f.s === 'late' ? ' soft' : '')+'" onclick="event.stopPropagation();acctHwOpen(\''+f.d+'\')">'+(f.s === 'started' ? 'Continue' : f.s === 'late' ? 'Do it' : 'Start')+'</button>', f.s === 'late' ? '' : 'due', toTab, dots);
+  }
+  const today = (hw.week || []).filter(function(e){ return e.d === acct.profile.today; })[0];
+  const sub = today && today.s === 'soon' ? 'Today’s homework opens at 5 pm'
+    : today && today.s === 'done' ? 'Today’s homework is done. Well done!'
+    : week.some(function(e){ return e.s === 'done'; }) ? 'All done for now. Well done!' : 'No homework today';
+  return row(sub, '', 'calm', toTab, dots);
+}
 /* ---------- homework: done inside the app, built from the unit pages, marked on the server ----------
    The phone only gets the questions. Every question must be answered before it can be sent, the answers
    are shown only after sending, and only the first try counts; after that the student can practise
@@ -23800,7 +23863,7 @@ function acctHwRow(e, today){
   else if(e.s === 'off') { right = '<span class="hw-tag">No class</span>'; sub = 'No homework'; }
   else if(e.s === 'leave') { right = '<span class="hw-tag">On leave</span>'; sub = 'No homework'; }
   else return '';
-  return '<div class="hw-row '+cls+'"><span class="hw-day"><small>'+name.slice(0,3)+'</small>'+Number(e.d.slice(8))+'</span>' +
+  return '<div class="hwk-row '+cls+'"><span class="hw-day"><small>'+name.slice(0,3)+'</small>'+Number(e.d.slice(8))+'</span>' +
     '<span class="hw-t"><b>'+escapeHtml(name)+'</b><span>'+sub+'</span></span>'+right+'</div>';
 }
 function acctHwPanel(p){
@@ -23814,10 +23877,10 @@ function acctHwPanel(p){
       '<span>After class each day (Monday to Thursday), your homework appears here. It takes about 10 minutes.</span></div></section>';
   }
   if((hw.lastWeek || []).length){
-    h += '<section class="ma-card hw-card"><div class="ma-h"><h2>Still to do</h2><small>from last week</small></div><div class="hw-list">' +
+    h += '<section class="ma-card hwk-card"><div class="ma-h"><h2>Still to do</h2><small>from last week</small></div><div class="hw-list">' +
       hw.lastWeek.map(function(e){ return acctHwRow(e, p.today); }).join('') + '</div></section>';
   }
-  if(week.length || !hw.startsOn) h += '<section class="ma-card hw-card"><div class="ma-h"><h2>This week</h2><small>Unit '+escapeHtml(String(hw.unit || ''))+'</small></div>' +
+  if(week.length || !hw.startsOn) h += '<section class="ma-card hwk-card"><div class="ma-h"><h2>This week</h2><small>Unit '+escapeHtml(String(hw.unit || ''))+'</small></div>' +
     (week.length ? '<div class="hw-list">' + week.map(function(e){ return acctHwRow(e, p.today); }).join('') + '</div>' : '<p class="ma-fine">No homework this week.</p>') + '</section>';
   const m = hw.month || {done:0, set:0};
   if(m.set){
@@ -23871,7 +23934,7 @@ function acctHwClose(){
   document.documentElement.classList.remove('hw-open');
   if(!el) return;
   const a = maAnim(el, [{opacity:1, transform:'none'}, {opacity:0, transform:'translate3d(0,24px,0)'}], {duration:260, easing:'ease-in', fill:'forwards'});
-  const done = function(){ el.remove(); if(selectedTab === 'account') render(); };
+  const done = function(){ el.remove(); if(selectedTab === 'account' || (selectedTab === 'home' && !pageStack.length)) render(); };
   if(a) a.onfinish = done; else done();
 }
 function acctHwAnswered(){
@@ -23926,14 +23989,14 @@ function acctHwPaint(intro){
   const d = acctHw.data, scroll = el.scrollTop;
   let h = '<div class="hw-top"><button class="hw-x" onclick="acctHwClose()" aria-label="Close">✕</button>';
   if(!d){
-    h += '</div><div class="hw-body">' + (acctHw.err ? '<p class="hw-err">'+escapeHtml(acctHw.err)+'</p>' : '<div class="hw-loading"><span></span><span></span><span></span></div>') + '</div>';
+    h += '</div><div class="hwk-body">' + (acctHw.err ? '<p class="hw-err">'+escapeHtml(acctHw.err)+'</p>' : '<div class="hw-loading"><span></span><span></span><span></span></div>') + '</div>';
     el.innerHTML = h; return;
   }
   const dayName = HW_DAY_NAMES[new Date(d.day + 'T00:00:00').getDay()];
   const n = d.items.length, done = acctHwAnswered(), sentRes = d.result && !acctHw.practice ? d.result : null;
   const practiceRes = acctHw.practice && acctHw.checked ? acctHw.checked : null;
   h += '<div class="hw-top-t"><b>'+escapeHtml(dayName)+' homework</b><span>'+escapeHtml(d.title)+' · Unit '+escapeHtml(String(d.unit))+'</span></div></div>';
-  h += '<div class="hw-body">';
+  h += '<div class="hwk-body">';
   if(sentRes){
     const pc = sentRes.total ? Math.round(sentRes.correct / sentRes.total * 100) : 0, tone = acctScoreTone(pc);
     const say = pc >= 80 ? 'Excellent work!' : pc >= 65 ? 'Good job!' : 'Nice effort. Look at the answers below, then try again for practice.';
