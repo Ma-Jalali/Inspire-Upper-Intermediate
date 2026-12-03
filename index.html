@@ -8769,6 +8769,105 @@
   .ach-prog{display:block;height:6px;margin-top:6px;border-radius:99px;background:var(--line);overflow:hidden;}
   .ach-prog .ma-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#FDE68A,#E0A00B);}
   .ach-pn{font:700 12px/1 var(--font-head);}
+  /* ---- a note from Mark ---- */
+  .nt-card{position:relative;margin:0 0 12px;padding:16px 16px 14px;border-radius:22px;overflow:hidden;color:var(--ink);
+    background:linear-gradient(170deg, color-mix(in srgb, #FFF6DF 70%, var(--surface)), var(--surface) 70%);
+    box-shadow:0 0 0 .5px rgba(17,22,38,.07), 0 18px 32px -24px rgba(17,22,38,.35);transform-origin:50% 0;}
+  html[data-theme="dark"] .nt-card{background:linear-gradient(170deg, color-mix(in srgb, #F5B93E 10%, var(--surface)), var(--surface) 70%);}
+  .nt-fold{position:absolute;top:0;right:0;width:26px;height:26px;background:linear-gradient(225deg, var(--paper) 50%, color-mix(in srgb, #F5B93E 25%, var(--surface)) 50%);
+    border-bottom-left-radius:8px;box-shadow:-2px 2px 4px -2px rgba(17,22,38,.18);}
+  .nt-head{display:flex;align-items:center;gap:11px;margin-bottom:10px;}
+  .nt-env{width:38px;height:38px;flex:none;filter:drop-shadow(0 5px 8px rgba(30,115,194,.3));}
+  .nt-head > div{display:flex;flex-direction:column;gap:1px;font:600 12px/1.3 var(--font-head);color:var(--ink-soft);}
+  .nt-head b{font:800 16px/1.25 var(--font-head);color:var(--ink);}
+  .nt-paper{position:relative;padding:2px 2px 0 16px;
+    background:repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in srgb, #2E8FE0 12%, transparent) 27px 28px);}
+  .nt-paper::before{content:'';position:absolute;left:4px;top:0;bottom:6px;width:1.5px;background:color-mix(in srgb, #E58A12 35%, transparent);border-radius:2px;}
+  .nt-paper p{margin:0;font:italic 500 17px/28px 'Source Serif 4', Georgia, serif;color:var(--ink);overflow-wrap:anywhere;}
+  .nt-paper a{color:#1E73C2;}
+  .nt-sign{display:flex;flex-direction:column;align-items:flex-end;margin-top:2px;color:#1E73C2;}
+  .nt-sign span{font:italic 600 18px/28px 'Source Serif 4', Georgia, serif;color:var(--ink);}
+  .nt-sign span::before{content:'\2014\00a0';}
+  .nt-sign svg{width:84px;height:12px;margin-top:-6px;opacity:.6;}
+  html[data-theme="dark"] .nt-sign,html[data-theme="dark"] .nt-paper a{color:#86C8F7;}
+  /* ---- messages from Mark: a quiet chat ---- */
+  .ma-root .mt-card{padding:0;overflow:hidden;}
+  .mt-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, color-mix(in srgb, #2E8FE0 6%, var(--surface)), var(--surface));}
+  .mt-face{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 19px/1 var(--font-head);color:#fff;
+    background:radial-gradient(circle at 30% 25%, #B7E0FD, #3C9BE8 45%, #1B5FA8);box-shadow:0 0 0 2.5px var(--surface), 0 0 0 4.5px color-mix(in srgb, #2E8FE0 30%, transparent), 0 8px 16px -8px rgba(30,115,194,.9);}
+  .mt-face i{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:#12B886;display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--surface);}
+  .mt-face i svg{width:11px;height:11px;}
+  .mt-who{flex:1;display:flex;flex-direction:column;gap:1px;font:600 12.5px/1.3 var(--font-head);color:var(--ink-soft);}
+  .mt-who b{font:800 17px/1.2 var(--font-head);color:var(--ink);}
+  .mt-count{flex:none;padding:6px 10px;border-radius:999px;background:#2E8FE0;color:#fff;font:800 12px/1 var(--font-head);box-shadow:0 6px 12px -8px rgba(30,115,194,.9);}
+  .mt-thread{display:flex;flex-direction:column;gap:10px;padding:12px 14px 16px;
+    background-image:radial-gradient(color-mix(in srgb, #2E8FE0 10%, transparent) 1px, transparent 1.2px);background-size:16px 16px;}
+  .mt-older{align-self:center;border:0;background:var(--surface);border-radius:999px;padding:7px 12px;font:700 12.5px/1 var(--font-head);color:#1E73C2;cursor:pointer;box-shadow:var(--shadow-xs);}
+  .mt-day{display:flex;justify-content:center;margin:4px 0 0;}
+  .mt-day span{padding:4px 10px;border-radius:999px;background:var(--surface);font:700 11.5px/1.2 var(--font-head);color:var(--ink-soft);box-shadow:0 0 0 1px var(--line);}
+  .mt-msg{display:flex;flex-direction:column;align-items:flex-start;max-width:88%;}
+  .mt-tag{margin:0 0 4px 12px;font:800 11px/1 var(--font-head);letter-spacing:.02em;color:#B26B00;}
+  .mt-bubble{position:relative;padding:10px 13px 8px;border-radius:18px 18px 18px 6px;
+    background:linear-gradient(160deg, #FFFFFF, color-mix(in srgb, #2E8FE0 7%, #fff));box-shadow:0 1px 1px rgba(17,22,38,.05), 0 6px 14px -10px rgba(17,22,38,.35), inset 0 0 0 1px color-mix(in srgb, #2E8FE0 12%, transparent);}
+  .mt-bubble::before{content:'';position:absolute;left:-5px;bottom:0;width:12px;height:12px;background:inherit;clip-path:path('M12 0C12 6 9 10 0 12H12Z');}
+  .mt-msg.you .mt-bubble{background:linear-gradient(160deg, #FFFDF6, color-mix(in srgb, #F5B93E 16%, #fff));box-shadow:0 1px 1px rgba(17,22,38,.05), 0 6px 14px -10px rgba(17,22,38,.35), inset 0 0 0 1px color-mix(in srgb, #F5B93E 30%, transparent);}
+  html[data-theme="dark"] .mt-bubble{background:linear-gradient(160deg, color-mix(in srgb, #2E8FE0 16%, var(--surface)), color-mix(in srgb, #2E8FE0 9%, var(--surface)));}
+  html[data-theme="dark"] .mt-msg.you .mt-bubble{background:linear-gradient(160deg, color-mix(in srgb, #F5B93E 16%, var(--surface)), color-mix(in srgb, #F5B93E 8%, var(--surface)));}
+  html[data-theme="dark"] .mt-tag{color:#FCD38A;}
+  .mt-bubble p{margin:0;font:500 15px/1.5 var(--font-read, var(--font-head));color:var(--ink);overflow-wrap:anywhere;}
+  .mt-bubble a{color:#1E73C2;}
+  .mt-meta{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:3px;font:600 11px/1 var(--font-head);color:var(--ink-soft);}
+  .mt-seen{display:inline-flex;color:#2E8FE0;} .mt-seen svg{width:16px;height:11px;}
+  .mt-newdot{width:7px;height:7px;border-radius:50%;background:#2E8FE0;box-shadow:0 0 0 0 rgba(46,143,224,.6);animation:mtPulse 2s ease-out infinite;}
+  .mt-msg.new .mt-bubble{box-shadow:0 1px 1px rgba(17,22,38,.05), 0 8px 18px -10px rgba(30,115,194,.55), inset 0 0 0 1.5px color-mix(in srgb, #2E8FE0 40%, transparent);}
+  @keyframes mtPulse{0%{box-shadow:0 0 0 0 rgba(46,143,224,.55);}70%,100%{box-shadow:0 0 0 7px rgba(46,143,224,0);}}
+  /* ---- my course journey ---- */
+  .jr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .jr-top h2{margin:0;font:800 17px/1.3 var(--font-head);color:var(--ink);}
+  .jr-sub{font:600 13px/1.4 var(--font-head);color:var(--ink-soft);}
+  .jr-wkbig{display:flex;align-items:baseline;gap:3px;font:700 14px/1 var(--font-head);color:var(--ink-soft);position:relative;padding-bottom:12px;}
+  .jr-wkbig b{font:800 34px/1 var(--font-display);color:var(--ink);letter-spacing:-.02em;}
+  .jr-wkbig small{position:absolute;right:0;bottom:0;font:700 10.5px/1 var(--font-head);letter-spacing:.06em;text-transform:uppercase;}
+  .jr-road{display:block;width:100%;height:auto;margin:6px 0 2px;overflow:visible;}
+  .jr-path-bg{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round;stroke-dasharray:.1 10;}
+  .jr-path-done{fill:none;stroke:url(#jrG);stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 3px 4px rgba(30,115,194,.25));}
+  .jr-step{fill:var(--surface);opacity:.0;}
+  .jr-step.s-full,.jr-step.s-part,.jr-step.s-past{opacity:.9;}
+  .jr-step.s-part{fill:#FFC062;opacity:1;}
+  .jr-flag path{stroke:var(--ink-soft);stroke-width:1.4;fill:none;}
+  .jr-flag .jr-pen{fill:#F5B93E;stroke:none;}
+  .jr-flag.brk .jr-pen{fill:#86C8F7;}
+  .jr-flag.done .jr-pen{fill:#12B886;}
+  .jr-flag text{font:700 9px var(--font-head);fill:var(--ink-soft);stroke:none;}
+  .jr-flag .jr-dot{fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.4;}
+  .jr-flag.done .jr-dot{fill:#1E73C2;stroke:var(--surface);stroke-width:2;}
+  .ma-root .jr-road text,.ma-root .jr-road path,.ma-root .jr-road circle{paint-order:normal;}
+  .ma-root .jr-road text{stroke:none;}
+  .jr-start circle{fill:#86C8F7;stroke:var(--surface);stroke-width:2.5;}
+  .jr-end circle{fill:#F5B93E;stroke:var(--surface);stroke-width:2.5;}
+  .jr-pin{fill:#E0453C;stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 3px 3px rgba(17,22,38,.3));}
+  .jr-pulse{fill:color-mix(in srgb, #E0453C 22%, transparent);transform-origin:0 0;animation:jrPulse 2.4s ease-out infinite;}
+  @keyframes jrPulse{0%{transform:scale(.4);opacity:.9;}100%{transform:scale(1.5);opacity:0;}}
+  .jr-ends{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font:600 12.5px/1.3 var(--font-head);color:var(--ink-soft);}
+  .jr-ends span{display:flex;flex-direction:column;} .jr-ends span.r{text-align:right;}
+  .jr-ends b{font:700 10.5px/1.4 var(--font-head);letter-spacing:.05em;text-transform:uppercase;}
+  .jr-ends .jr-pc{align-self:center;padding:5px 10px;border-radius:999px;background:color-mix(in srgb, #2E8FE0 10%, var(--surface));color:#1E73C2;font-weight:800;}
+  .jr-cal{display:flex;flex-direction:column;gap:6px;margin-top:16px;padding:12px;border-radius:16px;background:var(--paper);}
+  .jr-mo{display:flex;align-items:center;gap:10px;}
+  .jr-mo-n{flex:none;width:30px;font:700 11.5px/1 var(--font-head);color:var(--ink-soft);}
+  .jr-wks{display:flex;gap:5px;flex-wrap:wrap;}
+  .jr-wk{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);}
+  .jr-wk.s-full{background:linear-gradient(150deg,#5BE0B0,#12B886);box-shadow:none;}
+  .jr-wk.s-part{background:linear-gradient(150deg,#FFC062,#E58A12);box-shadow:none;}
+  .jr-wk.s-past{background:color-mix(in srgb, #12B886 35%, var(--surface));box-shadow:none;}
+  .jr-wk.s-break{background:repeating-linear-gradient(135deg, color-mix(in srgb, #86C8F7 45%, var(--surface)) 0 3px, var(--surface) 3px 6px);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, #86C8F7 60%, transparent);}
+  .jr-wk.s-now{background:#2E8FE0;box-shadow:0 0 0 3px color-mix(in srgb, #2E8FE0 25%, transparent);color:#fff;}
+  .jr-wk.s-now b{font:800 10.5px/1 var(--font-head);}
+  .jr-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font:600 12px/1.2 var(--font-head);color:var(--ink-soft);}
+  .jr-key span{display:inline-flex;align-items:center;gap:6px;}
+  .jr-key .jr-wk{width:12px;height:12px;border-radius:4px;}
+  @media (prefers-reduced-motion: reduce){ .jr-pulse,.mt-newdot{animation:none;} }
   /* my goal */
   .goal-card .ma-h{display:flex;align-items:center;justify-content:space-between;}
   .goal-change,.goal-back{border:0;background:none;padding:4px 0;font:700 13.5px/1 var(--font-head);color:#1E73C2;cursor:pointer;}
@@ -23529,7 +23628,7 @@ function renderAccount(){
     '</header>';
   if(acctBirthdayToday()) h += acctBdayCardHTML(acctCallName(p));
   if(a.state === 'ended') h += '<div class="ma-note"><span aria-hidden="true">📘</span><div>Your course has finished. You can still use the free parts of the app.</div></div>';
-  if(p.note) h += '<div class="ma-note teacher"><span aria-hidden="true">✉️</span><div><b>From your teacher</b>'+escapeHtml(p.note)+'</div></div>';
+  if(p.note) h += acctNoteHTML(p.note);
 
   h += '<div class="ma-tabs" role="tablist" aria-label="My account" style="--i:'+acctTabIndex(acctTab)+';--n:'+ACCT_TABS.length+'" onkeydown="acctTabKey(event)"><span class="ma-thumb" aria-hidden="true"></span>' + ACCT_TABS.map(function(t){
     const on = acctTab === t[0];
@@ -23630,6 +23729,22 @@ function acctPlayNow(root, intro, swiped){
     /* the Fridays pop in one after another, like a little wave, oldest first */
     const d = base + 200 + Math.min(i, 24) * 40;
     maAnim(el, [{opacity:0, transform:'translateY(10px) scale(.7)'}, {opacity:1, transform:'translateY(-2px) scale(1.06)', offset:.65}, {opacity:1, transform:'none'}], {duration:620, delay:d, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  });
+  root.querySelectorAll('.jr-path-done').forEach(function(el){
+    const len = parseFloat(String(el.style.strokeDasharray).split(' ')[0]) || 0;
+    maAnim(el, [{strokeDasharray:'0 1'}, {strokeDasharray:len + ' 1'}], {duration:1600, delay:base + 250, easing:'cubic-bezier(.35,.05,.2,1)', fill:'backwards'});
+  });
+  root.querySelectorAll('.jr-drop').forEach(function(el){
+    maAnim(el, [{opacity:0, transform:'translateY(-18px) scale(.6)'}, {opacity:1, transform:'none'}], {duration:700, delay:base + 1700, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'});
+  });
+  root.querySelectorAll('.jr-wk:not(.jr-key .jr-wk)').forEach(function(el, i){
+    maAnim(el, [{opacity:0, transform:'scale(.5)'}, {opacity:1, transform:'none'}], {duration:420, delay:base + 300 + Math.min(i, 60) * 22, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  });
+  root.querySelectorAll('.nt-card').forEach(function(el){
+    maAnim(el, [{opacity:0, transform:'perspective(700px) rotateX(-18deg) translateY(-6px)'}, {opacity:1, transform:'none'}], {duration:800, delay:base + 150, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  });
+  root.querySelectorAll('.mt-msg').forEach(function(el, i){
+    maAnim(el, [{opacity:0, transform:'translateY(10px) scale(.97)'}, {opacity:1, transform:'none'}], {duration:520, delay:base + 200 + i * 110, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
   });
   root.querySelectorAll('.ma-streak-ico').forEach(function(el){
     maAnim(el, [{transform:'scale(.4) rotate(-12deg)'}, {transform:'scale(1.25) rotate(6deg)', offset:.6}, {transform:'none'}], {duration:800, delay:base + 700, fill:'backwards'});
@@ -24049,6 +24164,122 @@ function acctCloseDetails(then){
   a.onfinish = done;
 }
 
+/* ---------- a note from Mark (the register's "Note for student"): a short letter ---------- */
+function acctNoteHTML(note){
+  const env = '<svg class="nt-env" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ntE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AD4FB"/><stop offset="1" stop-color="#1E73C2"/></linearGradient></defs>' +
+    '<rect x="3" y="9" width="34" height="24" rx="5" fill="url(#ntE)"/><path d="M4.5 11.5l15.5 11 15.5-11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M4.5 31l11-9M35.5 31l-11-9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>' +
+    '<circle cx="31" cy="10" r="6" fill="#F5B93E" stroke="#fff" stroke-width="2"/><path d="M28.6 10.1l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<section class="nt-card"><span class="nt-fold" aria-hidden="true"></span>' +
+    '<div class="nt-head">'+env+'<div><b>A note from '+ACCT_TEACHER+'</b><span>Just for you</span></div></div>' +
+    '<div class="nt-paper"><p>'+annLinkify(note)+'</p>' +
+    '<div class="nt-sign"><span>'+ACCT_TEACHER+'</span><svg viewBox="0 0 90 14" aria-hidden="true"><path d="M2 9c12-6 22 4 34-1s18-6 30-2 14 2 22-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div></div></section>';
+}
+
+/* ---------- messages from Mark: a quiet conversation ---------- */
+function acctMsgDay(at){
+  const d = new Date(at), now = new Date();
+  if(d.toDateString() === now.toDateString()) return 'Today';
+  if(new Date(now - 864e5).toDateString() === d.toDateString()) return 'Yesterday';
+  return d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
+}
+function acctMsgTime(at){ return new Date(at).toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit', hour12:true}).replace(' ', ' '); }
+let acctMsgsAll = false;
+function acctMsgsHTML(p){
+  const list = p.msgs || []; if(!list.length) return '';
+  const unseen = list.filter(function(m){ return !m.seen; }).map(function(m){ return m.id; });
+  if(unseen.length) setTimeout(function(){ acctMsgSeen(unseen); }, 1800);   /* on screen: they have been read */
+  /* oldest at the top, newest at the bottom, like any chat */
+  const show = (acctMsgsAll ? list : list.slice(0, 3)).slice().reverse();
+  const tick = '<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1.5 6.5l3 3 6-7M7.5 9.5l1 0 6-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let lastDay = '', h = '';
+  show.forEach(function(m, i){
+    const day = acctMsgDay(m.at);
+    if(day !== lastDay){ h += '<div class="mt-day"><span>'+escapeHtml(day)+'</span></div>'; lastDay = day; }
+    h += '<article class="mt-msg'+(m.all ? '' : ' you')+(m.seen ? '' : ' new')+'">' +
+      (m.all ? '' : '<span class="mt-tag">✦ Just for you</span>') +
+      '<div class="mt-bubble"><p>'+annLinkify(m.t)+'</p><span class="mt-meta">'+escapeHtml(acctMsgTime(m.at)) +
+        (m.seen ? '<i class="mt-seen" title="Seen">'+tick+'</i>' : '<i class="mt-newdot" aria-label="New"></i>') + '</span></div></article>';
+  });
+  return '<section class="ma-card mt-card">' +
+    '<header class="mt-head"><span class="mt-face" aria-hidden="true">'+ACCT_TEACHER.charAt(0)+'<i><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>' +
+      '<div class="mt-who"><b>'+ACCT_TEACHER+'</b><span>Your teacher</span></div>' +
+      (unseen.length ? '<span class="mt-count">'+unseen.length+' new</span>' : '') + '</header>' +
+    '<div class="mt-thread">'+(list.length > 3 && !acctMsgsAll ? '<button class="mt-older" onclick="acctMsgsAll=true;render()">Show '+(list.length - 3)+' earlier message'+(list.length - 3 === 1 ? '' : 's')+'</button>' : '')+h+'</div></section>';
+}
+
+/* ---------- my course journey: a road from the first day to the last, and the course as a calendar ---------- */
+function jrISO(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function jrMonday(s){ const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; }
+function acctJourneyHTML(p){
+  if(!p.start) return '';
+  const today = new Date(p.today + 'T00:00:00'), m0 = jrMonday(p.start), mNow = jrMonday(p.today);
+  const end = p.end ? new Date(p.end + 'T00:00:00') : null, mEnd = end ? jrMonday(p.end) : null;
+  const wk = Math.max(1, Math.round((mNow - m0) / (7 * 864e5)) + 1);
+  const total = mEnd ? Math.max(wk, Math.round((mEnd - m0) / (7 * 864e5)) + 1) : null;
+  const left = total ? Math.max(0, total - wk) : null;
+  const fmt = function(d){ return d.toLocaleDateString('en-GB', {day:'numeric', month:'short'}); };
+  /* how each week went */
+  const att = {}; ((p.attendance && p.attendance.weeks) || []).forEach(function(w){ att[w.week] = w; });
+  const off = {}; (p.daysOffSoon || []).forEach(function(o){ off[o.d] = 1; }); (p.days || []).forEach(function(d){ if(d.s === 'off') off[d.d] = 1; });
+  const cls = p.classDays || [1,2,3,4,5];
+  const weeks = [], n = total || Math.max(wk + 4, 8);
+  for(let i = 0; i < n; i++){
+    const mon = new Date(m0); mon.setDate(m0.getDate() + i * 7);
+    const iso = jrISO(mon);
+    let allOff = true;
+    for(let k = 0; k < 7; k++){ const d = new Date(mon); d.setDate(mon.getDate() + k); if(cls.indexOf(d.getDay()) >= 0 && !off[jrISO(d)]){ allOff = false; break; } }
+    let s;
+    if(mon > mNow) s = allOff ? 'break' : 'ahead';
+    else if(+mon === +mNow) s = 'now';
+    else { const a = att[iso]; s = a ? (!a.expected ? 'break' : a.absent ? 'part' : 'full') : 'past'; }
+    weeks.push({i:i, mon:mon, iso:iso, s:s});
+  }
+  /* the road: a gentle wave across the card, the part already travelled in colour */
+  const W = 320, H = 112, X0 = 22, X1 = W - 22;
+  const pt = function(t){ return [X0 + (X1 - X0) * t, 58 + 30 * Math.sin(t * Math.PI * 2.2 - .5)]; };
+  let path = ''; for(let k = 0; k <= 80; k++){ const q = pt(k / 80); path += (k ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }
+  const tNow = total ? Math.min(1, (wk - .5) / total) : .5, here = pt(tNow);
+  const flags = [];
+  if(total){
+    const half = Math.ceil(total / 2); flags.push({t:(half - .5) / total, label:'Halfway', done:wk >= half});
+    const brk = weeks.filter(function(w){ return w.s === 'break' && w.mon > mNow; })[0];
+    if(brk) flags.push({t:(brk.i + .5) / total, label:'Break', brk:true});
+  }
+  const startF = pt(0), endF = pt(1);
+  const road = '<svg class="jr-road" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs><linearGradient id="jrG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AD4FB"/><stop offset="1" stop-color="#1E73C2"/></linearGradient></defs>' +
+    '<path d="'+path+'" class="jr-path-bg"/>' +
+    '<path d="'+path+'" class="jr-path-done" pathLength="1" style="stroke-dasharray:'+tNow.toFixed(3)+' 1"/>' +
+    flags.map(function(f){ const q = pt(f.t); return '<g class="jr-flag'+(f.brk ? ' brk' : '')+(f.done ? ' done' : '')+'" transform="translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')"><circle r="3.2" class="jr-dot"/><path d="M0-3v-15"/><path d="M0-18h10l-2.8 3.4 2.8 3.4H0z" class="jr-pen"/>'+(Math.abs(f.t - tNow) < .09 ? '' : '<text x="12" y="-10.5">'+f.label+'</text>')+'</g>'; }).join('') +
+    '<g class="jr-start" transform="translate('+startF[0].toFixed(1)+' '+startF[1].toFixed(1)+')"><circle r="6.5"/><path d="M-2.2-2.5v5l4-2.5z" fill="#fff"/></g>' +
+    (total ? '<g class="jr-end" transform="translate('+endF[0].toFixed(1)+' '+endF[1].toFixed(1)+')"><circle r="9"/><path d="M-6-1.5l6-3 6 3-6 3z" fill="#fff"/><path d="M-3.4 .2v2.6c2 1.4 4.8 1.4 6.8 0V.2" fill="none" stroke="#fff" stroke-width="1.3"/></g>' : '') +
+    '<g class="jr-here" transform="translate('+here[0].toFixed(1)+' '+here[1].toFixed(1)+')"><circle class="jr-pulse" r="11"/><g class="jr-drop"><path d="M0 4c-5.5-6-9-9.6-9-13.6a9 9 0 0 1 18 0c0 4-3.5 7.6-9 13.6z" class="jr-pin"/><circle cy="-9.6" r="4.2" fill="#fff"/></g></g>' +
+  '</svg>';
+  /* the course as a calendar: a row for each month, a square for each week */
+  const months = [];
+  weeks.forEach(function(w){ const k = w.mon.getFullYear() + '-' + w.mon.getMonth(); let mo = months[months.length - 1]; if(!mo || mo.k !== k){ mo = {k:k, name:w.mon.toLocaleDateString('en-GB', {month:'short'}), weeks:[]}; months.push(mo); } mo.weeks.push(w); });
+  const WORD = {full:'In class all week', part:'Missed some classes', past:'Done', now:'This week', ahead:'Coming up', 'break':'No class (break)'};
+  const cal = '<div class="jr-cal">' + months.map(function(mo){
+    return '<div class="jr-mo"><span class="jr-mo-n">'+mo.name+'</span><div class="jr-wks">' + mo.weeks.map(function(w){
+      return '<i class="jr-wk s-'+w.s+'" title="'+escapeAttr('Week '+(w.i+1)+' · '+fmt(w.mon)+' · '+WORD[w.s])+'">'+(w.s === 'now' ? '<b>'+(w.i+1)+'</b>' : '')+'</i>';
+    }).join('') + '</div></div>';
+  }).join('') + '</div>';
+  const units = {}; acctScoreEvents(p).forEach(function(x){ if(x.u) units[x.u] = 1; });
+  const nUnits = Object.keys(units).length;
+  const fridays = acctScoreEvents(p).filter(function(x){ return typeof x.exam === 'number' || typeof x.writing === 'number'; }).length;
+  const hwDone = (p.hw && p.hw.ever && p.hw.ever.done) || 0;
+  const pc = total ? Math.round(Math.min(wk, total) / total * 100) : null;
+  return '<section class="ma-card jr-card">' +
+    '<div class="jr-top"><div><h2>My course journey</h2><span class="jr-sub">'+(total ? (left ? left + ' week' + (left === 1 ? '' : 's') + ' to go' : 'Your last week!') : 'Started '+fmt(new Date(p.start + 'T00:00:00')))+'</span></div>' +
+      '<div class="jr-wkbig"><b>'+wk+'</b>'+(total ? '<span>/ '+total+'</span>' : '')+'<small>week</small></div></div>' +
+    road +
+    '<div class="jr-ends"><span><b>Started</b>'+fmt(new Date(p.start + 'T00:00:00'))+'</span>'+(pc !== null ? '<span class="jr-pc">'+pc+'% of the way</span>' : '')+(end ? '<span class="r"><b>'+(end < today ? 'Finished' : 'Last day')+'</b>'+fmt(end)+'</span>' : '')+'</div>' +
+    cal +
+    '<div class="jr-key"><span><i class="jr-wk s-full"></i>Every class</span><span><i class="jr-wk s-part"></i>Missed some</span><span><i class="jr-wk s-break"></i>Break</span><span><i class="jr-wk s-ahead"></i>To come</span></div>' +
+    '<div class="jr-stats"><div><b><span class="ma-count" data-to="'+nUnits+'">'+nUnits+'</span></b><span>units studied</span></div><div><b><span class="ma-count" data-to="'+fridays+'">'+fridays+'</span></b><span>Friday tests</span></div>' +
+      '<div><b><span class="ma-count" data-to="'+hwDone+'">'+hwDone+'</span></b><span>homework done</span></div></div></section>';
+}
+
 /* ---------- messages from Mark: written in the register, shown on Home until read, kept in My account > Me ---------- */
 function acctMsgUnread(p){ return ((p && p.msgs) || []).filter(function(m){ return !m.seen; }); }
 function acctMsgWhen(at){
@@ -24083,19 +24314,6 @@ function acctMsgGotIt(id){
   if(a) a.onfinish = done; else done();
 }
 function acctMsgAll(){ acctTab = 'me'; deviceSet('acct-tab', 'me'); openAccount(); }
-let acctMsgsAll = false;
-function acctMsgsHTML(p){
-  const list = p.msgs || []; if(!list.length) return '';
-  const unseen = list.filter(function(m){ return !m.seen; }).map(function(m){ return m.id; });
-  if(unseen.length) setTimeout(function(){ acctMsgSeen(unseen); }, 1600);   /* on screen: they have been read */
-  const show = acctMsgsAll ? list : list.slice(0, 3);
-  return '<section class="ma-card mc-card"><div class="mc-head">'+acctMsgFace()+'<div class="mc-who"><b>Messages from '+ACCT_TEACHER+'</b><span>Your teacher'+(unseen.length ? ' · <em>'+unseen.length+' new</em>' : '')+'</span></div></div>' +
-    '<div class="mc-thread">' + show.map(function(m, i){
-      return '<article class="mc-msg'+(m.seen ? '' : ' new')+'" style="--i:'+i+'"><div class="mc-bubble"><p>'+annLinkify(m.t)+'</p></div>' +
-        '<div class="mc-meta"><span class="mc-pill'+(m.all ? '' : ' you')+'">'+(m.all ? 'To the class' : 'Just for you')+'</span><span>'+escapeHtml(acctMsgWhen(m.at))+'</span>'+(m.seen ? '' : '<i class="mc-dot" aria-label="New"></i>')+'</div></article>';
-    }).join('') + '</div>' +
-    (list.length > 3 ? '<button class="mc-more" onclick="acctMsgsAll=!acctMsgsAll;render()">'+(acctMsgsAll ? 'Show fewer' : 'Show all '+list.length+' messages')+'</button>' : '') + '</section>';
-}
 
 /* ---------- My goal, my journey, achievements, "I'll be away", Just for you ---------- */
 const GOALS = {
@@ -24153,27 +24371,6 @@ async function acctGoalSave(k, v){
   catch(e){ acct.profile.goal = old; acctGoalRedraw(); showMiniToast('Could not save your goal. Check your internet.'); }
 }
 
-/* my course journey: from the first day to the last, with this class */
-function acctJourneyHTML(p){
-  if(!p.start) return '';
-  const day = function(s){ return new Date(s + 'T00:00:00'); };
-  const today = day(p.today), start = day(p.start), end = p.end ? day(p.end) : null;
-  const wk = Math.max(1, Math.floor((today - start) / (7 * 864e5)) + 1);
-  const total = end ? Math.max(wk, Math.ceil((end - start + 864e5) / (7 * 864e5))) : null;
-  const units = {}; acctScoreEvents(p).forEach(function(x){ if(x.u) units[x.u] = 1; });
-  const nUnits = Object.keys(units).length;
-  const fridays = acctScoreEvents(p).filter(function(x){ return typeof x.exam === 'number' || typeof x.writing === 'number'; }).length;
-  const hwDone = (p.hw && p.hw.ever && p.hw.ever.done) || 0;
-  const pc = total ? Math.min(100, Math.round(wk / total * 100)) : null;
-  const fmt = function(d){ return d.toLocaleDateString('en-GB', {day:'numeric', month:'short'}); };
-  return '<section class="ma-card jr-card"><div class="ma-h"><h2>My course journey</h2></div>' +
-    '<div class="jr-big"><b>Week <span class="ma-count" data-to="'+wk+'">'+wk+'</span></b>'+(total ? '<span>of '+total+'</span>' : '')+'</div>' +
-    (total ? '<div class="jr-track"><i class="ma-bar-fill" style="width:'+Math.max(4, pc)+'%"></i><span class="jr-dot" style="left:'+pc+'%"></span></div>' +
-      '<div class="jr-ends"><span>Started '+fmt(start)+'</span><span>'+(end < today ? 'Finished ' : 'Last day ')+fmt(end)+'</span></div>'
-      : '<p class="ma-fine">Started on '+fmt(start)+'.</p>') +
-    '<div class="jr-stats"><div><b><span class="ma-count" data-to="'+nUnits+'">'+nUnits+'</span></b><span>units studied</span></div><div><b><span class="ma-count" data-to="'+fridays+'">'+fridays+'</span></b><span>Friday tests</span></div>' +
-      '<div><b><span class="ma-count" data-to="'+hwDone+'">'+hwDone+'</span></b><span>homework done</span></div></div></section>';
-}
 
 /* small achievements: earned ones in colour, and the next one to aim for */
 function acctBadges(p){
