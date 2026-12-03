@@ -91,7 +91,9 @@ want the two to match exactly.
   **no policies**, so the app's public key can't read them.
 - Edge function `account` (`supabase/functions/account/index.ts`, JWT check off like the other
   functions): `login`, `me`, `logout` for the app; `sync` and `prune` for the register, which need the sync key
-  stored in `acct_config` (`id = 'sync-secret'`).
+  stored in `acct_config` (`id = 'sync-secret'`). `avatar` saves the student's own picture (column `avatar`):
+  a built-in avatar, their initial in a colour, or a small square photo (about 30 KB, cropped on the phone).
+  The register's sync never touches it.
 - Students sign in with their email. Internally each one also has a short username, made from their email
   by the script (`name-1a2b`).
 - Passwords are stored only as PBKDF2 hashes. Five wrong tries lock that account for 15 minutes. The phone keeps

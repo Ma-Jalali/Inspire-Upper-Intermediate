@@ -3,6 +3,7 @@
 //   POST { action: "login",  username, password }  -> { token, profile }
 //   POST { action: "me",     token }               -> { profile }
 //   POST { action: "logout", token }               -> { ok }
+//   POST { action: "avatar", token, avatar }       -> { profile }   (the student's own picture)
 //   POST { action: "sync",   secret, config?, students: [...] } -> { results }   (Google Sheet only)
 //   POST { action: "prune",  secret, keep: [usernames] }       -> { removed }    (Google Sheet only)
 //
@@ -180,9 +181,23 @@ async function profile(st: Student) {
     classDays: cfg.classDays,
     scores: Array.isArray(st.scores) ? st.scores : [],
     birthday: st.birthday || null,
+    avatar: st.avatar || null,
     note: st.note || null,
     updated: st.synced_at,
   };
+}
+
+/* ---------------- the student's picture ----------------
+   A built-in avatar "e:<emoji>:<colour 0-15>", their initial in a colour "i:<colour>",
+   or a small square photo as a data: URL. Empty clears it. */
+const MAX_PHOTO = 160_000;
+function cleanAvatar(a: unknown): string | null | undefined {
+  if (a === null || a === "") return null;
+  if (typeof a !== "string") return undefined;
+  if (/^i:\d{1,2}$/.test(a)) return a;
+  if (/^e:[^:\s<>"'&]{1,16}:\d{1,2}$/u.test(a)) return a;
+  if (a.length <= MAX_PHOTO && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(a)) return a;
+  return undefined;
 }
 
 /* ---------------- sessions ---------------- */
@@ -323,6 +338,15 @@ Deno.serve(async (req) => {
       case "logout": {
         if (typeof body.token === "string") await sb.from("acct_sessions").delete().eq("token_hash", await sha256(body.token));
         return json({ ok: true });
+      }
+      case "avatar": {
+        const st = await studentForToken(body.token);
+        if (!st) return json({ error: "signed-out" }, 401);
+        const av = cleanAvatar(body.avatar);
+        if (av === undefined) return json({ error: "That picture can't be used. Try a smaller photo." }, 400);
+        const { data: saved, error } = await sb.from("acct_students").update({ avatar: av }).eq("username", st.username).select("*").single();
+        if (error) throw error;
+        return json({ profile: await profile(saved) });
       }
       case "sync": {
         if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);
