@@ -8693,6 +8693,29 @@
   .ma-idea-p{margin:-6px 0 12px;font:500 14px/1.45 var(--font-head);color:var(--ink-soft);}
   .ma-idea-p b{color:var(--ink);font-weight:800;}
 
+
+  /* messages from Mark */
+  .msg-card{margin:14px 0 8px;padding:16px 16px 12px;border-radius:22px;background:var(--surface);color:var(--ink);overflow:hidden;
+    box-shadow:0 0 0 .5px rgba(17,22,38,0.07), 0 18px 32px -22px rgba(17,22,38,0.30), inset 3px 0 0 #2E8FE0;animation:msgIn .55s cubic-bezier(.22,1,.36,1) both;}
+  @keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.98);}to{opacity:1;transform:none;}}
+  .msg-head{display:flex;align-items:center;gap:11px;}
+  .msg-face{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 17px/1 var(--font-head);color:#fff;
+    background:linear-gradient(150deg,#86C8F7,#2E8FE0 60%,#1E73C2);box-shadow:0 6px 14px -8px rgba(30,115,194,.8);}
+  .msg-who{display:flex;flex-direction:column;font:500 12.5px/1.35 var(--font-head);color:var(--ink-soft);}
+  .msg-who b{font:800 16px/1.25 var(--font-head);color:var(--ink);}
+  .msg-text{margin:10px 0 0;font:500 15.5px/1.55 var(--font-read, var(--font-head));color:var(--ink);overflow-wrap:anywhere;}
+  .msg-text a{color:#1E73C2;}
+  .msg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;}
+  .msg-ok{border:0;border-radius:999px;padding:10px 18px;font:800 14px/1 var(--font-head);color:#fff;background:#2E8FE0;cursor:pointer;box-shadow:0 8px 16px -10px rgba(30,115,194,.9);}
+  .msg-ok:active{transform:scale(.96);}
+  .msg-more{border:0;background:none;padding:6px 0;font:700 13.5px/1 var(--font-head);color:#1E73C2;cursor:pointer;}
+  .msg-list .msg-item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);}
+  .msg-list .msg-item:first-of-type{border-top:0;padding-top:2px;}
+  .msg-list .msg-item > div{flex:1;min-width:0;}
+  .msg-list .msg-text{margin-top:6px;font-size:15px;}
+  .msg-list .msg-item.new .msg-who b::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#2E8FE0;margin-left:7px;vertical-align:2px;}
+  html[data-theme="dark"] .msg-text a,html[data-theme="dark"] .msg-more{color:#86C8F7;}
+  @media (prefers-reduced-motion: reduce){ .msg-card{animation:none;} }
   /* Home: homework card (same family as the mission row, its own calm blue) */
   html #app .qa-hw .qa-ico{background:linear-gradient(155deg,#86C8F7 0%,#3C9BE8 52%,#1E73C2 100%);box-shadow:0 10px 22px -12px rgba(30,115,194,.7);}
   html #app .hwh{margin:14px 0 8px;}
@@ -16076,7 +16099,7 @@ function renderHomeGrid(){
       '<div class="hero-tagline" contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(state.tagline)+'</div>' +
     '</div>' +
     acctBirthdayHTML() + announcementHTML() +
-    liveJoinCardHTML() + starHTML() + homeHwHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
+    liveJoinCardHTML() + starHTML() + homeMsgHTML() + homeHwHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
     '<div class="section-label">Practice</div>' +
     quickGridHTML(pod) + missionHTML() +
     (generals.length ? ('<div class="section-label">Course</div>' + courseRowHTML(generals)) : '') +
@@ -22818,7 +22841,7 @@ async function pushSync(){
     if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(pk)});
     const act = deviceGet('activity', {});
     const last = Object.keys(act).sort().pop() || '';
-    await window.storage.set('push:'+deviceId(), JSON.stringify({sub:sub.toJSON(), on:!!reminderPrefs.on, time:reminderPrefs.time, tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''), last:last, streak:streakDays(), name:studentName(), at:Date.now()}), true);
+    await window.storage.set('push:'+deviceId(), JSON.stringify({sub:sub.toJSON(), on:!!reminderPrefs.on, time:reminderPrefs.time, tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''), last:last, streak:streakDays(), name:studentName(), user:(acct && acct.profile && acct.profile.username) || '', at:Date.now()}), true);
     deviceSet('push-on', 1);
     return true;
   }catch(e){ return false; }
@@ -23347,7 +23370,8 @@ function renderAccount(){
 
   h += '<div class="ma-tabs" role="tablist" aria-label="My account" style="--i:'+acctTabIndex(acctTab)+';--n:'+ACCT_TABS.length+'" onkeydown="acctTabKey(event)"><span class="ma-thumb" aria-hidden="true"></span>' + ACCT_TABS.map(function(t){
     const on = acctTab === t[0];
-    const dot = t[0] === 'hw' && acctHwWaiting(p) ? '<i class="ma-tab-dot" aria-label="(homework to do)"></i>' : '';
+    const dot = t[0] === 'hw' && acctHwWaiting(p) ? '<i class="ma-tab-dot" aria-label="(homework to do)"></i>'
+      : t[0] === 'me' && acctMsgUnread(p).length ? '<i class="ma-tab-dot" aria-label="(new message)"></i>' : '';
     return '<button role="tab" id="maTab-'+t[0]+'" data-t="'+t[0]+'" aria-controls="maPanel" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')">'+t[1]+dot+'</button>';
   }).join('') + '</div>';
   h += '<div class="ma-stage" id="maStage" ontouchstart="acctSwipeStart(event)" ontouchmove="acctSwipeMove(event)" ontouchend="acctSwipeEnd()" ontouchcancel="acctSwipeEnd()">' +
@@ -23765,6 +23789,9 @@ function acctScoresPanel(p){
 }
 
 function acctMePanel(p){
+  return acctMsgsHTML(p) + acctMePanelRest(p);
+}
+function acctMePanelRest(p){
   const a = p.access || {};
   const bd = p.birthday ? (function(){ const m = p.birthday.split('-'); return new Date(2000, Number(m[0]) - 1, Number(m[1])).toLocaleDateString('en-GB', {day:'numeric', month:'long'}); })() : null;
   const accessTxt = a.state === 'ended' ? 'Free version' : a.state === 'grace' ? 'Everything, until '+acctDate(a.until, true) : (a.until ? 'Everything, until '+acctDate(a.until, true) : 'Everything');
@@ -23794,6 +23821,50 @@ function acctMePanel(p){
     acctIdeasHTML(p) +
     '<p class="ma-fine center">Something wrong here? Tell your teacher. Updated '+escapeHtml(new Date(p.updated || Date.now()).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))+'.</p>' +
     '<button class="ma-out" onclick="acctSignOut()">Sign out on this phone</button>';
+}
+
+/* ---------- messages from Mark: written in the register, shown on Home until read, kept in My account > Me ---------- */
+function acctMsgUnread(p){ return ((p && p.msgs) || []).filter(function(m){ return !m.seen; }); }
+function acctMsgWhen(at){
+  const d = new Date(at), now = new Date();
+  const day = d.toDateString() === now.toDateString() ? 'Today' : (new Date(now - 864e5)).toDateString() === d.toDateString() ? 'Yesterday' : d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+  return day + ', ' + d.toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit', hour12:true}).replace(' ', ' ');
+}
+function acctMsgFace(){ return '<span class="msg-face" aria-hidden="true">'+ACCT_TEACHER.charAt(0)+'</span>'; }
+function homeMsgHTML(){
+  if(editMode || teacherView || !acctSignedIn()) return '';
+  const un = acctMsgUnread(acct.profile); if(!un.length) return '';
+  const m = un[0];
+  return '<section class="msg-card" id="homeMsg" data-id="'+m.id+'">' +
+    '<div class="msg-head">'+acctMsgFace()+'<span class="msg-who"><b>'+ACCT_TEACHER+'</b><span>'+(m.all ? 'To the class' : 'To you')+' · '+escapeHtml(acctMsgWhen(m.at))+'</span></span></div>' +
+    '<p class="msg-text">'+annLinkify(m.t)+'</p>' +
+    '<div class="msg-foot">'+(un.length > 1 ? '<button class="msg-more" onclick="acctMsgAll()">'+(un.length - 1)+' more message'+(un.length > 2 ? 's' : '')+'</button>' : '<span></span>') +
+      '<button class="msg-ok" onclick="acctMsgGotIt('+m.id+')">Got it</button></div></section>';
+}
+/* tell the app (and so the register) that these have been read */
+function acctMsgSeen(ids){
+  if(!ids.length || !acct || !acct.token) return;
+  (acct.profile.msgs || []).forEach(function(m){ if(ids.indexOf(m.id) >= 0) m.seen = true; });
+  acctSave();
+  acctCall({action:'msgSeen', token:acct.token, ids:ids}).catch(function(){});
+}
+function acctMsgGotIt(id){
+  const el = document.getElementById('homeMsg');
+  acctMsgSeen([id]);
+  if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
+  const done = function(){ render(); };
+  const a = el && maAnim(el, [{opacity:1, transform:'none', maxHeight:el.offsetHeight + 'px'}, {opacity:0, transform:'scale(.96)', maxHeight:'0px', marginTop:'0px', marginBottom:'0px', paddingTop:'0px', paddingBottom:'0px'}], {duration:380, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
+  if(a) a.onfinish = done; else done();
+}
+function acctMsgAll(){ acctTab = 'me'; deviceSet('acct-tab', 'me'); openAccount(); }
+function acctMsgsHTML(p){
+  const list = p.msgs || []; if(!list.length) return '';
+  const unseen = list.filter(function(m){ return !m.seen; }).map(function(m){ return m.id; });
+  if(unseen.length) setTimeout(function(){ acctMsgSeen(unseen); }, 1200);   /* on screen: they have been read */
+  return '<section class="ma-card msg-list"><div class="ma-h"><h2>Messages from '+ACCT_TEACHER+'</h2></div>' + list.slice(0, 10).map(function(m){
+    return '<article class="msg-item'+(m.seen ? '' : ' new')+'">'+acctMsgFace()+'<div><div class="msg-who"><b>'+ACCT_TEACHER+'</b><span>'+(m.all ? 'To the class' : 'To you')+' · '+escapeHtml(acctMsgWhen(m.at))+'</span></div>' +
+      '<p class="msg-text">'+annLinkify(m.t)+'</p></div></article>';
+  }).join('') + '</section>';
 }
 
 /* ---------- Home: today's homework, the first thing a student sees ---------- */

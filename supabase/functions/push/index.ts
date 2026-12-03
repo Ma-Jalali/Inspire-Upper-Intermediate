@@ -145,13 +145,36 @@ async function notify(kind: string) {
   return n;
 }
 
+/* messages from the teacher (written in the register, stored by the account function): each one is sent
+   once, to the whole class or to the one student it is for. A device knows its student from "user",
+   which the app saves when that student is signed in. */
+async function messages() {
+  const since = new Date(Date.now() - 2 * 864e5).toISOString();
+  const { data: list } = await sb.from("acct_msgs").select("id,text,to_user").eq("pushed", false).gte("created_at", since).order("id").limit(20);
+  if (!list || !list.length) return 0;
+  const subs = (await rows("push:")).map((r) => ({ key: r.key, s: parse<Sub & { user?: string }>(r.value) })).filter((x) => x.s?.sub);
+  let n = 0;
+  for (const m of list) {
+    /* mark it first, so two runs at the same moment can't send it twice */
+    const { data: claimed } = await sb.from("acct_msgs").update({ pushed: true }).eq("id", m.id).eq("pushed", false).select("id");
+    if (!claimed || !claimed.length) continue;
+    const msg = { title: m.to_user ? "Mark sent you a message" : "A message from Mark", body: String(m.text).slice(0, 170), tag: "msg-" + m.id, url: "./" };
+    for (const x of subs) {
+      if (m.to_user && x.s?.user !== m.to_user) continue;
+      if (await send(x.key, x.s as Sub, msg)) n++;
+    }
+  }
+  return n;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   try {
     await ensureKeys();
     if (req.method === "GET") return json({ pk: VAPID_PUBLIC });
     const body = await req.json().catch(() => ({}));
-    if (body.action === "tick") return json({ sent: await tick() });
+    if (body.action === "tick") return json({ sent: await tick(), messages: await messages().catch(() => 0) });
+    if (body.action === "messages") return json({ sent: await messages() });
     if (body.action === "notify" && typeof body.kind === "string") return json({ sent: await notify(body.kind) });
     return json({ error: "unknown action" }, 400);
   } catch (e) {
