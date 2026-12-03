@@ -8769,6 +8769,76 @@
   .ach-prog{display:block;height:6px;margin-top:6px;border-radius:99px;background:var(--line);overflow:hidden;}
   .ach-prog .ma-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#FDE68A,#E0A00B);}
   .ach-pn{font:700 12px/1 var(--font-head);}
+  /* ---- journey scene ---- */
+  .js-scene{display:block;width:100%;height:auto;margin:12px 0 10px;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);}
+  .js-scene{stroke:none;}
+  .js-scene text{stroke:none;}
+  .js-sky-a{stop-color:#CFEAFF;} .js-sky-b{stop-color:#F6FBFF;}
+  html[data-theme="dark"] .js-sky-a{stop-color:#14223F;} html[data-theme="dark"] .js-sky-b{stop-color:#22365C;}
+  .js-sun{fill:#FFD66B;} .js-sun-glow{fill:none;stroke:#FFE7A3;stroke-width:5;opacity:.6;}
+  .js-rays rect{fill:#FFD66B;opacity:.7;}
+  .js-rays{animation:jsSpin 40s linear infinite;}
+  html[data-theme="dark"] .js-sun{fill:#F3F0E1;} html[data-theme="dark"] .js-rays{display:none;} html[data-theme="dark"] .js-sun-glow{stroke:#F3F0E1;opacity:.15;}
+  @keyframes jsSpin{to{transform:rotate(360deg);}}
+  .js-cloud path{fill:#fff;opacity:.92;}
+  html[data-theme="dark"] .js-cloud path{fill:#3A5078;opacity:.6;}
+  .js-cloud.c1{animation:jsDrift 34s linear infinite;} .js-cloud.c2{animation:jsDrift 46s linear -12s infinite;} .js-cloud.c3{animation:jsDrift 28s linear -6s infinite;}
+  @keyframes jsDrift{0%{translate:-40px 0;}50%{translate:40px 0;}100%{translate:-40px 0;}}
+  .js-bird .js-wing{fill:none;stroke:#3C5B86;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transform-origin:center;transform-box:fill-box;animation:jsFlap .9s ease-in-out infinite alternate;animation-delay:var(--d);}
+  .js-bird{animation:jsFly 18s ease-in-out infinite;animation-delay:calc(var(--d) * -4);}
+  html[data-theme="dark"] .js-bird .js-wing{stroke:#9DB4D8;}
+  @keyframes jsFlap{to{transform:scaleY(.35);}}
+  @keyframes jsFly{0%,100%{translate:0 0;}50%{translate:-28px -6px;}}
+  .js-hill-far{fill:#BFE3D2;} .js-hill{fill:#9ED9BD;}
+  html[data-theme="dark"] .js-hill-far{fill:#1E3B45;} html[data-theme="dark"] .js-hill{fill:#24504A;}
+  .js-bld-a{stop-color:#FFFFFF;} .js-bld-b{stop-color:#E6ECF7;}
+  html[data-theme="dark"] .js-bld-a{stop-color:#3B4C6E;} html[data-theme="dark"] .js-bld-b{stop-color:#2C3A57;}
+  .js-roof{fill:#1E73C2;} .js-roof-line{fill:none;stroke:#fff;stroke-width:1;opacity:.5;}
+  .js-cornice{fill:#D7E0F0;} html[data-theme="dark"] .js-cornice{fill:#4A5D82;}
+  .js-col{fill:#fff;stroke:#D7E0F0;stroke-width:.6;} html[data-theme="dark"] .js-col{fill:#56698F;stroke:none;}
+  .js-door{fill:#1B5FA8;} .js-knob{fill:#F5B93E;}
+  .js-step{fill:#D7E0F0;} html[data-theme="dark"] .js-step{fill:#4A5D82;}
+  .js-clock{fill:#fff;stroke:#1E73C2;stroke-width:1.4;}
+  .js-hand{stroke:#1B2438;stroke-width:1.1;stroke-linecap:round;transform-origin:0 0;}
+  .js-hand-m{animation:jsSpin 8s linear infinite;} .js-hand-h{animation:jsSpin 96s linear infinite;}
+  .js-pole{stroke:#7D8AA3;stroke-width:1.3;stroke-linecap:round;}
+  .js-flag{fill:#E0453C;transform-origin:0 -118px;animation:jsWave 1.6s ease-in-out infinite alternate;}
+  @keyframes jsWave{from{transform:skewY(-6deg) scaleX(.94);}to{transform:skewY(5deg) scaleX(1.04);}}
+  .js-cap path{fill:#1B2438;stroke:none;} .js-cap path:nth-child(2){fill:none;stroke:#1B2438;stroke-width:1.4;} .js-cap .js-tassel{stroke:#F5B93E;stroke-width:1.4;stroke-linecap:round;}
+  html[data-theme="dark"] .js-cap path{fill:#F3F0E1;} html[data-theme="dark"] .js-cap path:nth-child(2){stroke:#F3F0E1;}
+  .js-tree{animation:jsSway 4.6s ease-in-out infinite alternate;animation-delay:var(--d);transform-box:fill-box;transform-origin:50% 100%;}
+  .js-crown circle{fill:#3FBF84;} .js-crown .js-leaf-hi{fill:#8BE3B8;} .js-trunk{fill:#9B7652;}
+  html[data-theme="dark"] .js-crown circle{fill:#2E8C68;} html[data-theme="dark"] .js-crown .js-leaf-hi{fill:#4FB68B;}
+  @keyframes jsSway{from{rotate:-2deg;}to{rotate:2deg;}}
+  .js-road-bed{fill:none;stroke:#F4EEDF;stroke-width:15;stroke-linecap:round;}
+  html[data-theme="dark"] .js-road-bed{stroke:#3B4A60;}
+  .js-road-ahead{fill:none;stroke:#D9CDB0;stroke-width:2;stroke-linecap:round;stroke-dasharray:1 7;}
+  .js-road-done{fill:none;stroke:url(#jsRoad);stroke-width:5;stroke-linecap:round;}
+  .js-stone ellipse{fill:#fff;stroke:#C9BEA4;stroke-width:1;} .js-stone .js-st-sh{fill:#000;opacity:.08;stroke:none;}
+  .js-stone text{font:800 6.6px var(--font-head);text-anchor:middle;fill:#7A6F55;}
+  .js-stone.done ellipse:not(.js-st-sh){fill:#2E8FE0;stroke:#fff;} .js-stone.done text{fill:#fff;}
+  .js-stone.now ellipse:not(.js-st-sh){fill:#F5B93E;stroke:#fff;stroke-width:1.4;}
+  html[data-theme="dark"] .js-stone ellipse:not(.js-st-sh){fill:#2C3A57;stroke:#55678C;} html[data-theme="dark"] .js-stone text{fill:#B8C4DC;}
+  html[data-theme="dark"] .js-stone.done ellipse:not(.js-st-sh){fill:#2E8FE0;stroke:#1C2B4A;} html[data-theme="dark"] .js-stone.done text{fill:#fff;}
+  .js-start-flag{fill:#12B886;}
+  .js-shadow{fill:#000;opacity:.14;}
+  .js-walk{animation:jsBob .5s ease-in-out infinite alternate;}
+  @keyframes jsBob{from{translate:0 0;}to{translate:0 -1.3px;}}
+  .js-leg{stroke:#1B2438;stroke-width:2.6;stroke-linecap:round;transform-origin:0 -6px;animation:jsStep .5s ease-in-out infinite alternate;}
+  .js-leg.r{animation-direction:alternate-reverse;}
+  html[data-theme="dark"] .js-leg{stroke:#C9D3E6;}
+  @keyframes jsStep{from{rotate:-16deg;}to{rotate:16deg;}}
+  .js-body{fill:#E0453C;} .js-bag{fill:#1E73C2;} .js-head{fill:#F2C9A0;} .js-hair{fill:#3A2A1E;}
+  .js-tag rect{fill:#1B2438;} .js-tag path{fill:#1B2438;} .js-tag text{font:800 8.5px var(--font-head);fill:#fff;text-anchor:middle;}
+  html[data-theme="dark"] .js-tag rect,html[data-theme="dark"] .js-tag path{fill:#F3F0E1;} html[data-theme="dark"] .js-tag text{fill:#1B2438;}
+  .js-tag{animation:jsTag 2.4s ease-in-out infinite;}
+  @keyframes jsTag{0%,100%{translate:0 0;}50%{translate:0 -2px;}}
+  @media (prefers-reduced-motion: reduce){ .js-scene *{animation:none !important;} }
+  /* the teacher's register note, pinned at the top of the chat */
+  .mt-pin{margin:0 0 2px;}
+  .mt-pin .mt-bubble{background:linear-gradient(170deg, #FFF8E6, color-mix(in srgb, #F5B93E 14%, #fff));box-shadow:0 1px 1px rgba(17,22,38,.05), 0 6px 14px -10px rgba(17,22,38,.35), inset 0 0 0 1px color-mix(in srgb, #F5B93E 35%, transparent);}
+  .mt-pin .mt-bubble p{font:italic 500 16px/1.55 'Source Serif 4', Georgia, serif;}
+  html[data-theme="dark"] .mt-pin .mt-bubble{background:linear-gradient(170deg, color-mix(in srgb, #F5B93E 18%, var(--surface)), color-mix(in srgb, #F5B93E 8%, var(--surface)));}
   /* ---- a note from Mark ---- */
   .nt-card{position:relative;margin:0 0 12px;padding:16px 16px 14px;border-radius:22px;overflow:hidden;color:var(--ink);
     background:linear-gradient(170deg, color-mix(in srgb, #FFF6DF 70%, var(--surface)), var(--surface) 70%);
@@ -23628,7 +23698,6 @@ function renderAccount(){
     '</header>';
   if(acctBirthdayToday()) h += acctBdayCardHTML(acctCallName(p));
   if(a.state === 'ended') h += '<div class="ma-note"><span aria-hidden="true">📘</span><div>Your course has finished. You can still use the free parts of the app.</div></div>';
-  if(p.note) h += acctNoteHTML(p.note);
 
   h += '<div class="ma-tabs" role="tablist" aria-label="My account" style="--i:'+acctTabIndex(acctTab)+';--n:'+ACCT_TABS.length+'" onkeydown="acctTabKey(event)"><span class="ma-thumb" aria-hidden="true"></span>' + ACCT_TABS.map(function(t){
     const on = acctTab === t[0];
@@ -23730,15 +23799,15 @@ function acctPlayNow(root, intro, swiped){
     const d = base + 200 + Math.min(i, 24) * 40;
     maAnim(el, [{opacity:0, transform:'translateY(10px) scale(.7)'}, {opacity:1, transform:'translateY(-2px) scale(1.06)', offset:.65}, {opacity:1, transform:'none'}], {duration:620, delay:d, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
   });
-  root.querySelectorAll('.jr-path-done').forEach(function(el){
+  root.querySelectorAll('.js-road-done').forEach(function(el){
     const len = parseFloat(String(el.style.strokeDasharray).split(' ')[0]) || 0;
-    maAnim(el, [{strokeDasharray:'0 1'}, {strokeDasharray:len + ' 1'}], {duration:1600, delay:base + 250, easing:'cubic-bezier(.35,.05,.2,1)', fill:'backwards'});
+    maAnim(el, [{strokeDasharray:'0 1'}, {strokeDasharray:len + ' 1'}], {duration:1800, delay:base + 300, easing:'cubic-bezier(.35,.05,.2,1)', fill:'backwards'});
   });
-  root.querySelectorAll('.jr-drop').forEach(function(el){
-    maAnim(el, [{opacity:0, transform:'translateY(-18px) scale(.6)'}, {opacity:1, transform:'none'}], {duration:700, delay:base + 1700, easing:'cubic-bezier(.34,1.56,.64,1)', fill:'backwards'});
+  root.querySelectorAll('.js-stone').forEach(function(el, i){
+    maAnim(el, [{opacity:0}, {opacity:1}], {duration:400, delay:base + 300 + i * 90, fill:'backwards'});
   });
-  root.querySelectorAll('.jr-wk:not(.jr-key .jr-wk)').forEach(function(el, i){
-    maAnim(el, [{opacity:0, transform:'scale(.5)'}, {opacity:1, transform:'none'}], {duration:420, delay:base + 300 + Math.min(i, 60) * 22, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  root.querySelectorAll('.js-me').forEach(function(el){
+    maAnim(el, [{opacity:0}, {opacity:1}], {duration:500, delay:base + 1900, fill:'backwards'});
   });
   root.querySelectorAll('.nt-card').forEach(function(el){
     maAnim(el, [{opacity:0, transform:'perspective(700px) rotateX(-18deg) translateY(-6px)'}, {opacity:1, transform:'none'}], {duration:800, delay:base + 150, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
@@ -24186,7 +24255,7 @@ function acctMsgDay(at){
 function acctMsgTime(at){ return new Date(at).toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit', hour12:true}).replace(' ', ' '); }
 let acctMsgsAll = false;
 function acctMsgsHTML(p){
-  const list = p.msgs || []; if(!list.length) return '';
+  const list = p.msgs || []; if(!list.length && !p.note) return '';
   const unseen = list.filter(function(m){ return !m.seen; }).map(function(m){ return m.id; });
   if(unseen.length) setTimeout(function(){ acctMsgSeen(unseen); }, 1800);   /* on screen: they have been read */
   /* oldest at the top, newest at the bottom, like any chat */
@@ -24205,12 +24274,85 @@ function acctMsgsHTML(p){
     '<header class="mt-head"><span class="mt-face" aria-hidden="true">'+ACCT_TEACHER.charAt(0)+'<i><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>' +
       '<div class="mt-who"><b>'+ACCT_TEACHER+'</b><span>Your teacher</span></div>' +
       (unseen.length ? '<span class="mt-count">'+unseen.length+' new</span>' : '') + '</header>' +
-    '<div class="mt-thread">'+(list.length > 3 && !acctMsgsAll ? '<button class="mt-older" onclick="acctMsgsAll=true;render()">Show '+(list.length - 3)+' earlier message'+(list.length - 3 === 1 ? '' : 's')+'</button>' : '')+h+'</div></section>';
+    '<div class="mt-thread">' +
+      (p.note ? '<article class="mt-msg you mt-pin"><span class="mt-tag">\uD83D\uDCCC Pinned \u00B7 just for you</span><div class="mt-bubble"><p>'+annLinkify(p.note)+'</p><span class="mt-meta">\u2014 '+ACCT_TEACHER+'</span></div></article>' : '') +
+      (list.length > 3 && !acctMsgsAll ? '<button class="mt-older" onclick="acctMsgsAll=true;render()">Show '+(list.length - 3)+' earlier message'+(list.length - 3 === 1 ? '' : 's')+'</button>' : '')+h+'</div></section>';
 }
 
 /* ---------- my course journey: a road from the first day to the last, and the course as a calendar ---------- */
+/* ---------- my course journey: a small moving picture of the student walking, week by week, to the college ---------- */
 function jrISO(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function jrMonday(s){ const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; }
+function acctJourneyScene(wk, total, av){
+  const W = 340, H = 214;
+  /* the path: from the bottom left, winding up to the college door */
+  const pt = function(t){ const e = t * t * (3 - 2 * t); return [20 + 238 * t, 188 - 46 * e + 9 * Math.sin(t * Math.PI * 3.1)]; };
+  let road = ''; for(let k = 0; k <= 90; k++){ const q = pt(k / 90); road += (k ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }
+  const n = total || Math.max(wk + 3, 8), t = function(w){ return (w - .5) / n; };
+  const tNow = Math.min(1, t(Math.min(wk, n)));
+  /* week stones: every week on a short course, otherwise a few, always the current and last week */
+  const step = n <= 16 ? 1 : Math.ceil(n / 12);
+  const stones = [];
+  for(let w = 1; w <= n; w++) if(w === 1 || w === n || w % step === 0) if(Math.abs(w - wk) > step * .6 || w === wk) stones.push(w);
+  if(stones.indexOf(wk) < 0 && wk <= n) stones.push(wk);
+  const me = pt(tNow);
+  const stoneSVG = stones.map(function(w){
+    const q = pt(t(w)), s = w < wk ? 'done' : w === wk ? 'now' : 'ahead';
+    return '<g class="js-stone '+s+'" transform="translate('+q[0].toFixed(1)+' '+(q[1] + 1).toFixed(1)+')"><ellipse rx="9" ry="4.4" cy="2.6" class="js-st-sh"/><ellipse rx="8.6" ry="4.6"/>' +
+      (w === wk ? '' : '<text y="1.7">'+w+'</text>') + '</g>';
+  }).join('');
+  /* little trees along the way */
+  const tree = function(x, y, s, d){ return '<g class="js-tree" style="--d:'+d+'s" transform="translate('+x+' '+y+') scale('+s+')"><rect x="-1.2" y="-2" width="2.4" height="9" rx="1" class="js-trunk"/><g class="js-crown"><circle cy="-9" r="7.5"/><circle cx="-5" cy="-5" r="5.5"/><circle cx="5" cy="-5.5" r="5.8"/><circle cx="-2" cy="-12" r="2" class="js-leaf-hi"/></g></g>'; };
+  const bird = function(x, y, s, d){ return '<g class="js-bird" style="--d:'+d+'s" transform="translate('+x+' '+y+') scale('+s+')"><path class="js-wing" d="M-6 0q3-3.6 6 0q3-3.6 6 0"/></g>'; };
+  const cloud = function(x, y, s, cls){ return '<g class="js-cloud '+cls+'" transform="translate('+x+' '+y+') scale('+s+')"><path d="M-14 6h30a7 7 0 0 0 0-14 9 9 0 0 0-17-3 6.5 6.5 0 0 0-13 4.5A6.3 6.3 0 0 0-14 6z"/></g>'; };
+  const head = av || {};
+  return '<svg class="js-scene" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Week '+wk+(total ? ' of '+total : '')+' on your way to the end of the course">' +
+    '<defs><linearGradient id="jsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="js-sky-a"/><stop offset="1" class="js-sky-b"/></linearGradient>' +
+      '<linearGradient id="jsRoad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AD4FB"/><stop offset="1" stop-color="#1E73C2"/></linearGradient>' +
+      '<linearGradient id="jsBld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="js-bld-a"/><stop offset="1" class="js-bld-b"/></linearGradient>' +
+      '<clipPath id="jsClip"><rect width="'+W+'" height="'+H+'" rx="18"/></clipPath></defs>' +
+    '<g clip-path="url(#jsClip)">' +
+      '<rect width="'+W+'" height="'+H+'" fill="url(#jsSky)"/>' +
+      /* sun with slowly turning rays */
+      '<g transform="translate(58 46)"><g class="js-rays">' + Array.from({length:12}, function(_, i){ return '<rect x="-1.2" y="-24" width="2.4" height="7" rx="1.2" transform="rotate('+(i*30)+')"/>'; }).join('') + '</g><circle r="13" class="js-sun"/><circle r="13" class="js-sun-glow"/></g>' +
+      cloud(150, 40, 1, 'c1') + cloud(250, 26, .7, 'c2') + cloud(40, 86, .55, 'c3') +
+      bird(196, 52, 1, 0) + bird(212, 60, .8, .3) + bird(182, 64, .7, .6) +
+      /* far and near hills */
+      '<path class="js-hill-far" d="M0 128c40-22 78-26 120-12s82 16 120-4 70-20 100-8v110H0z"/>' +
+      '<path class="js-hill" d="M0 150c48-18 96-14 146 2s100 12 194-14v76H0z"/>' +
+      /* the college, at the end of the road */
+      '<g class="js-college" transform="translate(296 150)">' +
+        '<rect x="-38" y="-46" width="76" height="46" rx="2" fill="url(#jsBld)"/>' +
+        '<path d="M-44-46L0-66l44 20z" class="js-roof"/><path d="M-44-46L0-66l44 20" class="js-roof-line"/>' +
+        '<rect x="-46" y="-48" width="92" height="4" rx="1.5" class="js-cornice"/>' +
+        Array.from({length:6}, function(_, i){ return '<rect x="'+(-33 + i * 12.6)+'" y="-42" width="4.2" height="38" rx="1.2" class="js-col"/>'; }).join('') +
+        '<rect x="-7" y="-20" width="14" height="20" rx="7" class="js-door"/><circle cx="3" cy="-9" r=".9" class="js-knob"/>' +
+        '<rect x="-46" y="-3" width="92" height="3" rx="1" class="js-step"/><rect x="-50" y="0" width="100" height="3" rx="1" class="js-step"/>' +
+        /* clock tower with moving hands */
+        '<rect x="-9" y="-92" width="18" height="28" rx="2" fill="url(#jsBld)"/><path d="M-11-92L0-104l11 12z" class="js-roof"/>' +
+        '<circle cy="-80" r="6.4" class="js-clock"/><g transform="translate(0 -80)"><path d="M0 0v-4.4" class="js-hand js-hand-m"/><path d="M0 0h3" class="js-hand js-hand-h"/></g><circle cy="-80" r=".9" class="js-knob"/>' +
+        /* flag on the tower */
+        '<path d="M0-104v-14" class="js-pole"/><path d="M0-118h12l-3 3.5 3 3.5H0z" class="js-flag"/>' +
+        '<g class="js-cap" transform="translate(0 -32)"><path d="M-9 0l9-4 9 4-9 4z"/><path d="M-5 1.6v3.4c3 1.8 7 1.8 10 0V1.6"/><path d="M8 .4v5" class="js-tassel"/></g>' +
+      '</g>' +
+      tree(232, 160, .9, 0) + tree(338, 156, 1.05, .8) + tree(108, 168, .75, .4) +
+      /* the road and the weeks */
+      '<path d="'+road+'" class="js-road-bed"/>' +
+      '<path d="'+road+'" class="js-road-ahead"/>' +
+      '<path d="'+road+'" class="js-road-done" pathLength="1" style="stroke-dasharray:'+tNow.toFixed(3)+' 1"/>' +
+      stoneSVG +
+      '<g class="js-start" transform="translate(20 186)"><path d="M0 0v-17" class="js-pole"/><path d="M0-17h10l-2.6 3 2.6 3H0z" class="js-start-flag"/></g>' +
+      /* the student, walking, with the week above */
+      '<g class="js-me" transform="translate('+me[0].toFixed(1)+' '+(me[1] - 2).toFixed(1)+')"><g class="js-walk">' +
+        '<ellipse cy="3" rx="7" ry="2" class="js-shadow"/>' +
+        '<path d="M-2 -6l-2.4 8" class="js-leg l"/><path d="M2 -6l2.4 8" class="js-leg r"/>' +
+        '<rect x="-5" y="-17" width="10" height="12" rx="4.5" class="js-body"/>' +
+        '<rect x="-8.5" y="-16" width="5.5" height="9" rx="2.2" class="js-bag"/>' +
+        '<circle cy="-21.5" r="5" class="js-head"/><path d="M-5-22.5a5 5 0 0 1 10 0c-2-1.4-6-1.8-10 0z" class="js-hair"/>' +
+      '</g>' +
+      '<g class="js-tag" transform="translate(0 -40)"><rect x="-23" y="-11" width="46" height="18" rx="9"/><path d="M-4 7l4 4 4-4z"/><text y="2.4">Week '+wk+'</text></g></g>' +
+    '</g></svg>';
+}
 function acctJourneyHTML(p){
   if(!p.start) return '';
   const today = new Date(p.today + 'T00:00:00'), m0 = jrMonday(p.start), mNow = jrMonday(p.today);
@@ -24219,51 +24361,6 @@ function acctJourneyHTML(p){
   const total = mEnd ? Math.max(wk, Math.round((mEnd - m0) / (7 * 864e5)) + 1) : null;
   const left = total ? Math.max(0, total - wk) : null;
   const fmt = function(d){ return d.toLocaleDateString('en-GB', {day:'numeric', month:'short'}); };
-  /* how each week went */
-  const att = {}; ((p.attendance && p.attendance.weeks) || []).forEach(function(w){ att[w.week] = w; });
-  const off = {}; (p.daysOffSoon || []).forEach(function(o){ off[o.d] = 1; }); (p.days || []).forEach(function(d){ if(d.s === 'off') off[d.d] = 1; });
-  const cls = p.classDays || [1,2,3,4,5];
-  const weeks = [], n = total || Math.max(wk + 4, 8);
-  for(let i = 0; i < n; i++){
-    const mon = new Date(m0); mon.setDate(m0.getDate() + i * 7);
-    const iso = jrISO(mon);
-    let allOff = true;
-    for(let k = 0; k < 7; k++){ const d = new Date(mon); d.setDate(mon.getDate() + k); if(cls.indexOf(d.getDay()) >= 0 && !off[jrISO(d)]){ allOff = false; break; } }
-    let s;
-    if(mon > mNow) s = allOff ? 'break' : 'ahead';
-    else if(+mon === +mNow) s = 'now';
-    else { const a = att[iso]; s = a ? (!a.expected ? 'break' : a.absent ? 'part' : 'full') : 'past'; }
-    weeks.push({i:i, mon:mon, iso:iso, s:s});
-  }
-  /* the road: a gentle wave across the card, the part already travelled in colour */
-  const W = 320, H = 112, X0 = 22, X1 = W - 22;
-  const pt = function(t){ return [X0 + (X1 - X0) * t, 58 + 30 * Math.sin(t * Math.PI * 2.2 - .5)]; };
-  let path = ''; for(let k = 0; k <= 80; k++){ const q = pt(k / 80); path += (k ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }
-  const tNow = total ? Math.min(1, (wk - .5) / total) : .5, here = pt(tNow);
-  const flags = [];
-  if(total){
-    const half = Math.ceil(total / 2); flags.push({t:(half - .5) / total, label:'Halfway', done:wk >= half});
-    const brk = weeks.filter(function(w){ return w.s === 'break' && w.mon > mNow; })[0];
-    if(brk) flags.push({t:(brk.i + .5) / total, label:'Break', brk:true});
-  }
-  const startF = pt(0), endF = pt(1);
-  const road = '<svg class="jr-road" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs><linearGradient id="jrG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AD4FB"/><stop offset="1" stop-color="#1E73C2"/></linearGradient></defs>' +
-    '<path d="'+path+'" class="jr-path-bg"/>' +
-    '<path d="'+path+'" class="jr-path-done" pathLength="1" style="stroke-dasharray:'+tNow.toFixed(3)+' 1"/>' +
-    flags.map(function(f){ const q = pt(f.t); return '<g class="jr-flag'+(f.brk ? ' brk' : '')+(f.done ? ' done' : '')+'" transform="translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')"><circle r="3.2" class="jr-dot"/><path d="M0-3v-15"/><path d="M0-18h10l-2.8 3.4 2.8 3.4H0z" class="jr-pen"/>'+(Math.abs(f.t - tNow) < .09 ? '' : '<text x="12" y="-10.5">'+f.label+'</text>')+'</g>'; }).join('') +
-    '<g class="jr-start" transform="translate('+startF[0].toFixed(1)+' '+startF[1].toFixed(1)+')"><circle r="6.5"/><path d="M-2.2-2.5v5l4-2.5z" fill="#fff"/></g>' +
-    (total ? '<g class="jr-end" transform="translate('+endF[0].toFixed(1)+' '+endF[1].toFixed(1)+')"><circle r="9"/><path d="M-6-1.5l6-3 6 3-6 3z" fill="#fff"/><path d="M-3.4 .2v2.6c2 1.4 4.8 1.4 6.8 0V.2" fill="none" stroke="#fff" stroke-width="1.3"/></g>' : '') +
-    '<g class="jr-here" transform="translate('+here[0].toFixed(1)+' '+here[1].toFixed(1)+')"><circle class="jr-pulse" r="11"/><g class="jr-drop"><path d="M0 4c-5.5-6-9-9.6-9-13.6a9 9 0 0 1 18 0c0 4-3.5 7.6-9 13.6z" class="jr-pin"/><circle cy="-9.6" r="4.2" fill="#fff"/></g></g>' +
-  '</svg>';
-  /* the course as a calendar: a row for each month, a square for each week */
-  const months = [];
-  weeks.forEach(function(w){ const k = w.mon.getFullYear() + '-' + w.mon.getMonth(); let mo = months[months.length - 1]; if(!mo || mo.k !== k){ mo = {k:k, name:w.mon.toLocaleDateString('en-GB', {month:'short'}), weeks:[]}; months.push(mo); } mo.weeks.push(w); });
-  const WORD = {full:'In class all week', part:'Missed some classes', past:'Done', now:'This week', ahead:'Coming up', 'break':'No class (break)'};
-  const cal = '<div class="jr-cal">' + months.map(function(mo){
-    return '<div class="jr-mo"><span class="jr-mo-n">'+mo.name+'</span><div class="jr-wks">' + mo.weeks.map(function(w){
-      return '<i class="jr-wk s-'+w.s+'" title="'+escapeAttr('Week '+(w.i+1)+' · '+fmt(w.mon)+' · '+WORD[w.s])+'">'+(w.s === 'now' ? '<b>'+(w.i+1)+'</b>' : '')+'</i>';
-    }).join('') + '</div></div>';
-  }).join('') + '</div>';
   const units = {}; acctScoreEvents(p).forEach(function(x){ if(x.u) units[x.u] = 1; });
   const nUnits = Object.keys(units).length;
   const fridays = acctScoreEvents(p).filter(function(x){ return typeof x.exam === 'number' || typeof x.writing === 'number'; }).length;
@@ -24272,13 +24369,12 @@ function acctJourneyHTML(p){
   return '<section class="ma-card jr-card">' +
     '<div class="jr-top"><div><h2>My course journey</h2><span class="jr-sub">'+(total ? (left ? left + ' week' + (left === 1 ? '' : 's') + ' to go' : 'Your last week!') : 'Started '+fmt(new Date(p.start + 'T00:00:00')))+'</span></div>' +
       '<div class="jr-wkbig"><b>'+wk+'</b>'+(total ? '<span>/ '+total+'</span>' : '')+'<small>week</small></div></div>' +
-    road +
+    acctJourneyScene(wk, total) +
     '<div class="jr-ends"><span><b>Started</b>'+fmt(new Date(p.start + 'T00:00:00'))+'</span>'+(pc !== null ? '<span class="jr-pc">'+pc+'% of the way</span>' : '')+(end ? '<span class="r"><b>'+(end < today ? 'Finished' : 'Last day')+'</b>'+fmt(end)+'</span>' : '')+'</div>' +
-    cal +
-    '<div class="jr-key"><span><i class="jr-wk s-full"></i>Every class</span><span><i class="jr-wk s-part"></i>Missed some</span><span><i class="jr-wk s-break"></i>Break</span><span><i class="jr-wk s-ahead"></i>To come</span></div>' +
     '<div class="jr-stats"><div><b><span class="ma-count" data-to="'+nUnits+'">'+nUnits+'</span></b><span>units studied</span></div><div><b><span class="ma-count" data-to="'+fridays+'">'+fridays+'</span></b><span>Friday tests</span></div>' +
       '<div><b><span class="ma-count" data-to="'+hwDone+'">'+hwDone+'</span></b><span>homework done</span></div></div></section>';
 }
+
 
 /* ---------- messages from Mark: written in the register, shown on Home until read, kept in My account > Me ---------- */
 function acctMsgUnread(p){ return ((p && p.msgs) || []).filter(function(m){ return !m.seen; }); }
