@@ -8692,6 +8692,125 @@
   /* ideas for the app */
   .ma-idea-p{margin:-6px 0 12px;font:500 14px/1.45 var(--font-head);color:var(--ink-soft);}
   .ma-idea-p b{color:var(--ink);font-weight:800;}
+  /* ---------- homework ---------- */
+  .ma-root .ma-tabs button{white-space:nowrap;}
+  .ma-root .ma-tabs[style*="--n:4"] button{font-size:13.5px;padding-left:2px;padding-right:2px;}
+  .ma-tab-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--crimson);margin-left:5px;vertical-align:3px;}
+  .hw-list{display:flex;flex-direction:column;}
+  .hw-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);}
+  .hw-row:first-child{border-top:0;padding-top:2px;}
+  .hw-day{flex:none;width:44px;height:44px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font:800 17px/1 var(--font-head);color:var(--ink);background:var(--paper);}
+  .hw-day small{font:700 10.5px/1.3 var(--font-head);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+  .hw-row.s-done .hw-day{background:color-mix(in srgb, #12B886 14%, var(--surface));color:#0C8A64;}
+  html[data-theme="dark"] .hw-row.s-done .hw-day{color:#38D9A9;}
+  .hw-row.s-open .hw-day,.hw-row.s-started .hw-day{background:color-mix(in srgb, var(--crimson) 12%, var(--surface));color:var(--crimson);}
+  .hw-row.s-off .hw-day,.hw-row.s-leave .hw-day,.hw-row.s-soon .hw-day{opacity:.6;}
+  .hw-t{flex:1;min-width:0;display:flex;flex-direction:column;font:500 13px/1.35 var(--font-head);color:var(--ink-soft);}
+  .hw-t b{font:700 15px/1.3 var(--font-head);color:var(--ink);}
+  .hw-go{flex:none;border:0;border-radius:999px;padding:9px 16px;font:800 14px/1 var(--font-head);color:#fff;background:var(--crimson);cursor:pointer;box-shadow:0 6px 14px -8px var(--crimson);}
+  .hw-go.soft{background:var(--paper);color:var(--ink);box-shadow:none;border:1.5px solid var(--line);}
+  .hw-go:active{transform:scale(.96);}
+  .hw-tag{flex:none;font:700 12px/1 var(--font-head);color:var(--ink-soft);background:var(--paper);border-radius:999px;padding:7px 10px;}
+  .hw-score{flex:none;font:600 13px/1 var(--font-head);color:var(--ink-soft);}
+  .hw-score b{font:800 20px/1 var(--font-head);color:var(--tone, var(--ink));}
+  .hw-score.good{--tone:#0CA678;} .hw-score.ok{--tone:#4C6EF5;} .hw-score.low{--tone:#D9971F;}
+  .hw-month{display:flex;flex-direction:column;gap:10px;}
+  .hw-month-t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font:500 14px/1.3 var(--font-head);color:var(--ink-soft);}
+  .hw-month-t b{font:800 22px/1 var(--font-head);color:var(--ink);}
+  .hw-month-bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden;}
+  .hw-month-bar .ma-bar-fill{background:linear-gradient(90deg,#5BE0B0,#12B886);}
+  .hw-soon{display:flex;gap:14px;align-items:flex-start;}
+  .hw-soon-ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--paper);}
+  .hw-soon > div{display:flex;flex-direction:column;gap:4px;font:500 14px/1.45 var(--font-head);color:var(--ink-soft);}
+  .hw-soon b{font:800 16px/1.3 var(--font-head);color:var(--ink);}
+  .hw-rules{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px;font:500 14px/1.45 var(--font-head);color:var(--ink-soft);}
+  .hw-rules b{color:var(--ink);}
+  html.hw-open,html.hw-open body{overflow:hidden;}
+  .hw-sheet{position:fixed;inset:0;z-index:9000;background:var(--bg, var(--paper));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    display:flex;flex-direction:column;color:var(--ink);}
+  .hw-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;
+    background:color-mix(in srgb, var(--bg, var(--paper)) 82%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);}
+  .hw-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;box-shadow:var(--shadow-xs);}
+  .hw-top-t{display:flex;flex-direction:column;font:500 13px/1.3 var(--font-head);color:var(--ink-soft);}
+  .hw-top-t b{font:800 17px/1.25 var(--font-head);color:var(--ink);}
+  .hw-body{flex:1;width:100%;max-width:640px;margin:0 auto;padding:16px 16px 8px;box-sizing:border-box;}
+  .hw-note{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--surface);font:500 14px/1.45 var(--font-head);color:var(--ink-soft);box-shadow:var(--shadow-xs);}
+  .hw-note b{color:var(--ink);}
+  .hw-q{background:var(--surface);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:var(--shadow-xs);border:1.5px solid transparent;}
+  .hw-q.done-right{border-color:color-mix(in srgb, #12B886 35%, transparent);}
+  .hw-q.done-wrong{border-color:color-mix(in srgb, #F5B93E 45%, transparent);}
+  .hw-q-h{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px;}
+  .hw-num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--font-head);background:var(--paper);color:var(--ink-soft);}
+  .hw-instr{flex:1;font:600 13.5px/1.4 var(--font-head);color:var(--ink-soft);padding-top:4px;}
+  .hw-mark{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 var(--font-head);}
+  .done-right .hw-mark{background:color-mix(in srgb, #12B886 16%, transparent);color:#0CA678;}
+  .done-wrong .hw-mark{background:color-mix(in srgb, #F5B93E 22%, transparent);color:#C98A12;}
+  .hw-q-p{font:500 16px/1.55 var(--font-read, var(--font-head));color:var(--ink);}
+  .hw-inline{line-height:2.3;}
+  .hw-ctl{display:inline-flex;flex-direction:column;vertical-align:middle;margin:0 3px;}
+  .hw-gap,.hw-dd{font:600 15px/1.2 var(--font-head);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:6px 9px;min-width:92px;max-width:100%;}
+  .hw-gap{width:8.5em;}
+  .hw-gap:focus,.hw-dd:focus{outline:none;border-color:#4C6EF5;box-shadow:0 0 0 3px color-mix(in srgb, #4C6EF5 22%, transparent);}
+  .hw-gap.right,.hw-dd.right{border-color:#12B886;background:color-mix(in srgb, #12B886 10%, var(--surface));}
+  .hw-gap.wrong,.hw-dd.wrong{border-color:#F5B93E;background:color-mix(in srgb, #F5B93E 12%, var(--surface));}
+  .hw-fix{font:700 12.5px/1.3 var(--font-head);font-style:normal;color:#0CA678;padding:3px 2px 0;}
+  .hw-opts{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+  .hw-opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;
+    font:500 15px/1.4 var(--font-head);color:var(--ink);cursor:pointer;transition:border-color .2s, background .2s;}
+  .hw-radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);transition:border-color .2s, box-shadow .2s;}
+  .hw-opt.picked{border-color:#4C6EF5;background:color-mix(in srgb, #4C6EF5 8%, var(--surface));}
+  .hw-opt.picked .hw-radio{border-color:#4C6EF5;box-shadow:inset 0 0 0 4px var(--surface), inset 0 0 0 10px #4C6EF5;}
+  .hw-opt.is-right{border-color:#12B886;background:color-mix(in srgb, #12B886 10%, var(--surface));}
+  .hw-opt.is-right .hw-radio{border-color:#12B886;box-shadow:inset 0 0 0 4px var(--surface), inset 0 0 0 10px #12B886;}
+  .hw-opt.is-wrong{border-color:#F5B93E;background:color-mix(in srgb, #F5B93E 12%, var(--surface));}
+  .hw-opt:disabled{cursor:default;color:var(--ink);opacity:1;}
+  .hw-match-opts{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px;padding:12px;border-radius:14px;background:var(--paper);font:500 14px/1.4 var(--font-head);}
+  .hw-match-opts b{display:inline-block;min-width:22px;color:var(--ink-soft);}
+  .hw-match{display:flex;flex-direction:column;gap:10px;}
+  .hw-match-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 15px/1.4 var(--font-head);}
+  .hw-match-row .hw-dd{min-width:64px;}
+  .hw-explain{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--paper);font:500 13.5px/1.45 var(--font-head);color:var(--ink-soft);}
+  .hw-read{background:var(--surface);border-radius:20px;margin:0 0 14px;box-shadow:var(--shadow-xs);overflow:hidden;}
+  .hw-read > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;cursor:pointer;font:800 15.5px/1.3 var(--font-head);}
+  .hw-read > summary::-webkit-details-marker{display:none;}
+  .hw-read > summary > i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--paper);position:relative;}
+  .hw-read > summary > i::after{content:'';position:absolute;left:50%;top:45%;width:7px;height:7px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:translate(-50%,-50%) rotate(45deg);transition:transform .3s;}
+  .hw-read[open] > summary > i::after{transform:translate(-50%,-30%) rotate(-135deg);}
+  .hw-read-b{padding:0 16px 16px;}
+  .hw-lesson{display:block;width:100%;margin:6px 0 10px;border:0;background:none;color:#4C6EF5;font:700 14px/1.4 var(--font-head);cursor:pointer;padding:10px;}
+  .hw-foot{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);
+    background:color-mix(in srgb, var(--bg, var(--paper)) 86%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid var(--line);}
+  .hw-progress{flex:1;min-width:140px;display:flex;flex-direction:column;gap:6px;font:500 13px/1 var(--font-head);color:var(--ink-soft);}
+  .hw-progress b{color:var(--ink);}
+  .hw-bar{display:block;height:6px;border-radius:99px;background:var(--line);overflow:hidden;}
+  .hw-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8EA9FF,#4C6EF5);transition:width .45s cubic-bezier(.22,1,.36,1);}
+  .hw-send{border:0;border-radius:999px;padding:13px 20px;font:800 15px/1 var(--font-head);color:#fff;background:var(--crimson);cursor:pointer;box-shadow:0 8px 18px -10px var(--crimson);transition:opacity .2s, transform .15s;}
+  .hw-send:disabled{opacity:.4;cursor:default;box-shadow:none;}
+  .hw-send:not(:disabled):active{transform:scale(.97);}
+  .hw-send.ghost{background:var(--surface);color:var(--ink);box-shadow:none;border:1.5px solid var(--line);}
+  .hw-confirm{width:100%;display:flex;flex-direction:column;gap:4px;font:500 14px/1.4 var(--font-head);color:var(--ink-soft);}
+  .hw-confirm b{font:800 16px/1.3 var(--font-head);color:var(--ink);}
+  .hw-confirm > div{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;}
+  .hw-result{display:flex;align-items:center;gap:16px;padding:18px;margin:0 0 14px;border-radius:22px;background:var(--surface);box-shadow:var(--lift, none), var(--shadow-xs);}
+  .hw-result-n{flex:none;width:88px;height:88px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:color-mix(in srgb, var(--tone) 12%, var(--surface));box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--tone) 40%, transparent);font:600 13px/1 var(--font-head);color:var(--ink-soft);}
+  .hw-result-n b{font:800 32px/1 var(--font-head);color:var(--tone);}
+  .hw-result.good{--tone:#12B886;} .hw-result.ok{--tone:#4C6EF5;} .hw-result.low{--tone:#E0A126;}
+  .hw-result-t{display:flex;flex-direction:column;gap:4px;font:500 13.5px/1.4 var(--font-head);color:var(--ink-soft);}
+  .hw-result-t b{font:800 17px/1.3 var(--font-head);color:var(--ink);}
+  .hw-err{color:#C98A12;font:600 14px/1.4 var(--font-head);margin:8px 0 0;}
+  .hw-loading{display:flex;justify-content:center;gap:8px;padding:60px 0;}
+  .hw-loading span{width:10px;height:10px;border-radius:50%;background:var(--ink-soft);opacity:.4;animation:hwDot 1s ease-in-out infinite;}
+  .hw-loading span:nth-child(2){animation-delay:.15s;} .hw-loading span:nth-child(3){animation-delay:.3s;}
+  @keyframes hwDot{50%{opacity:1;transform:translateY(-5px);}}
+  .hw-lock{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:20px;background:color-mix(in srgb, #4C6EF5 7%, var(--surface));border:1.5px dashed color-mix(in srgb, #4C6EF5 40%, transparent);}
+  .hw-lock-ico{font-size:24px;line-height:1;}
+  .hw-lock > div{display:flex;flex-direction:column;gap:6px;font:500 14px/1.45 var(--font-head);color:var(--ink-soft);}
+  .hw-lock b{font:800 15.5px/1.3 var(--font-head);color:var(--ink);}
+  .hw-lock button{align-self:flex-start;margin-top:4px;border:0;border-radius:999px;padding:10px 16px;font:800 14px/1 var(--font-head);color:#fff;background:#4C6EF5;cursor:pointer;}
+  @media (prefers-reduced-motion: reduce){ .hw-loading span{animation:none;} .hw-bar i{transition:none;} }
+
   .ma-idea-box{display:block;}
   .ma-idea-box textarea{display:block;width:100%;box-sizing:border-box;min-height:84px;resize:vertical;padding:12px 14px;border-radius:16px;border:1.5px solid transparent;background:var(--paper);color:var(--ink);font:500 15px/1.45 var(--font-head);transition:border-color .2s, background .2s;}
   .ma-idea-box textarea::placeholder{color:var(--ink-soft);opacity:.8;}
@@ -17199,6 +17318,7 @@ function fmtInline(s){
   return out;
 }
 function quizViewHTML(b){
+  if(typeof acctHwLockedQuiz === 'function' && acctHwLockedQuiz(b.id)) return acctHwLockHTML(b);
   let h = '<div class="b-quiz" data-quiz="'+b.id+'">';
   h += '<div class="quiz-title-row"><span class="quiz-badge">Quiz</span><span class="quiz-title-view">'+escapeHtml(b.title||'Quick check')+'</span></div>';
   let num = parseInt(b.startNum,10); if(isNaN(num)) num = 1;
@@ -22919,7 +23039,7 @@ function acctPillHTML(){
    never redraws the screen: the thumb glides across, the old panel slips out, the new
    one glides in from the side it lives on, and the box between them changes height. */
 let acctTab = deviceGet('acct-tab', 'att');
-const ACCT_TABS = [['att','Attendance'],['scores','Scores'],['me','Me']];
+const ACCT_TABS = [['att','Attendance'],['scores','Scores'],['hw','Homework'],['me','Me']];
 if(!ACCT_TABS.some(function(t){ return t[0] === acctTab; })) acctTab = 'att';
 let acctAnimNext = false, acctSwapping = false;
 function acctSetTab(t, fromSwipe){
@@ -23204,7 +23324,8 @@ function renderAccount(){
 
   h += '<div class="ma-tabs" role="tablist" aria-label="My account" style="--i:'+acctTabIndex(acctTab)+';--n:'+ACCT_TABS.length+'" onkeydown="acctTabKey(event)"><span class="ma-thumb" aria-hidden="true"></span>' + ACCT_TABS.map(function(t){
     const on = acctTab === t[0];
-    return '<button role="tab" id="maTab-'+t[0]+'" data-t="'+t[0]+'" aria-controls="maPanel" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')">'+t[1]+'</button>';
+    const dot = t[0] === 'hw' && acctHwWaiting(p) ? '<i class="ma-tab-dot" aria-label="(homework to do)"></i>' : '';
+    return '<button role="tab" id="maTab-'+t[0]+'" data-t="'+t[0]+'" aria-controls="maPanel" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')">'+t[1]+dot+'</button>';
   }).join('') + '</div>';
   h += '<div class="ma-stage" id="maStage" ontouchstart="acctSwipeStart(event)" ontouchmove="acctSwipeMove(event)" ontouchend="acctSwipeEnd()" ontouchcancel="acctSwipeEnd()">' +
     '<div class="ma-panel" id="maPanel" role="tabpanel" aria-labelledby="maTab-'+acctTab+'">' + acctPanelHTML(p) + '</div></div></div>';
@@ -23214,7 +23335,7 @@ function renderAccount(){
   }
   return h;
 }
-function acctPanelHTML(p){ return acctTab === 'scores' ? acctScoresPanel(p) : acctTab === 'me' ? acctMePanel(p) : acctAttPanel(p); }
+function acctPanelHTML(p){ return acctTab === 'scores' ? acctScoresPanel(p) : acctTab === 'hw' ? acctHwPanel(p) : acctTab === 'me' ? acctMePanel(p) : acctAttPanel(p); }
 
 /* everything that moves when a panel arrives: the cards ease up one after another, numbers
    count up, the ring and the chart draw themselves, and the calendar fills in like a wave */
@@ -23652,6 +23773,274 @@ function acctMePanel(p){
     '<p class="ma-fine center">Something wrong here? Tell your teacher. Updated '+escapeHtml(new Date(p.updated || Date.now()).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))+'.</p>' +
     '<button class="ma-out" onclick="acctSignOut()">Sign out on this phone</button>';
 }
+
+/* ---------- homework: done inside the app, built from the unit pages, marked on the server ----------
+   The phone only gets the questions. Every question must be answered before it can be sent, the answers
+   are shown only after sending, and only the first try counts; after that the student can practise
+   again as often as they like without changing their score. */
+const HW_DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let acctHw = null;   /* the homework that is open: {day, data, answers, sent, practice, busy, err, confirm} */
+function acctHwWaiting(p){
+  const hw = p && p.hw; if(!hw) return false;
+  return (hw.week || []).concat(hw.lastWeek || []).some(function(e){ return e.s === 'open' || e.s === 'started' || e.s === 'late'; });
+}
+function acctHwWhen(d){ const x = new Date(d + 'T00:00:00'); return x.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}); }
+function acctHwRow(e, today){
+  const name = HW_DAY_NAMES[new Date(e.d + 'T00:00:00').getDay()];
+  let right = '', cls = 's-' + e.s, sub = escapeHtml(e.title || '');
+  if(e.s === 'done'){
+    const pc = e.total ? Math.round(e.correct / e.total * 100) : 0;
+    right = '<span class="hw-score '+acctScoreTone(pc)+'"><b>'+e.correct+'</b>/'+e.total+'</span>';
+    sub += e.late ? ' · sent late' : ' · done';
+  }
+  else if(e.s === 'open' || e.s === 'started') { right = '<button class="hw-go" onclick="acctHwOpen(\''+e.d+'\')">'+(e.s === 'started' ? 'Continue' : 'Start')+'</button>'; sub += ' · do it before class on ' + escapeHtml(acctHwWhen(e.due)); }
+  else if(e.s === 'late') { right = '<button class="hw-go soft" onclick="acctHwOpen(\''+e.d+'\')">Do it now</button>'; sub += ' · late, but you can still do it'; }
+  else if(e.s === 'soon') { right = '<span class="hw-tag">'+(e.d === today ? 'Opens at 5 pm' : 'Opens ' + escapeHtml(acctHwWhen(e.d).split(' ')[0]) + ' 5 pm')+'</span>'; }
+  else if(e.s === 'missed') { right = '<span class="hw-tag">Not done</span>'; }
+  else if(e.s === 'off') { right = '<span class="hw-tag">No class</span>'; sub = 'No homework'; }
+  else if(e.s === 'leave') { right = '<span class="hw-tag">On leave</span>'; sub = 'No homework'; }
+  else return '';
+  return '<div class="hw-row '+cls+'"><span class="hw-day"><small>'+name.slice(0,3)+'</small>'+Number(e.d.slice(8))+'</span>' +
+    '<span class="hw-t"><b>'+escapeHtml(name)+'</b><span>'+sub+'</span></span>'+right+'</div>';
+}
+function acctHwPanel(p){
+  const hw = p.hw;
+  if(!hw) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">📝</span>Your homework will show here soon.</div>';
+  const week = (hw.week || []).filter(function(e){ return e.s !== 'out'; });
+  let h = '';
+  if(hw.startsOn){
+    const on = new Date(hw.startsOn + 'T00:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
+    h += '<section class="ma-card hw-soon"><span class="hw-soon-ico" aria-hidden="true">📝</span><div><b>Homework starts on '+escapeHtml(on)+'</b>' +
+      '<span>After class each day (Monday to Thursday), your homework appears here. It takes about 10 minutes.</span></div></section>';
+  }
+  if((hw.lastWeek || []).length){
+    h += '<section class="ma-card hw-card"><div class="ma-h"><h2>Still to do</h2><small>from last week</small></div><div class="hw-list">' +
+      hw.lastWeek.map(function(e){ return acctHwRow(e, p.today); }).join('') + '</div></section>';
+  }
+  if(week.length || !hw.startsOn) h += '<section class="ma-card hw-card"><div class="ma-h"><h2>This week</h2><small>Unit '+escapeHtml(String(hw.unit || ''))+'</small></div>' +
+    (week.length ? '<div class="hw-list">' + week.map(function(e){ return acctHwRow(e, p.today); }).join('') + '</div>' : '<p class="ma-fine">No homework this week.</p>') + '</section>';
+  const m = hw.month || {done:0, set:0};
+  if(m.set){
+    const pc = Math.round(m.done / m.set * 100);
+    h += '<section class="ma-card hw-month"><div class="hw-month-t"><b><span class="ma-count" data-to="'+m.done+'">'+m.done+'</span> of '+m.set+'</b><span>homework done this month</span></div>' +
+      '<span class="hw-month-bar"><i class="ma-bar-fill" style="width:'+Math.max(3, pc)+'%"></i></span></section>';
+  }
+  h += '<details class="ma-card ma-how hw-how"><summary><span>How homework works</span><i aria-hidden="true"></i></summary><div class="ma-how-b">' +
+    '<ul class="hw-rules"><li><b>Monday</b> vocabulary, <b>Tuesday</b> reading, <b>Wednesday</b> and <b>Thursday</b> grammar. No homework on Friday.</li>' +
+    '<li>It opens at <b>5 pm</b> when class starts. Do it before the next class starts.</li>' +
+    '<li>Answer <b>every</b> question, then send it. You see your score and the right answers straight away.</li>' +
+    '<li>Only your <b>first try</b> counts. After that you can practise again as many times as you like.</li></ul></div></details>';
+  return h;
+}
+
+/* ----- the homework screen ----- */
+function acctHwFindBlock(id){
+  let hit = null;
+  (function walk(pages){ (pages || []).forEach(function(pg){ if(hit) return; const b = findBlockNode(pg.blocks || [], id); if(b){ hit = b; return; } walk(pg.children); }); })(state && state.pages);
+  return hit;
+}
+async function acctHwOpen(day){
+  acctHw = {day:day, data:null, answers:[], busy:true, err:'', practice:false, confirm:false};
+  acctHwMount(); acctHwPaint();
+  try{
+    const d = await acctCall({action:'hw', token:acct.token, day:day});
+    acctHw.data = d; acctHw.busy = false;
+    acctHw.answers = d.result ? d.answers : d.items.map(acctHwBlank);
+    acctHwPaint(true);
+  }catch(e){
+    acctHw.busy = false; acctHw.err = e.status === 401 ? 'Please sign in again.' : (e.message || 'Could not open your homework.'); acctHwPaint();
+  }
+}
+function acctHwBlank(it){
+  if(it.k === 'mc') return -1;
+  const n = (it.k === 'gap' || it.k === 'dd') ? String(it.prompt).split('[[_]]').length - 1 : it.items.length;
+  return Array.from({length:n}, function(){ return it.k === 'gap' ? '' : -1; });
+}
+function acctHwMount(){
+  let el = document.getElementById('hwSheet');
+  if(!el){
+    el = document.createElement('div'); el.id = 'hwSheet'; el.className = 'hw-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    document.body.appendChild(el);
+    document.documentElement.classList.add('hw-open');
+    maAnim(el, [{opacity:0, transform:'translate3d(0,24px,0)'}, {opacity:1, transform:'none'}], {duration:420, easing:'cubic-bezier(.22,1,.36,1)', fill:'none'});
+  }
+  return el;
+}
+function acctHwClose(){
+  const el = document.getElementById('hwSheet'); acctHw = null;
+  document.documentElement.classList.remove('hw-open');
+  if(!el) return;
+  const a = maAnim(el, [{opacity:1, transform:'none'}, {opacity:0, transform:'translate3d(0,24px,0)'}], {duration:260, easing:'ease-in', fill:'forwards'});
+  const done = function(){ el.remove(); if(selectedTab === 'account') render(); };
+  if(a) a.onfinish = done; else done();
+}
+function acctHwAnswered(){
+  if(!acctHw || !acctHw.data) return 0;
+  return acctHw.data.items.reduce(function(n, it, i){
+    const a = acctHw.answers[i];
+    if(it.k === 'mc') return n + (a >= 0 ? 1 : 0);
+    return n + (a.every(function(x){ return it.k === 'gap' ? String(x).trim() !== '' : x >= 0; }) ? 1 : 0);
+  }, 0);
+}
+function acctHwLabel(style, i){ return typeof matchLabel === 'function' ? matchLabel(style, i) : String.fromCharCode(65 + i); }
+/* what one question looks like: while answering (no marks), after sending (marks and right answers),
+   or in practice (marks come from the answers the student has already seen) */
+function acctHwItemHTML(it, i, res){
+  const a = acctHw.answers[i], lock = !!res, ok = res ? res.ok : null, right = res ? res.right : null;
+  const mark = function(j){ return !ok ? '' : ok[j] ? ' right' : ' wrong'; };
+  let body = '';
+  if(it.k === 'mc'){
+    body = '<div class="hw-q-p">'+fmtInline(it.prompt)+'</div><div class="hw-opts">' + it.options.map(function(o, oi){
+      const picked = a === oi, isRight = right === oi;
+      const c = (picked ? ' picked' : '') + (res ? (isRight ? ' is-right' : picked ? ' is-wrong' : '') : '');
+      return '<button class="hw-opt'+c+'"'+(lock?' disabled':'')+' onclick="acctHwPick('+i+','+oi+')"><span class="hw-radio" aria-hidden="true"></span><span>'+fmtInline(o)+'</span></button>';
+    }).join('') + '</div>';
+  }else if(it.k === 'gap' || it.k === 'dd'){
+    const parts = String(it.prompt).split('[[_]]');
+    body = '<div class="hw-q-p hw-inline">' + parts.map(function(t, j){
+      if(j === parts.length - 1) return fmtInline(t);
+      let ctl;
+      if(it.k === 'gap') ctl = '<input class="hw-gap'+mark(j)+'" value="'+escapeAttr(a[j] || '')+'"'+(lock?' disabled':'')+' autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+(j+1)+'" oninput="acctHwType('+i+','+j+',this.value)">';
+      else ctl = '<select class="hw-dd'+mark(j)+'"'+(lock?' disabled':'')+' aria-label="Choice '+(j+1)+'" onchange="acctHwDrop('+i+','+j+',this.value)"><option value="-1"'+(a[j] < 0 ? ' selected' : '')+'>…</option>' +
+        it.dds[j].map(function(o, oi){ return '<option value="'+oi+'"'+(a[j] === oi ? ' selected' : '')+'>'+escapeHtml(o)+'</option>'; }).join('') + '</select>';
+      const fix = res && !ok[j] ? '<em class="hw-fix">'+escapeHtml(it.k === 'gap' ? right[j] : it.dds[j][right[j]])+'</em>' : '';
+      return fmtInline(t) + '<span class="hw-ctl">' + ctl + fix + '</span>';
+    }).join('') + '</div>';
+  }else if(it.k === 'match'){
+    body = (it.prompt ? '<div class="hw-q-p">'+fmtInline(it.prompt)+'</div>' : '') +
+      '<div class="hw-match-opts">' + it.options.map(function(o, oi){ return '<span><b>'+escapeHtml(acctHwLabel(it.style, oi))+'</b>'+fmtInline(o)+'</span>'; }).join('') + '</div>' +
+      '<div class="hw-match">' + it.items.map(function(x, j){
+        return '<div class="hw-match-row"><span>'+fmtInline(x)+'</span><span class="hw-ctl"><select class="hw-dd'+mark(j)+'"'+(lock?' disabled':'')+' onchange="acctHwDrop('+i+','+j+',this.value)"><option value="-1"'+(a[j] < 0 ? ' selected' : '')+'>…</option>' +
+          it.options.map(function(o, oi){ return '<option value="'+oi+'"'+(a[j] === oi ? ' selected' : '')+'>'+escapeHtml(acctHwLabel(it.style, oi))+'</option>'; }).join('') + '</select>' +
+          (res && !ok[j] ? '<em class="hw-fix">'+escapeHtml(acctHwLabel(it.style, right[j]))+'</em>' : '') + '</span></div>';
+      }).join('') + '</div>';
+  }
+  const allOk = ok && ok.every(Boolean);
+  return '<article class="hw-q'+(res ? (allOk ? ' done-right' : ' done-wrong') : '')+'" data-i="'+i+'">' +
+    '<div class="hw-q-h"><span class="hw-num">'+(i+1)+'</span>'+(it.instr ? '<span class="hw-instr">'+fmtInline(it.instr)+'</span>' : '')+
+      (res ? '<span class="hw-mark" aria-label="'+(allOk ? 'Right' : 'Not quite')+'">'+(allOk ? '✓' : '•')+'</span>' : '')+'</div>' + body +
+    (res && res.explain && !allOk ? '<p class="hw-explain">'+fmtInline(res.explain)+'</p>' : '') + '</article>';
+}
+function acctHwPaint(intro){
+  const el = document.getElementById('hwSheet'); if(!el || !acctHw) return;
+  const d = acctHw.data, scroll = el.scrollTop;
+  let h = '<div class="hw-top"><button class="hw-x" onclick="acctHwClose()" aria-label="Close">✕</button>';
+  if(!d){
+    h += '</div><div class="hw-body">' + (acctHw.err ? '<p class="hw-err">'+escapeHtml(acctHw.err)+'</p>' : '<div class="hw-loading"><span></span><span></span><span></span></div>') + '</div>';
+    el.innerHTML = h; return;
+  }
+  const dayName = HW_DAY_NAMES[new Date(d.day + 'T00:00:00').getDay()];
+  const n = d.items.length, done = acctHwAnswered(), sentRes = d.result && !acctHw.practice ? d.result : null;
+  const practiceRes = acctHw.practice && acctHw.checked ? acctHw.checked : null;
+  h += '<div class="hw-top-t"><b>'+escapeHtml(dayName)+' homework</b><span>'+escapeHtml(d.title)+' · Unit '+escapeHtml(String(d.unit))+'</span></div></div>';
+  h += '<div class="hw-body">';
+  if(sentRes){
+    const pc = sentRes.total ? Math.round(sentRes.correct / sentRes.total * 100) : 0, tone = acctScoreTone(pc);
+    const say = pc >= 80 ? 'Excellent work!' : pc >= 65 ? 'Good job!' : 'Nice effort. Look at the answers below, then try again for practice.';
+    h += '<section class="hw-result '+tone+'"><div class="hw-result-n"><b><span class="ma-count" data-to="'+sentRes.correct+'">'+sentRes.correct+'</span></b><span>of '+sentRes.total+'</span></div>' +
+      '<div class="hw-result-t"><b>'+say+'</b><span>Sent'+(d.late ? ' late' : '')+'. Your teacher can see this score.</span></div></section>';
+  }else if(acctHw.practice){
+    h += '<p class="hw-note">Practice: this doesn\'t change your score. Check your answers as often as you like.</p>';
+  }else{
+    h += '<p class="hw-note">Answer every question, then send. You\'ll see your score and the right answers after you send. <b>Only your first try counts.</b></p>';
+  }
+  if(d.reading && d.reading.block){
+    const rb = acctHwFindBlock(d.reading.block);
+    h += '<details class="hw-read"'+(sentRes ? '' : ' open')+'><summary><span>📖 Read first: '+escapeHtml(d.reading.title || 'the text')+'</span><i aria-hidden="true"></i></summary>' +
+      '<div class="hw-read-b">' + (rb && rb.blocks ? renderBlocks(rb.blocks, 'hwread') : '<p class="ma-fine">Open the lesson to read the text.</p>') + '</div></details>';
+  }
+  h += d.items.map(function(it, i){ return acctHwItemHTML(it, i, sentRes ? sentRes.res[i] : practiceRes ? practiceRes[i] : null); }).join('');
+  if(d.lesson) h += '<button class="hw-lesson" onclick="acctHwLesson()">Need help? Open the lesson for this homework</button>';
+  h += '</div><div class="hw-foot">';
+  if(sentRes){
+    h += '<button class="hw-send ghost" onclick="acctHwPractice()">Practise again</button><button class="hw-send" onclick="acctHwClose()">Done</button>';
+  }else if(acctHw.practice){
+    h += '<button class="hw-send ghost" onclick="acctHwPractice()">Start again</button><button class="hw-send" onclick="acctHwCheck()">Check my answers</button>';
+  }else if(acctHw.confirm){
+    h += '<div class="hw-confirm"><b>Send your homework?</b><span>You can\'t change your answers after this.</span><div><button class="hw-send ghost" onclick="acctHwConfirm(false)">Check again</button><button class="hw-send" onclick="acctHwSend()"'+(acctHw.busy ? ' disabled' : '')+'>'+(acctHw.busy ? 'Sending…' : 'Send')+'</button></div>' +
+      (acctHw.err ? '<p class="hw-err">'+escapeHtml(acctHw.err)+'</p>' : '') + '</div>';
+  }else{
+    h += '<div class="hw-progress"><span><b id="hwDone">'+done+'</b> of '+n+' answered</span><span class="hw-bar"><i id="hwBar" style="width:'+(n ? done / n * 100 : 0)+'%"></i></span></div>' +
+      '<button class="hw-send" id="hwSendBtn" onclick="acctHwConfirm(true)"'+(done < n ? ' disabled' : '')+'>Send my homework</button>';
+  }
+  h += '</div>';
+  el.innerHTML = h;
+  el.scrollTop = scroll;
+  if(intro && motionOK()){
+    el.querySelectorAll('.hw-q, .hw-read, .hw-note, .hw-result').forEach(function(q, k){
+      maAnim(q, [{opacity:0, transform:'translate3d(0,10px,0)'}, {opacity:1, transform:'none'}], {duration:500, delay:Math.min(k, 8) * 50, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+    });
+    el.querySelectorAll('.ma-count').forEach(function(c){ acctCountUp(c, 200); });
+  }
+}
+function acctHwProgress(){
+  const n = acctHw.data.items.length, done = acctHwAnswered();
+  const a = document.getElementById('hwDone'), b = document.getElementById('hwBar'), s = document.getElementById('hwSendBtn');
+  if(a) a.textContent = done; if(b) b.style.width = (n ? done / n * 100 : 0) + '%'; if(s) s.disabled = done < n;
+}
+function acctHwPick(i, oi){
+  if(!acctHw || (acctHw.data.result && !acctHw.practice)) return;
+  acctHw.answers[i] = oi;
+  const q = document.querySelector('.hw-q[data-i="'+i+'"]');
+  if(q) q.querySelectorAll('.hw-opt').forEach(function(b, k){ b.classList.toggle('picked', k === oi); });
+  if(acctHw.practice && acctHw.checked){ acctHw.checked = null; acctHwPaint(); return; }
+  acctHwProgress();
+}
+function acctHwType(i, j, v){ if(!acctHw) return; acctHw.answers[i][j] = v; acctHwProgress(); }
+function acctHwDrop(i, j, v){ if(!acctHw) return; acctHw.answers[i][j] = Number(v); acctHwProgress(); }
+function acctHwConfirm(on){
+  if(on && acctHwAnswered() < acctHw.data.items.length) return;
+  acctHw.confirm = on; acctHw.err = ''; acctHwPaint();
+}
+async function acctHwSend(){
+  if(!acctHw || acctHw.busy) return;
+  acctHw.busy = true; acctHwPaint();
+  try{
+    const d = await acctCall({action:'hwSubmit', token:acct.token, day:acctHw.day, answers:acctHw.answers});
+    if(d.hw && acct && acct.profile){ acct.profile.hw = d.hw; acctSave(); }
+    acctHw.data = d; acctHw.answers = d.answers; acctHw.busy = false; acctHw.confirm = false;
+    if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
+    const el = document.getElementById('hwSheet'); if(el) el.scrollTop = 0;
+    acctHwPaint(true);
+    if(d.result && d.result.total && d.result.correct / d.result.total >= .8 && typeof fireConfetti === 'function') setTimeout(fireConfetti, 500);
+  }catch(e){
+    acctHw.busy = false; acctHw.err = e.status === 401 ? 'Please sign in again.' : (e.message || 'Could not send. Check your internet and try again.'); acctHwPaint();
+  }
+}
+/* practice: a fresh copy of the same questions, checked on the phone with the answers already shown */
+function acctHwPractice(){
+  if(!acctHw || !acctHw.data || !acctHw.data.result) return;
+  acctHw.practice = true; acctHw.checked = null; acctHw.answers = acctHw.data.items.map(acctHwBlank);
+  const el = document.getElementById('hwSheet'); if(el) el.scrollTop = 0;
+  acctHwPaint(true);
+}
+function acctHwCheck(){
+  const d = acctHw.data, key = d.result.res;
+  acctHw.checked = d.items.map(function(it, i){
+    const a = acctHw.answers[i], r = key[i].right; let ok;
+    if(it.k === 'mc') ok = [a === r];
+    else if(it.k === 'gap') ok = r.map(function(x, j){ return String(a[j] || '').trim().toLowerCase() === String(x).trim().toLowerCase(); });
+    else ok = r.map(function(x, j){ return a[j] === x; });
+    return {ok:ok, right:r, explain:key[i].explain};
+  });
+  acctHwPaint();
+}
+function acctHwLesson(){
+  const id = acctHw && acctHw.data && acctHw.data.lesson; if(!id) return;
+  acctHwClose();
+  setTimeout(function(){ if(typeof openFromSearch === 'function') openFromSearch(id); }, 280);
+}
+/* in the unit pages: a quiz that is part of homework not sent yet asks the student to do the homework first */
+function acctHwLockedQuiz(id){
+  if(editMode || teacherView || !acct || !acct.profile || !acct.profile.hw) return false;
+  return (acct.profile.hw.locks || []).indexOf(id) >= 0;
+}
+function acctHwLockHTML(b){
+  return '<div class="b-quiz hw-lock"><span class="hw-lock-ico" aria-hidden="true">📝</span><div><b>'+escapeHtml(b.title || 'Quiz')+' is in your homework</b>' +
+    '<span>Do your homework first. After you send it, you can practise here as much as you like.</span>' +
+    '<button onclick="acctHwFromLock()">Go to my homework</button></div></div>';
+}
+function acctHwFromLock(){ acctTab = 'hw'; deviceSet('acct-tab', 'hw'); openAccount(); }
 
 /* ---------- ideas for the app: a student writes what they'd like, the teacher reads it in the register ---------- */
 let acctIdeaDraft = '', acctIdeaBusy = false;

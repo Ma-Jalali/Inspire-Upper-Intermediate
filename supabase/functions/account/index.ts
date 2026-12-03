@@ -8,6 +8,9 @@
 //   POST { action: "prune",  secret, keep: [usernames] }       -> { removed }    (Google Sheet only)
 //   POST { action: "idea",   token, text }         -> { ideas }     (a student's idea for the app)
 //   POST { action: "ideas",  secret, after }       -> { ideas }     (Google Sheet only: ideas newer than id `after`)
+//   POST { action: "hw",       token, day }          -> one homework day: questions (no answers) or, once sent, the results
+//   POST { action: "hwSubmit", token, day, answers } -> marks the first try and returns the results
+//   POST { action: "homework", secret, after }       -> { homework } (Google Sheet only: everyone's results since `after`)
 //
 // All data lives in private tables (acct_students, acct_sessions, acct_config) that the
 // app's public key cannot read. Passwords are kept as PBKDF2 hashes; the phone only ever
@@ -86,7 +89,7 @@ function validTz(tz: string) {
 const mondayOf = (s: string) => addDays(s, -((toDate(s).getUTCDay() + 6) % 7));
 
 /* ---------------- class settings ---------------- */
-type ClassCfg = { hoursPerDay: number; classDays: number[]; daysOff: string[]; holidayNames: Record<string, string>; tz: string };
+type ClassCfg = { hoursPerDay: number; classDays: number[]; daysOff: string[]; holidayNames: Record<string, string>; tz: string; weekUnits?: Record<string, number> };
 const DEFAULT_CFG: ClassCfg = { hoursPerDay: 4, classDays: [1, 2, 3, 4, 5], daysOff: [], holidayNames: {}, tz: "Australia/Sydney" };
 async function classCfg(): Promise<ClassCfg> {
   const { data } = await sb.from("acct_config").select("value").eq("id", "class").maybeSingle();
@@ -101,10 +104,15 @@ function cleanCfg(c: any): ClassCfg {
     const n = c?.holidayNames?.[d];
     if (typeof n === "string" && n.trim()) holidayNames[d] = n.trim().slice(0, 60);
   }
+  /* the unit the class is on each week (from the register's "This week" tab): Monday -> unit */
+  const weekUnits: Record<string, number> = {};
+  if (c?.weekUnits && typeof c.weekUnits === "object") for (const [k, v] of Object.entries(c.weekUnits)) {
+    const n = Number(v); if (isIso(k) && n >= 1 && n <= 10) weekUnits[mondayOf(k)] = n;
+  }
   return {
     hoursPerDay: hpd > 0 && hpd <= 12 ? hpd : DEFAULT_CFG.hoursPerDay,
     classDays: days.length ? [...new Set<number>(days)] : DEFAULT_CFG.classDays,
-    daysOff, holidayNames,
+    daysOff, holidayNames, weekUnits,
     tz: typeof c?.tz === "string" && c.tz.length < 64 && validTz(c.tz) ? c.tz : DEFAULT_CFG.tz,
   };
 }
@@ -229,6 +237,308 @@ async function listIdeas(after: unknown) {
   return { ok: true, ideas: data ?? [] };
 }
 
+/* ---------------- homework ----------------
+   Homework is built from the teacher's own unit pages in the app (the "page-tree"):
+   Monday = Vocabulary, Tuesday = Extra Reading, Wednesday = Grammar point 1, Thursday = Grammar point 2.
+   Each student gets their own mix of questions (shuffled for them, and new ones when they
+   repeat a unit). The answer key stays here; the phone only ever sees the questions. Only the
+   first try counts. It opens when class starts (5 pm) and is on time until the next class starts. */
+const HW_KIND_BY_DAY: Record<number, string> = { 1: "vocab", 2: "reading", 3: "grammar1", 4: "grammar2" };
+const HW_TITLE: Record<string, string> = { vocab: "Vocabulary", reading: "Reading", grammar1: "Grammar 1", grammar2: "Grammar 2" };
+const HW_OPEN_MIN = 17 * 60;        // 5 pm, when class starts
+const HW_TARGET = 10, HW_MAX = 16;  // points in one homework (a gap, a dropdown or a match line is one point)
+const HW_LATE_DAYS = 7;             // late homework is still accepted for a week
+const HW_FROM = "2026-12-07";        // the first homework day (nothing before it is owed); demo logins can try it any time
+
+let treeCache: { at: number; tree: any } | null = null;
+async function pageTree() {
+  if (treeCache && Date.now() - treeCache.at < 120_000) return treeCache.tree;
+  const { data } = await sb.from("app_storage").select("value").eq("key", "page-tree").maybeSingle();
+  let v: any = data?.value;
+  if (typeof v === "string") { try { v = JSON.parse(v); } catch { v = null; } }
+  treeCache = { at: Date.now(), tree: v || { pages: [] } };
+  return treeCache.tree;
+}
+const unitPage = (tree: any, n: number) => (tree.pages || []).find((p: any) => new RegExp("^Unit " + n + "\\b").test(p.title || ""));
+const childPage = (p: any, re: RegExp) => (p?.children || []).find((c: any) => re.test(c.title || ""));
+function quizzesIn(blocks: any[], out: any[] = []) {
+  for (const b of blocks || []) {
+    if (b?.type === "quiz" && Array.isArray(b.questions)) out.push(b);
+    if (Array.isArray(b?.blocks)) quizzesIn(b.blocks, out);
+  }
+  return out;
+}
+function quizzesInPage(p: any, out: any[] = []) {
+  if (!p) return out;
+  quizzesIn(p.blocks || [], out);
+  for (const c of p.children || []) quizzesInPage(c, out);
+  return out;
+}
+/** Grammar pages have one top-level heading per grammar point; the practice under each belongs to it. */
+function grammarPart(p: any, part: number) {
+  const parts: any[][] = [];
+  let cur: any[] | null = null;
+  for (const b of p?.blocks || []) {
+    if (b?.type === "heading" && (!b.level || b.level <= 2)) { cur = []; parts.push(cur); continue; }
+    if (cur) quizzesIn([b], cur); else { if (!parts.length) parts.push(cur = []); quizzesIn([b], cur); }
+  }
+  const full = parts.filter((x) => x.length);
+  /* a unit with three grammar points (Units 1 and 3): Thursday covers the second and third */
+  if (full.length >= 2) return part === 1 ? full[0] : full.slice(1).flat();
+  const all = quizzesInPage(p); const half = Math.ceil(all.length / 2);
+  return part === 1 ? all.slice(0, half) : all.slice(half);
+}
+
+/* a small seeded random generator, so a student's homework is the same every time they open it */
+function seedOf(s: string) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return h >>> 0; }
+function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function shuffled<T>(a: T[], r: () => number) { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+
+const BRACKETS = /\[([^\]]*)\]/g;
+/** One question from the teacher's quiz -> what the phone sees (pub) and the answer key (key). */
+function makeItem(q: any, quiz: any, r: () => number) {
+  const base = { qid: q.qid, quiz: quiz.id, instr: q.instr || "", explain: q.explain || "" };
+  if (q.kind === "mc") {
+    const opts: string[] = Array.isArray(q.options) ? q.options : [];
+    if (opts.length < 2 || !Array.isArray(q.correct) || q.correct.length !== 1) return null;
+    const perm = shuffled(opts.map((_, i) => i), r);
+    return { ...base, pts: 1, pub: { k: "mc", prompt: q.prompt || "", options: perm.map((i) => opts[i]) }, key: { correct: perm.indexOf(q.correct[0]) } };
+  }
+  if (q.kind === "gap") {
+    const acc: string[][] = [], show: string[] = [];
+    const prompt = String(q.prompt || "").replace(BRACKETS, (_m, inner) => {
+      const raw = String(inner).split(",").map((x) => x.trim()).filter(Boolean);
+      acc.push(raw.map((x) => x.toLowerCase())); show.push(raw[0] || ""); return "[[_]]";
+    });
+    if (!acc.length) return null;
+    return { ...base, pts: acc.length, pub: { k: "gap", prompt }, key: { acc, show } };
+  }
+  if (q.kind === "dd") {
+    const dds: string[][] = [], correct: number[] = [], show: string[] = [];
+    const prompt = String(q.prompt || "").replace(BRACKETS, (_m, inner) => {
+      const opts: string[] = []; let c = -1;
+      String(inner).split(",").forEach((x) => { x = x.trim(); if (!x) return; if (x[0] === "*") { c = opts.length; x = x.slice(1).trim(); } if (x) opts.push(x); });
+      if (c < 0) c = 0;
+      const perm = shuffled(opts.map((_, i) => i), r);
+      dds.push(perm.map((i) => opts[i])); correct.push(perm.indexOf(c)); show.push(opts[c] || "");
+      return "[[_]]";
+    });
+    if (!dds.length) return null;
+    return { ...base, pts: dds.length, pub: { k: "dd", prompt, dds }, key: { correct, show } };
+  }
+  if (q.kind === "match") {
+    const items: string[] = Array.isArray(q.items) ? q.items : [], opts: string[] = Array.isArray(q.options) ? q.options : [];
+    if (!items.length || opts.length < 2) return null;
+    const perm = shuffled(items.map((_, i) => i), r);
+    return { ...base, pts: items.length, pub: { k: "match", prompt: q.prompt || "", options: opts, style: q.labelStyle || "alpha", items: perm.map((i) => items[i]) },
+      key: { answers: perm.map((i) => Number((q.answers || [])[i])) } };
+  }
+  return null;
+}
+
+/** The class's unit this week: set by the teacher in the register ("This week"), otherwise worked out
+ *  from the last Friday test (one unit a week, 1 to 10 and round again; weeks with no class don't count). */
+let unitCache: { at: number; date: string; unit: number } | null = null;
+async function weekUnit(cfg: ClassCfg & { weekUnits?: Record<string, number> }, monday: string) {
+  const set = Number(cfg.weekUnits?.[monday]);
+  if (set >= 1 && set <= 10) return set;
+  if (!unitCache || Date.now() - unitCache.at > 600_000) {
+    const { data } = await sb.from("acct_students").select("scores").not("username", "like", "demo:%");
+    let date = "", unit = 0;
+    for (const r of data ?? []) for (const s of (Array.isArray(r.scores) ? r.scores : [])) {
+      const u = Number(s?.unit); if (isIso(s?.date) && u >= 1 && u <= 10 && s.date > date) { date = s.date; unit = u; }
+    }
+    unitCache = { at: Date.now(), date, unit };
+  }
+  if (!unitCache.unit) return 1;
+  let u = unitCache.unit;
+  const off = new Set(cfg.daysOff);
+  for (let w = addDays(mondayOf(unitCache.date), 7); w <= monday; w = addDays(w, 7)) {
+    let classes = 0;
+    for (let i = 0; i < 7; i++) { const d = addDays(w, i); if (cfg.classDays.includes(toDate(d).getUTCDay()) && !off.has(d)) classes++; }
+    if (classes >= 3) u = (u % 10) + 1;
+  }
+  return u;
+}
+
+/** The questions for one student's homework day. */
+async function buildHomework(st: Student, cfg: ClassCfg, day: string) {
+  const kind = HW_KIND_BY_DAY[toDate(day).getUTCDay()];
+  if (!kind) return null;
+  const tree = await pageTree();
+  const unit = await weekUnit(cfg as any, mondayOf(day));
+  const up = unitPage(tree, unit); if (!up) return null;
+  const r = rng(seedOf(st.username + "|" + day));
+  /* how many times this student has already met this unit: a repeat gets the other reading and new questions */
+  const round = (Array.isArray(st.scores) ? st.scores : []).filter((s: any) => Number(s?.unit) === unit && isIso(s?.date) && s.date < mondayOf(day)).length;
+  const { data: past } = await sb.from("acct_hw").select("items").eq("username", st.username).lt("day", day).limit(200);
+  const used = new Set<string>();
+  for (const p of past ?? []) for (const it of (Array.isArray(p.items) ? p.items : (p.items?.list || []))) used.add(it.qid);
+  let lesson: any = null, reading: any = null, items: any[] = [];
+  if (kind === "reading") {
+    const rp = childPage(up, /Reading/i); lesson = rp?.id || null;
+    const rs = (rp?.blocks || []).filter((b: any) => b?.type === "reading");
+    if (!rs.length) return null;
+    const rb = rs[round % rs.length];
+    const textTab = (rb.blocks || []).find((b: any) => /reading/i.test(b.title || "")) || (rb.blocks || [])[0];
+    reading = { title: rb.title || "Reading", block: textTab?.id || null, page: rp.id };
+    for (const qz of quizzesIn(rb.blocks || [])) for (const q of qz.questions) { const it = makeItem(q, qz, r); if (it) items.push(it); }
+  } else {
+    let quizzes: any[] = [];
+    if (kind === "vocab") { const vp = childPage(up, /Vocabulary/i); lesson = vp?.id || null; quizzes = quizzesInPage(vp); }
+    else { const gp = childPage(up, /Grammar/i); lesson = gp?.id || null; quizzes = grammarPart(gp, kind === "grammar1" ? 1 : 2); }
+    const pool: any[] = [];
+    for (const qz of quizzes) for (const q of qz.questions || []) pool.push({ q, qz });
+    /* a mix of question types: take the shuffled questions one type at a time, in turn */
+    const mix = (list: any[]) => {
+      const byKind: Record<string, any[]> = {}; for (const x of list) (byKind[x.q.kind] ??= []).push(x);
+      const lanes = shuffled(Object.values(byKind), r), out: any[] = [];
+      for (let i = 0; lanes.some((l) => i < l.length); i++) for (const l of lanes) if (i < l.length) out.push(l[i]);
+      return out;
+    };
+    const fresh = mix(shuffled(pool.filter((x) => !used.has(x.q.qid)), r)), seen = mix(shuffled(pool.filter((x) => used.has(x.q.qid)), r));
+    let pts = 0;
+    for (const x of fresh.concat(seen)) {
+      if (pts >= HW_TARGET) break;
+      const it = makeItem(x.q, x.qz, r); if (!it) continue;
+      if (pts + it.pts > HW_MAX && pts > 0) continue;
+      items.push(it); pts += it.pts;
+    }
+  }
+  if (!items.length) return null;
+  return { kind, unit, lesson, reading, items };
+}
+
+/* time in the class's time zone, as minutes since midnight on a yyyy-mm-dd day */
+function nowIn(tz: string) {
+  const f = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+  const p: Record<string, string> = {}; for (const x of f.formatToParts(new Date())) p[x.type] = x.value;
+  return { day: `${p.year}-${p.month}-${p.day}`, min: (Number(p.hour) % 24) * 60 + Number(p.minute) };
+}
+const before = (a: { day: string; min: number }, b: { day: string; min: number }) => a.day < b.day || (a.day === b.day && a.min < b.min);
+function nextClassDay(cfg: ClassCfg, d: string) {
+  const off = new Set(cfg.daysOff);
+  for (let i = 1; i < 30; i++) { const x = addDays(d, i); if (cfg.classDays.includes(toDate(x).getUTCDay()) && !off.has(x)) return x; }
+  return addDays(d, 1);
+}
+/** What a homework day looks like for this student right now. */
+function hwDayState(st: Student, cfg: ClassCfg, d: string, row: any, now: { day: string; min: number }) {
+  const off = new Set(cfg.daysOff), leave = new Set<string>(Array.isArray(st.leave_days) ? st.leave_days : []);
+  const kind = HW_KIND_BY_DAY[toDate(d).getUTCDay()];
+  const e: any = { d, kind, title: HW_TITLE[kind] };
+  if (!isIso(st.start_date) || d < st.start_date || (st.end_date && d > st.end_date)) { e.s = "out"; return e; }
+  if (d < (isIso((cfg as any).hwFrom) ? (cfg as any).hwFrom : HW_FROM) && !String(st.username).startsWith("demo:")) { e.s = "out"; return e; }
+  if (!cfg.classDays.includes(toDate(d).getUTCDay()) || off.has(d)) { e.s = "off"; return e; }
+  if (leave.has(d)) { e.s = "leave"; return e; }
+  const due = nextClassDay(cfg, d); e.due = due;
+  if (row?.submitted_at) { e.s = "done"; e.correct = row.correct; e.total = row.total; e.late = !!row.late; return e; }
+  if (before(now, { day: d, min: HW_OPEN_MIN })) { e.s = "soon"; return e; }
+  if (before(now, { day: due, min: HW_OPEN_MIN })) { e.s = row ? "started" : "open"; return e; }
+  e.s = now.day <= addDays(due, HW_LATE_DAYS) ? "late" : "missed";
+  return e;
+}
+/** The homework part of "My account": this week's four days, and how much is done this month. */
+async function homeworkSummary(st: Student, cfg: ClassCfg) {
+  const now = nowIn(cfg.tz), monday = mondayOf(now.day);
+  const monthStart = now.day.slice(0, 8) + "01";
+  const from = monthStart < addDays(monday, -7) ? monthStart : addDays(monday, -7);
+  const { data: rows } = await sb.from("acct_hw").select("day,kind,unit,items,submitted_at,correct,total,late").eq("username", st.username).gte("day", from);
+  const byDay: Record<string, any> = {}; for (const r of rows ?? []) byDay[r.day] = r;
+  const week = [0, 1, 2, 3].map((i) => hwDayState(st, cfg, addDays(monday, i), byDay[addDays(monday, i)], now));
+  /* last week's homework that is still open (late, but can still be done) */
+  const lastWeek = [0, 1, 2, 3].map((i) => hwDayState(st, cfg, addDays(monday, i - 7), byDay[addDays(monday, i - 7)], now)).filter((e) => e.s === "late");
+  let set = 0, done = 0;
+  for (let d = monthStart; d <= now.day; d = addDays(d, 1)) {
+    if (!HW_KIND_BY_DAY[toDate(d).getUTCDay()]) continue;
+    const e = hwDayState(st, cfg, d, byDay[d], now);
+    if (e.s === "done" || e.s === "late" || e.s === "missed") set++;   /* homework whose time has come */
+    if (e.s === "done") done++;
+  }
+  /* quizzes in the unit pages that are part of homework not done yet: the app asks students to do the homework first */
+  const locks = new Set<string>();
+  for (const e of week.concat(lastWeek)) {
+    if (!["open", "started", "late"].includes(e.s)) continue;
+    const saved = byDay[e.d]?.items;
+    let items = saved ? (Array.isArray(saved) ? saved : saved.list) : null;
+    if (!items) { try { items = (await buildHomework(st, cfg, e.d))?.items; } catch { items = null; } }
+    for (const it of items || []) if (it.quiz) locks.add(it.quiz);
+  }
+  const startsOn = isIso((cfg as any).hwFrom) ? (cfg as any).hwFrom : HW_FROM;
+  return { unit: await weekUnit(cfg as any, monday), week, lastWeek, month: { done, set }, locks: [...locks],
+    startsOn: String(st.username).startsWith("demo:") || now.day >= startsOn ? null : startsOn };
+}
+
+const hwPublic = (items: any[]) => items.map((it) => ({ ...it.pub, pts: it.pts, instr: it.instr }));
+function hwResults(items: any[], answers: any[]) {
+  let correct = 0, total = 0;
+  const res = items.map((it, i) => {
+    const a = answers[i], k = it.key; let ok: boolean[] = [], right: any;
+    if (it.pub.k === "mc") { ok = [Number(a) === k.correct]; right = k.correct; }
+    else if (it.pub.k === "gap") { ok = k.acc.map((acc: string[], j: number) => acc.includes(String((a || [])[j] ?? "").trim().toLowerCase().replace(/\s+/g, " "))); right = k.show; }
+    else if (it.pub.k === "dd") { ok = k.correct.map((c: number, j: number) => Number((a || [])[j]) === c); right = k.correct; }
+    else if (it.pub.k === "match") { ok = k.answers.map((c: number, j: number) => Number((a || [])[j]) === c); right = k.answers; }
+    correct += ok.filter(Boolean).length; total += ok.length;
+    return { ok, right, explain: it.explain || "" };
+  });
+  return { correct, total, res };
+}
+function hwAllAnswered(items: any[], answers: any) {
+  if (!Array.isArray(answers) || answers.length !== items.length) return false;
+  return items.every((it, i) => {
+    const a = answers[i], k = it.pub.k;
+    if (k === "mc") return Number.isInteger(a) && a >= 0 && a < it.pub.options.length;
+    const n = k === "gap" ? it.key.acc.length : k === "dd" ? it.key.correct.length : it.key.answers.length;
+    if (!Array.isArray(a) || a.length !== n) return false;
+    return a.every((x: any) => k === "gap" ? String(x ?? "").trim() !== "" : Number.isInteger(x) && x >= 0);
+  });
+}
+async function hwOpen(st: Student, day: unknown) {
+  if (!isIso(day)) return { error: "Bad day", status: 400 };
+  const cfg = await classCfg(); const now = nowIn(cfg.tz);
+  const { data: row0 } = await sb.from("acct_hw").select("*").eq("username", st.username).eq("day", day).maybeSingle();
+  const state = hwDayState(st, cfg, day, row0, now);
+  if (!["open", "started", "late", "done"].includes(state.s)) return { error: "This homework isn't open.", status: 400 };
+  let row = row0;
+  if (!row) {
+    const hw = await buildHomework(st, cfg, day);
+    if (!hw) return { error: "There's no homework for this day.", status: 404 };
+    await sb.from("acct_hw").upsert({ username: st.username, day, unit: hw.unit, kind: hw.kind, items: { list: hw.items, lesson: hw.lesson, reading: hw.reading } }, { onConflict: "username,day", ignoreDuplicates: true });
+    ({ data: row } = await sb.from("acct_hw").select("*").eq("username", st.username).eq("day", day).maybeSingle());
+  }
+  if (!row) throw new Error("homework row missing");
+  const pack = Array.isArray(row.items) ? { list: row.items } : row.items;
+  const out: any = { day, kind: row.kind, title: HW_TITLE[row.kind], unit: row.unit, due: state.due, state: state.s,
+    lesson: pack.lesson || null, reading: pack.reading || null, items: hwPublic(pack.list) };
+  if (row.submitted_at) Object.assign(out, { answers: row.answers, result: hwResults(pack.list, row.answers || []), late: row.late, seconds: row.seconds });
+  return out;
+}
+async function hwSubmit(st: Student, day: unknown, answers: unknown) {
+  if (!isIso(day)) return { error: "Bad day", status: 400 };
+  const cfg = await classCfg(); const now = nowIn(cfg.tz);
+  const { data: row } = await sb.from("acct_hw").select("*").eq("username", st.username).eq("day", day).maybeSingle();
+  if (!row) return { error: "Open the homework first.", status: 400 };
+  const pack = Array.isArray(row.items) ? { list: row.items } : row.items;
+  if (row.submitted_at) return { ...(await hwOpen(st, day)), already: true };   /* only the first try counts */
+  if (!hwAllAnswered(pack.list, answers)) return { error: "Answer every question first.", status: 400 };
+  const r = hwResults(pack.list, answers as any[]);
+  const due = nextClassDay(cfg, day as string);
+  const late = !before(now, { day: due, min: HW_OPEN_MIN });
+  const seconds = Math.max(1, Math.round((Date.now() - new Date(row.started_at).getTime()) / 1000));
+  await sb.from("acct_hw").update({ answers, correct: r.correct, total: r.total, seconds, late, submitted_at: new Date().toISOString() })
+    .eq("id", row.id).is("submitted_at", null);
+  const out = await hwOpen(st, day);
+  return { ...out, hw: await homeworkSummary(st, cfg) };
+}
+async function listHomework(after: unknown) {
+  const from = isIso(after) ? after : addDays(iso(new Date()), -70);
+  const { data } = await sb.from("acct_hw").select("username,day,kind,unit,correct,total,seconds,late,submitted_at,items")
+    .gte("day", from).not("submitted_at", "is", null).order("day").limit(5000);
+  return { ok: true, homework: (data ?? []).map((r) => {
+    const list = Array.isArray(r.items) ? r.items : (r.items?.list || []);
+    return { username: r.username, day: r.day, kind: r.kind, unit: r.unit, correct: r.correct, total: r.total, seconds: r.seconds, late: r.late, at: r.submitted_at, points: list.reduce((n: number, it: any) => n + (it.pts || 1), 0) };
+  }) };
+}
+
 async function profile(st: Student) {
   const cfg = await classCfg();
   const today = todayIn(cfg.tz);
@@ -245,6 +555,7 @@ async function profile(st: Student) {
     avatar: st.avatar || null,
     note: st.note || null,
     ideas: await myIdeas(st.username),
+    hw: await homeworkSummary(st, cfg).catch((e) => { console.error(e); return null; }),
     updated: st.synced_at,
   };
 }
@@ -424,6 +735,22 @@ Deno.serve(async (req) => {
         const r = await addIdea(st, body.text);
         if ("error" in r) return json({ error: r.error }, r.status);
         return json(r);
+      }
+      case "hw": {
+        const st = await studentForToken(body.token);
+        if (!st) return json({ error: "signed-out" }, 401);
+        const r: any = await hwOpen(st, body.day);
+        return r.error ? json({ error: r.error }, r.status) : json(r);
+      }
+      case "hwSubmit": {
+        const st = await studentForToken(body.token);
+        if (!st) return json({ error: "signed-out" }, 401);
+        const r: any = await hwSubmit(st, body.day, body.answers);
+        return r.error ? json({ error: r.error }, r.status) : json(r);
+      }
+      case "homework": {
+        if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);
+        return json(await listHomework(body.after));
       }
       case "ideas": {
         if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);

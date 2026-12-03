@@ -56,6 +56,25 @@ Students can write an idea for the app in **My account → Me → Ideas for the 
 into the register's **Ideas** tab (made the first time one arrives): when it was sent, who sent it, and the idea.
 Only new ideas are added, so you can write in the **Your notes** column freely.
 
+### Homework
+
+Students do their homework inside the app, in **My account → Homework**. Nothing needs to be typed for it:
+
+- **Monday** vocabulary, **Tuesday** reading, **Wednesday** grammar point 1, **Thursday** grammar point 2. No homework on Friday or on days off.
+- The questions come from the unit's own pages in the app (Vocabulary, Extra Reading, Grammar), for the unit the class is on that week.
+  The app works the unit out from the last Friday test (one unit a week; weeks without at least three classes don't count).
+- It opens at **5 pm** on the day and is on time until the next class starts at 5 pm. Late homework can still be done for a week, marked "late".
+- Each student gets their own mix of questions, shuffled, and new questions when they repeat a unit (and the other reading).
+- Every question must be answered before it can be sent. The answers are shown only after sending, and **only the first try counts**.
+  After that they can practise again as often as they like; it doesn't change the score.
+- While a homework is waiting, the same quizzes in the unit pages ask the student to do the homework first.
+- The answers are kept and marked on the server, so a score can't be changed on the phone.
+- Homework starts on **Monday 7 December 2026** (`HW_FROM` in the account function).
+
+Each sync rebuilds the register's **Homework** tab: one row per student, the last six weeks of homework days across the top (newest first).
+`90%` is their first-try score, `late` means sent after the next class started, `⚡` means finished very fast for the number of questions,
+and an empty cell means not done yet. Hover over a score to see when it was sent and how long it took.
+
 ### Automatic updates
 
 **Inspire → Turn on automatic sync (every hour)**. Every hour the register sends new attendance, new scores

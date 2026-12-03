@@ -550,6 +550,57 @@ function copyIdeas(key, tz) {
   return rows.length;
 }
 
+
+/** The Homework tab: students down the side, the last six weeks of homework days across the top
+ *  (newest first). Filled in by the app; nothing to type here. Rebuilt on every sync. */
+function copyHomework(key, tz, students) {
+  var today = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+  var d0 = new Date(today + 'T12:00:00Z'), dow = d0.getUTCDay();
+  var monday = new Date(d0.getTime() - ((dow + 6) % 7) * 864e5);
+  var days = [], KIND = ['', 'Vocabulary', 'Reading', 'Grammar 1', 'Grammar 2'];
+  for (var w = 0; w < 6; w++) for (var k = 3; k >= 0; k--) {
+    var dt = new Date(monday.getTime() + (k - 7 * w) * 864e5), iso = Utilities.formatDate(dt, 'UTC', 'yyyy-MM-dd');
+    if (iso <= today) days.push({ iso: iso, label: Utilities.formatDate(dt, 'UTC', 'EEE d MMM') + '\n' + KIND[k + 1] });
+  }
+  if (!days.length) return 0;
+  var body = call({ action: 'homework', secret: key, after: days[days.length - 1].iso });
+  var by = {};
+  (body.homework || []).forEach(function (h) { by[h.username + '|' + h.day] = h; });
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('Homework');
+  if (!sh) sh = ss.insertSheet('Homework');
+  sh.clear(); sh.clearNotes();
+  var month = today.slice(0, 7);
+  var head = ['Student', 'Done this month'].concat(days.map(function (d) { return d.label; }));
+  var vals = [head], notes = [head.map(function () { return ''; })], bgs = [head.map(function () { return '#EEEAFF'; })], fonts = [head.map(function () { return '#1B2438'; })];
+  notes[0][0] = 'Filled in by the app each time you sync. 90% = their first try. "late" = sent after the next class started. ' +
+    '⚡ = finished very fast (check they really did it). Empty = not done yet. Hover over a score for details.';
+  students.forEach(function (s) {
+    var row = [s.name, 0], nrow = ['', ''], brow = ['#FFFFFF', '#FFFFFF'], frow = ['#1B2438', '#1B2438'];
+    days.forEach(function (d) {
+      var h = by[s.username + '|' + d.iso];
+      if (!h) { row.push(''); nrow.push(''); brow.push('#FFFFFF'); frow.push('#1B2438'); return; }
+      var pc = h.total ? Math.round(h.correct / h.total * 100) : 0;
+      var fast = h.seconds && h.points && h.seconds < h.points * 5;
+      row.push((fast ? '⚡ ' : '') + pc + '%' + (h.late ? ' late' : ''));
+      var sent = Utilities.formatDate(new Date(h.at), tz, 'EEE d MMM, h:mm a'), mins = Math.max(1, Math.round((h.seconds || 0) / 60));
+      nrow.push(h.correct + ' of ' + h.total + ' right on the first try\nUnit ' + h.unit + ' ' + (KIND[['', 'vocab', 'reading', 'grammar1', 'grammar2'].indexOf(h.kind)] || '') +
+        '\nSent ' + sent + (h.late ? ' (late)' : '') + '\nTook ' + mins + ' min' + (fast ? '\n⚡ Very fast for ' + h.points + ' questions' : ''));
+      brow.push(pc >= 80 ? '#E3F6EC' : pc >= 65 ? '#E8EDFF' : '#FFF4D6'); frow.push(h.late ? '#7A7F8E' : '#1B2438');
+      if (d.iso.slice(0, 7) === month) row[1]++;
+    });
+    vals.push(row); notes.push(nrow); bgs.push(brow); fonts.push(frow);
+  });
+  var r = sh.getRange(1, 1, vals.length, head.length);
+  r.setValues(vals).setNotes(notes).setBackgrounds(bgs).setFontColors(fonts).setVerticalAlignment('middle');
+  sh.getRange(2, 3, Math.max(1, vals.length - 1), head.length - 2).setHorizontalAlignment('center');
+  sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setWrap(true).setHorizontalAlignment('center');
+  sh.setFrozenRows(1); sh.setFrozenColumns(2);
+  sh.setColumnWidth(1, 190); sh.setColumnWidth(2, 110);
+  for (var c = 3; c <= head.length; c++) sh.setColumnWidth(c, 92);
+  sh.setRowHeight(1, 46);
+  return (body.homework || []).filter(function (h) { return h.day === today; }).length;
+}
+
 /** Sends everything to the app. Returns a one-line summary. */
 function sync(quiet, forceScores) {
   var props = PropertiesService.getScriptProperties();
@@ -603,6 +654,7 @@ function sync(quiet, forceScores) {
     }
     var ideas = 0;
     try { ideas = copyIdeas(key, cfg.tz); } catch (e) { warn.push('Couldn\'t fetch students\' ideas: ' + e.message); }
+    try { copyHomework(key, cfg.tz, list.filter(function (s) { return !s.finished; })); } catch (e) { warn.push('Couldn\'t fetch homework: ' + e.message); }
     if (noPw.length) warn.push('No password in the app yet for: ' + noPw.join(', ') + '. Sync again; if it stays, check their password.');
     var pr = call({ action: 'prune', secret: key, keep: list.map(function (s) { return s.username; }) });
     if (scores && scores.stamp && !failed.length) props.setProperty('SCORES_STAMP', scores.stamp);
