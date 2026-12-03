@@ -8424,8 +8424,8 @@
   html[data-theme="dark"] .ma-key.k-great{background:#38D9A9;} html[data-theme="dark"] .ma-key.k-good{background:#5EB2F2;} html[data-theme="dark"] .ma-key.k-grow{background:#F5A53B;}
   .ma-key.k-great,.ma-key.k-good,.ma-key.k-grow{border-radius:50%;}
   /* the score chart: a calm violet for the exam and teal for writing, never red */
-  #maPanel[aria-labelledby="maTab-scores"]{--c-exam:#7950F2;--c-wr:#15AABF;}
-  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"]{--c-exam:#9775FA;--c-wr:#3BC9DB;}
+  #maPanel[aria-labelledby="maTab-scores"]{--c-exam:#AE3EC9;--c-wr:#15AABF;}
+  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"]{--c-exam:#DA77F2;--c-wr:#3BC9DB;}
   /* the student card */
   .ma-card-id{--av-glow:#E0453C;position:relative;overflow:hidden;isolation:isolate;margin:6px 0 14px;padding:22px 20px 18px;border-radius:30px;color:#fff;
     background:
@@ -23629,7 +23629,6 @@ function acctChartHTML(sc){
     const away = !x.school, cy = (H - B - 9).toFixed(1);
     s += '<g class="ma-miss '+(away ? 'away' : 'school')+'"><circle cx="'+xs(i).toFixed(1)+'" cy="'+cy+'" r="8"/><text x="'+xs(i).toFixed(1)+'" y="'+(H - B - 5.5).toFixed(1)+'" text-anchor="middle">'+(away ? 'A' : 'S')+'</text></g>';
   });
-  if(ex.pts.length > 1) s += '<path class="ma-area" d="'+ex.d+' L'+ex.pts[ex.pts.length - 1][0].toFixed(1)+' '+(H - B)+' L'+ex.pts[0][0].toFixed(1)+' '+(H - B)+' Z" fill="url(#maAreaG)"/>';
   if(wr.d) s += '<path class="ma-line wr" d="'+wr.d+'" pathLength="1" stroke-dasharray="1 2" data-len="1"/>';
   if(ex.d) s += '<path class="ma-line ex" d="'+ex.d+'" pathLength="1" stroke-dasharray="1 2" data-len="1"/>';
   sc.forEach(function(x, i){
