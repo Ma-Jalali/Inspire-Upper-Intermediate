@@ -23218,8 +23218,57 @@ function acctPanelHTML(p){ return acctTab === 'scores' ? acctScoresPanel(p) : ac
 
 /* everything that moves when a panel arrives: the cards ease up one after another, numbers
    count up, the ring and the chart draw themselves, and the calendar fills in like a wave */
+/* Motion plays when it can be seen. Anything below the bottom of the phone screen waits, frozen at
+   its first frame, and plays the moment the student scrolls down to it. */
+let _maSeenIO = null, _maSeenWait = null;
+const MA_UNITS = '.ma-chart-wrap, .ma-wkbars, .ma-fri-row, .ma-cal, .ma-wbar, .ma-round > summary, .ma-card';
+function acctUnitOf(el){ return (el.closest && el.closest(MA_UNITS)) || el; }
+function acctInView(el){ const r = el.getBoundingClientRect(); return r.top < window.innerHeight * .9 && r.bottom > 0; }
+function acctWhenSeen(unit, fn){
+  if(!('IntersectionObserver' in window) || acctInView(unit)){ fn(); return; }
+  if(!_maSeenIO){
+    _maSeenWait = new Map();
+    _maSeenIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        const list = _maSeenWait.get(en.target) || [];
+        _maSeenWait.delete(en.target); _maSeenIO.unobserve(en.target);
+        list.forEach(function(f){ try{ f(); }catch(e){} });
+      });
+    }, {rootMargin:'0px 0px -10% 0px', threshold:0});
+  }
+  if(!_maSeenWait.has(unit)){ _maSeenWait.set(unit, []); _maSeenIO.observe(unit); }
+  _maSeenWait.get(unit).push(fn);
+}
 function acctPlay(root, intro, swiped){
   if(!root || !motionOK()) return;
+  if(_maSeenIO){ _maSeenIO.disconnect(); _maSeenWait.clear(); }   /* the old page's waiting motion is gone */
+  acctPlayNow(root, intro, swiped);
+  if(!root.getAnimations || !('IntersectionObserver' in window)) return;
+  /* cards further down fade up gently when they arrive on screen */
+  root.querySelectorAll('.ma-card').forEach(function(c){
+    if(acctInView(c) || c.getAnimations().length) return;
+    maAnim(c, [{opacity:0, transform:'translate3d(0,14px,0)'}, {opacity:1, transform:'none'}], {duration:620, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  });
+  const groups = new Map();
+  root.getAnimations({subtree:true}).forEach(function(a){
+    if(typeof CSSAnimation !== 'undefined' && (a instanceof CSSAnimation || a instanceof CSSTransition)) return;
+    const t = a.effect && a.effect.target; if(!t || t === root) return;
+    const unit = acctUnitOf(t);
+    if(acctInView(unit)) return;
+    a.pause(); a.currentTime = 0;
+    if(!groups.has(unit)) groups.set(unit, []);
+    groups.get(unit).push(a);
+  });
+  groups.forEach(function(list, unit){
+    acctWhenSeen(unit, function(){
+      /* start straight away when seen, keeping the order and gaps between the pieces */
+      const first = Math.min.apply(null, list.map(function(a){ return a.effect.getTiming().delay || 0; }));
+      list.forEach(function(a){ a.currentTime = Math.max(0, first - 60); a.play(); });
+    });
+  });
+}
+function acctPlayNow(root, intro, swiped){
   const base = intro ? 260 : 90;
   /* on arrival the screen slides in already drawn, like iOS; only a new panel's cards ease up */
   if(!intro && !swiped) root.querySelectorAll(':scope > *').forEach(function(el, i){
@@ -23243,9 +23292,9 @@ function acctPlay(root, intro, swiped){
   let bi = 0;
   root.querySelectorAll('.ma-bar-fill').forEach(function(el){
     if(el.closest('details:not([open])')) return;
-    acctGrowBar(el, base + 200 + Math.min(bi++, 14) * 45);
+    acctGrowBar(el, base + 200 + Math.min(bi, 14) * 45, bi); bi++;
   });
-  root.querySelectorAll('.ma-wkbar-f').forEach(function(el, i){ acctRiseBar(el, base + 240 + i * 70); });
+  root.querySelectorAll('.ma-wkbar-f').forEach(function(el, i){ acctRiseBar(el, base + 200 + i * 45, i); });
   root.querySelectorAll('.ma-fri').forEach(function(el, i){
     /* the Fridays pop in one after another, like a little wave, oldest first */
     const d = base + 200 + Math.min(i, 24) * 40;
@@ -23267,14 +23316,15 @@ function acctCountUp(el, delay){
   const to = Number(el.getAttribute('data-to')); if(!isFinite(to)) return;
   const dur = 1000, round = Math.round(to) === to;
   el.textContent = '0';
-  setTimeout(function(){
+  const seenAt = performance.now();
+  acctWhenSeen(acctUnitOf(el), function(){ setTimeout(function(){
     const t0 = performance.now();
     (function step(now){
       const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
       el.textContent = round ? String(Math.round(to * e)) : (Math.round(to * e * 10) / 10).toString();
       if(k < 1) requestAnimationFrame(step); else el.textContent = String(to);
     })(t0);
-  }, delay);
+  }, performance.now() - seenAt > 200 ? 80 : delay); });
 }
 
 function acctAttPanel(p){
@@ -23380,12 +23430,17 @@ function acctPickWeekBar(el){
 }
 /* a score bar fills with a soft spring, then a gentle light passes over it once */
 /* bars grow smoothly to where they belong and stop; clip-path keeps the rounded ends round while they grow */
-const MA_GROW = 'cubic-bezier(.25,.8,.25,1)';
-function acctGrowBar(el, delay){
-  maAnim(el, [{clipPath:'inset(0 100% 0 0 round 99px)'}, {clipPath:'inset(0 0 0 0 round 99px)'}], {duration:1100, delay:delay, easing:MA_GROW, fill:'backwards'});
+const MA_GROW = 'cubic-bezier(.35,.05,.2,1)';   /* a soft start, a steady climb, a gentle stop */
+/* a fixed "random" number for bar i, so the bars set off at uneven moments and speeds,
+   but always in the same pleasant pattern */
+function acctJitter(i){ const x = Math.sin((i + 1) * 12.9898) * 43758.5453; return x - Math.floor(x); }
+function acctGrowBar(el, delay, i){
+  const j = acctJitter((i || 0) + 3);
+  maAnim(el, [{clipPath:'inset(0 100% 0 0 round 99px)'}, {clipPath:'inset(0 0 0 0 round 99px)'}], {duration:950 + j * 550, delay:delay + j * 260, easing:MA_GROW, fill:'backwards'});
 }
-function acctRiseBar(el, delay){
-  maAnim(el, [{clipPath:'inset(100% 0 0 0 round 10px)'}, {clipPath:'inset(0 0 0 0 round 10px)'}], {duration:1200, delay:delay, easing:MA_GROW, fill:'backwards'});
+function acctRiseBar(el, delay, i){
+  const j = acctJitter(i || 0), k = acctJitter((i || 0) + 11);
+  maAnim(el, [{clipPath:'inset(100% 0 0 0 round 10px)'}, {clipPath:'inset(0 0 0 0 round 10px)'}], {duration:1000 + k * 700, delay:delay + j * 520, easing:MA_GROW, fill:'backwards'});
 }
 /* open and close a folded card smoothly instead of jumping */
 function acctHowToggle(d){
@@ -23393,7 +23448,7 @@ function acctHowToggle(d){
   if(d.open){
     maAnim(b, [{opacity:0, transform:'translateY(-6px)'}, {opacity:1, transform:'none'}], {duration:360, easing:'cubic-bezier(.22,1,.36,1)'});
     b.querySelectorAll('.ma-count').forEach(function(el){ acctCountUp(el, 60); });
-    b.querySelectorAll('.ma-bar-fill').forEach(function(el, i){ acctGrowBar(el, 80 + Math.min(i, 14) * 40); });
+    b.querySelectorAll('.ma-bar-fill').forEach(function(el, i){ acctGrowBar(el, 80 + Math.min(i, 14) * 40, i); });
   }
 }
 
