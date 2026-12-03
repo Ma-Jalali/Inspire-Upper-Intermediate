@@ -51,3 +51,7 @@ alter table public.acct_students add column if not exists birthday text;
 
 -- v140: preferred name or nickname (e.g. "Janey"), used to greet the student in the app
 alter table public.acct_students add column if not exists preferred text;
+
+-- v141: the student's own picture in the app: a built-in avatar ("e:<emoji>:<colour>"), their initial
+-- in a colour ("i:<colour>"), or a small square photo they chose (a data: URL, about 30 KB)
+alter table public.acct_students add column if not exists avatar text;
