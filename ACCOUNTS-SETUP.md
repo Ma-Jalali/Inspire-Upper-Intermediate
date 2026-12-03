@@ -98,5 +98,9 @@ want the two to match exactly.
   a random session token (valid 180 days), and a new password signs out the student's old devices.
 - The free/full split is enforced in the app. The course pages themselves are still public data, so it keeps casual
   visitors out but won't stop someone technical. Each student's attendance, scores and password are protected on the server.
+- Teacher test logins (to see the app as a student does) are added by hand in `acct_students` with a username
+  starting `demo:` (the register can't make one with a colon). The register's sync never removes them. There is one
+  now: **demo@inspire.test**, made-up attendance and scores from 1 Sep 2026. Remove it with
+  `delete from acct_students where username like 'demo:%';`.
 - To make a new sync key: `update acct_config set value = to_jsonb(encode(extensions.gen_random_bytes(24),'hex')) where id = 'sync-secret';`
   then reconnect the register.

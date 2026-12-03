@@ -279,7 +279,9 @@ async function prune(keep: unknown) {
   if (!Array.isArray(keep) || !keep.length) return { ok: false, error: "Refusing to remove everyone" };
   const set = new Set(keep.map(cleanUser));
   const { data } = await sb.from("acct_students").select("username");
-  const gone = (data ?? []).map((r) => r.username).filter((u) => !set.has(u));
+  // "demo:..." accounts are teacher test logins made by hand, not in the register: never remove them
+  // (the register can't make a username with a colon, so no real student is ever caught by this)
+  const gone = (data ?? []).map((r) => r.username).filter((u) => !set.has(u) && !u.startsWith("demo:"));
   if (gone.length) await sb.from("acct_students").delete().in("username", gone);
   return { ok: true, removed: gone };
 }
