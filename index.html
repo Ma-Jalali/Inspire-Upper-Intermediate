@@ -8969,6 +8969,74 @@
   html[data-theme="dark"] .sy-opera .sy-shell{animation:syVivid 14s linear infinite;}
   html[data-theme="dark"] .sy-sh-a{stop-color:#FFD9F2;} html[data-theme="dark"] .sy-sh-b{stop-color:#8FA8FF;}
   @keyframes syVivid{from{filter:hue-rotate(0deg);}to{filter:hue-rotate(360deg);}}
+  /* ---- harbour scene, second pass of detail ---- */
+  .sy-course{stroke:#C2AE84;stroke-width:.5;} .sy-arch{fill:#8E7B55;}
+  .sy-decklamps{stroke:#4A5A72;stroke-width:2;stroke-dasharray:.5 9.5;} html[data-theme="dark"] .sy-decklamps{stroke:#FFD66B;}
+  .sy-far rect{fill:#C3D5EA;} html[data-theme="dark"] .sy-far rect{fill:#162341;}
+  .sy-tank{fill:#6F86A6;} .sy-sign-top{fill:#E0453C;opacity:.8;}
+  .sy-crane .mast,.sy-crane .jib path{stroke:#F08C00;stroke-width:.8;fill:none;stroke-linecap:round;} .sy-crane .hook{stroke:#3A4A66 !important;stroke-width:.5 !important;} .sy-crane .cw{fill:#56637A;}
+  .sy-crane .jib{transform-origin:0 -13.4px;animation:syCrane 14s ease-in-out infinite alternate;}
+  @keyframes syCrane{from{transform:scaleX(1);}to{transform:scaleX(-1);}}
+  .sy-ship .hull{fill:#fff;} .sy-ship .stripe{stroke:#1E3A8A;stroke-width:1.1;} .sy-ship .deck1{fill:#F1F5FB;stroke:#C6D2E4;stroke-width:.3;} .sy-ship .win{stroke:#2E4A6E;stroke-width:1.1;stroke-dasharray:1.2 .9;} .sy-ship .funnel{fill:#E0453C;}
+  html[data-theme="dark"] .sy-ship .win{stroke:#FFD98A;} html[data-theme="dark"] .sy-ship .hull,html[data-theme="dark"] .sy-ship .deck1{fill:#C9D6EE;}
+  .sy-smoke circle{fill:#fff;opacity:0;animation:sySmoke 4.2s ease-out infinite;animation-delay:var(--d);}
+  @keyframes sySmoke{0%{translate:0 0;scale:.5;opacity:0;}15%{opacity:.8;}100%{translate:7px -12px;scale:1.8;opacity:0;}}
+  .sy-smoke circle{transform-box:fill-box;transform-origin:center;}
+  .sy-garden circle{fill:#4FA876;} html[data-theme="dark"] .sy-garden circle{fill:#1B4640;}
+  .sy-wheel circle:first-child{fill:none;stroke:#E0453C;stroke-width:.9;} .sy-wheel path{stroke:#E0453C;stroke-width:.4;} .sy-wheel .pod{stroke:none;} .sy-wheel .p0{fill:#FFD66B;} .sy-wheel .p1{fill:#2E8FE0;} .sy-wheel .p2{fill:#12B886;}
+  .sy-wheel{animation:jsSpin 26s linear infinite;} .sy-wheel-leg{stroke:#7D8AA3;stroke-width:.9;} .sy-wheel-hub{fill:#FFD66B;}
+  .sy-luna{fill:#FFD66B;stroke:#E0453C;stroke-width:.6;} .sy-luna-smile{fill:none;stroke:#E0453C;stroke-width:.6;stroke-linecap:round;} .sy-luna-eye{fill:#1B2438;} .sy-luna-tower{fill:none;stroke:#E0453C;stroke-width:.8;stroke-linejoin:round;}
+  .sy-front{fill:#3A4A66;opacity:.55;} html[data-theme="dark"] .sy-front{fill:#FFD98A;opacity:.7;}
+  .sy-qlights{stroke:#FFD66B;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:.1 6;opacity:.0;} html[data-theme="dark"] .sy-qlights{opacity:1;}
+  .sy-streak{stroke:#fff;stroke-width:1.6;stroke-linecap:round;opacity:.22;stroke-dasharray:2 1.6;} html[data-theme="dark"] .sy-streak{stroke:#FFD98A;opacity:.4;}
+  .sy-foam{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:7 9;opacity:.55;animation:syFoam 5s linear infinite;}
+  @keyframes syFoam{to{stroke-dashoffset:-32;}} html[data-theme="dark"] .sy-foam{opacity:.2;}
+  .sy-taxi{animation:syTaxi 24s linear infinite;} @keyframes syTaxi{from{translate:390px 134px;}to{translate:-40px 137px;}}
+  .sy-taxi .hull{fill:#FFD43B;} .sy-taxi .cab{fill:#fff;} .sy-taxi .chk{stroke:#1B2438;stroke-width:1;stroke-dasharray:1 1;}
+  .sy-kayak{animation:syKayak 30s ease-in-out infinite alternate;} @keyframes syKayak{from{translate:-14px 0;}to{translate:26px 3px;}}
+  .sy-kayak .k{fill:#F08C00;} .sy-kayak .h{fill:#F2C9A0;} .sy-kayak .b{stroke:#12B886;stroke-width:1.8;stroke-linecap:round;}
+  .sy-kayak .paddle{stroke:#1B2438;stroke-width:.7;stroke-linecap:round;transform-origin:-1px -2px;animation:syPaddle 1.4s ease-in-out infinite alternate;}
+  @keyframes syPaddle{from{rotate:-34deg;}to{rotate:30deg;}}
+  .sy-pelican ellipse,.sy-pelican circle{fill:#fff;} .sy-pelican .neck{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;} .sy-pelican .bill{fill:#FFB3A0;} .sy-pelican .tip{fill:#1B2438;}
+  .sy-dinghy{fill:#C99A5B;} .sy-fisher{fill:#E0453C;} .sy-rod{stroke:#3A2A1E;stroke-width:.6;stroke-linecap:round;} .sy-line{stroke:#fff;stroke-width:.3;opacity:.8;}
+  .sy-tufts path{stroke:#4FA876;stroke-width:.8;stroke-linecap:round;} html[data-theme="dark"] .sy-tufts path{stroke:#2F6B58;}
+  .sy-rocks ellipse{fill:#B9C1CC;} html[data-theme="dark"] .sy-rocks ellipse{fill:#55607A;}
+  .sy-bushes circle{fill:#3FA672;} .sy-bushes .hi{fill:#FF9EC0;} html[data-theme="dark"] .sy-bushes circle{fill:#1F5547;} html[data-theme="dark"] .sy-bushes .hi{fill:#B56A8A;}
+  .sy-soil{fill:#8A6238;} .sy-stem{stroke:#2FA36B;stroke-width:.8;} .sy-tulip.t0{fill:#E0453C;} .sy-tulip.t1{fill:#FFD43B;} .sy-tulip.t2{fill:#F783AC;}
+  .sy-tulip{transform-box:fill-box;transform-origin:50% 100%;animation:jsSway 3s ease-in-out infinite alternate;}
+  .sy-roo-sign{fill:#FFD43B;stroke:#1B2438;stroke-width:.7;stroke-linejoin:round;} .sy-roo{fill:#1B2438;}
+  .sy-brolly{transform-origin:0 -7px;animation:jsSway 5s ease-in-out infinite alternate;} .sy-brolly .top{fill:#F783AC;} .sy-brolly .rib{fill:none;stroke:#fff;stroke-width:.8;}
+  .sy-cart{fill:#fff;stroke:#C6D2E4;stroke-width:.4;} .sy-cart-stripe{stroke:#F783AC;stroke-width:1.2;} .sy-cart-wheel{fill:#56637A;} .sy-cone{fill:#E0A15A;} .sy-scoop{fill:#F783AC;} .sy-vendor{fill:#fff;stroke:#C6D2E4;stroke-width:.3;}
+  .sy-bin{fill:#2F6B58;} .sy-bin-lid{fill:#1F5547;}
+  .sy-reader{fill:#7950F2;} .sy-book rect{fill:#fff;stroke:#C6D2E4;stroke-width:.3;} .sy-book path{stroke:#C6D2E4;stroke-width:.3;}
+  .sy-book{transform-origin:0 -8px;animation:syBook 4s ease-in-out infinite;} @keyframes syBook{0%,80%,100%{scale:1 1;}88%{scale:.3 1;}}
+  .sy-busker{fill:#15AABF;} .sy-hat{fill:none;stroke:#3A2A1E;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;} .sy-guitar{fill:#B9773A;} .sy-guitar-neck{stroke:#6B4B34;stroke-width:.9;stroke-linecap:round;}
+  .sy-strum{stroke:#F2C9A0;stroke-width:1;stroke-linecap:round;transform-origin:2.4px -9px;animation:syStrum .45s ease-in-out infinite alternate;} @keyframes syStrum{from{rotate:-14deg;}to{rotate:16deg;}}
+  .sy-notes g{animation:syNote 3.3s ease-out infinite;animation-delay:var(--d);opacity:0;} .sy-notes circle{fill:#1B2438;} .sy-notes path{fill:none;stroke:#1B2438;stroke-width:.6;stroke-linecap:round;}
+  html[data-theme="dark"] .sy-notes circle{fill:#F3F0E1;} html[data-theme="dark"] .sy-notes path{stroke:#F3F0E1;}
+  @keyframes syNote{0%{translate:0 0;opacity:0;}15%{opacity:1;}100%{translate:4px -14px;opacity:0;}}
+  .sy-basin{fill:#C9CED8;} .sy-pool{fill:#8FD3F7;} html[data-theme="dark"] .sy-basin{fill:#59627A;} html[data-theme="dark"] .sy-pool{fill:#2B5E8C;}
+  .sy-jet{fill:none;stroke:#fff;stroke-width:1;stroke-linecap:round;stroke-dasharray:2 2;animation:syJet .9s linear infinite;} @keyframes syJet{to{stroke-dashoffset:-8;}}
+  .sy-ripple{fill:none;stroke:#fff;stroke-width:.6;animation:syRipple 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center;} @keyframes syRipple{from{scale:.4;opacity:.9;}to{scale:1.5;opacity:0;}}
+  .sy-dog ellipse,.sy-dog circle{fill:#B9773A;} .sy-dog .ear{fill:#7A4A22;} .sy-dog .eye{fill:#1B2438;} .sy-dog .legs{stroke:#B9773A;stroke-width:1;stroke-linecap:round;}
+  .sy-dog .tail{stroke:#B9773A;stroke-width:1;stroke-linecap:round;transform-origin:-4px -.6px;animation:syStrum .3s ease-in-out infinite alternate;}
+  .sy-dog{animation:syDog 9s ease-in-out infinite;} @keyframes syDog{0%{translate:0 0;scale:1 1;}46%{translate:30px 0;scale:1 1;}50%{translate:30px 0;scale:-1 1;}96%{translate:0 0;scale:-1 1;}100%{translate:0 0;scale:1 1;}}
+  .sy-ball{fill:#E0453C;animation:syBounce .6s ease-in infinite alternate;} @keyframes syBounce{from{translate:0 -5px;}to{translate:0 0;}}
+  .sy-kooka .b{fill:#8A6238;} .sy-kooka .h{fill:#F4EAD2;} .sy-kooka .m{stroke:#3A2A1E;stroke-width:.8;} .sy-kooka .bk{fill:#3A2A1E;} .sy-kooka .t{stroke:#3A2A1E;stroke-width:1;stroke-linecap:round;}
+  .sy-kooka .hd{transform-origin:0 -5.2px;animation:syLaugh 6s ease-in-out infinite;} @keyframes syLaugh{0%,70%,100%{rotate:0deg;}74%,82%,90%{rotate:-22deg;}78%,86%{rotate:-8deg;}}
+  .sy-cirrus{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;opacity:.6;} html[data-theme="dark"] .sy-cirrus{opacity:.12;}
+  .sy-balloon.b2{animation-duration:22s;animation-direction:alternate-reverse;} .sy-balloon.b2 .env{fill:#4DABF7;} .sy-balloon.b2 .stripe{stroke:#fff;}
+  .sy-flock path{fill:none;stroke:#3C5B86;stroke-width:.7;stroke-linecap:round;} .sy-flock{animation:syFlock 60s linear infinite;} @keyframes syFlock{from{translate:110px 0;}to{translate:-300px 8px;}}
+  html[data-theme="dark"] .sy-flock path{stroke:#9DB4D8;}
+  .sy-heli{animation:syHeli 38s linear infinite;} @keyframes syHeli{from{translate:400px 66px;}to{translate:-40px 54px;}}
+  .sy-heli .body{fill:#E0453C;} .sy-heli .glass{fill:none;stroke:#fff;stroke-width:.8;stroke-linecap:round;} .sy-heli .tail,.sy-heli .skid,.sy-heli .mast{stroke:#1B2438;stroke-width:.8;stroke-linecap:round;fill:none;}
+  .sy-heli .rotor{stroke:#1B2438;stroke-width:.8;stroke-linecap:round;transform-box:fill-box;transform-origin:center;animation:syRotor .18s linear infinite alternate;} @keyframes syRotor{to{transform:scaleX(.15);}}
+  html[data-theme="dark"] .sy-heli .tail,html[data-theme="dark"] .sy-heli .skid,html[data-theme="dark"] .sy-heli .mast,html[data-theme="dark"] .sy-heli .rotor{stroke:#C9D3E6;}
+  .sy-lori{animation:syLori 13s linear infinite;} @keyframes syLori{0%,20%{translate:380px 152px;}80%,100%{translate:-40px 140px;}}
+  .sy-lori .body{fill:#2FB344;} .sy-lori .head{fill:#3B5BDB;} .sy-lori .beak{fill:#F08C00;} .sy-lori .chest{fill:none;stroke:#FF922B;stroke-width:1.2;stroke-linecap:round;} .sy-lori .tailf{fill:#2B8A3E;} .sy-lori .wing{fill:#37B24D;}
+  .sy-lori .flap{transform-origin:1.6px -.6px;animation:syWing .22s ease-in-out infinite alternate;} @keyframes syWing{to{transform:scaleY(-.7);}}
+  .js-strap{fill:none;stroke:#1B5FA8;stroke-width:1;stroke-linecap:round;} .js-eye{fill:#1B2438;} .js-smile{fill:none;stroke:#8A4B2E;stroke-width:.6;stroke-linecap:round;}
+  .js-scene.sy .js-leg{fill:none;stroke-linejoin:round;}
   /* the teacher's register note, pinned at the top of the chat */
   .mt-pin{margin:0 0 2px;}
   .mt-pin .mt-bubble{background:linear-gradient(170deg, #FFF8E6, color-mix(in srgb, #F5B93E 14%, #fff));box-shadow:0 1px 1px rgba(17,22,38,.05), 0 6px 14px -10px rgba(17,22,38,.35), inset 0 0 0 1px color-mix(in srgb, #F5B93E 35%, transparent);}
@@ -24450,13 +24518,14 @@ function acctJourneyScene(wk, total){
     if(i < N - 1) lat += 'M'+x+' '+yL(t).toFixed(1)+'L'+bx((i+1)/N).toFixed(1)+' '+yU((i+1)/N).toFixed(1);
     if(yL(t) < 98.5) hang += 'M'+x+' '+yL(t).toFixed(1)+'V100';
   }
-  const pylon = function(x){ return '<g class="sy-pylon"><rect x="'+x+'" y="86" width="5" height="29"/><rect x="'+(x+6)+'" y="86" width="5" height="29"/><rect x="'+(x-.8)+'" y="84.4" width="6.6" height="2.4" rx=".6" class="sy-cap"/><rect x="'+(x+5.2)+'" y="84.4" width="6.6" height="2.4" rx=".6" class="sy-cap"/><rect x="'+(x+1.9)+'" y="90" width="1.2" height="4" class="sy-slit"/><rect x="'+(x+7.9)+'" y="90" width="1.2" height="4" class="sy-slit"/></g>'; };
+  const pylon = function(x){ return '<g class="sy-pylon"><rect x="'+x+'" y="86" width="5" height="29"/><rect x="'+(x+6)+'" y="86" width="5" height="29"/><rect x="'+(x-.8)+'" y="84.4" width="6.6" height="2.4" rx=".6" class="sy-cap"/><rect x="'+(x+5.2)+'" y="84.4" width="6.6" height="2.4" rx=".6" class="sy-cap"/><rect x="'+(x+1.9)+'" y="90" width="1.2" height="4" class="sy-slit"/><rect x="'+(x+7.9)+'" y="90" width="1.2" height="4" class="sy-slit"/><path d="M'+x+' 97h5M'+(x+6)+' 97h5M'+x+' 103h5M'+(x+6)+' 103h5M'+x+' 109h5M'+(x+6)+' 109h5" class="sy-course"/><path d="M'+(x+1.4)+' 115v-4a1.1 1.1 0 0 1 2.2 0v4M'+(x+7.4)+' 115v-4a1.1 1.1 0 0 1 2.2 0v4" class="sy-arch"/></g>'; };
   const bridge = '<g class="sy-bridge">' +
     '<path d="M28 116Q95 150 162 116" class="sy-refl"/>' +
     '<path d="'+hang+'" class="sy-hang"/>' +
     '<path d="'+lat+'" class="sy-lat"/>' +
     '<path d="M28 104Q95 34 162 104" class="sy-chord"/><path d="M28 104Q95 62 162 104" class="sy-chord"/>' +
     '<path d="M28 104Q95 34 162 104" class="sy-lights"/>' +
+    '<path d="M3 98.4h184" class="sy-decklamps"/><circle cx="95" cy="68" r="1" class="sy-beacon"/>' +
     '<rect x="0" y="99" width="190" height="2.8" class="sy-deck"/><path d="M0 102.6h190" class="sy-deck-line"/>' +
     /* a train crossing */
     '<g class="sy-train"><rect x="0" y="95.6" width="9" height="3.4" rx="1"/><rect x="10" y="95.6" width="9" height="3.4" rx="1"/><rect x="20" y="95.6" width="9" height="3.4" rx="1"/><path d="M1.5 97h6M11.5 97h6M21.5 97h6" class="sy-train-win"/></g>' +
@@ -24467,11 +24536,20 @@ function acctJourneyScene(wk, total){
   '</g>';
   /* ---- the city behind: towers with windows, and Sydney Tower ---- */
   const B = [[172,10,26],[183,8,38],[192,11,30],[208,9,48],[218,11,36],[230,8,58],[239,12,44],[252,9,66],[262,12,50],[275,10,40],[286,12,56],[299,9,34],[309,12,46],[322,10,30],[333,12,40]];
-  const skyline = '<g class="sy-city">' + B.map(function(b, i){
+  const F = [[166,8,22],[176,10,36],[197,9,44],[212,10,54],[224,9,40],[244,9,62],[257,8,74],[270,10,58],[292,9,50],[303,10,64],[316,9,44],[328,12,56]];
+  const far = '<g class="sy-far">' + F.map(function(b){ return '<rect x="'+b[0]+'" y="'+(114 - b[2])+'" width="'+b[1]+'" height="'+b[2]+'"/>'; }).join('') + '<path d="M260.6 40v-9" class="sy-antenna"/></g>';
+  const roofs = B.map(function(b, i){ const y = 114 - b[2]; return i % 4 === 1 ? '<rect x="'+(b[0] + 1)+'" y="'+(y - 2.2)+'" width="2.6" height="2.2" rx=".5" class="sy-tank"/>' : i % 4 === 3 ? '<rect x="'+(b[0] + 1.2)+'" y="'+(y - 1.4)+'" width="'+(b[1] - 2.4)+'" height="1.4" class="sy-sign-top"/>' : ''; }).join('');
+  const crane = '<g class="sy-crane" transform="translate(292 58)"><path d="M0 0v-14M-1.4 0h2.8" class="mast"/><g class="jib"><path d="M-6-13.4h20M0-16.4l14 3M0-16.4l-6 3M0-13.4v-3" /><path d="M11-13.4v5" class="hook"/><rect x="-6.6" y="-13.4" width="2.6" height="2.2" class="cw"/></g></g>';
+  const ship = '<g class="sy-ship" transform="translate(187 113.4)"><g class="sy-smoke"><circle cx="5" cy="-18" r="1.6" style="--d:0s"/><circle cx="5" cy="-18" r="1.3" style="--d:1.4s"/><circle cx="5" cy="-18" r="1.1" style="--d:2.8s"/></g><path d="M-17 0h33l3.4-5.4H-19z" class="hull"/><path d="M-18.4-3.4h37" class="stripe"/><rect x="-13" y="-9.6" width="25" height="4.2" rx=".8" class="deck1"/><rect x="-10" y="-13" width="19" height="3.4" rx=".8" class="deck1"/><path d="M-11.6-7.4h22.4M-8.6-11.2h16.4" class="win"/><rect x="3" y="-16.8" width="4" height="3.8" rx=".6" class="funnel"/><path d="M-13-13v-4" class="js-pole"/></g>';
+  const garden = '<g class="sy-garden">' + [300,305,310,316,321,327,333,339].map(function(x, i){ return '<circle cx="'+x+'" cy="'+(112.6 - (i % 2))+'" r="'+(2.6 + (i % 3) * .5)+'"/>'; }).join('') + '</g>';
+  const wheel = '<g transform="translate(8 101)"><path d="M0 0l-4 9.6M0 0l4 9.6" class="sy-wheel-leg"/><g class="sy-wheel"><circle r="6.2"/><path d="M-6.2 0h12.4M0-6.2v12.4M-4.4-4.4l8.8 8.8M-4.4 4.4l8.8-8.8"/>' + [0,45,90,135,180,225,270,315].map(function(a, i){ return '<circle class="pod p'+(i % 3)+'" cx="'+(6.2 * Math.cos(a * Math.PI / 180)).toFixed(2)+'" cy="'+(6.2 * Math.sin(a * Math.PI / 180)).toFixed(2)+'" r="1"/>'; }).join('') + '</g><circle r="1" class="sy-wheel-hub"/></g>' +
+    '<g transform="translate(31 109.6)"><circle r="2.8" class="sy-luna"/><path d="M-1.4.4q1.4 1.6 2.8 0" class="sy-luna-smile"/><circle cx="-1" cy="-.8" r=".4" class="sy-luna-eye"/><circle cx="1" cy="-.8" r=".4" class="sy-luna-eye"/><path d="M-4.4 2.6v-6l1.4-1.6 1.4 1.6M4.4 2.6v-6l-1.4-1.6-1.4 1.6" class="sy-luna-tower"/></g>';
+  const skyline = '<g class="sy-city">' + far + B.map(function(b, i){
     const y = 114 - b[2];
     return '<rect class="sy-b'+(i % 3 + 1)+'" x="'+b[0]+'" y="'+y+'" width="'+b[1]+'" height="'+b[2]+'"/><rect x="'+b[0]+'" y="'+(y + 2)+'" width="'+b[1]+'" height="'+(b[2] - 3)+'" fill="url(#syWin)"/>' +
       (b[2] > 44 ? '<rect class="sy-b'+(i % 3 + 1)+'" x="'+(b[0] + 2)+'" y="'+(y - 3)+'" width="'+(b[1] - 4)+'" height="3"/><path d="M'+(b[0] + b[1] / 2)+' '+(y - 3)+'v-6" class="sy-antenna"/><circle cx="'+(b[0] + b[1] / 2)+'" cy="'+(y - 9.4)+'" r=".8" class="sy-beacon" style="animation-delay:'+(i * .23).toFixed(2)+'s"/>' : '');
   }).join('') +
+    roofs + crane +
     '<g class="sy-tower" transform="translate(203 114)"><path d="M-3-66L-1.2 0M3-66L1.2 0" class="sy-cable"/><rect x="-1.1" y="-70" width="2.2" height="70"/><path d="M-6.5-78h13l-1.8 6.5h-9.4z" class="sy-turret"/><rect x="-5.2" y="-81.5" width="10.4" height="3.5" rx="1" class="sy-turret2"/><path d="M-6-75.6h12" class="sy-turret-win"/><path d="M0-81.5v-12" class="sy-spire"/><circle cy="-94" r=".9" class="sy-beacon"/></g>' +
   '</g>';
   /* ---- the Opera House on its point ---- */
@@ -24480,7 +24558,8 @@ function acctJourneyScene(wk, total){
     '<path d="M204 134h104l-3-6.4H208z" class="sy-podium"/><path d="M206 131.6h100M207.4 129.4h97" class="sy-podium-step"/>' +
     shell(258, .56, true) + shell(262, .68) + shell(248, .86) + shell(234, 1.02) +
     shell(298, .44, true) + shell(301, .58) + shell(290, .76) +
-    '<path d="M214 126h86" class="sy-glass"/>' +
+    '<path d="M217 126q1-9 6.4-15l1 15zM240 126q.6-7 4.6-12l.8 12zM278 126q.8-7 4.6-11l.8 11z" class="sy-front"/>' +
+    '<path d="M214 126h86" class="sy-glass"/><path d="M207 127.6h98" class="sy-qlights"/>' +
     '<g class="sy-people">' + [[210,0],[213.4,1],[272,2],[276,0],[304,1]].map(function(q){ return '<g transform="translate('+q[0]+' 128)"><circle cy="-3.4" r=".9"/><path d="M0-2.4v2.4" class="p'+q[1]+'"/></g>'; }).join('') + '</g></g>';
   /* ---- the harbour ---- */
   const wave = function(x, y, w, d){ let p = 'M'+x+' '+y; for(let k = 0; k < w; k++) p += 'q3-2 6 0t6 0'; return '<path class="sy-wave" style="--d:'+d+'s" d="'+p+'"/>'; };
@@ -24489,6 +24568,12 @@ function acctJourneyScene(wk, total){
     wave(8, 128, 3, 0) + wave(96, 136, 4, .8) + wave(180, 146, 3, .3) + wave(30, 154, 4, 1.2) + wave(250, 156, 3, .6) + wave(140, 122, 2, 1.6) +
     /* a harbour ferry, green and cream, crossing */
     '<g class="sy-ferry"><g class="sy-bob"><path d="M-30 6q-8-1-12 3M-26 9q-9 0-14 2" class="sy-wake"/><path d="M-18 0h36l-4 6h-28z" class="sy-hull"/><path d="M-18 0h36" class="sy-hull-line"/><rect x="-14" y="-5.4" width="28" height="5.4" rx="1" class="sy-cabin"/><path d="M-11.5-2.8h23" class="sy-ferry-win"/><rect x="-9" y="-9.4" width="18" height="4" rx="1" class="sy-cabin2"/><path d="M-6.5-7.4h13" class="sy-ferry-win"/><rect x="-1.6" y="-13" width="3.2" height="3.8" rx=".6" class="sy-funnel"/><path d="M10-9.4v-5" class="js-pole"/><path d="M10-14.4h4l-1 1.2 1 1.2h-4z" class="sy-flag a"/></g></g>' +
+    '<path d="M231 116v8M253 116v10M264 116v7M287 116v9M310 116v8M203 116v12" class="sy-streak"/>' +
+    '<path d="M0 163C60 153 120 161 180 157S300 151 340 159" class="sy-foam"/>' +
+    '<g class="sy-taxi"><path d="M9 1.4q4-.4 8 1.2M7 2.8q5 0 9 1.4" class="sy-wake"/><path d="M-7 0h13l2 1.6-1.6 2H-6z" class="hull"/><rect x="-4" y="-2.6" width="7" height="2.6" rx=".6" class="cab"/><path d="M-3-1.4h5" class="chk"/></g>' +
+    '<g transform="translate(238 151)"><g class="sy-kayak"><ellipse rx="7.4" ry="1.3" class="k"/><circle cx="-1" cy="-2.6" r="1.1" class="h"/><path d="M-1-1.6v1.4" class="b"/><path d="M-5-3.6l8 3" class="paddle"/></g></g>' +
+    '<g transform="translate(54 151)"><g class="sy-bob sy-pelican" style="animation-delay:-.8s"><ellipse rx="3.6" ry="2.1"/><path d="M2.6-.8C3.6-2.6 3.4-4 3-5" class="neck"/><circle cx="3" cy="-5.4" r="1.2"/><path d="M3.8-5.4l4.4 1.2-4.2.6z" class="bill"/><path d="M-3.6-.4l-1.6-.8 1.4 1.8z" class="tip"/></g></g>' +
+    '<g transform="translate(304 150)"><g class="sy-bob" style="animation-delay:-2s"><path d="M-6 0h12l-1.6 2.8H-4.4z" class="sy-dinghy"/><circle cx="-1.6" cy="-3.6" r="1.2" class="sy-kid-head"/><rect x="-2.8" y="-2.6" width="2.4" height="2.6" rx=".8" class="sy-fisher"/><path d="M-.6-2.4l6.4-5" class="sy-rod"/><path d="M5.8-7.4v8" class="sy-line"/></g></g>' +
     /* a far motorboat, a channel buoy, a second yacht, and a dolphin that jumps now and then */
     '<g class="sy-motor"><path d="M8 1.6q5-.6 9 1.4M6 3q6 0 10 1.6" class="sy-wake"/><path d="M-7 0h12l2.4 1.4-2 2.2H-6z" class="sy-boat"/><rect x="-3" y="-2.2" width="5" height="2.2" rx=".6" class="sy-cabin2"/></g>' +
     '<g transform="translate(206 159)"><g class="sy-bob"><path d="M-2.6 0h5.2l-1.2-6h-2.8z" class="sy-buoy"/><rect x="-1" y="-8.4" width="2" height="2.4" rx=".6" class="sy-buoy-top"/><ellipse cy=".6" rx="4.4" ry="1" class="sy-ring"/></g></g>' +
@@ -24509,8 +24594,29 @@ function acctJourneyScene(wk, total){
       '<g class="sy-petals">' + [[-9,0],[2,.9],[9,1.7],[-3,2.6],[6,3.3]].map(function(q){ return '<ellipse cx="'+q[0]+'" cy="-16" rx="1.3" ry=".8" style="--d:'+q[1]+'s"/>'; }).join('') + '</g><g class="sy-fallen"><ellipse cx="-8" cy="1.5" rx="1.3" ry=".7"/><ellipse cx="5" cy="2.4" rx="1.3" ry=".7"/><ellipse cx="12" cy="1" rx="1.3" ry=".7"/><ellipse cx="-1" cy="3" rx="1.3" ry=".7"/></g></g>' +
     /* a palm */
     '<g transform="translate(262 178)"><g class="sy-palm js-tree" style="--d:1.1s"><path d="M0 0C1-9-2-18 2-28" class="sy-palm-trunk"/><path d="M2-28q-9-6-15 1M2-28q-5-9-13-8M2-28q1-10-5-13M2-28q7-8 14-5M2-28q10-4 15 4M2-28q4 2 6 8" class="sy-frond"/><circle cx="2.6" cy="-27" r="1.2" class="sy-coco"/><circle cx="1" cy="-26.4" r="1.1" class="sy-coco"/></g></g>' +
+    '<g class="sy-tufts">' + [[12,196],[38,206],[88,198],[146,204],[176,212],[206,206],[228,226],[272,206],[316,208],[330,226],[58,232],[20,230]].map(function(q){ return '<path d="M'+q[0]+' '+q[1]+'l-1.2-3M'+q[0]+' '+q[1]+'v-3.6M'+q[0]+' '+q[1]+'l1.2-3"/>'; }).join('') + '</g>' +
+    '<g class="sy-rocks"><ellipse cx="92" cy="186" rx="3" ry="1.6"/><ellipse cx="95.6" cy="187" rx="1.8" ry="1.1"/><ellipse cx="322" cy="232" rx="3.4" ry="1.7"/><ellipse cx="6" cy="222" rx="2.6" ry="1.4"/></g>' +
+    '<g class="sy-bushes"><circle cx="8" cy="205" r="5"/><circle cx="14" cy="207" r="4"/><circle cx="11" cy="202" r="1.4" class="hi"/><circle cx="150" cy="233" r="5.4"/><circle cx="157" cy="234" r="4"/><circle cx="152" cy="230" r="1.4" class="hi"/><circle cx="336" cy="202" r="5"/><circle cx="333" cy="199.4" r="1.3" class="hi"/></g>' +
+    /* a flower bed */
+    '<g transform="translate(106 232.4)"><ellipse rx="15" ry="3.2" class="sy-soil"/>' + [-11,-7,-3,1,5,9,12].map(function(x, i){ return '<path d="M'+x+' 0v-'+(4 + i % 2)+'" class="sy-stem"/><circle cx="'+x+'" cy="-'+(5 + i % 2)+'" r="1.5" class="sy-tulip t'+(i % 3)+'"/>'; }).join('') + '</g>' +
+    /* a kangaroo road sign */
+    '<g transform="translate(46 190)"><path d="M0 0v-11" class="sy-lamp-pole"/><path d="M0-21l5 5-5 5-5-5z" class="sy-roo-sign"/><path d="M-2.6-14.4c.6-1.8 1.8-2.8 3.2-2.8l1-1.6.5 1.3-.5 1c.3.9-.2 1.7-.9 2.2l1.1 1.5h-1.3l-.9-1.1-1.5.4z" class="sy-roo"/></g>' +
+    /* an ice-cream cart */
+    '<g transform="translate(122 178)"><g class="sy-brolly"><path d="M0-7v-9" class="sy-lamp-pole"/><path d="M-9-15.6a9 5.4 0 0 1 18 0z" class="top"/><path d="M-4.6-15.6a4.6 5.4 0 0 1 4.6-5.4M4.6-15.6a4.6 5.4 0 0 0-4.6-5.4M0-21v5.4" class="rib"/></g><circle cx="7.4" cy="-10.4" r="1.6" class="sy-kid-head"/><rect x="6" y="-8.8" width="3" height="5" rx="1.2" class="sy-vendor"/><rect x="-6.6" y="-7" width="12" height="6" rx="1" class="sy-cart"/><path d="M-6.6-4.6h12" class="sy-cart-stripe"/><path d="M-2.4-5.6l1.4 3.6 1.4-3.6z" class="sy-cone"/><circle cx="-1" cy="-6.2" r="1.3" class="sy-scoop"/><circle cx="-4" cy="-.6" r="1.6" class="sy-cart-wheel"/><circle cx="3" cy="-.6" r="1.6" class="sy-cart-wheel"/></g>' +
+    /* a bin and a second lamp */
+    '<rect x="176.6" y="166.6" width="3.4" height="5" rx=".8" class="sy-bin"/><rect x="176" y="165.8" width="4.6" height="1.2" rx=".5" class="sy-bin-lid"/>' +
+    '<g transform="translate(238 167)"><circle cy="-21" r="9" class="sy-glow"/><path d="M0 0v-19" class="sy-lamp-pole"/><rect x="-2.6" y="-23" width="5.2" height="4.4" rx="1.4" class="sy-lamp"/></g>' +
+    /* someone reading on the bench, and a busker */
+    '<g transform="translate(196 176)"><circle cx="-3.2" cy="-11.4" r="1.6" class="sy-kid-head"/><rect x="-4.8" y="-9.8" width="3.2" height="5.4" rx="1.3" class="sy-reader"/><path d="M-3-4.8h2.6v3.8" class="sy-kid-leg"/><g class="sy-book"><rect x="-1.4" y="-9" width="2.8" height="2" rx=".3"/><path d="M0-9v2"/></g></g>' +
+    '<g transform="translate(222 184)"><path d="M-1-.4v-4.4M1-.4v-4.4" class="sy-kid-leg"/><rect x="-2" y="-10.4" width="4" height="6" rx="1.6" class="sy-busker"/><circle cy="-12.4" r="1.8" class="sy-kid-head"/><path d="M-2.4-13.6h4.8M-1.6-13.6v-1.6h3.2v1.6" class="sy-hat"/><ellipse cx=".6" cy="-6.6" rx="2.2" ry="1.6" class="sy-guitar"/><path d="M2-7.4l4.4-3" class="sy-guitar-neck"/><path d="M2.4-9l-1.6 2.4" class="sy-strum"/>' +
+      '<g class="sy-notes">' + [[5,0],[8,1.1],[3,2.2]].map(function(q){ return '<g style="--d:'+q[1]+'s"><circle cx="'+q[0]+'" cy="-14" r=".9"/><path d="M'+(q[0] + .9)+' -14v-3.4l1.6.6"/></g>'; }).join('') + '</g></g>' +
+    /* a fountain */
+    '<g transform="translate(298 224)"><ellipse rx="12" ry="3.8" class="sy-basin"/><ellipse cy="-.6" rx="10" ry="2.8" class="sy-pool"/><ellipse class="sy-ripple" cy="-.6" rx="6" ry="1.6"/><rect x="-1.2" y="-8" width="2.4" height="7.6" class="sy-basin"/><ellipse cy="-8" rx="4.4" ry="1.3" class="sy-basin"/><path d="M0-9q-5-8-8 7M0-9q5-8 8 7M0-9v-7" class="sy-jet"/></g>' +
+    /* a dog chasing a ball */
+    '<g transform="translate(168 227)"><g class="sy-dog"><path d="M-2.6 1.4v2.6M-1.2 1.4v2.6M1.6 1.4v2.6M3 1.4v2.6" class="legs"/><ellipse rx="4" ry="2.1"/><circle cx="4.2" cy="-1.8" r="1.7"/><path d="M3.2-3l-.6-1.8 1.6 1z" class="ear"/><circle cx="5" cy="-2" r=".3" class="eye"/><path d="M-4-.6l-2.2-2" class="tail"/></g><circle class="sy-ball" cx="36" cy="2" r="1.5"/></g>' +
     /* a gum tree with a koala */
     '<g transform="translate(24 180)"><g class="js-tree" style="--d:.7s"><path d="M0 0C1-8-2-15 1-24M0-14C-4-18-6-20-8-25M1-18C5-21 7-24 8-28" class="sy-gum-trunk"/><g class="sy-gum"><ellipse cx="-9" cy="-28" rx="6" ry="4"/><ellipse cx="1" cy="-31" rx="7.4" ry="4.6"/><ellipse cx="9" cy="-30" rx="6" ry="4"/><ellipse cx="-3" cy="-26" rx="5" ry="3.2" class="hi"/><ellipse cx="6" cy="-25.4" rx="4.4" ry="3" class="hi"/></g></g>' +
+      '<g class="sy-kooka" transform="translate(9.4 -28.6)"><ellipse cx="0" cy="-2.4" rx="1.8" ry="2.4" class="b"/><path d="M-1.4-.6l-2 1.6" class="t"/><g class="hd"><circle cy="-5.2" r="1.6" class="h"/><path d="M-.6-5.4h2.2" class="m"/><path d="M1.4-5.2l3 .6-3 .5z" class="bk"/></g></g>' +
       '<g class="sy-koala" transform="translate(2.4 -15)"><ellipse cx="0" cy="2.6" rx="2.8" ry="3.4"/><circle class="ear l" cx="-2.5" cy="-2.6" r="1.5"/><circle class="ear r" cx="2.5" cy="-2.6" r="1.5"/><circle cy="-1" r="2.6"/><ellipse cy="-.4" rx=".8" ry="1.1" class="nose"/><circle cx="-1.1" cy="-1.6" r=".34" class="eye"/><circle cx="1.1" cy="-1.6" r=".34" class="eye"/><path d="M-2.6 3.4h-2M-2.4 5h-2" class="paw"/></g></g>' +
     /* a cockatoo and a gull on the railing */
     '<g class="sy-cocky" transform="translate(228 156.4)"><ellipse cy="-3" rx="2.2" ry="3.2"/><circle cy="-6.6" r="1.8"/><path d="M1.4-6.8l1.6.6-1.4.8z" class="beak"/><circle cx=".6" cy="-7" r=".32" class="eye"/><g class="crest"><path d="M-.6-8.2q-.8-2.6-2.8-3M-.2-8.3q.4-2.8-1-4.2M.3-8.2q1.4-2 .8-4"/></g><path d="M-.6 0v1.6M.8 0v1.6" class="legs"/></g>' +
@@ -24542,6 +24648,11 @@ function acctJourneyScene(wk, total){
   const signpost = '<g class="sy-sign" transform="translate(322 172)"><path d="M0 2v-18" class="post"/><path d="M-9-17h13l5 4-5 4H-9z" class="board"/><path d="M-5-15.4l2.4 2.4-2.4 2.4M-.6-15.4l2.4 2.4-2.4 2.4" class="chev"/></g>';
   const sky2 = '<g class="sy-plane"><path d="M-46 0h36" class="trail"/><path d="M0 0l-6-1-2.6-2.6h-1.4l1.2 2.6-2.6.2-1-1.2h-.9l.5 2-.5 2h.9l1-1.2 2.6.2-1.2 2.6h1.4L-6 1z"/></g>' +
     '<g transform="translate(172 50)"><g class="sy-balloon"><path d="M0-12a9 9 0 0 1 9 9c0 5-4.6 8.6-6.2 12h-5.6C-4.4 5.6-9 2-9-3a9 9 0 0 1 9-9z" class="env"/><path d="M0-12c-3.4 2.4-4.6 6.4-4.6 9 0 4 1.4 8.4 2 12M0-12c3.4 2.4 4.6 6.4 4.6 9 0 4-1.4 8.4-2 12M0-12v21" class="stripe"/><path d="M-2.6 9l.8 3M2.6 9l-.8 3" class="rope"/><rect x="-2" y="12" width="4" height="3" rx=".7" class="basket"/></g></g>' +
+    '<path d="M96 16q10-4 22 0t20-1M214 10q8-3 18 0M8 72q9-3 18 0M296 62q7-2.4 14 0" class="sy-cirrus"/>' +
+    '<g transform="translate(306 58) scale(.5)"><g class="sy-balloon b2"><path d="M0-12a9 9 0 0 1 9 9c0 5-4.6 8.6-6.2 12h-5.6C-4.4 5.6-9 2-9-3a9 9 0 0 1 9-9z" class="env"/><path d="M0-12c-3.4 2.4-4.6 6.4-4.6 9 0 4 1.4 8.4 2 12M0-12c3.4 2.4 4.6 6.4 4.6 9 0 4-1.4 8.4-2 12" class="stripe"/><rect x="-2" y="12" width="4" height="3" rx=".7" class="basket"/></g></g>' +
+    '<g class="sy-flock">' + [[0,0],[5,2.4],[10,4.8],[5,-2.4],[10,-4.8]].map(function(q){ return '<path d="M'+(250 + q[0])+' '+(30 + q[1])+'l1.8 1.2 1.8-1.2"/>'; }).join('') + '</g>' +
+    '<g class="sy-heli"><path d="M-7-3.4h14" class="rotor"/><path d="M0-3.4v1.4" class="mast"/><ellipse rx="4.2" ry="2.3" class="body"/><path d="M-6.4 0a2 2 0 0 1 3-1.6" class="glass"/><path d="M4 0h6M10-1.6v3" class="tail"/><path d="M-3 3.4h6M-2 2.2v1.2M2 2.2v1.2" class="skid"/></g>' +
+    '<g class="sy-lori"><g class="flap"><path d="M0-.6l1.6-4 2.4 3.4z" class="wing"/></g><ellipse rx="3.2" ry="1.5" class="body"/><path d="M-1.6.4q1.6 1.4 3.2 0" class="chest"/><circle cx="-3" cy="-.5" r="1.4" class="head"/><path d="M-4.2-.4l-1.4.6 1.4.3z" class="beak"/><path d="M3 0l4 .6-4 .6z" class="tailf"/></g>' +
     '<g class="sy-fw">' + [[66,40,'#FFD66B',0],[112,24,'#FF8FB1',1.1],[140,46,'#8FD3FF',2.1]].map(function(f){ return '<g transform="translate('+f[0]+' '+f[1]+')"><g class="burst" style="--d:'+f[3]+'s;stroke:'+f[2]+'">' + Array.from({length:10}, function(_, i){ return '<path d="M0-3v-7" transform="rotate('+(i * 36)+')"/>'; }).join('') + '</g></g>'; }).join('') + '</g>';
   return '<svg class="js-scene sy" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sydney Harbour. This is week '+wk+' of your time in this class'+(total ? ', of '+total : '')+'">' +
     '<defs><linearGradient id="jsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="js-sky-a"/><stop offset=".62" class="js-sky-b"/></linearGradient>' +
@@ -24558,8 +24669,8 @@ function acctJourneyScene(wk, total){
       '<g transform="translate(50 38)"><g class="js-rays">' + Array.from({length:12}, function(_, i){ return '<rect x="-1.2" y="-23" width="2.4" height="6.5" rx="1.2" transform="rotate('+(i*30)+')"/>'; }).join('') + '</g><circle r="12.5" class="js-sun"/><circle r="12.5" class="js-sun-glow"/><circle cx="-4" cy="-3" r="2.2" class="sy-crater"/><circle cx="4" cy="4" r="1.4" class="sy-crater"/></g>' +
       cloud(140, 30, .9, 'c1') + cloud(292, 22, .7, 'c2') + cloud(232, 44, .5, 'c3') + sky2 +
       bird(120, 58, .9, 0) + bird(134, 66, .7, .3) + bird(300, 74, .8, .6) +
-      skyline +
-      '<path d="M0 113Q14 104 36 113V118H0Z" class="sy-head"/><circle cx="6" cy="108" r="3.4" class="sy-bush"/><circle cx="11" cy="106.6" r="2.6" class="sy-bush"/>' +
+      skyline + garden + ship + wheel +
+      '<path d="M0 113Q16 101 42 113V118H0Z" class="sy-head"/><circle cx="6" cy="108" r="3.4" class="sy-bush"/><circle cx="11" cy="106.6" r="2.6" class="sy-bush"/>' +
       '<path d="M160 114h180v2H160z" class="sy-shore"/>' +
       water + bridge + opera + park + (total ? college : signpost) +
       '<path d="'+road+'" class="js-road-bed"/><path d="'+road+'" class="js-road-ahead"/>' +
@@ -24567,13 +24678,16 @@ function acctJourneyScene(wk, total){
       stoneSVG +
       '<g class="js-start" transform="translate(20 214)"><path d="M0 0v-17" class="js-pole"/><path d="M0-17h10l-2.6 3 2.6 3H0z" class="js-start-flag"/></g>' +
       '<g class="js-me" transform="translate('+me[0].toFixed(1)+' '+(me[1] - 2).toFixed(1)+')"><g class="js-walk">' +
-        '<ellipse cy="3" rx="7" ry="2" class="js-shadow"/>' +
-        '<path d="M-2 -6l-2.4 8" class="js-leg l"/><path d="M2 -6l2.4 8" class="js-leg r"/>' +
-        '<path d="M-4.6-14.4l-2 6" class="js-arm l"/><path d="M4.6-14.4l2 6" class="js-arm r"/>' +
-        '<rect x="-5" y="-17" width="10" height="12" rx="4.5" class="js-body"/>' +
-        '<rect x="-8.5" y="-16" width="5.5" height="9" rx="2.2" class="js-bag"/>' +
-        '<circle cy="-21.5" r="5" class="js-head"/><path d="M-5-22.5a5 5 0 0 1 10 0c-2-1.4-6-1.8-10 0z" class="js-hair"/>' +
-      '</g>' +
+        '<ellipse cy="3" rx="7" ry="2" class="js-shadow"/><g transform="rotate(5)">' +
+        '<path d="M-1.4-6l-2.4 8h3" class="js-leg l"/><path d="M1.4-6l2.4 8h3" class="js-leg r"/>' +
+        '<path d="M-3-14.4l-2.4 6" class="js-arm l"/>' +
+        '<rect x="-9" y="-16.4" width="5.6" height="9.4" rx="2.4" class="js-bag"/><path d="M-4.6-15.6q3-1.6 5.6.4" class="js-strap"/>' +
+        '<rect x="-4.6" y="-17" width="9.2" height="12" rx="4.3" class="js-body"/>' +
+        '<path d="M2.6-14.4l3 5.4" class="js-arm r"/>' +
+        '<circle cy="-21.5" r="5" class="js-head"/><circle cx="4.9" cy="-20.8" r=".9" class="js-head"/>' +
+        '<path d="M-5.3-20.6a5.3 5.3 0 0 1 8.6-4.6c-2.6-.2-4.6 1-5.4 3.4-.6 2-1.6 3.2-3.2 1.2z" class="js-hair"/>' +
+        '<circle cx="2.4" cy="-22" r=".7" class="js-eye"/><path d="M2-19.2q1.4.9 2.6-.1" class="js-smile"/>' +
+      '</g></g>' +
       '<g class="js-tag" transform="translate(0 -40)"><rect x="-23" y="-11" width="46" height="18" rx="9"/><path d="M-4 7l4 4 4-4z"/><text y="2.4">Week '+wk+'</text></g></g>' +
     '</g></svg>';
 }
@@ -24586,18 +24700,17 @@ function acctJourneyHTML(p){
   const total = mEnd ? Math.max(wk, Math.round((mEnd - m0) / (7 * 864e5)) + 1) : null;
   const left = total ? Math.max(0, total - wk) : null;
   const fmt = function(d){ return d.toLocaleDateString('en-GB', {day:'numeric', month:'short'}); };
-  const units = {}; acctScoreEvents(p).forEach(function(x){ if(x.u) units[x.u] = 1; });
-  const nUnits = Object.keys(units).length;
+  const nUnits = acctScoreEvents(p).filter(function(x){ return !x.school && x.u; }).length;
   const fridays = acctScoreEvents(p).filter(function(x){ return typeof x.exam === 'number' || typeof x.writing === 'number'; }).length;
-  const hwDone = (p.hw && p.hw.ever && p.hw.ever.done) || 0;
+  const hours = p.attendance ? Math.round(p.attendance.attendedHours || 0) : 0;
   const sub = 'Since ' + fmt(new Date(p.start + 'T00:00:00')) + (end ? (end < today ? ' · finished ' + fmt(end) : left ? ' · last day ' + fmt(end) : ' · your last week!') : '');
   return '<section class="ma-card jr-card">' +
     '<div class="jr-top"><div><h2>My weeks in this class</h2><span class="jr-sub">'+escapeHtml(sub)+'</span></div>' +
       '<div class="jr-wkbig"><b>'+wk+'</b><small>week</small></div></div>' +
     acctJourneyScene(wk, total) +
     (total && left ? '<p class="jr-left"><b>'+left+'</b> week'+(left === 1 ? '' : 's')+' to go</p>' : '') +
-    '<div class="jr-stats"><div><b><span class="ma-count" data-to="'+nUnits+'">'+nUnits+'</span></b><span>units studied</span></div><div><b><span class="ma-count" data-to="'+fridays+'">'+fridays+'</span></b><span>Friday tests</span></div>' +
-      '<div><b><span class="ma-count" data-to="'+hwDone+'">'+hwDone+'</span></b><span>homework done</span></div></div></section>';
+    '<div class="jr-stats"><div><b><span class="ma-count" data-to="'+nUnits+'">'+nUnits+'</span></b><span>unit weeks</span></div><div><b><span class="ma-count" data-to="'+fridays+'">'+fridays+'</span></b><span>Friday tests taken</span></div>' +
+      '<div><b><span class="ma-count" data-to="'+hours+'">'+hours+'</span></b><span>hours in class</span></div></div></section>';
 }
 
 
