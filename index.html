@@ -8423,6 +8423,9 @@
   .ma-key.k-great{background:#12B886;} .ma-key.k-good{background:#4C6EF5;} .ma-key.k-grow{background:#F5B93E;}
   html[data-theme="dark"] .ma-key.k-great{background:#38D9A9;} html[data-theme="dark"] .ma-key.k-good{background:#748FFC;} html[data-theme="dark"] .ma-key.k-grow{background:#FCC453;}
   .ma-key.k-great,.ma-key.k-good,.ma-key.k-grow{border-radius:50%;}
+  /* the score chart: a calm violet for the exam and teal for writing, never red */
+  #maPanel[aria-labelledby="maTab-scores"]{--c-exam:#7950F2;--c-wr:#15AABF;}
+  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"]{--c-exam:#9775FA;--c-wr:#3BC9DB;}
   /* the student card */
   .ma-card-id{--av-glow:#E0453C;position:relative;overflow:hidden;isolation:isolate;margin:6px 0 14px;padding:22px 20px 18px;border-radius:30px;color:#fff;
     background:
@@ -8482,7 +8485,8 @@
   .ma-root .ma-tabs.stuck,.ma-root .ma-tabs{-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);}
   .ma-thumb{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / var(--n));border-radius:12px;
     background:var(--surface);box-shadow:0 3px 10px -2px rgba(15,25,60,.16), 0 1px 2px rgba(15,25,60,.08), inset 0 0 0 .5px rgba(15,25,60,.04);
-    transform:translate3d(calc(var(--i) * 100%),0,0);transition:transform .56s var(--ma-spring, cubic-bezier(.32,.72,0,1));will-change:transform;}
+    transform:translate3d(calc((var(--i) + var(--p, 0)) * 100%),0,0);transition:transform .56s var(--ma-spring, cubic-bezier(.32,.72,0,1));will-change:transform;}
+  .ma-tabs.dragging .ma-thumb{transition:none;}
   html[data-theme="dark"] .ma-thumb{background:rgba(255,255,255,.16);box-shadow:0 3px 10px -2px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08);}
   .ma-root .ma-tabs button{position:relative;z-index:1;border:none;background:none;border-radius:12px;padding:10px 4px;font:700 14.5px/1.2 var(--font-head);
     color:var(--ink-soft);cursor:pointer;transition:color .3s ease, transform .3s var(--ma-spring, ease);box-shadow:none;}
@@ -8490,7 +8494,7 @@
   .ma-root .ma-tabs button:active{transform:scale(.95);}
   .ma-root .ma-tabs button:focus-visible{outline:2px solid var(--crimson);outline-offset:-2px;}
   /* the stage the panels slide across */
-  .ma-stage{position:relative;}
+  .ma-stage{position:relative;touch-action:pan-y pinch-zoom;}
   .ma-stage.swapping{overflow:clip;overflow-clip-margin:24px;margin:0 -16px;padding:0 16px;}
   .ma-panel{will-change:auto;}
   .ma-panel.leaving{position:absolute;top:0;left:16px;right:16px;pointer-events:none;}
@@ -8630,6 +8634,7 @@
   .ma-grid.g80{stroke:color-mix(in srgb, var(--good) 55%, transparent);stroke-dasharray:none;}
   .ma-grid.g65{stroke:color-mix(in srgb, var(--ok) 55%, transparent);}
   .ma-ax{font:600 10px var(--font-head);fill:var(--ink-soft);}
+  .ma-root .ma-chart .ma-area,.ma-root .ma-chart text{stroke:none;}
   .ma-line{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
   .ma-line.ex{stroke:var(--c-exam);} .ma-line.wr{stroke:var(--c-wr);stroke-width:2.4;opacity:.9;}
   .ma-dot{stroke:var(--surface);stroke-width:2;transform-box:fill-box;transform-origin:center;transition:r .3s var(--ma-spring, ease);}
@@ -8653,7 +8658,6 @@
   .ma-wkbar.ok{--tone:var(--ok);--tone-a:var(--ok-a);} .ma-wkbar.low{--tone:var(--low);--tone-a:var(--low-a);}
   .ma-wkbar-t{position:relative;width:100%;max-width:30px;height:100%;border-radius:10px;background:var(--paper);overflow:hidden;display:flex;align-items:flex-end;}
   .ma-wkbar-f{position:relative;overflow:hidden;display:block;width:100%;border-radius:10px;background:linear-gradient(180deg,var(--tone-a),var(--tone));transform-origin:50% 100%;transition:filter .2s;}
-  .ma-wk-sheen{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(0deg,transparent,rgba(255,255,255,.6),transparent);opacity:0;pointer-events:none;}
   .ma-wkbar small{position:absolute;bottom:-20px;font:600 10.5px/1 var(--font-head);color:var(--ink-soft);white-space:nowrap;}
   .ma-wkbar.pick .ma-wkbar-t{box-shadow:0 0 0 2px var(--tone);}
   .ma-wkbar.pick small{color:var(--ink);font-weight:800;}
@@ -8728,7 +8732,6 @@
   .ma-wbar-n{font:600 12px/1 var(--font-head);color:var(--ink-soft);}
   .ma-wbar-t{height:7px;border-radius:99px;background:var(--line);overflow:hidden;}
   .ma-bar-fill{position:relative;display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--tone-a,var(--tone)),var(--tone));transform-origin:left center;overflow:hidden;}
-  .ma-sheen{position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);opacity:0;pointer-events:none;}
   .ma-wbar > b{font:800 13.5px/1 var(--font-head);color:var(--tone);text-align:right;font-variant-numeric:tabular-nums;}
   .ma-wbar > b em{font:600 11px/1 var(--font-head);font-style:normal;color:var(--ink-soft);}
   /* me */
@@ -8742,7 +8745,8 @@
   .ma-rows{padding:6px 18px;}
   .ma-row{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:15px;}
   .ma-row + .ma-row{border-top:1px solid var(--line);}
-  .ma-row-ico{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:var(--paper);}
+  .ma-row-ico{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:var(--paper);color:var(--ink-soft);}
+  .ma-row-ico svg{width:18px;height:18px;}
   .ma-row-l{flex:1;color:var(--ink-soft);}
   .ma-row b{font:700 15px/1.35 var(--font-head);text-align:right;color:var(--ink);max-width:60%;}
   .ma-row b.wrap{overflow-wrap:anywhere;}
@@ -22948,10 +22952,20 @@ function acctSetTab(t, fromSwipe){
     if(window.scrollY > top) window.scrollTo({top: Math.max(0, top), behavior:'smooth'});
   }
   maAnim(stage, [{height:h0 + 'px'}, {height:h1 + 'px'}], {duration:520, fill:'none'});
-  if(oldPanel) maAnim(oldPanel, [{opacity:1, transform:'translate3d(0,0,0)'}, {opacity:0, transform:'translate3d('+(-dir * 14)+'%,0,0) scale(.97)'}],
-    {duration:200, easing:'cubic-bezier(.4,0,1,1)'});
-  maAnim(fresh, [{opacity:0, transform:'translate3d('+(dir * 22)+'%,0,0)'}, {opacity:1, transform:'translate3d(0,0,0)'}], {duration:560, delay:90});
-  acctPlay(fresh, false);
+  const sw = fromSwipe && typeof fromSwipe === 'object' ? fromSwipe : null;
+  if(sw){
+    /* carry on from where the finger let go: the old page keeps moving out, the new one glides in */
+    const op = oldPanel ? Number(oldPanel.style.opacity || 1) : 1;
+    if(oldPanel){ oldPanel.style.transform = ''; oldPanel.style.opacity = ''; }
+    if(oldPanel) maAnim(oldPanel, [{opacity:op, transform:'translate3d('+sw.dx+'px,0,0)'}, {opacity:0, transform:'translate3d('+(-dir * sw.w * .6)+'px,0,0)'}],
+      {duration:300, easing:'cubic-bezier(.3,.7,.4,1)'});
+    maAnim(fresh, [{opacity:0, transform:'translate3d('+(dir * sw.w * .35)+'px,0,0)'}, {opacity:1, transform:'translate3d(0,0,0)'}], {duration:460, delay:40, easing:'cubic-bezier(.22,1,.36,1)'});
+  } else {
+    if(oldPanel) maAnim(oldPanel, [{opacity:1, transform:'translate3d(0,0,0)'}, {opacity:0, transform:'translate3d('+(-dir * 14)+'%,0,0) scale(.97)'}],
+      {duration:200, easing:'cubic-bezier(.4,0,1,1)'});
+    maAnim(fresh, [{opacity:0, transform:'translate3d('+(dir * 22)+'%,0,0)'}, {opacity:1, transform:'translate3d(0,0,0)'}], {duration:560, delay:90});
+  }
+  acctPlay(fresh, false, !!sw);
   setTimeout(function(){
     if(oldPanel && oldPanel.parentNode) oldPanel.remove();
     fresh.getAnimations && fresh.getAnimations().forEach(function(a){ if(a.effect && a.effect.target === fresh) a.cancel(); });
@@ -22975,14 +22989,55 @@ function acctTabKey(e){
   const b = document.getElementById('maTab-' + ACCT_TABS[n][0]); if(b) b.focus();
 }
 /* swipe left or right on the panel to change tab */
+/* Swiping between tabs: the page follows the finger, the tab highlight slides along with it,
+   and letting go either finishes the move (a long or quick swipe) or springs back. */
 let _maSw = null;
-function acctSwipeStart(e){ const t = e.touches[0]; _maSw = t.clientX < 28 ? null : {x:t.clientX, y:t.clientY, t:Date.now()}; }
-function acctSwipeEnd(e){
-  if(!_maSw) return; const t = e.changedTouches[0], dx = t.clientX - _maSw.x, dy = t.clientY - _maSw.y; const sw = _maSw; _maSw = null;
-  if(Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - sw.t > 600) return;
-  if(e.target.closest && e.target.closest('.ma-chart-wrap, .ma-fri-row, .ma-wkbars')) return;
-  const n = acctTabIndex(acctTab) + (dx < 0 ? 1 : -1);
-  if(n >= 0 && n < ACCT_TABS.length) acctSetTab(ACCT_TABS[n][0], true);
+function acctSwipeStart(e){
+  _maSw = null;
+  if(acctSwapping || e.touches.length !== 1) return;
+  const t = e.touches[0];
+  if(t.clientX < 24 || t.clientX > window.innerWidth - 24) return;   /* leave the phone's own edge swipes alone */
+  if(e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  _maSw = {x:t.clientX, y:t.clientY, lock:null, dx:0, vx:0, lx:t.clientX, lt:Date.now()};
+}
+function acctSwipeMove(e){
+  const s = _maSw; if(!s) return;
+  const t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+  if(!s.lock){
+    if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    s.lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+    if(s.lock !== 'x'){ _maSw = null; return; }
+    s.panel = document.getElementById('maPanel'); s.tabs = document.querySelector('.ma-tabs');
+    const st = document.getElementById('maStage'); s.w = (st && st.offsetWidth) || window.innerWidth;
+    s.lx = t.clientX; s.lt = Date.now();
+    if(!s.panel){ _maSw = null; return; }
+    if(s.tabs) s.tabs.classList.add('dragging');
+    return;
+  }
+  if(e.cancelable) e.preventDefault();
+  const now = Date.now();
+  s.vx = 0.6 * (t.clientX - s.lx) / Math.max(1, now - s.lt) + 0.4 * s.vx; s.lx = t.clientX; s.lt = now;
+  let d = t.clientX - s.x;
+  const i = acctTabIndex(acctTab), can = d < 0 ? i < ACCT_TABS.length - 1 : i > 0;
+  if(!can) d = d / (1 + Math.abs(d) / 90);   /* at the first or last tab it stretches a little, then stops */
+  s.dx = d;
+  s.panel.style.transform = 'translate3d(' + d.toFixed(1) + 'px,0,0)';
+  s.panel.style.opacity = String(1 - Math.min(.4, Math.abs(d) / s.w * .6));
+  if(s.tabs) s.tabs.style.setProperty('--p', can ? Math.max(-1, Math.min(1, -d / s.w)).toFixed(3) : 0);
+}
+function acctSwipeEnd(){
+  const s = _maSw; _maSw = null;
+  if(!s || s.lock !== 'x' || !s.panel) return;
+  if(s.tabs){ s.tabs.classList.remove('dragging'); s.tabs.style.setProperty('--p', 0); }
+  const n = acctTabIndex(acctTab) + (s.dx < 0 ? 1 : -1);
+  const quick = Math.abs(s.vx) > .3 && (s.vx < 0) === (s.dx < 0) && Math.abs(s.dx) > 24;
+  if(n >= 0 && n < ACCT_TABS.length && (Math.abs(s.dx) > s.w * .28 || quick)){
+    acctSetTab(ACCT_TABS[n][0], {dx:s.dx, w:s.w});
+    return;
+  }
+  const p = s.panel, from = p.style.transform, op = p.style.opacity;
+  p.style.transform = ''; p.style.opacity = '';
+  maAnim(p, [{transform:from || 'none', opacity:op || 1}, {transform:'translate3d(0,0,0)', opacity:1}], {duration:420, easing:'cubic-bezier(.22,1,.36,1)', fill:'none'});
 }
 
 const ACCT_DAY_WORDS = {here:'In class', part:'Missed some hours', away:'Missed the day', leave:'Approved leave', off:'No class (holiday)', out:'Not in your course dates', wait:'Not filled in yet. It counts once your teacher marks it', soon:'Coming up'};
@@ -23151,7 +23206,7 @@ function renderAccount(){
     const on = acctTab === t[0];
     return '<button role="tab" id="maTab-'+t[0]+'" data-t="'+t[0]+'" aria-controls="maPanel" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')">'+t[1]+'</button>';
   }).join('') + '</div>';
-  h += '<div class="ma-stage" id="maStage" ontouchstart="acctSwipeStart(event)" ontouchend="acctSwipeEnd(event)">' +
+  h += '<div class="ma-stage" id="maStage" ontouchstart="acctSwipeStart(event)" ontouchmove="acctSwipeMove(event)" ontouchend="acctSwipeEnd()" ontouchcancel="acctSwipeEnd()">' +
     '<div class="ma-panel" id="maPanel" role="tabpanel" aria-labelledby="maTab-'+acctTab+'">' + acctPanelHTML(p) + '</div></div></div>';
   if(acctAnimNext){
     acctAnimNext = false;
@@ -23163,34 +23218,34 @@ function acctPanelHTML(p){ return acctTab === 'scores' ? acctScoresPanel(p) : ac
 
 /* everything that moves when a panel arrives: the cards ease up one after another, numbers
    count up, the ring and the chart draw themselves, and the calendar fills in like a wave */
-function acctPlay(root, intro){
+function acctPlay(root, intro, swiped){
   if(!root || !motionOK()) return;
   const base = intro ? 260 : 90;
   /* on arrival the screen slides in already drawn, like iOS; only a new panel's cards ease up */
-  if(!intro) root.querySelectorAll(':scope > *').forEach(function(el, i){
+  if(!intro && !swiped) root.querySelectorAll(':scope > *').forEach(function(el, i){
     maAnim(el, [{opacity:0, transform:'translate3d(0,10px,0)'}, {opacity:1, transform:'none'}], {duration:560, delay:base + Math.min(i, 6) * 45, fill:'backwards'});
   });
   root.querySelectorAll('.ma-count').forEach(function(el){ acctCountUp(el, base + 120); });
-  root.querySelectorAll('.ma-ring-fill, .ma-line').forEach(function(el){
+  root.querySelectorAll('.ma-ring-fill').forEach(function(el){
     maAnim(el, [{strokeDashoffset:Number(el.getAttribute('data-len') || 1)}, {strokeDashoffset:0}], {duration:1100, delay:base + 160, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
   });
-  root.querySelectorAll('.ma-area').forEach(function(el){
-    maAnim(el, [{opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'none'}], {duration:900, delay:base + 500, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  const LINE_MS = 1500, lineAt = base + 200;
+  root.querySelectorAll('.ma-line').forEach(function(el){
+    maAnim(el, [{strokeDashoffset:1}, {strokeDashoffset:0}], {duration:LINE_MS, delay:lineAt, easing:'cubic-bezier(.45,.05,.35,1)', fill:'backwards'});
   });
-  root.querySelectorAll('.ma-dot').forEach(function(el, i){
-    maAnim(el, [{opacity:0, transform:'scale(0)'}, {opacity:1, transform:'scale(1)'}], {duration:520, delay:base + 300 + i * 45, fill:'backwards'});
+  root.querySelectorAll('.ma-area').forEach(function(el){
+    maAnim(el, [{opacity:0}, {opacity:1}], {duration:900, delay:base + 200 + 1500 * .55, easing:'ease-out', fill:'backwards'});
+  });
+  root.querySelectorAll('.ma-dot').forEach(function(el){
+    const x = Number(el.getAttribute('cx')) || 0, f = Math.max(0, Math.min(1, (x - 26) / (320 - 36)));
+    maAnim(el, [{opacity:0, transform:'scale(0)'}, {opacity:1, transform:'scale(1)'}], {duration:420, delay:lineAt + f * LINE_MS * .9, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
   });
   let bi = 0;
   root.querySelectorAll('.ma-bar-fill').forEach(function(el){
     if(el.closest('details:not([open])')) return;
     acctGrowBar(el, base + 200 + Math.min(bi++, 14) * 45);
   });
-  root.querySelectorAll('.ma-wkbar-f').forEach(function(el, i){
-    const d = base + 260 + i * 70;
-    maAnim(el, [{transform:'scaleY(0)'}, {transform:'scaleY(1.04)', offset:.7}, {transform:'scaleY(1)'}], {duration:1000, delay:d, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
-    const sh = el.querySelector('.ma-wk-sheen');
-    if(sh) maAnim(sh, [{transform:'translateY(100%)', opacity:0}, {opacity:.85, offset:.4}, {transform:'translateY(-240%)', opacity:0}], {duration:1000, delay:d + 700, easing:'cubic-bezier(.45,0,.2,1)', fill:'backwards'});
-  });
+  root.querySelectorAll('.ma-wkbar-f').forEach(function(el, i){ acctRiseBar(el, base + 240 + i * 70); });
   root.querySelectorAll('.ma-fri').forEach(function(el, i){
     /* the Fridays pop in one after another, like a little wave, oldest first */
     const d = base + 200 + Math.min(i, 24) * 40;
@@ -23263,10 +23318,9 @@ function acctAttPanel(p){
       });
     });
     h += '</div><div class="ma-dayinfo" id="maDayCap" aria-live="polite"><span class="ma-dayinfo-hint">Tap a day to see its hours.</span></div>' +
-      '<div class="ma-legend">' +
-        '<span><i class="ma-key s-here"></i>In class</span><span><i class="ma-key s-part"></i>Missed some hours</span>' +
-        '<span><i class="ma-key s-away"></i>Missed the day</span><span><i class="ma-key s-leave"></i>Approved leave</span>' +
-        '<span><i class="ma-key s-off"></i>Holiday</span>' + (days.some(function(d){ return d.s === 'wait'; }) ? '<span><i class="ma-key s-wait"></i>Not filled in yet</span>' : '') +
+      '<div class="ma-legend">' + [['here','In class'],['part','Missed some hours'],['away','Missed the day'],['leave','Approved leave'],['off','Holiday'],['wait','Not filled in yet']]
+        .filter(function(k){ return days.some(function(d){ return d.s === k[0]; }); })
+        .map(function(k){ return '<span><i class="ma-key s-'+k[0]+'"></i>'+k[1]+'</span>'; }).join('') +
       '</div></section>';
   }
 
@@ -23309,7 +23363,7 @@ function acctWeekBarsHTML(att){
       const v = Math.round((w.expected - w.absent) / w.expected * 100), t = acctTone(v);
       const dt = new Date(w.week + 'T00:00:00');
       return '<button class="ma-wkbar '+t+'" data-i="'+i+'" onclick="acctPickWeekBar(this)" aria-label="'+escapeAttr('Week of '+acctDate(w.week, false)+': '+v+' percent')+'">' +
-        '<span class="ma-wkbar-t"><i class="ma-wkbar-f" style="height:'+Math.max(3, v)+'%"><s class="ma-wk-sheen" aria-hidden="true"></s></i></span>' +
+        '<span class="ma-wkbar-t"><i class="ma-wkbar-f" style="height:'+Math.max(3, v)+'%"></i></span>' +
         '<small>'+dt.getDate()+' '+escapeHtml(dt.toLocaleDateString('en-GB', {month:'short'}))+'</small></button>';
     }).join('') + '</div>' +
     '<p class="ma-weekcap" id="maWkCap" aria-live="polite">Tap a week to see its hours.</p></section>';
@@ -23319,18 +23373,19 @@ function acctPickWeekBar(el){
   if(!w || !cap) return;
   document.querySelectorAll('.ma-wkbar.pick').forEach(function(b){ b.classList.remove('pick'); });
   el.classList.add('pick');
-  const f = el.querySelector('.ma-wkbar-f');
-  if(f) maAnim(f, [{transform:'scaleY(1)'}, {transform:'scaleY(.9) scaleX(1.06)', offset:.3}, {transform:'scaleY(1.05)', offset:.65}, {transform:'scaleY(1)'}], {duration:520, easing:'ease-out'});
   const v = Math.round((w.expected - w.absent) / w.expected * 100);
   cap.innerHTML = '<b>Week of '+escapeHtml(acctDate(w.week, false))+'</b><span>In class '+escapeHtml(String(Math.round((w.expected - w.absent) * 10) / 10))+' of '+escapeHtml(String(w.expected))+' hours</span><b class="'+acctTone(v)+'">'+v+'%</b>';
   maAnim(cap, [{opacity:0, transform:'translateY(4px)'}, {opacity:1, transform:'none'}], {duration:300});
   if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
 }
 /* a score bar fills with a soft spring, then a gentle light passes over it once */
+/* bars grow smoothly to where they belong and stop; clip-path keeps the rounded ends round while they grow */
+const MA_GROW = 'cubic-bezier(.25,.8,.25,1)';
 function acctGrowBar(el, delay){
-  maAnim(el, [{transform:'scaleX(0)', opacity:.4}, {transform:'scaleX(1.025)', opacity:1, offset:.72}, {transform:'scaleX(1)', opacity:1}], {duration:1050, delay:delay, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
-  const sh = el.querySelector('.ma-sheen');
-  if(sh) maAnim(sh, [{transform:'translateX(-120%)', opacity:0}, {opacity:.9, offset:.35}, {transform:'translateX(320%)', opacity:0}], {duration:1100, delay:delay + 650, easing:'cubic-bezier(.45,0,.2,1)', fill:'backwards'});
+  maAnim(el, [{clipPath:'inset(0 100% 0 0 round 99px)'}, {clipPath:'inset(0 0 0 0 round 99px)'}], {duration:1100, delay:delay, easing:MA_GROW, fill:'backwards'});
+}
+function acctRiseBar(el, delay){
+  maAnim(el, [{clipPath:'inset(100% 0 0 0 round 10px)'}, {clipPath:'inset(0 0 0 0 round 10px)'}], {duration:1200, delay:delay, easing:MA_GROW, fill:'backwards'});
 }
 /* open and close a folded card smoothly instead of jumping */
 function acctHowToggle(d){
@@ -23471,7 +23526,7 @@ function acctScoresPanel(p){
     const bar = function(x, k, name){
       const v = x[k], st = acctPartState(x, k);
       return '<div class="ma-wbar '+acctScoreTone(v)+'"><span class="ma-wbar-n">'+name+'</span>' +
-        '<span class="ma-wbar-t">'+(st === 'num' ? '<i class="ma-bar-fill" style="width:'+Math.max(4, Math.min(100, v))+'%"><s class="ma-sheen" aria-hidden="true"></s></i>' : '')+'</span>' +
+        '<span class="ma-wbar-t">'+(st === 'num' ? '<i class="ma-bar-fill" style="width:'+Math.max(4, Math.min(100, v))+'%"></i>' : '')+'</span>' +
         '<b>'+(st === 'num' ? acctCount(Math.round(v * 10) / 10) : '<em>'+(st === 'away' ? 'away' : 'marking')+'</em>')+'</b></div>';
     };
     /* a Friday's round: its own, or for a whole-school test the round of the Friday before it */
@@ -23507,7 +23562,7 @@ function acctScoresPanel(p){
     if(multi && cur !== null) h += '</div></details>';
     h += '</section>';
   }
-  h += '<p class="ma-fine center">Scores are out of 100: green is 80 and above, blue is 65 to 79, and gold means keep practising. Fridays you missed and whole-school tests don\'t count in your averages. A score looks wrong? Tell your teacher.</p>';
+  h += '<p class="ma-fine center">Scores are out of 100. Missed Fridays and school tests don\'t count in your averages. A score looks wrong? Tell your teacher.</p>';
   return h;
 }
 
@@ -23515,18 +23570,28 @@ function acctMePanel(p){
   const a = p.access || {};
   const bd = p.birthday ? (function(){ const m = p.birthday.split('-'); return new Date(2000, Number(m[0]) - 1, Number(m[1])).toLocaleDateString('en-GB', {day:'numeric', month:'long'}); })() : null;
   const accessTxt = a.state === 'ended' ? 'Free version' : a.state === 'grace' ? 'Everything, until '+acctDate(a.until, true) : (a.until ? 'Everything, until '+acctDate(a.until, true) : 'Everything');
+  const I = function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; };
+  const ICO = {
+    name:I('<circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5"/>'),
+    hi:I('<path d="M5 12.5c2.5-.2 4.3-1.4 5.5-3.5"/><circle cx="12" cy="12" r="8"/><path d="M9 14.5c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5"/><path d="M9.2 10h.01M14.8 10h.01"/>'),
+    mail:I('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/>'),
+    start:I('<path d="M6 20.5V4"/><path d="M6 4.5h10.5l-2 3.5 2 3.5H6"/>'),
+    end:I('<path d="m3 9.5 9-4.5 9 4.5-9 4.5z"/><path d="M7 11.5v4c1.3 1.3 3 2 5 2s3.7-.7 5-2v-4"/>'),
+    cake:I('<path d="M4.5 20h15v-6.5a2 2 0 0 0-2-2h-11a2 2 0 0 0-2 2z"/><path d="M4.5 15.5c1.3 1 2.5 1 3.8 0s2.5-1 3.7 0 2.5 1 3.7 0 2.5-1 3.8 0"/><path d="M12 11.5V8.5"/><path d="M12 6.5c-.8-.7-.8-1.6 0-2.5.8.9.8 1.8 0 2.5z"/>'),
+    key:I('<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2"/><path d="M12 14.5v2"/>')
+  };
   const row = function(ico, label, v, cls){ return '<div class="ma-row"><span class="ma-row-ico" aria-hidden="true">'+ico+'</span><span class="ma-row-l">'+label+'</span><b'+(cls ? ' class="'+cls+'"' : '')+'>'+escapeHtml(v)+'</b></div>'; };
   return '<section class="ma-card ma-pic">' + acctAvatarHTML('lg') +
       '<div class="ma-pic-t"><b>Your picture</b><span>Choose an avatar or use a photo. Your teacher sees it too.</span></div>' +
       '<button class="ma-pic-btn" onclick="acctOpenAvatar()">Change</button></section>' +
     '<section class="ma-card ma-rows">' +
-      row('👤', 'Name', p.name || '') +
-      (p.preferred ? row('👋', 'We call you', p.preferred) : '') +
-      row('✉️', 'Email', p.email || '', 'wrap') +
-      (p.start ? row('🚩', 'Started', acctDate(p.start, true)) : '') +
-      (p.end ? row('🎓', p.end < p.today ? 'Finished' : 'Finishes', acctDate(p.end, true)) : '') +
-      (bd ? row('🎂', 'Birthday', bd) : '') +
-      row('🔓', 'What you can use', accessTxt) +
+      row(ICO.name, 'Name', p.name || '') +
+      (p.preferred ? row(ICO.hi, 'We call you', p.preferred) : '') +
+      row(ICO.mail, 'Email', p.email || '', 'wrap') +
+      (p.start ? row(ICO.start, 'Started', acctDate(p.start, true)) : '') +
+      (p.end ? row(ICO.end, p.end < p.today ? 'Finished' : 'Finishes', acctDate(p.end, true)) : '') +
+      (bd ? row(ICO.cake, 'Birthday', bd) : '') +
+      row(ICO.key, 'What you can use', accessTxt) +
     '</section>' +
     acctIdeasHTML(p) +
     '<p class="ma-fine center">Something wrong here? Tell your teacher. Updated '+escapeHtml(new Date(p.updated || Date.now()).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))+'.</p>' +
