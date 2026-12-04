@@ -9654,6 +9654,23 @@
   /* the Sydney scene's boats, birds and aircraft are placed only by their animation: with reduced motion
      they would all pile up in the top-left corner, so they stay out of the picture instead */
   @media (prefers-reduced-motion:reduce){ .js-scene .sy-plane,.js-scene .sy-heli,.js-scene .sy-lori,.js-scene .sy-ferry,.js-scene .sy-taxi,.js-scene .sy-motor{display:none;} }
+  /* ===== v145: My account, the calmer colours only ===== */
+  /* flat colour in the six-week squares, the Friday squares and the weekly bars: no gloss, no coloured glow */
+  .ma-root .ma-day.s-here,.ma-root .ma-day.s-part,.ma-root .ma-day.s-away{
+    background-image:none;background-color:color-mix(in srgb, var(--b) 86%, var(--a));
+    box-shadow:inset 0 0 0 1px color-mix(in srgb, #000 6%, transparent);}
+  .ma-root .ma-day.today{box-shadow:0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--ink);}
+  .ma-root .ma-day.sel{box-shadow:0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--crimson), 0 6px 14px -8px rgba(17,24,40,.4);}
+  .ma-root .ma-fri.good b,.ma-root .ma-fri.ok b,.ma-root .ma-fri.low b{box-shadow:none;}
+  .ma-root .ma-fri.good b,.ma-root .ma-fri.ok b,.ma-root .ma-fri.low b{background:var(--fb);}
+  .ma-root .ma-fri.good b{--fb:color-mix(in srgb, var(--good) 88%, var(--good-a));}
+  .ma-root .ma-fri.ok b{--fb:color-mix(in srgb, var(--ok) 88%, var(--ok-a));}
+  .ma-root .ma-fri.low b{--fb:color-mix(in srgb, var(--low) 88%, var(--low-a));}
+  .ma-root .ma-wkbar-f{background:color-mix(in srgb, var(--tone) 86%, var(--tone-a));}
+  .ma-root .ma-wk-goal{border-top-color:color-mix(in srgb, var(--ink) 30%, transparent);}
+  /* in the dark the squares sink a little, so their white dates stay easy to read */
+  html[data-theme="dark"] .ma-root .ma-day.s-here,html[data-theme="dark"] .ma-root .ma-day.s-part,html[data-theme="dark"] .ma-root .ma-day.s-away{background-color:color-mix(in srgb, var(--b) 70%, #0E1424);}
+  html[data-theme="dark"] .ma-root .ma-fri.good b,html[data-theme="dark"] .ma-root .ma-fri.ok b,html[data-theme="dark"] .ma-root .ma-fri.low b{background:color-mix(in srgb, var(--fb) 78%, #0E1424);}
 </style>
 </head>
 <body>
