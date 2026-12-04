@@ -9107,6 +9107,7 @@
   .mn-stamp{position:absolute;right:0;top:0;width:62px;height:74.4px;rotate:4deg;filter:drop-shadow(0 1px 1px rgba(17,22,38,.12)) drop-shadow(0 4px 6px rgba(17,22,38,.14));}
   .mn-card svg{stroke:none;} .mn-pm text{stroke:none;}
   .mn-card .mn-note:not(.you) .mn-to svg{stroke:currentColor;}
+  .mn-st-ha{font:italic 700 4px/1 'Source Serif 4', Georgia, serif;fill:#8A5A34;} .mn-st-ha.sm{font-size:3px;} .mn-st-boat{font:800 2.6px/1 var(--font-head);fill:#F5C842;text-anchor:middle;letter-spacing:.3px;}
   .mn-st-c{font:800 3.6px/1 var(--font-head);fill:#1B2438;letter-spacing:.2px;} .mn-st-v{font:800 4px/1 var(--font-head);fill:#E5484D;text-anchor:end;} .mn-st-t{font:italic 600 3px/1 'Source Serif 4', Georgia, serif;fill:#5E6B7E;text-anchor:middle;}
   .mn-pm{position:absolute;left:-6px;top:16px;width:92px;height:44.2px;rotate:-12deg;overflow:visible;}
   .mn-pm-w{fill:none;stroke:#1E73C2;stroke-width:1.1;stroke-linecap:round;opacity:.55;}
@@ -24534,7 +24535,7 @@ function acctMsgList(p){
   const now = Date.now();
   return ((p && p.msgs) || []).filter(function(m){ return new Date(m.at).getTime() + (m.days || 14) * 864e5 > now; }).slice(0, MSG_SHOW_MAX);
 }
-/* stamps: viewBox 0 0 60 72; picture inside 5..55 x 5..58; caption band below */
+/* twelve stamps, one picked by the note's id. viewBox 0 0 60 72; picture inside 5..55 x 5..58; caption band below */
 function acctMsgStamp(k, id){
   const P = 'mn' + id + '_';
   let holes = '';
@@ -24545,7 +24546,8 @@ function acctMsgStamp(k, id){
   const waves = function(y0, y1, step, col, op){ let w = ''; for(let y = y0, i = 0; y <= y1; y += step, i++){ const x = 6 + (i % 3) * 4; w += '<path d="M'+x+' '+y.toFixed(1)+'q2-1 4 0t4 0 4 0'+(i % 2 ? '' : ' 4 0 4 0')+'" fill="none" stroke="'+col+'" stroke-width=".45" stroke-linecap="round" opacity="'+op+'"/>'; w += '<path d="M'+(x+22)+' '+(y+1.6).toFixed(1)+'q2-1 4 0t4 0 4 0" fill="none" stroke="'+col+'" stroke-width=".45" stroke-linecap="round" opacity="'+op+'"/>'; } return w; };
   const gull = function(x, y, s){ return '<path d="M'+x+' '+y+'q'+(1.2*s)+' '+(-1.1*s)+' '+(2.2*s)+' 0q'+(1*s)+' '+(-1.1*s)+' '+(2.2*s)+' 0" fill="none" stroke="#3A4A6B" stroke-width=".5" stroke-linecap="round"/>'; };
   let defs = '', art = '', title = '';
-  if(k % 4 === 0){
+  const n = ((k % 12) + 12) % 12;
+  if(n === 0){
     title = 'Sydney Opera House';
     defs = g('sky', [[0,'#FFC9A3'],[.45,'#FFE2C4'],[1,'#D6ECFF']]) + g('sea', [[0,'#5AA8EE'],[1,'#1F5FAE']]) + g('sail', [[0,'#FFFFFF'],[1,'#E9EEF6']], 1, 1) + g('shade', [[0,'#D5DEEC'],[1,'#B9C6DA']]) + g('glow', [[0,'#FFD27A',.9],[1,'#FFD27A',0]]);
     art = '<rect x="5" y="5" width="50" height="53" fill="'+u('sky')+'"/>' +
@@ -24586,7 +24588,7 @@ function acctMsgStamp(k, id){
       '<path d="M40 55.4h5.4l-.8 1.2h-4z" fill="#F5C842"/><path d="M41 55.4l.6-1.2h2.6l.4 1.2z" fill="#fff"/><path d="M38 56.8q4 .8 8 0" fill="none" stroke="#fff" stroke-width=".35" opacity=".7"/>' +
       '<path d="M30 51.4l.8-2 .8 2z" fill="#E5484D"/><rect x="29.9" y="51.4" width="1.8" height=".5" fill="#fff"/>' +
       '<path d="M48 49.6l3-1.4v2.8z" fill="#fff" opacity=".9"/><path d="M47.4 51h4.4l-.6.8h-3.4z" fill="#3A4A6B"/>';
-  } else if(k % 4 === 1){
+  } else if(n === 1){
     title = 'Sydney Harbour Bridge';
     defs = g('sky', [[0,'#FF9472'],[.5,'#FFC08F'],[1,'#FFE6C2']]) + g('sea', [[0,'#3F86D4'],[1,'#173F86']]) + g('stone', [[0,'#E7CDA2'],[1,'#BF9C6B']], 1, 0);
     let truss = '', up = '', lo = '';
@@ -24621,7 +24623,7 @@ function acctMsgStamp(k, id){
       '<path d="M9 53.6h8.4l-1 1.6H10z" fill="#1E7A4C"/><rect x="10.4" y="52.2" width="5.6" height="1.4" rx=".3" fill="#F5C842"/><g fill="#1B2438"><rect x="11" y="52.6" width=".6" height=".5"/><rect x="12.2" y="52.6" width=".6" height=".5"/><rect x="13.4" y="52.6" width=".6" height=".5"/><rect x="14.6" y="52.6" width=".6" height=".5"/></g><path d="M7.6 55.6q5 .8 11 0" fill="none" stroke="#fff" stroke-width=".35" opacity=".6"/>' +
       /* a small yacht */
       '<path d="M41 52.2h6l-1 1.4h-4.2z" fill="#fff"/><path d="M44 52v-6.4l3 6z" fill="#fff"/><path d="M43.6 52v-5l-2.4 5z" fill="#FFE3C2"/><path d="M43.8 45.4v6.8" stroke="#1B2438" stroke-width=".25"/>';
-  } else if(k % 4 === 2){
+  } else if(n === 2){
     title = 'Koala in a gum tree';
     defs = g('sky', [[0,'#EAF7EE'],[1,'#C6E9D2']]) + g('fur', [[0,'#B4BDCA'],[1,'#8794A6']], 1, 1) + g('bark', [[0,'#C9A27A'],[1,'#9B7450']], 1, 0);
     let leaves = '';
@@ -24655,7 +24657,7 @@ function acctMsgStamp(k, id){
         '<g stroke="#7A8698" stroke-width=".25" fill="none" opacity=".7"><path d="M-4 6l-.8 1M-5 10l-.8.8M-4 14l-.9.6M8 4l.6 1M9 12l.8.8M-5.6 7.6l-.7.9M-3 17.6l-.6.8M7.6 15l.7.6M-1.4-6.4l-.4-.9M2-7.2v-1M5.6-6.4l.4-.9M-4.8-3l-.8-.4M8.8-3l.8-.4"/></g>' +
         '<path d="M-1.6 18.6q3.6 1.6 7 0" fill="none" stroke="#7A8698" stroke-width=".3" opacity=".6"/>' +
       '</g>';
-  } else {
+  } else if(n === 3){
     title = 'Bondi Beach';
     defs = g('sky', [[0,'#7CC4FA'],[1,'#DDF0FF']]) + g('wave', [[0,'#1E73C2'],[1,'#4FB3E8']], 1, 0) + g('sand', [[0,'#F6E3B4'],[1,'#E5C98B']]) + g('cliff', [[0,'#E4B987'],[1,'#B58556']]);
     art = '<rect x="5" y="5" width="50" height="53" fill="'+u('sky')+'"/>' +
@@ -24687,6 +24689,213 @@ function acctMsgStamp(k, id){
       '<path d="M46.6 55.4v-6" stroke="#3A4152" stroke-width=".35"/><path d="M42.4 50.2a4.2 2.4 0 0 1 8.4 0z" fill="#E5484D"/><path d="M44 50.2a2.6 2.4 0 0 1 1.3-2.1M49.2 50.2a2.6 2.4 0 0 0-1.3-2.1" fill="none" stroke="#fff" stroke-width=".9"/>' +
       '<rect x="10" y="52.4" width="6" height="2.4" rx=".3" fill="#2E8FE0" transform="rotate(-6 13 53.6)"/><path d="M10.6 53.2l5.6-.6M10.8 54.2l5.6-.6" stroke="#fff" stroke-width=".35"/>' +
       '<path d="M25 55.6h3.4" stroke="#C99A5B" stroke-width=".5"/><ellipse cx="27" cy="54.4" rx="1.2" ry=".7" fill="#FFB24A"/>';
+  } else if(n === 4){
+    title = 'Uluru at sunset';
+    defs = g('sky', [[0,'#27306B'],[.45,'#C2577A'],[.8,'#F59A6B'],[1,'#FFD39B']]) + g('rock', [[0,'#E2682F'],[1,'#8E331A']]) + g('sand', [[0,'#E58A45'],[1,'#B04E24']]);
+    let gullies = '';
+    for(let x = 16; x <= 44; x += 2.6){ gullies += 'M'+x.toFixed(1)+' '+(30.4 + Math.abs(x - 30) * .05).toFixed(1)+'q'+(x < 30 ? '-.6' : '.6')+' 5 0 9.4'; }
+    art = '<rect x="5" y="5" width="50" height="53" fill="'+u('sky')+'"/>' +
+      '<g fill="#fff"><circle cx="12" cy="9" r=".35"/><circle cx="20" cy="12" r=".25"/><circle cx="29" cy="8" r=".3"/><circle cx="37" cy="11" r=".25"/><circle cx="46" cy="8" r=".35"/><circle cx="50" cy="14" r=".25"/><circle cx="16" cy="16" r=".2"/><circle cx="42" cy="17" r=".2"/></g>' +
+      '<path d="M48 10.4a3.4 3.4 0 1 1-3.2-4.6 2.8 2.8 0 1 0 3.2 4.6z" fill="#FFF3C4"/>' +
+      '<ellipse cx="30" cy="40" rx="30" ry="5" fill="#FFD39B" opacity=".6"/>' +
+      /* the rock, its gullies, caves and a lit edge */
+      '<path d="M8 40.4C9.6 33.6 13 30 19 29.4L41 29C47.4 29.6 50.6 33.6 52 40.4z" fill="'+u('rock')+'"/>' +
+      '<path d="'+gullies+'" fill="none" stroke="#7A2A14" stroke-width=".35" opacity=".7"/>' +
+      '<path d="M19 29.4L41 29C47.4 29.6 50.6 33.6 52 40.4" fill="none" stroke="#FFB27A" stroke-width=".6" opacity=".8"/>' +
+      '<g fill="#6A2412" opacity=".7"><ellipse cx="22" cy="36" rx="1" ry=".5"/><ellipse cx="34" cy="34" rx=".8" ry=".4"/><ellipse cx="44" cy="37" rx="1.2" ry=".5"/></g>' +
+      /* the red desert, spinifex and desert oaks */
+      '<rect x="5" y="40" width="50" height="18" fill="'+u('sand')+'"/>' +
+      '<g fill="#9C4220" opacity=".5"><ellipse cx="14" cy="46" rx="6" ry=".6"/><ellipse cx="40" cy="44" rx="8" ry=".6"/><ellipse cx="25" cy="52" rx="9" ry=".7"/></g>' +
+      '<g stroke="#C9B44A" stroke-width=".4" stroke-linecap="round"><path d="M9 50l-1.4-2.4M9 50l-.4-2.8M9 50l.8-2.6M9 50l1.6-2M20 47l-1-2M20 47l0-2.4M20 47l1.2-2M34 49.6l-1.2-2.2M34 49.6l.2-2.6M34 49.6l1.4-2"/></g>' +
+      '<g><path d="M48.6 47V40.6" stroke="#4A2618" stroke-width=".7"/><path d="M45.4 41.4c1-2.4 5.4-2.6 6.4 0-1.2-.6-2-.4-3.2.2-1-.6-2-.6-3.2-.2z" fill="#3E5A2E"/><path d="M46 40.2c1.4-1.6 4-1.6 5.2 0" fill="none" stroke="#4E6E38" stroke-width=".8"/></g>' +
+      '<g><path d="M13.6 44V39.4" stroke="#4A2618" stroke-width=".5"/><path d="M11.6 39.8c.8-1.6 3.4-1.6 4 0-.8-.4-1.4-.3-2 .1-.6-.4-1.2-.4-2-.1z" fill="#3E5A2E"/></g>' +
+      /* a kangaroo, side-on, in the foreground */
+      '<g transform="translate(30 55.6)" fill="#3B1A0E">' +
+        '<path d="M-1.6-.6C-6-.4-10-.8-13.4-2" fill="none" stroke="#3B1A0E" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<path d="M-1.4 0h6" stroke="#3B1A0E" stroke-width="1.1" stroke-linecap="round"/>' +
+        '<ellipse cx="0" cy="-3" rx="3.2" ry="3"/>' +
+        '<ellipse cx="1.8" cy="-7.6" rx="2.3" ry="4.4" transform="rotate(14 1.8 -7.6)"/>' +
+        '<path d="M3.2-8.6l1.8 2.2M3-7.4l1.6 2.2" stroke="#3B1A0E" stroke-width=".55" stroke-linecap="round"/>' +
+        '<ellipse cx="3.6" cy="-12.6" rx="1.7" ry="1.3" transform="rotate(-20 3.6 -12.6)"/><ellipse cx="5.4" cy="-12.2" rx="1.3" ry=".75"/>' +
+        '<path d="M2.6-13.4l-.6-2.2 1.2 1.8zM3.6-13.7l.1-2.2.7 2z"/>' +
+        '<circle cx="4.2" cy="-12.9" r=".22" fill="#FFB27A"/>' +
+      '</g>' +
+      '<g fill="#FFE7B8"><circle cx="34.6" cy="43.6" r=".3"/></g>';
+  } else if(n === 5){
+    title = 'The Three Sisters';
+    defs = g('sky', [[0,'#BFE3FF'],[1,'#F3F8FF']]) + g('r1', [[0,'#8FB1D8'],[1,'#B8CDE6']]) + g('r2', [[0,'#5E86BA'],[1,'#86A6CF']]) + g('r3', [[0,'#3C6496'],[1,'#5B80AE']]) + g('stone', [[0,'#E2A974'],[1,'#A8693C']], 1, 0);
+    let canopy = '';
+    for(let i = 0; i < 34; i++){ const x = 5 + (i * 7.3) % 50, y = 46 + (i * 3.7) % 11, r = 1.2 + (i % 3) * .4; canopy += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+['#2F6E58','#3E8A6A','#4F9C78','#2A5E50'][i % 4]+'"/>'; }
+    art = '<rect x="5" y="5" width="50" height="53" fill="'+u('sky')+'"/>' +
+      '<circle cx="44" cy="13" r="4" fill="#FFF3C4"/><circle cx="44" cy="13" r="7" fill="#FFF3C4" opacity=".35"/>' +
+      '<g fill="#fff" opacity=".9"><ellipse cx="16" cy="11" rx="5" ry="1.3"/><ellipse cx="19" cy="10" rx="3" ry="1.2"/></g>' +
+      /* ridge after ridge, bluer as they go back */
+      '<path d="M5 30c6-3 10-1 16-3s10-2 16 0 10-2 18-1v30H5z" fill="'+u('r1')+'"/>' +
+      '<path d="M5 35c5-2 9 0 14-2s10-1 15 0 12-2 21 0v25H5z" fill="'+u('r2')+'"/>' +
+      '<path d="M5 33h50v1.2H5z" fill="#fff" opacity=".35"/>' +
+      '<path d="M5 40c6-1 12 1 18 0s12-1 18 0 9 0 14 0v18H5z" fill="'+u('r3')+'"/>' +
+      '<path d="M5 41.6h50v1.4H5z" fill="#fff" opacity=".3"/>' +
+      /* the cliff and the three sandstone pillars */
+      '<path d="M5 30h6l1 8 2-.4V58H5z" fill="'+u('stone')+'"/>' +
+      '<path d="M5 33h6M5 36h7M5 39.6h8.4M5 43h9M5 47h9" stroke="#8E5530" stroke-width=".3" opacity=".7"/>' +
+      '<g fill="'+u('stone')+'"><path d="M16 50V26.6c0-1.6 1-2.6 2.2-2.6s2.2 1 2.2 2.6V50z"/><path d="M21.4 50V29.4c0-1.4.9-2.2 1.9-2.2s1.9.8 1.9 2.2V50z"/><path d="M26 50V32.6c0-1.2.8-2 1.7-2s1.7.8 1.7 2V50z"/></g>' +
+      '<path d="M16 30h4.4M16 33.4h4.4M16 37h4.4M16 41h4.4M21.4 33h3.8M21.4 36.6h3.8M21.4 40.4h3.8M26 36h3.4M26 39.4h3.4" stroke="#8E5530" stroke-width=".28" opacity=".75"/>' +
+      '<path d="M17 27v22M22.2 30v19M26.8 33.4v15.6" stroke="#F1C495" stroke-width=".5" opacity=".7"/>' +
+      '<g fill="#3E7A4E"><circle cx="18.2" cy="24.4" r=".9"/><circle cx="23.3" cy="27.4" r=".7"/><circle cx="27.7" cy="30.8" r=".6"/></g>' +
+      /* the valley of gum trees under a band of mist */
+      canopy +
+      '<path d="M5 47c8-1.6 18 .6 26-.4s16-1 24 .4v2.2c-8-1.2-16-.6-24 .2S13 49.6 5 49z" fill="#fff" opacity=".45"/>' +
+      /* a sulphur-crested cockatoo */
+      '<g transform="translate(36 22)"><path d="M0 0c2-1.6 4-1.6 5.4 0-1.8-.4-3.6-.2-5.4 0z" fill="#fff"/><path d="M2.6-.6c-1.6-2.6-3.6-3.4-6-3 2 .8 3.6 2 4.8 3.6z" fill="#fff" stroke="#C9D3E6" stroke-width=".2"/><path d="M3-.4c1.4-2.8 3.6-3.6 6-3.4-2 .8-3.6 2.2-4.8 3.8z" fill="#fff" stroke="#C9D3E6" stroke-width=".2"/><circle cx="5.6" cy="-.4" r=".8" fill="#fff"/><path d="M5.8-1.2l.6-1.6.4 1.4z" fill="#FFD43B"/><path d="M6.4-.2l.8.3-.8.3z" fill="#3A4152"/></g>';
+  } else if(n === 6){
+    title = 'Great Barrier Reef';
+    defs = g('sea', [[0,'#5FD3EE'],[.5,'#1E93C9'],[1,'#0C4F8A']]) + g('ray', [[0,'#fff',.45],[1,'#fff',0]]) + g('sandb', [[0,'#F1DDAE'],[1,'#D8BD84']]);
+    art = '<rect x="5" y="5" width="50" height="53" fill="'+u('sea')+'"/>' +
+      '<path d="M5 8.6q3-1.4 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0V5H5z" fill="#BDEFFF" opacity=".8"/>' +
+      '<g fill="'+u('ray')+'"><path d="M12 8l-5 50h6z"/><path d="M24 8l-2 50h5z"/><path d="M38 8l4 50h5z"/></g>' +
+      /* sand, rocks */
+      '<path d="M5 52c8-2 16-1 24-2s16 0 26 1v7H5z" fill="'+u('sandb')+'"/>' +
+      '<g fill="#C9AE78"><circle cx="12" cy="54" r=".3"/><circle cx="30" cy="55" r=".3"/><circle cx="46" cy="54.6" r=".3"/></g>' +
+      /* brain coral */
+      '<ellipse cx="44" cy="50.4" rx="7" ry="4.4" fill="#E9A2C9"/><path d="M38.4 49.6q1.4-1 2.8 0t2.8 0 2.8 0 2.8 0M38 51.2q1.6-1 3.2 0t3.2 0 3.2 0 2.4 0M39.6 47.8q1.4-1 2.8 0t2.8 0 2.8 0" fill="none" stroke="#C2679C" stroke-width=".35"/>' +
+      /* sea fan */
+      '<path d="M15 51C10 46 9 39 12 34c3 2 6 3 8 8-.4 4-2 7-5 9z" fill="#9B6FE0" opacity=".85"/><path d="M15 51l-2-14M15 51l1-13M15 51l3-10M15 51l-4-9M12.4 40.4l5.6-.6M11.6 44.6l7.6-.4M12.4 48l5-.2" stroke="#6A44B8" stroke-width=".3" fill="none"/>' +
+      /* staghorn coral */
+      '<path d="M27 52v-5M27 47l-2-3M27 47l2-3.4M25 44l-1-2M25 44l1-2.2M29 43.6l-.6-2.4M29 43.6l1.6-1.6" stroke="#FF8A65" stroke-width="1.1" stroke-linecap="round" fill="none"/>' +
+      /* anemone with clownfish */
+      '<g transform="translate(34 51)"><ellipse cx="0" cy=".4" rx="4" ry="1.2" fill="#A64D79"/>' +
+        '<path d="M-3.6 0c-1-2-.6-4 .2-5M-2.2 0c-.6-2.4 0-4.2.8-5.4M-.8 0c-.2-2.6.4-4.4 1-5.6M.6 0c.2-2.6 1-4.2 1.8-5.2M2 0c.6-2.2 1.6-3.6 2.4-4.4M3.4 0c.8-1.6 1.6-2.6 2.2-3" stroke="#FFB4A2" stroke-width=".6" stroke-linecap="round" fill="none"/></g>' +
+      '<g transform="translate(35 41.6)"><path d="M-3 0c1-1.6 3-2 5-1.2 1 .4 1.8 1 2.2 1.2-.4.2-1.2.8-2.2 1.2-2 .8-4 .4-5-1.2z" fill="#FF8C1A" stroke="#1B2438" stroke-width=".2"/><path d="M4.2 0l1.6-1.2v2.4z" fill="#FF8C1A" stroke="#1B2438" stroke-width=".2"/><path d="M-1.2-1.4v2.8M1.6-1.6v3.2" stroke="#fff" stroke-width=".7"/><circle cx="-2" cy="-.3" r=".35" fill="#1B2438"/></g>' +
+      /* a green turtle */
+      '<g transform="translate(20 22) rotate(-12)"><ellipse cx="0" cy="0" rx="5.4" ry="3.8" fill="#4F8E5C"/><path d="M-3 0h6M0-3.4v6.8M-2.2-2.4l1.4 1.4M2.2-2.4L.8-1M-2.2 2.4l1.4-1.4M2.2 2.4L.8 1" stroke="#2E5E3A" stroke-width=".35"/>' +
+        '<ellipse cx="6.6" cy="-.4" rx="1.8" ry="1.3" fill="#8BBF7A"/><circle cx="7.4" cy="-.8" r=".3" fill="#1B2438"/>' +
+        '<path d="M2.6-3.2c1.6-2.4 3.6-3.4 5.4-3.2-1 1.4-2.6 2.6-4.4 3.6zM2.6 3.2c1.6 2.4 3.6 3.4 5.4 3.2-1-1.4-2.6-2.6-4.4-3.6zM-4-2.4c-1.2-1.2-2.4-1.6-3.4-1.4.6.8 1.6 1.6 2.6 2.2zM-4 2.4c-1.2 1.2-2.4 1.6-3.4 1.4.6-.8 1.6-1.6 2.6-2.2z" fill="#8BBF7A"/></g>' +
+      /* a school of blue tang and bubbles */
+      '<g fill="#2F6BFF"><path d="M44 18c1-1 2.4-1 3.4 0-1 1-2.4 1-3.4 0z"/><path d="M47.4 18l.9-.7v1.4z"/><path d="M47 23c1-1 2.4-1 3.4 0-1 1-2.4 1-3.4 0z"/><path d="M50.4 23l.9-.7v1.4z"/><path d="M41 26c1-1 2.4-1 3.4 0-1 1-2.4 1-3.4 0z"/><path d="M44.4 26l.9-.7v1.4z"/></g>' +
+      '<g fill="#FFD43B"><path d="M44 18l.3-.4M47 23l.3-.4"/></g>' +
+      '<g fill="none" stroke="#fff" stroke-width=".3" opacity=".8"><circle cx="9" cy="30" r=".6"/><circle cx="10" cy="26" r=".4"/><circle cx="8.6" cy="22" r=".5"/><circle cx="31" cy="36" r=".5"/><circle cx="32" cy="32" r=".35"/></g>';
+  } else if(n === 7){
+    title = 'Kookaburra';
+    defs = g('sky', [[0,'#FFE9C7'],[1,'#FFF8EC']]) + g('wing', [[0,'#8A5A34'],[1,'#5E3A1E']], 1, 1) + g('bark', [[0,'#B48A62'],[1,'#7E5B3C']]);
+    art = '<rect x="5" y="5" width="50" height="53" fill="'+u('sky')+'"/>' +
+      '<circle cx="14" cy="14" r="7" fill="#FFD9A0" opacity=".55"/>' +
+      '<g fill="#8CCB9B" opacity=".5"><path d="M42 8c3-2 8-2 11 0-3 2-8 2-11 0z"/><path d="M46 14c2-1.6 6-1.6 8 0-2 1.6-6 1.6-8 0z"/></g>' +
+      '<text x="12" y="25" class="mn-st-ha">ha ha</text><text x="17" y="30" class="mn-st-ha sm">ha</text>' +
+      /* the branch with peeling bark and leaves */
+      '<path d="M5 47c10-3 24-5 50-4v3.6c-24-1-38 1-50 4z" fill="'+u('bark')+'"/><path d="M10 47.4c6-1.4 12-2.2 18-2.6M30 45.6c8-.4 16-.6 24-.4" stroke="#F1DDC4" stroke-width=".4" fill="none" opacity=".8"/>' +
+      '<g transform="translate(46 46) rotate(30)"><path d="M0 0C3-2.6 8-2.4 11 0 8 2.4 3 2.6 0 0z" fill="#5FB878"/><path d="M0 0h10.4" stroke="#2F7A4C" stroke-width=".25"/></g>' +
+      '<g transform="translate(8 50) rotate(60)"><path d="M0 0C3-2.6 8-2.4 11 0 8 2.4 3 2.6 0 0z" fill="#4CA36B"/><path d="M0 0h10.4" stroke="#2F7A4C" stroke-width=".25"/></g>' +
+      '<g transform="translate(40 47) rotate(70)"><path d="M0 0C2.4-2 6.4-2 8.8 0 6.4 2 2.4 2 0 0z" fill="#7DC795"/></g>' +
+      /* the bird: barred tail, brown wing with blue flecks, white chest, dark eye stripe and a big beak */
+      '<g transform="translate(29 33)">' +
+        '<path d="M-6 6l-6 8 3 .6 5-7z" fill="#A5673A"/><path d="M-10.6 11.6l2.2.8M-9.4 10l2.2.8M-8.2 8.4l2 .8" stroke="#3E2414" stroke-width=".45"/>' +
+        '<ellipse cx="0" cy="2" rx="7" ry="9" fill="#F4EBDD"/>' +
+        '<path d="M-6 -2c-3 4-2 10 2 13 2-4 3-8 2-13z" fill="'+u('wing')+'"/>' +
+        '<g fill="#5AA9E6"><circle cx="-4.4" cy="1" r=".5"/><circle cx="-3.2" cy="3" r=".5"/><circle cx="-4.6" cy="4.4" r=".45"/><circle cx="-3" cy="5.6" r=".45"/><circle cx="-3.8" cy="-.8" r=".4"/></g>' +
+        '<path d="M-1 4q2 .6 4 0M-1.4 6.6q2.2.6 4.4 0M-.4 9q1.6.4 3.2 0" stroke="#D9CBB4" stroke-width=".35" fill="none"/>' +
+        '<circle cx="1" cy="-8" r="5.6" fill="#F4EBDD"/><path d="M-4.4-9.4c2-3.6 6.4-4 9-1.4-2.4-.6-5.4-.2-9 1.4z" fill="#7A5232"/>' +
+        '<path d="M-4.4-7.4c2.4-1 5-1.2 8-.4l.6 1c-3-.6-5.8-.4-8.4.4z" fill="#5E3A1E"/>' +
+        '<circle cx="2.4" cy="-7.4" r="1" fill="#1B2438"/><circle cx="2.7" cy="-7.7" r=".3" fill="#fff"/>' +
+        '<path d="M5.2-8.4l8 .6-7.6 1.6z" fill="#2A2F3A"/><path d="M5.6-6.4l7.4-.4-6.8 2.2z" fill="#E9DCC4"/>' +
+        '<path d="M-1.6 10.4l-.6 2.6M1.6 10.4l.4 2.6" stroke="#B5946C" stroke-width=".7" stroke-linecap="round"/>' +
+      '</g>';
+  } else if(n === 8){
+    title = 'Luna Park';
+    defs = g('sky', [[0,'#121A44'],[1,'#3B3F8F']]) + g('sea', [[0,'#1E2A6A'],[1,'#0B1230']]) + g('face', [[0,'#FFE08A'],[1,'#F5B93E']]);
+    let spokes = '', bulbs = '';
+    for(let i = 0; i < 12; i++){ const a = i * Math.PI / 6, x = 42 + Math.cos(a) * 9, y = 24 + Math.sin(a) * 9; spokes += 'M42 24L'+x.toFixed(2)+' '+y.toFixed(2); bulbs += '<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r=".55" fill="'+['#FFD43B','#FF6B9A','#7CE0FF'][i % 3]+'"/>'; }
+    let lights = '';
+    for(let i = 0; i < 9; i++){ const a = Math.PI + i * Math.PI / 8; lights += '<circle cx="'+(24 + Math.cos(a) * 12.4).toFixed(2)+'" cy="'+(34 + Math.sin(a) * 12.4).toFixed(2)+'" r=".55" fill="#FFF3B0"/>'; }
+    art = '<rect x="5" y="5" width="50" height="53" fill="'+u('sky')+'"/>' +
+      '<g fill="#fff"><circle cx="9" cy="9" r=".3"/><circle cx="16" cy="13" r=".25"/><circle cx="31" cy="8" r=".3"/><circle cx="52" cy="9" r=".3"/><circle cx="36" cy="12" r=".2"/></g>' +
+      '<g stroke="#FFD43B" stroke-width=".35" opacity=".8"><path d="M12 12v-2.4M10.8 10.8h2.4M11.2 11.2l1.6-1.6M11.2 9.6l1.6 1.6"/></g>' +
+      /* the Ferris wheel behind */
+      '<circle cx="42" cy="24" r="9" fill="none" stroke="#9AA8FF" stroke-width=".5"/><path d="'+spokes+'" stroke="#9AA8FF" stroke-width=".25"/>' + bulbs + '<path d="M39 38l3-14 3 14" fill="none" stroke="#9AA8FF" stroke-width=".6"/>' +
+      /* the striped towers */
+      '<g><rect x="7.4" y="20" width="4.4" height="20" fill="#fff"/><path d="M7.4 22h4.4M7.4 26h4.4M7.4 30h4.4M7.4 34h4.4M7.4 38h4.4" stroke="#E5484D" stroke-width="1.6"/><circle cx="9.6" cy="18.4" r="2" fill="#FFD43B"/><path d="M9.6 16.4v-2" stroke="#FFD43B" stroke-width=".4"/></g>' +
+      '<g><rect x="36.2" y="22" width="4" height="18" fill="#fff"/><path d="M36.2 24h4M36.2 28h4M36.2 32h4M36.2 36h4" stroke="#E5484D" stroke-width="1.5"/><circle cx="38.2" cy="20.4" r="1.8" fill="#FFD43B"/></g>' +
+      /* the famous face over the gate */
+      '<circle cx="24" cy="30" r="12" fill="'+u('face')+'"/>' + lights +
+      '<path d="M14 24c2-6 6-9 10-9s8 3 10 9c-3-3-6-4-10-4s-7 1-10 4z" fill="#E5484D"/>' +
+      '<g><ellipse cx="19.6" cy="27.6" rx="2" ry="2.4" fill="#fff"/><ellipse cx="28.4" cy="27.6" rx="2" ry="2.4" fill="#fff"/><circle cx="19.8" cy="28" r="1.1" fill="#1E73C2"/><circle cx="28.2" cy="28" r="1.1" fill="#1E73C2"/><circle cx="20" cy="27.8" r=".4" fill="#1B2438"/><circle cx="28" cy="27.8" r=".4" fill="#1B2438"/><path d="M17.6 24.6q2-1 4 0M26.4 24.6q2-1 4 0" stroke="#7A3A16" stroke-width=".5" fill="none"/></g>' +
+      '<path d="M23.4 30l-.8 2.4h2.6z" fill="#E58A12"/>' +
+      '<path d="M16.4 34.4c2 4 4.6 6 7.6 6s5.6-2 7.6-6z" fill="#B42318"/><path d="M17.6 35.2h12.8l-.6 1.4H18.2z" fill="#fff"/><path d="M20 35.2v1.4M22.4 35.2v1.4M24.8 35.2v1.4M27.2 35.2v1.4" stroke="#E0D6C8" stroke-width=".25"/>' +
+      '<path d="M19.6 37.8h8.8v2.6h-8.8z" fill="#1B2438" opacity=".85"/>' +
+      /* the harbour at night with coloured reflections */
+      '<rect x="5" y="41" width="50" height="17" fill="'+u('sea')+'"/><rect x="5" y="40.4" width="50" height=".8" fill="#2C3A57"/>' +
+      '<g opacity=".7"><rect x="20" y="43" width="8" height=".6" rx=".3" fill="#FFD43B"/><rect x="21" y="45" width="6" height=".5" rx=".25" fill="#FFD43B"/><rect x="22" y="47" width="4" height=".5" rx=".25" fill="#FFD43B"/><rect x="8" y="43.4" width="3" height=".5" rx=".25" fill="#FF6B9A"/><rect x="40" y="43.4" width="4" height=".5" rx=".25" fill="#7CE0FF"/><rect x="41" y="45.4" width="2.4" height=".4" rx=".2" fill="#7CE0FF"/></g>' +
+      waves(49, 56, 2.6, '#6C7BD6', .5);
+  } else if(n === 9){
+    title = 'Byron Bay lighthouse';
+    defs = g('sky', [[0,'#6EC1F5'],[1,'#E6F5FF']]) + g('sea', [[0,'#2E8FE0'],[1,'#0F4C8F']]) + g('hill', [[0,'#7FCB78'],[1,'#3F8F4E']]) + g('beam', [[0,'#FFF3B0',.85],[1,'#FFF3B0',0]], 1, 0);
+    art = '<rect x="5" y="5" width="50" height="53" fill="'+u('sky')+'"/>' +
+      '<g fill="#fff" opacity=".9"><ellipse cx="14" cy="12" rx="5" ry="1.4"/><ellipse cx="17" cy="10.8" rx="3" ry="1.3"/><ellipse cx="44" cy="9" rx="5" ry="1.2"/></g>' + gull(30, 12, .9) + gull(35, 10, .7) +
+      '<path d="M41 18.6L5 12v9z" fill="'+u('beam')+'"/>' +
+      /* the sea and a humpback's tail */
+      '<rect x="5" y="34" width="50" height="24" fill="'+u('sea')+'"/>' + waves(38, 56, 3, '#BBD9FF', .45) +
+      '<g transform="translate(15 40)"><path d="M0 4c0-2 .4-3.6 1-4.6-1.6-.6-3.6-.4-5 .4 1.6-2 4.4-2.6 6-1.8L3.2-3c.6.8 2.6.4 4.6.6-1.4.4-2.8 1.4-3.8 3 .8 1 1 2.6 1 4.4z" fill="#2A3E5E"/><path d="M-4 .8c1.4-.4 2.6-.4 3.6 0M5 .4c1-.2 2-.2 2.8 0" stroke="#fff" stroke-width=".3" opacity=".6"/>' +
+        '<g fill="#fff" opacity=".8"><circle cx="-4.6" cy="1.6" r=".35"/><circle cx="8" cy="1" r=".3"/><circle cx="1" cy="4.6" r=".5"/></g><path d="M-2 4.6q3.6 1.2 8 0" fill="none" stroke="#fff" stroke-width=".5"/></g>' +
+      /* the headland, rocks and foam */
+      '<path d="M26 34c4-6 10-10 16-11 6-.4 10 1 13 2v15H24z" fill="'+u('hill')+'"/>' +
+      '<path d="M24 40c2-1 4-1.4 6-1l3 2 4-.6 4 1.4 6-.6 8 1v16H24z" fill="#8F8371"/><path d="M24 44c3-1 6-.4 9 .4s7 0 10 .6 8 0 12 .4v13H24z" fill="#7A6E5C"/>' +
+      '<path d="M26 42l3-.4M33 43l3 .4M41 43.6l4-.4M27 47l4 .4M36 48l3-.6M45 47.6l5 .2M30 52l5 .4M42 53l6-.4" stroke="#5E5446" stroke-width=".35"/>' +
+      '<path d="M24 40c2-1 4-1.4 6-1l3 2 4-.6 4 1.4 6-.6 8 1" fill="none" stroke="#B9AE9A" stroke-width=".5"/>' +
+      '<g fill="#fff" opacity=".85"><path d="M24 46c-1 .4-2 .4-3 0 1-.8 2-1 3 0z"/><path d="M24 51c-1.4.6-2.6.4-3.4-.2 1.2-.8 2.4-.8 3.4.2z"/></g>' +
+      '<path d="M22 41c2-1 3 .2 4-.4s2-1.6 3-.6" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><g fill="#fff"><circle cx="23" cy="39.6" r=".4"/><circle cx="25" cy="38.8" r=".3"/><circle cx="21.4" cy="39.4" r=".3"/></g>' +
+      /* the lighthouse and keepers cottage */
+      '<path d="M39.4 24.6h3.8l.8 8.6h-5.4z" fill="#fff"/><path d="M39.2 26.6h4.2M38.9 29.4h4.8" stroke="#E3E8F0" stroke-width=".3"/>' +
+      '<rect x="38.6" y="23.6" width="5.4" height="1" fill="#3A4152"/><rect x="39.6" y="21" width="3.4" height="2.6" fill="#FFF3B0"/><path d="M39.6 21h3.4M41.3 21v2.6" stroke="#3A4152" stroke-width=".3"/>' +
+      '<path d="M39.2 21l2.1-1.8 2.1 1.8z" fill="#3A4152"/><path d="M41.3 19.2v-.8" stroke="#3A4152" stroke-width=".3"/>' +
+      '<rect x="40.6" y="30.4" width="1.4" height="2.8" rx=".7" fill="#3A4152"/>' +
+      '<path d="M45 33.2v-2.6l2.6-1.8 2.6 1.8v2.6z" fill="#fff"/><path d="M44.6 30.8l3-2.2 3 2.2" fill="none" stroke="#E5484D" stroke-width=".7"/><rect x="46.8" y="31.4" width="1.2" height="1.8" fill="#3A4152"/>' +
+      '<g fill="#2F6E58"><circle cx="35" cy="31" r="1"/><circle cx="52" cy="28" r="1.2"/><circle cx="53.6" cy="29.4" r=".9"/></g>';
+  } else if(n === 10){
+    title = 'Waratah';
+    defs = g('bg', [[0,'#FFF7EC'],[1,'#F3EBDD']]) + g('red', [[0,'#FF4A4A'],[1,'#B4161B']], 1, 1) + g('leaf', [[0,'#5E9E6A'],[1,'#2F6E45']], 1, 0);
+    let styles = '';
+    for(let r = 0; r < 5; r++){ const ry = 25 - r * 2.6, w = 9 - r * 1.4, cnt = 9 - r; for(let i = 0; i <= cnt; i++){ const t = i / cnt, x = 30 - w + t * w * 2, y = ry + Math.sin(t * Math.PI) * -2.6; styles += '<path d="M'+x.toFixed(2)+' '+(y + 2.4).toFixed(2)+'c'+(x < 30 ? '-.6' : '.6')+'-1.2 0-2.4 .4-3" fill="none" stroke="'+(r % 2 ? '#E52E35' : '#C8161E')+'" stroke-width=".7" stroke-linecap="round"/><circle cx="'+(x + (x < 30 ? -.2 : .6)).toFixed(2)+'" cy="'+(y - .7).toFixed(2)+'" r=".35" fill="#FF8C8C"/>'; } }
+    art = '<rect x="5" y="5" width="50" height="53" fill="'+u('bg')+'"/>' +
+      '<g fill="none" stroke="#E8DCC8" stroke-width=".25"><circle cx="30" cy="27" r="20"/><circle cx="30" cy="27" r="16"/></g>' +
+      /* stem and serrated leaves */
+      '<path d="M30 58V34" stroke="#3E7A4E" stroke-width="1.4"/>' +
+      '<path d="M30 48c-5-1-10-4-14-9l1.2-.2-.4 1.2 1.4-.2-.2 1.4 1.4-.2-.2 1.4 1.4 0-.2 1.4 1.6 0-.2 1.4 1.6.2-.2 1.2c2.4 1 5 1.6 7.4 1.8z" fill="'+u('leaf')+'"/>' +
+      '<path d="M30 44c5-1 10-4 14-9l-1.2-.2.4 1.2-1.4-.2.2 1.4-1.4-.2.2 1.4-1.4 0 .2 1.4-1.6 0 .2 1.4-1.6.2.2 1.2c-2.4 1-5 1.6-7.4 1.8z" fill="'+u('leaf')+'"/>' +
+      '<path d="M30 48c-4-1.2-8-3.4-12.4-7.6M30 44c4-1.2 8-3.4 12.4-7.6" stroke="#9BC9A3" stroke-width=".3" fill="none"/>' +
+      '<path d="M30 54c-4 0-7-1.4-9-3.6 2.6.4 5.6 1.2 9 3.6zM30 52c4 0 7-1.4 9-3.6-2.6.4-5.6 1.2-9 3.6z" fill="#4E8E5C"/>' +
+      /* the red bracts */
+      '<path d="M30 34c-4 0-10-1-14-4 2-1 6-1 9 .6-2-2-3-4-3-6 3 1 5 3 6 6z" fill="'+u('red')+'"/>' +
+      '<path d="M30 34c4 0 10-1 14-4-2-1-6-1-9 .6 2-2 3-4 3-6-3 1-5 3-6 6z" fill="'+u('red')+'"/>' +
+      '<path d="M30 34.6c-2.6.6-6.4.4-9-.6 2-.2 4.6-.6 9 .6zM30 34.6c2.6.6 6.4.4 9-.6-2-.2-4.6-.6-9 .6z" fill="#9C1218"/>' +
+      /* the dome of tiny styles */
+      '<ellipse cx="30" cy="31.6" rx="9.6" ry="3.2" fill="#C8161E"/>' +
+      '<path d="M20.6 30c0-8 4.2-13 9.4-13s9.4 5 9.4 13z" fill="'+u('red')+'"/>' + styles +
+      '<path d="M22.4 26c.6-4 3.6-7 7.6-7.4" fill="none" stroke="#FF9A9A" stroke-width=".5" stroke-linecap="round" opacity=".7"/>' +
+      '<g transform="translate(46 16)"><path d="M0 0c-1.4-1.4-3.6-1-3.6.6 1 0 2 .6 2.6 1.4.6-.8 1.6-1.4 2.6-1.4C1.6-1 1.4-1.4 0 0z" fill="#9B6FE0"/><path d="M-.5 1.4v1.4" stroke="#3A4152" stroke-width=".25"/></g>';
+  } else {
+    title = 'Manly ferry';
+    defs = g('sky', [[0,'#8ED0FF'],[1,'#EAF6FF']]) + g('sea', [[0,'#3A9AE6'],[1,'#1A5DAE']]) + g('cliff', [[0,'#E7C08E'],[1,'#B88654']]);
+    let wins = '';
+    for(let x = 19.4; x <= 39; x += 1.9){ wins += '<rect x="'+x.toFixed(1)+'" y="35.6" width="1.2" height="1.1" rx=".2" fill="#1B2438"/><rect x="'+(x + .2).toFixed(1)+'" y="32.6" width="1" height=".9" rx=".2" fill="#1B2438"/>'; }
+    art = '<rect x="5" y="5" width="50" height="53" fill="'+u('sky')+'"/>' +
+      '<circle cx="45" cy="12" r="4" fill="#FFE066"/><circle cx="45" cy="12" r="7" fill="#FFE066" opacity=".3"/>' +
+      '<g fill="#fff" opacity=".9"><ellipse cx="14" cy="11" rx="5" ry="1.3"/><ellipse cx="17" cy="10" rx="3" ry="1.2"/><ellipse cx="32" cy="15" rx="4" ry="1"/></g>' + gull(22, 17, .9) + gull(27, 14, .7) + gull(52, 20, .7) +
+      /* North Head */
+      '<path d="M5 31c3-4 8-6 14-6 4 0 6 2 8 6z" fill="'+u('cliff')+'"/><path d="M6 29h12M8 27.4h8" stroke="#9A6B3E" stroke-width=".3"/><path d="M5 31c3-4 8-6 14-6 4 0 6 1 8 3" fill="none" stroke="#5FB878" stroke-width=".9"/>' +
+      '<path d="M44 31c2-2 5-3 11-3v3z" fill="#A9BAD3"/>' +
+      /* the water */
+      '<rect x="5" y="31" width="50" height="27" fill="'+u('sea')+'"/>' + waves(44, 56, 2.6, '#BBD9FF', .5) +
+      '<path d="M44 33l3-4v4z" fill="#fff"/><path d="M43 33h5l-.6.8h-3.8z" fill="#3A4A6B"/>' +
+      /* the green-and-gold ferry */
+      '<path d="M12 38.4h36l-2.6 4.4H15.4z" fill="#1E7A4C"/><path d="M12 38.4h36" stroke="#F5C842" stroke-width=".7"/>' +
+      '<rect x="17.6" y="34.4" width="23" height="4" rx=".6" fill="#F5C842"/><rect x="19.2" y="31.4" width="20" height="3" rx=".6" fill="#FFF6D6"/>' +
+      wins +
+      '<rect x="27.2" y="27.6" width="2.4" height="3.8" fill="#1E7A4C"/><rect x="27.2" y="28.2" width="2.4" height=".7" fill="#F5C842"/>' +
+      '<path d="M20 31.4v-2.4M38 31.4v-2.4" stroke="#3A4152" stroke-width=".3"/><path d="M38 29h1.6v.9H38z" fill="#1E4FA8"/>' +
+      '<text x="30" y="41.6" class="mn-st-boat">MANLY</text>' +
+      '<g fill="#fff" opacity=".8"><circle cx="28.4" cy="25.6" r=".9"/><circle cx="29.4" cy="23.6" r="1.2"/><circle cx="30.8" cy="21.2" r="1.5"/></g>' +
+      /* the wake */
+      '<path d="M15 43.4c-3 .4-6 1.6-9 2.6M46 43.2c3 .6 6 1.6 8.6 2.6M18 44.4q12 1.6 24 0" fill="none" stroke="#fff" stroke-width=".6" stroke-linecap="round" opacity=".85"/>' +
+      '<path d="M14 45.6q4-1 8 0M38 45.4q4-1 8 0" fill="none" stroke="#fff" stroke-width=".4" opacity=".6"/>';
   }
   return '<svg class="mn-stamp" viewBox="-1 -1 62 74" role="img" aria-label="'+title+' stamp"><defs>'+defs+'<mask id="'+P+'m"><rect x="-1" y="-1" width="62" height="74" fill="#fff"/><g fill="#000">'+holes+'</g></mask>' +
     '<clipPath id="'+P+'c"><rect x="5" y="5" width="50" height="53" rx=".6"/></clipPath></defs>' +
@@ -24694,7 +24903,7 @@ function acctMsgStamp(k, id){
     '<rect x="5" y="5" width="50" height="53" fill="none" stroke="rgba(17,22,38,.18)" stroke-width=".4"/>' +
     '<rect x="3.2" y="3.2" width="53.6" height="65.6" fill="none" stroke="rgba(17,22,38,.1)" stroke-width=".3" stroke-dasharray=".6 .6"/>' +
     '<path d="M5 5h50L5 30z" fill="#fff" opacity=".08"/>' +
-    '<text x="7" y="65.4" class="mn-st-c">AUSTRALIA</text><text x="53" y="65.4" class="mn-st-v">$1.50</text>' +
+    '<text x="7" y="65.4" class="mn-st-c">AUSTRALIA</text><text x="53" y="65.4" class="mn-st-v">'+['$1.50','$1.50','$1.20','$2.20','$3.00','$1.20','$2.70','$1.50','$1.20','$2.20','$1.50','$1.70'][n]+'</text>' +
     '<text x="30" y="69.4" class="mn-st-t">'+title+'</text></g></svg>';
 }
 /* the postmark: worn double ring, the city round the top, the year round the bottom, the date in the middle */
