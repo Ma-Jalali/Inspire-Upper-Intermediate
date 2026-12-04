@@ -9651,52 +9651,8 @@
   .ma-root .ma-day.s-off > em,.ma-root .ma-day.s-soon > em,.ma-root .ma-day.s-leave > em,.ma-root .ma-day.s-wait > em{color:var(--ink-soft);opacity:.75;}
   .ma-root .ma-day.s-leave > em{color:#2A6FD1;opacity:.9;}
   @media (max-width:370px){ .ma-root .ma-day > em{display:none;} }
-
-  /* ===== v144: a quieter, finer My account ===== */
-  /* growth rings behind the student card: one ring a week, hairline, in the picture's colour */
-  .ma-root .ma-rings{position:absolute;z-index:-1;top:-34px;right:-50px;width:260px;height:260px;pointer-events:none;overflow:visible;
-    -webkit-mask-image:radial-gradient(circle 200px at 75% 26%, #000 35%, transparent 100%);mask-image:radial-gradient(circle 200px at 75% 26%, #000 35%, transparent 100%);}
-  .ma-root .ma-rings path{fill:none;stroke:color-mix(in srgb, var(--av-glow) 52%, transparent);stroke-width:.75;vector-effect:non-scaling-stroke;}
-  html[data-theme="dark"] .ma-root .ma-rings path{stroke:color-mix(in srgb, var(--av-glow) 36%, transparent);}
-  .ma-root .ma-id-top,.ma-root .ma-stats{position:relative;}
-
-  /* the attendance line shows 70 to 100%, with small marks at 80 and 90 */
-  .ma-root .ma-goal{margin-top:16px;padding-top:22px;
-    background:linear-gradient(90deg, color-mix(in srgb, var(--low) 26%, transparent) 0 33.333%, color-mix(in srgb, var(--ok) 32%, transparent) 33.333% 66.667%, color-mix(in srgb, var(--good) 40%, transparent) 66.667% 100%) 0 0/100% 4px no-repeat;}
-  .ma-root .ma-goal i{top:-4.5px;width:12px;height:12px;margin-left:-6px;box-shadow:0 0 0 2.5px var(--tone), 0 2px 5px rgba(17,24,40,.18);}
-  .ma-root .ma-goal em{position:absolute;top:8px;transform:translateX(-50%);font:600 10px/1 var(--font-head);font-style:normal;color:var(--ink-soft);opacity:.7;font-variant-numeric:tabular-nums;}
-  .ma-root .ma-goal em::before{content:'';position:absolute;left:50%;top:-9px;width:1px;height:5px;background:currentColor;opacity:.6;}
-  .ma-root .ma-goal em.g80{left:33.333%;} .ma-root .ma-goal em.g90{left:66.667%;}
-
-  /* six-week squares and Friday squares: flat colour, no gloss, no coloured glow */
-  .ma-root .ma-day.s-here,.ma-root .ma-day.s-part,.ma-root .ma-day.s-away{
-    background-image:none;background-color:color-mix(in srgb, var(--b) 86%, var(--a));
-    box-shadow:inset 0 0 0 1px color-mix(in srgb, #000 6%, transparent);}
-  .ma-root .ma-day{border-radius:9px;}
-  .ma-root .ma-day.today{box-shadow:0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink);}
-  .ma-root .ma-day.sel{box-shadow:0 0 0 2px var(--surface), 0 0 0 3.5px var(--crimson), 0 6px 14px -8px rgba(17,24,40,.4);}
-  .ma-root .ma-dayinfo{margin:12px 0 10px;min-height:70px;}
-  .ma-root .ma-fri b{box-shadow:none !important;border-radius:10px;}
-  .ma-root .ma-fri.good b,.ma-root .ma-fri.ok b,.ma-root .ma-fri.low b{background:var(--fb);}
-  .ma-root .ma-fri.good b{--fb:color-mix(in srgb, var(--good) 88%, var(--good-a));}
-  .ma-root .ma-fri.ok b{--fb:color-mix(in srgb, var(--ok) 88%, var(--ok-a));}
-  .ma-root .ma-fri.low b{--fb:color-mix(in srgb, var(--low) 88%, var(--low-a));}
-  /* in the dark the squares sink a little, so their white dates stay easy to read */
-  html[data-theme="dark"] .ma-root .ma-day.s-here,html[data-theme="dark"] .ma-root .ma-day.s-part,html[data-theme="dark"] .ma-root .ma-day.s-away{background-color:color-mix(in srgb, var(--b) 70%, #0E1424);}
-  html[data-theme="dark"] .ma-root .ma-fri.good b,html[data-theme="dark"] .ma-root .ma-fri.ok b,html[data-theme="dark"] .ma-root .ma-fri.low b{background:color-mix(in srgb, var(--fb) 78%, #0E1424);}
-
-  /* your weeks: slimmer bars, the 90% key up in the corner */
-  .ma-root .ma-wkbar-t{max-width:22px;border-radius:7px;}
-  .ma-root .ma-wkbar-f{border-radius:7px;background:color-mix(in srgb, var(--tone) 86%, var(--tone-a));}
-  .ma-root .ma-wk-goal{border-top:1px dashed color-mix(in srgb, var(--ink) 30%, transparent);}
-  .ma-wk-key{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--font-head);color:var(--ink-soft);}
-  .ma-wk-key i{width:16px;border-top:1px dashed color-mix(in srgb, var(--ink) 45%, transparent);}
-
-  /* the Sydney scene: nothing pokes out past its rounded corners */
-  .js-scene{clip-path:inset(0 round 18px);}
-  .jr-wkbig small{text-transform:none;letter-spacing:0;font-size:11.5px;}
-  /* the boats, birds and aircraft are placed only by their animation: with reduced motion they would all
-     pile up in the top-left corner, so they stay out of the picture instead */
+  /* the Sydney scene's boats, birds and aircraft are placed only by their animation: with reduced motion
+     they would all pile up in the top-left corner, so they stay out of the picture instead */
   @media (prefers-reduced-motion:reduce){ .js-scene .sy-plane,.js-scene .sy-heli,.js-scene .sy-lori,.js-scene .sy-ferry,.js-scene .sy-taxi,.js-scene .sy-motor{display:none;} }
 </style>
 </head>
@@ -23979,26 +23935,6 @@ function acctCourseWeek(p){
   const d = Math.round((b - a) / 864e5);
   return d < 0 ? null : Math.floor(d / 7) + 1;
 }
-/* v144: growth rings behind the student card, like the rings of a tree: one ring for every week
-   in class. Their wobble comes from the student's own name, so no two cards are the same. */
-function acctRingsSVG(seed, weeks){
-  let h = 2166136261; seed = String(seed);
-  for(let i = 0; i < seed.length; i++){ h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
-  const rnd = function(){ h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
-  const ph = [rnd() * 6.28, rnd() * 6.28, rnd() * 6.28], fq = [2, 3 + Math.floor(rnd() * 2), 5 + Math.floor(rnd() * 3)];
-  const n = Math.max(1, Math.min(40, weeks)), cx = 150, cy = 34, gap = Math.max(3.4, Math.min(7, 150 / n));
-  let d = '';
-  for(let k = 0; k < n; k++){
-    const r = 7 + k * gap, amp = .5 + k * .07, drift = rnd() * .5;
-    for(let j = 0; j <= 120; j++){
-      const a = j / 120 * Math.PI * 2;
-      const rr = r + amp * (Math.sin(fq[0] * a + ph[0] + k * .21) + .6 * Math.sin(fq[1] * a + ph[1] - k * .13) + .35 * Math.sin(fq[2] * a + ph[2] + drift));
-      d += (j ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr * .92).toFixed(1);
-    }
-    d += 'Z';
-  }
-  return '<svg class="ma-rings" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="'+d+'"/></svg>';
-}
 /* a number that counts up when the panel plays */
 function acctCount(v, suffix){ return '<span class="ma-count" data-to="'+v+'">'+escapeHtml(String(v))+'</span>' + (suffix || ''); }
 
@@ -24018,7 +23954,7 @@ function renderAccount(){
   const col = AV_COLOURS[avParse(acctAvatarValue()).c] || AV_COLOURS[0];
   h += '<div class="ma-root'+(acctAnimNext ? ' ma-intro' : '')+'">' +
     '<header class="ma-card-id" style="--av-glow:'+col[1]+'">' +
-      '<span class="ma-id-glow" aria-hidden="true"></span><span class="ma-id-sheen" aria-hidden="true"></span>' + acctRingsSVG(p.username || p.name || '', wk || 1) +
+      '<span class="ma-id-glow" aria-hidden="true"></span><span class="ma-id-sheen" aria-hidden="true"></span>' +
       '<div class="ma-id-top">' +
         '<button class="ma-av-btn" onclick="acctOpenAvatar()" aria-label="Change your picture">'+acctAvatarHTML('xl')+
           '<span class="ma-av-edit" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span></button>' +
@@ -24166,8 +24102,6 @@ function acctPlayNow(root, intro, swiped){
     maAnim(el, [{opacity:0, transform:'scale(.4)'}, {opacity:1, transform:'scale(1)'}], {duration:560, delay:base + 220 + k * 26, fill:'backwards'});
   });
   if(intro){
-    const rings = root.querySelector('.ma-rings');
-    maAnim(rings, [{opacity:0, transform:'scale(.92)'}, {opacity:1, transform:'none'}], {duration:1600, delay:200, easing:'cubic-bezier(.22,1,.36,1)'});
     const sheen = root.querySelector('.ma-id-sheen');
     maAnim(sheen, [{transform:'translateX(-120%) skewX(-18deg)', opacity:0}, {opacity:1, offset:.3}, {transform:'translateX(260%) skewX(-18deg)', opacity:0}], {duration:1500, delay:420, easing:'cubic-bezier(.45,0,.2,1)'});
   }
@@ -24203,7 +24137,7 @@ function acctAttPanel(p){
     '<div class="ma-att-t"><p class="ma-say">'+acctSaying(pct)+'</p>' +
       '<p class="ma-sub">In class for <b>'+acctHours(att.attendedHours)+'</b> of '+acctHours(att.expectedHours)+'.</p>' +
       acctStreakHTML(p.days || []) +
-      '<p class="ma-goal"><i style="left:'+(Math.max(0, Math.min(100, pct) - 70) / 30 * 100).toFixed(1)+'%"></i><em class="g80">80</em><em class="g90">90</em><span>Aim for 90% or more</span></p></div>' +
+      '<p class="ma-goal"><i style="left:'+Math.min(100, pct)+'%"></i><span>Aim for 90% or more</span></p></div>' +
   '</section>';
 
   /* the calendar: one square per class day, Monday to Friday */
@@ -24268,8 +24202,8 @@ function acctWeekBarsHTML(att){
   const ws = (att.weeks || []).filter(function(w){ return w.expected > 0; }).slice(0, 8).reverse();
   if(ws.length < 2) return '';
   acctWeekBarsHTML._w = ws;
-  return '<section class="ma-card ma-wks"><div class="ma-h"><h2>Your weeks</h2><span class="ma-wk-key" aria-hidden="true"><i></i>90% line</span></div>' +
-    '<div class="ma-wkbars" style="--n:'+ws.length+'"><span class="ma-wk-goal" aria-hidden="true"></span>' +
+  return '<section class="ma-card ma-wks"><div class="ma-h"><h2>Your weeks</h2></div>' +
+    '<div class="ma-wkbars" style="--n:'+ws.length+'"><span class="ma-wk-goal" aria-hidden="true"><small>90%</small></span>' +
     ws.map(function(w, i){
       const v = Math.round((w.expected - w.absent) / w.expected * 100), t = acctTone(v);
       const dt = new Date(w.week + 'T00:00:00');
@@ -24323,21 +24257,10 @@ function acctChartHTML(sc){
   const line = function(k){
     const pts = []; sc.forEach(function(x, i){ if(typeof x[k] === 'number') pts.push([xs(i), ys(x[k])]); });
     if(!pts.length) return {d:'', pts:pts};
-    const m = pts.length, dl = [], tg = [];
-    for(let i = 0; i < m - 1; i++) dl.push((pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]));
-    for(let i = 0; i < m; i++){
-      if(i === 0) tg.push(dl[0] || 0); else if(i === m - 1) tg.push(dl[m - 2]);
-      else tg.push(dl[i - 1] * dl[i] <= 0 ? 0 : (dl[i - 1] + dl[i]) / 2);
-    }
-    for(let i = 0; i < m - 1; i++){
-      if(!dl[i]){ tg[i] = tg[i + 1] = 0; continue; }
-      const a = tg[i] / dl[i], b = tg[i + 1] / dl[i], h = a * a + b * b;
-      if(h > 9){ const t = 3 / Math.sqrt(h); tg[i] = t * a * dl[i]; tg[i + 1] = t * b * dl[i]; }
-    }
     let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
-    for(let i = 1; i < m; i++){
-      const p0 = pts[i - 1], p1 = pts[i], dx = (p1[0] - p0[0]) / 3;
-      d += ' C' + (p0[0] + dx).toFixed(1) + ' ' + (p0[1] + tg[i - 1] * dx).toFixed(1) + ' ' + (p1[0] - dx).toFixed(1) + ' ' + (p1[1] - tg[i] * dx).toFixed(1) + ' ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1);
+    for(let i = 1; i < pts.length; i++){
+      const p0 = pts[i - 1], p1 = pts[i], cx = (p0[0] + p1[0]) / 2;
+      d += ' C' + cx.toFixed(1) + ' ' + p0[1].toFixed(1) + ' ' + cx.toFixed(1) + ' ' + p1[1].toFixed(1) + ' ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1);
     }
     return {d:d, pts:pts};
   };
