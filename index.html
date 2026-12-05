@@ -9790,12 +9790,6 @@ html #app .xp-volume::-webkit-slider-thumb { -webkit-appearance: none; width: 14
 html #app .xp-volume::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--xp-ink); }
 
 /* continue where you stopped · could not play */
-html #app .xp-resume { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 8px 8px 14px; border-radius: 14px; background: color-mix(in srgb, var(--xp-acc) 8%, #fff); border: 1px solid color-mix(in srgb, var(--xp-acc) 18%, #fff); font-size: .86rem; }
-html #app .xp-resume[hidden] { display: none; }
-html #app .xp-resume span { flex: 1; min-width: 140px; color: var(--xp-ink); }
-html #app .xp-resume button { height: 32px; padding: 0 14px; border: 0; border-radius: 999px; font: 700 .8rem/1 var(--font-body); cursor: pointer; }
-html #app .xp-resume button[data-xp="resume"] { background: var(--xp-btn); color: #fff; } html #app .xp-resume button[data-xp="restart"] { background: transparent; color: var(--xp-ink); }
-html #app .xp-resume button[data-xp="restart"]:hover { background: rgba(24, 33, 63, .06); }
 html #app .xp-msg { margin: 0; padding: 9px 12px; border-radius: 12px; background: #fff7e6; border: 1px solid #f3dfb0; font-size: .84rem; color: #6b5420; } html #app .xp-msg a { color: #6b5420; font-weight: 700; }
 html #app .xp-msg[hidden] { display: none; }
 html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html #app .xp.is-broken .xp-bars.is-on { display: none; }
@@ -9815,7 +9809,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html[data-theme="dark"] #app .xp { --xp-card: #182035; --xp-card2: #141A2C; --xp-soft: rgba(255,255,255,.07); --xp-bar: rgba(255,255,255,.16); --xp-line: rgba(255,255,255,.10); --xp-btn: #2a3352;
     box-shadow: 0 12px 26px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.05); }
   html[data-theme="dark"] #app .xp.is-playing .xp-state { color: #fff; background: color-mix(in srgb, var(--xp-acc) 30%, transparent); }
-  html[data-theme="dark"] #app .xp-resume { background: color-mix(in srgb, var(--xp-acc) 14%, transparent); border-color: color-mix(in srgb, var(--xp-acc) 28%, transparent); }
   html[data-theme="dark"] #app .xp-msg { background: rgba(243,180,60,.12); border-color: rgba(243,180,60,.3); color: #f3d79a; } html[data-theme="dark"] #app .xp-msg a { color: #f3d79a; }
   /* the Drive player that takes over when a file cannot stream */
   html #app .xp-drive { width: 100%; height: 96px; border: 0; border-radius: 14px; background: var(--xp-soft); }
@@ -9863,6 +9856,29 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) .tg-count{color:rgba(var(--tg-ink),0.5);background:rgba(var(--tg-ink),0.05);box-shadow:none;}
   /* rows divided by a hairline, inset to start under the title */
   html:not(.tg-x) #app .blocks .block:has(> .b-toggle:not(.vk-sec):not(.b-explain)) + .block:has(> .b-toggle:not(.vk-sec):not(.b-explain)){border-top:0;box-shadow:inset 41px 0 0 0 var(--surface), inset 0 1px 0 0 var(--hair);}
+
+
+  /* ===== v187: the expression found by a phrase search ("by mistake"), shown above its word's entry ===== */
+  html #app .dict-phrase{padding:18px 18px 16px;}
+  html #app .dph-kicker{display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;font:700 11px/1 var(--font-head);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);}
+  html #app .dph-kicker::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55;}
+  html #app .dict-phrase .dict-word{font-size:28px;line-height:1.15;}
+  html #app .dph-asked{margin:2px 0 8px;font-size:13.5px;color:var(--ink-soft);}
+  html #app .dph-def{margin:8px 0 4px;font-size:17px;line-height:1.5;color:var(--ink);}
+  html #app .dph-def b{font-weight:700;}
+  html #app .dph-ex{position:relative;margin-top:7px;padding-left:22px;font-family:var(--font-display);font-style:italic;font-size:16px;line-height:1.55;color:#2F4F8F;}
+  html #app .dph-ex::before{content:'';position:absolute;left:8px;top:.55em;bottom:.45em;width:2px;border-radius:2px;background:rgba(47,79,143,0.22);}
+  html[data-theme="dark"] #app .dph-ex{color:#A9C2F2;} html[data-theme="dark"] #app .dph-ex::before{background:rgba(169,194,242,0.3);}
+  html #app .dph-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);}
+  html #app .dph-foot .dict-card-btn{margin-left:0;}
+  html #app .dph-from{margin-left:auto;font-size:13px;color:var(--ink-soft);}
+  html #app .dph-from b{color:var(--ink);font-weight:700;}
+  html #app .dph-also{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  html #app .dph-also > span{font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-right:2px;}
+  html #app .dph-also .recent-chip{margin:0;}
+  html #app .dph-miss{margin:0 0 12px;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.5;color:var(--ink-soft);background:rgba(15,25,50,0.04);}
+  html #app .dph-miss b{color:var(--ink);}
+  html[data-theme="dark"] #app .dph-miss{background:rgba(255,255,255,0.05);}
 
 </style>
 </head>
@@ -10278,6 +10294,7 @@ let qotdOn = false;
 let dailyLog = {};
 let dictSuggestions = [];
 let dictAttribution = null;
+let dictPhrase = null;   /* v187: the expression found by a phrase search, shown first */
 
 /* my flashcards state */
 let myCards = [];
@@ -11435,30 +11452,8 @@ function hlExample(plain, mk, terms){
 function dictExpressionsHTML(){
   if(dictAttribution !== 'mw' || !dictResult) return '';
   const head = (dictResult[0] && dictResult[0].word) || dictQuery;
-  const seen = {}, items = [];
-  function add(expr, def, ex, label, exMk, extra){
-    const key = String(expr||'').toLowerCase().replace(/\s*\(.*?\)/g,'').trim();
-    if(!key || seen[key]){ if(seen[key] && ex && !seen[key].ex){ seen[key].ex = ex; seen[key].exMk = exMk||''; } return; }
-    const it = {expr:expr, def:def||'', ex:ex||'', exMk:exMk||'', label:label||'', exs:[], exsMk:[], see:[]};
-    if(extra){ it.exs = extra.examples||[]; it.exsMk = extra.examplesMk||[]; it.see = extra.see||[]; }
-    if(!it.exs.length && it.ex){ it.exs = [it.ex]; it.exsMk = [it.exMk]; }
-    seen[key] = it; items.push(it);
-  }
-  dictResult.forEach(function(en){
-    (en.meanings||[]).forEach(function(m){ (m.definitions||[]).reduce(function(a, d){ return a.concat([d], d.subs || []); }, []).forEach(function(d){
-      if(d.phrase) d.phrase.split(', ').forEach(function(ph){ add(ph, d.definition, d.example, d.label, (d.examplesMk||[])[0]); });
-      (d.notes||[]).forEach(function(n){
-        if(n.expr) add(n.expr, d.definition, (n.examples||[])[0] || '', d.label||'', (n.examplesMk||[])[0], {examples:(n.examples||[]).slice(0,2), examplesMk:(n.examplesMk||[]).slice(0,2)});
-        else if(n.textMk && n.textMk.indexOf('\uE000') !== -1){
-          (n.textMk.match(/\uE000([^\uE001]+)\uE001/g) || []).forEach(function(m){
-            const ph = m.replace(/[\uE000\uE001]/g,'').trim();
-            if(ph.split(' ').length > 1) add(ph, n.text, (n.examples||[])[0] || '', '', (n.examplesMk||[])[0], {examples:(n.examples||[]).slice(0,2), examplesMk:(n.examplesMk||[]).slice(0,2)});
-          });
-        }
-      });
-    }); });
-    ((en.mw && en.mw.phrases) || []).forEach(function(p){ add(p.phrase, p.definition, p.example, p.label, p.exampleMk, p); });
-  });
+  const shown = dictPhrase ? String(dictPhrase.expr).toLowerCase() : '';
+  const items = dictCollectExprs(dictResult, false).filter(function(it){ return String(it.expr).toLowerCase() !== shown; });
   const related = []; dictResult.forEach(function(en){ ((en.mw && en.mw.related) || []).forEach(function(r){ if(!related.some(function(x){ return x.word===r.word; })) related.push(r); }); });
   let h = '';
   if(items.length){
@@ -11482,6 +11477,237 @@ function dictExpressionsHTML(){
       related.map(function(r){ return '<button class="recent-chip" onclick="lookupWord(\''+escapeAttr(r.word)+'\')">'+escapeHtml(r.word)+(r.pos ? '<i style="opacity:.6;font-style:italic;margin-left:5px">'+escapeHtml(r.pos)+'</i>' : '')+'</button>'; }).join('') + '</div>';
   }
   return h;
+}
+/* ================= v187: finding expressions ("by mistake", "acquire a taste for", "make up your mind") =================
+   Merriam-Webster keeps set phrases inside the entry of one of their words, so searching "by mistake" used to show
+   only the noun "mistake". Now a search of two or more words looks for the expression itself and shows it first,
+   with its meaning and examples, above the entry it belongs to. The search forgives what learners commonly get wrong:
+   a missing or extra "a / an / the", "my / your / someone's", a plural "s" or a different verb form
+   (made, making → make), a missing little word at the end ("acquire a taste" → "acquire a taste for") and small
+   spelling mistakes ("aquire a taste"). */
+const PH_DROP = {a:1,an:1,the:1,someone:1,somebody:1,something:1,sb:1,sth:1,one:1,"one's":1,oneself:1,"someone's":1,"somebody's":1,"something's":1,
+  my:1,your:1,his:1,her:1,its:1,our:1,their:1,me:1,you:1,him:1,us:1,them:1,i:1,we:1,they:1,he:1,she:1,it:1,
+  myself:1,yourself:1,himself:1,herself:1,itself:1,ourselves:1,yourselves:1,themselves:1,etc:1};
+const PH_PARTICLE = {for:1,of:1,to:1,at:1,in:1,on:1,by:1,with:1,up:1,down:1,out:1,off:1,over:1,into:1,onto:1,about:1,from:1,away:1,back:1,around:1,round:1,through:1,as:1,upon:1};
+const PH_IRREG = {made:'make',makes:'make',making:'make',took:'take',taken:'take',taking:'take',gave:'give',given:'give',giving:'give',
+  went:'go',gone:'go',goes:'go',going:'go',got:'get',gotten:'get',getting:'get',had:'have',has:'have',having:'have',
+  did:'do',done:'do',does:'do',doing:'do',was:'be',were:'be',been:'be',is:'be',are:'be',am:'be',being:'be',
+  came:'come',coming:'come',kept:'keep',paid:'pay',brought:'bring',caught:'catch',ran:'run',running:'run',lost:'lose',
+  broke:'break',broken:'break',said:'say',saw:'see',seen:'see',found:'find',held:'hold',told:'tell',thought:'think',
+  fell:'fall',fallen:'fall',met:'meet',left:'leave',felt:'feel',set:'set',let:'let',spoke:'speak',spoken:'speak',
+  drew:'draw',drawn:'draw',threw:'throw',thrown:'throw',won:'win',stood:'stand',sent:'send',spent:'spend',built:'build',
+  bought:'buy',taught:'teach',grew:'grow',grown:'grow',knew:'know',known:'know',wrote:'write',written:'write',
+  became:'become',began:'begin',begun:'begin',chose:'choose',chosen:'choose',led:'lead',heard:'hear',understood:'understand',
+  mistook:'mistake',mistaken:'mistake',sat:'sit',slept:'sleep',woke:'wake',woken:'wake',wore:'wear',worn:'wear',
+  ate:'eat',eaten:'eat',drank:'drink',drunk:'drink',rode:'ride',ridden:'ride',rose:'rise',risen:'rise',shook:'shake',shaken:'shake',
+  children:'child',people:'person',men:'man',women:'woman',feet:'foot',teeth:'tooth',lives:'life',knives:'knife'};
+/* a rough stem, applied the same way to what the student typed and to the dictionary's phrase */
+function phStem(w){
+  w = String(w||'').toLowerCase().replace(/[’']s$/, '');
+  if(PH_IRREG[w]) w = PH_IRREG[w];
+  if(w.length > 4 && /ies$/.test(w)) w = w.slice(0, -3) + 'y';
+  else if(w.length > 4 && /ied$/.test(w)) w = w.slice(0, -3) + 'y';
+  else if(w.length > 5 && /ing$/.test(w)) w = w.slice(0, -3);
+  else if(w.length > 4 && /ed$/.test(w)) w = w.slice(0, -2);
+  else if(w.length > 4 && /(?:ches|shes|sses|xes|zes)$/.test(w)) w = w.slice(0, -2);
+  else if(w.length > 3 && /[^su]s$/.test(w)) w = w.slice(0, -1);
+  if(w.length > 3 && /e$/.test(w)) w = w.slice(0, -1);
+  if(w.length > 3 && /([b-df-hj-np-tv-z])\1$/.test(w)) w = w.slice(0, -1);
+  return w;
+}
+function phEdit(a, b){
+  if(a === b) return 0; if(Math.abs(a.length - b.length) > 2) return 9;
+  let prev = []; for(let j=0;j<=b.length;j++) prev[j] = j;
+  for(let i=1;i<=a.length;i++){ const cur = [i]; for(let j=1;j<=b.length;j++){ cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1] + (a[i-1]===b[j-1] ? 0 : 1)); } prev = cur; }
+  return prev[b.length];
+}
+/* "acquire a taste for (something)" -> [["acquire"],["taste"],["for"]]; "in the first/second place" keeps both
+   "first" and "second" as choices for one word. Returns the words without articles, pronouns and placeholders. */
+function phTokens(s){
+  return String(s||'').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[‘’]/g, "'").replace(/[^a-z'\/\s-]/g, ' ').replace(/-/g, ' ')
+    .split(/\s+/).filter(Boolean).map(function(t){ return t.split('/').filter(Boolean); })
+    .filter(function(alts){ return !alts.every(function(a){ return PH_DROP[a] || PH_DROP[a.replace(/'s$/, '')]; }); });
+}
+function phWordScore(q, alts){
+  let best = 0; const qs = phStem(q);
+  alts.forEach(function(e){
+    if(e === q){ best = 1; return; }
+    const es = phStem(e);
+    if(es === qs){ best = Math.max(best, 0.75); return; }
+    const d = phEdit(qs, es), n = Math.max(qs.length, es.length);
+    if(n >= 4 && d <= (n >= 7 ? 2 : 1)) best = Math.max(best, phEdit(q, e) <= 1 ? 0.65 : 0.55);   // one letter off as typed counts more
+  });
+  return best;
+}
+/* how well what the student typed (q) matches a dictionary phrase (e): 0 to 1. Every word the student typed must be
+   in the phrase; words of the phrase the student left out cost points, a little word at the end costs very little. */
+function phScore(qTok, eTok){
+  if(!qTok.length || !eTok.length) return 0;
+  const used = {}; let got = 0, total = 0, lastIdx = -1, inOrder = true;
+  const qWords = qTok.map(function(a){ return a[0]; });
+  for(let qi=0; qi<qWords.length; qi++){
+    let bi = -1, bs = 0;
+    for(let ei=0; ei<eTok.length; ei++){ if(used[ei]) continue; const s = phWordScore(qWords[qi], eTok[ei]); if(s > bs || (s === bs && s > 0 && bi < lastIdx && ei > lastIdx)){ bs = s; bi = ei; } }
+    if(bi < 0 || bs === 0) return 0;
+    used[bi] = bs; if(bi < lastIdx) inOrder = false; lastIdx = bi;
+  }
+  eTok.forEach(function(alts, ei){
+    const particle = alts.every(function(a){ return PH_PARTICLE[a]; });
+    const w = used[ei] ? 1 : particle ? (ei === eTok.length - 1 ? 0.2 : 0.35) : 1;
+    total += w; if(used[ei]) got += used[ei];
+  });
+  return (got / total) * (inOrder ? 1 : 0.9);
+}
+/* every expression in a set of entries: set phrases, phrases of a meaning, "often + of" patterns, phrases in bold in a
+   usage note, and (withExamples) words in bold in an example sentence ("Everybody makes mistakes") */
+function dictCollectExprs(entries, withExamples){
+  const seen = {}, items = [];
+  let curEn = null;
+  function add(expr, def, ex, label, exMk, extra, kind){
+    const key = String(expr||'').toLowerCase().replace(/\s*\(.*?\)/g,'').trim();
+    if(!key) return;
+    const it = {expr:expr, def:def||'', ex:ex||'', exMk:exMk||'', label:label||'', exs:[], exsMk:[], see:[], kind:kind||'phrase', en:curEn};
+    if(extra){ it.exs = extra.examples||[]; it.exsMk = extra.examplesMk||[]; it.see = extra.see||[]; }
+    if(!it.exs.length && it.ex){ it.exs = [it.ex]; it.exsMk = [it.exMk]; }
+    const old = seen[key];
+    if(old){
+      /* "look forward to" under "forward" only says "see look"; the one under "look" has the meaning: keep that one */
+      if(!old.def && it.def && (old.kind === it.kind || it.kind !== 'example')){ items[items.indexOf(old)] = it; seen[key] = it; }
+      else if(ex && !old.ex){ old.ex = ex; old.exMk = exMk||''; if(!old.exs.length){ old.exs = [ex]; old.exsMk = [exMk||'']; } }
+      return;
+    }
+    seen[key] = it; items.push(it);
+  }
+  const later = [];
+  const fromMk = function(mks, plain, d){
+    (mks||[]).forEach(function(mk, xi){
+      (String(mk).match(/([^]+)/g) || []).forEach(function(m){
+        const ph = m.replace(/[]/g,'').trim();
+        if(ph.split(' ').length > 1) later.push([curEn, ph, d.definition, (plain||[])[xi] || '', d.label||'', mk, {examples:[(plain||[])[xi] || ''], examplesMk:[mk]}, 'example']);
+      });
+    });
+  };
+  (entries||[]).forEach(function(en){
+    curEn = en;
+    (en.meanings||[]).forEach(function(m){ (m.definitions||[]).reduce(function(a, d){ return a.concat([d], d.subs || []); }, []).forEach(function(d){
+      if(d.phrase) d.phrase.split(', ').forEach(function(ph){ add(ph, d.definition, d.example, d.label, (d.examplesMk||[])[0]); });
+      (d.notes||[]).forEach(function(n){
+        if(n.expr) add(n.expr, d.definition, (n.examples||[])[0] || '', d.label||'', (n.examplesMk||[])[0], {examples:(n.examples||[]).slice(0,2), examplesMk:(n.examplesMk||[]).slice(0,2)});
+        else if(n.textMk && n.textMk.indexOf('') !== -1){
+          (n.textMk.match(/([^]+)/g) || []).forEach(function(m){
+            const ph = m.replace(/[]/g,'').trim();
+            if(ph.split(' ').length > 1) add(ph, n.text, (n.examples||[])[0] || '', '', (n.examplesMk||[])[0], {examples:(n.examples||[]).slice(0,2), examplesMk:(n.examplesMk||[]).slice(0,2)});
+          });
+        }
+      });
+      if(withExamples){ fromMk(d.examplesMk, d.examples, d); (d.notes||[]).forEach(function(n){ fromMk(n.examplesMk, n.examples, d); }); }
+    }); });
+    ((en.mw && en.mw.phrases) || []).forEach(function(p){ add(p.phrase, p.definition, p.example, p.label, p.exampleMk, p); });
+  });
+  later.forEach(function(a){ curEn = a[0]; add.apply(null, a.slice(1)); });   // set phrases first, so they win over the same words in an example
+  return items;
+}
+/* the best match for a phrase search among the entries looked up so far */
+function phBest(qTok, pools){
+  const hits = [];
+  pools.forEach(function(entries){
+    dictCollectExprs(entries, true).forEach(function(it){
+      const alts = String(it.expr).split(/,\s+|;\s+|\s+or\s+(?=[a-z]+\s)/i);   // "give it a rest, give (something) a rest"
+      let s = 0, dist = 9; alts.forEach(function(a){ const t = phTokens(a); if(!t.length) return; const v = phScore(qTok, t) * (it.kind === 'example' ? 0.97 : 1); if(v > s){ s = v; dist = phDist(qTok, t); } });
+      if(s > 0) hits.push({it: it, score: s, dist: dist, entries: entries});
+    });
+  });
+  hits.sort(function(a, b){
+    if(Math.abs(a.score - b.score) < 0.06 && a.dist !== b.dist) return a.dist - b.dist;
+    return b.score - a.score || (b.it.def ? 1 : 0) - (a.it.def ? 1 : 0) || a.it.expr.length - b.it.expr.length; });
+  const out = [];
+  hits.forEach(function(h){ const k = h.it.expr.toLowerCase().replace(/\s*\(.*?\)/g,''); if(!out.some(function(o){ return o.key === k; })){ h.key = k; out.push(h); } });
+  return out;
+}
+/* how far the student's spelling is from the phrase's words (used only to choose between two equally good matches:
+   "aquire a taste" is nearer "acquire a taste for" than "acquired taste") */
+function phDist(qTok, eTok){
+  let d = 0; qTok.forEach(function(q){ let b = 9; eTok.forEach(function(alts){ alts.forEach(function(e){ b = Math.min(b, phEdit(q[0], e)); }); }); d += b; });
+  return d;
+}
+const PH_MIN = 0.7;
+let phFallback = null;
+async function tryPhrase(w){
+  phFallback = null;
+  const raw = String(w||'').trim();
+  if(raw.split(/\s+/).length < 2) return false;
+  const qTok = phTokens(raw);
+  if(qTok.length < 2) return false;              // "a mistake" is just the word "mistake"
+  const pools = [], looked = {};
+  const look = async function(term){
+    term = String(term||'').trim().toLowerCase(); if(!term || looked[term]) return null; looked[term] = 1;
+    let r = null; try{ r = await mwLookup(term); }catch(e){ return null; }
+    if(r && !r.suggestions && r.length) pools.push(r);
+    return r;
+  };
+  /* 1. the whole phrase, and Merriam-Webster's suggestions that look like it ("make up my mind" -> "make up your mind") */
+  const r0 = await look(raw);
+  if(r0 && r0.suggestions){
+    const close = r0.suggestions.filter(function(s){ return phScore(qTok, phTokens(s)) >= PH_MIN; }).slice(0, 2);
+    for(let i=0;i<close.length;i++) await look(close[i]);
+  }
+  /* the phrase is a dictionary word in its own right ("piece of cake"): show its entry as usual */
+  for(let i=0;i<pools.length;i++){
+    const en = pools[i].filter(function(e){ return /\s/.test(e.word||'') && phScore(qTok, phTokens(e.word)) >= 0.95; })[0];
+    if(en){ dictResult = [en].concat(pools[i].filter(function(e){ return e !== en; })); dictAttribution = 'mw'; addRecentWord(raw); return true; }
+  }
+  let best = phBest(qTok, pools);
+  /* 2. not there yet: look in the entries of its main words (the longest first), fixing a misspelt word on the way */
+  if(!best.length || best[0].score < 0.9 || !best[0].it.def){   // no meaning yet: "get rid of" under "get" only says "see rid"
+    const words = qTok.map(function(a){ return a[0]; }).filter(function(t){ return !PH_PARTICLE[t] && t.length > 2; })
+      .sort(function(a, b){ return b.length - a.length; }).slice(0, 3);
+    for(let i=0;i<words.length;i++){
+      const r = await look(words[i]);
+      if(r && r.suggestions){
+        const fix = r.suggestions.filter(function(s){ return s.indexOf(' ') === -1 && phEdit(s.toLowerCase(), words[i]) <= 2; })[0];
+        if(fix) await look(fix);
+      }
+    }
+    best = phBest(qTok, pools);
+  }
+  if(!best.length || best[0].score < PH_MIN){
+    /* not in the dictionary as an expression: keep its main word's entry, in case nothing else knows the phrase */
+    const main = pools.filter(function(p){ return p[0] && p[0].word && p[0].word.indexOf(' ') === -1; }).pop();
+    phFallback = main ? {query: raw, entries: main} : null;
+    return false;
+  }
+  const top = best[0];
+  dictResult = top.it.en ? [top.it.en].concat(top.entries.filter(function(e){ return e !== top.it.en; })) : top.entries;   // the entry with the expression first
+  dictAttribution = 'mw';
+  dictPhrase = Object.assign({}, top.it, {query: raw, score: top.score,
+    also: best.slice(1).filter(function(h){ return h.score >= PH_MIN + 0.05; }).slice(0, 3).map(function(h){ return h.it.expr; })});
+  addRecentWord(raw);
+  return true;
+}
+/* the expression, shown first: its meaning, examples, Listen and + Card */
+function dictPhraseHTML(){
+  const p = dictPhrase; if(!p) return '';
+  if(p.miss) return '<div class="dph-miss">\u201C' + escapeHtml(p.query) + '\u201D isn\u2019t in the dictionary as an expression. Here is the word <b>' + escapeHtml((dictResult && dictResult[0] && dictResult[0].word) || '') + '</b>; its expressions are at the end.</div>';
+  const fromEx = p.kind === 'example';
+  const title = fromEx ? p.query.toLowerCase().replace(/\s+/g, ' ') : p.expr;
+  const head = dictResult && dictResult[0] ? dictResult[0].word : '';
+  const same = title.toLowerCase().replace(/[^a-z]+/g, ' ').trim() === p.query.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+  const saveBack = (p.def || '') + (p.exs[0] ? '\n“' + p.exs[0] + '”' : '');
+  return '<div class="dict-card dict-phrase">' +
+    '<div class="dph-kicker">' + (fromEx ? 'Common phrase' : 'Expression') + '</div>' +
+    '<div class="dict-word-row"><span class="dict-word">' + escapeHtml(title) + '</span>' +
+      '<button class="dict-audio-btn" onclick="speakWord(\'' + escapeAttr(title.replace(/\s*\(.*?\)/g, '')) + '\')" title="Pronounce">▶</button></div>' +
+    (!same && !fromEx ? '<div class="dph-asked">You searched “' + escapeHtml(p.query) + '”</div>' : '') +
+    (p.label ? '<span class="def-label">' + escapeHtml(p.label) + '</span>' : '') +
+    (p.def ? '<div class="dph-def">' + (fromEx && head ? '<b>' + escapeHtml(head) + ':</b> ' : '') + escapeHtml(p.def) + '</div>' : '') +
+    p.exs.filter(Boolean).slice(0, 3).map(function(x, xi){ return '<div class="dph-ex">“' + hlExample(x, p.exsMk[xi], [p.expr]) + '”</div>'; }).join('') +
+    (p.see && p.see.length ? '<div class="dx-see">See ' + p.see.map(function(w){ return '<button onclick="lookupWord(\'' + escapeAttr(w) + '\')">' + escapeHtml(w) + ' ›</button>'; }).join('') + '</div>' : '') +
+    '<div class="dph-foot">' +
+      (cardFrontExists(title) ? '<span class="dict-card-saved">✓ In my cards</span>' : '<button class="dict-card-btn" onclick="dictSaveExpr(this)" data-f="' + escapeAttr(title) + '" data-b="' + escapeAttr(saveBack) + '">+ Card</button>') +
+      (head ? '<span class="dph-from">From the entry for <b>' + escapeHtml(head) + '</b> ↓</span>' : '') +
+    '</div>' +
+    (p.also && p.also.length ? '<div class="dph-also"><span>Did you mean</span>' + p.also.map(function(a){ return '<button class="recent-chip" onclick="lookupWord(\'' + escapeAttr(a.replace(/\s*\(.*?\)/g, '').trim()) + '\')">' + escapeHtml(a) + '</button>'; }).join('') + '</div>' : '') +
+  '</div>';
 }
 function dictSaveExpr(btn){
   if(addMyCard(btn.getAttribute('data-f'), btn.getAttribute('data-b'))){ showMiniToast('Saved to your Cards'); render(); }
@@ -12434,13 +12660,17 @@ async function lookupWord(w){
   w = (w||'').trim();
   if(!w) return;
   dictQuery = w;
-  dictLoading = true; dictError = null; dictResult = null; dictSuggestions = []; dictAttribution = null;
+  dictLoading = true; dictError = null; dictResult = null; dictSuggestions = []; dictAttribution = null; dictPhrase = null;
   dictRedirect = null; dictAlsoVerb = null; dictMeta = null; dictSimplified = false;
   render();
   let handled = false;
-  try{ handled = await tryLearners(w); }catch(e){ handled = false; }
+  try{ handled = await tryPhrase(w); }catch(e){ handled = false; }
+  if(!handled){ try{ handled = await tryLearners(w); }catch(e){ handled = false; } }
   if(!handled){ try{ handled = await tryFreeDict(w); }catch(e){ handled = false; } }
   if(!handled){ try{ handled = await tryAiDict(w); }catch(e){ handled = false; } }
+  if(!handled && phFallback && phFallback.query === w){
+    dictResult = phFallback.entries; dictAttribution = 'mw'; dictPhrase = {miss: true, query: w}; handled = true; addRecentWord(w);
+  }
   if(handled && dictResult){ try{ await refineDictResult(); }catch(e){} }
   if(handled && dictResult){ try{ await applyWordMeta(); }catch(e){} }
   if(!handled){
@@ -12691,7 +12921,7 @@ async function ensureExamples(){
 /* ================= v67: Merriam-Webster's Learner's Dictionary ================= */
 const MW_KEY = '53b112f6-e6a6-47b4-97ca-243fa187d3bb';
 const MW_URL = 'https://www.dictionaryapi.com/api/v3/references/learners/json/';
-let mwCache = deviceGet('mw-cache6', {});
+let mwCache = deviceGet('mw-cache7', {});
 function mwClean(t){
   return String(t||'').replace(/^\s*\{bc\}/,'')
     .replace(/\{bc\}/g,': ').replace(/\{ldquo\}/g,'\u201C').replace(/\{rdquo\}/g,'\u201D')
@@ -12728,7 +12958,10 @@ function mwReadSense(sense, head){
     else if(k === 'vis'){ out.examples = out.examples.concat(vis(v)); out.examplesMk = out.examplesMk.concat(visMk(v)); }
     else if(k === 'wsgram' && !out.label) out.label = mwClean(v);
     else if(k === 'uns' || k === 'snote'){
-      (v || []).forEach(function(group){
+      /* a usage note is either a list of groups or, for "snote", one group of [type, value] pairs; read both
+         (v187: the second kind used to lose its examples, e.g. "acquire a taste for … raw fish") */
+      const groups = (v && v.length && Array.isArray(v[0]) && typeof v[0][0] === 'string') ? [v] : (v || []);
+      groups.forEach(function(group){
         const note = {text:'', examples:[], examplesMk:[]};
         (Array.isArray(group[0]) ? group : [group]).forEach(function(g){
           if(g[0]==='text' || g[0]==='t'){ if(!note.text){ note.text = mwClean(g[1]); note.textMk = mwCleanMk(g[1]); } }
@@ -12878,7 +13111,7 @@ async function mwLookup(word){
         if(uro){ result = [mwUroEntry(uro, e)]; break; }
       }
       if(result){
-        mwCache[w] = result; deviceSet('mw-cache6', mwCache);
+        mwCache[w] = result; deviceSet('mw-cache7', mwCache);
         return result;
       }
     }
@@ -12894,14 +13127,14 @@ async function mwLookup(word){
       return {word: String((e.hwi && e.hwi.hw) || w).replace(/\*/g,''), phonetic: ipa ? '/'+ipa+'/' : '',
         phonetics: audio ? [{text: ipa ? '/'+ipa+'/' : '', audio: audio}] : [],
         meanings: [{partOfSpeech: e.fl || '', definitions: mwSenses(e)}], source:'mw', mw: mwExtras(e)};
-    }).filter(function(e){ return e.meanings[0].definitions.length; });
+    }).filter(function(e){ return e.meanings[0].definitions.length || (e.mw && e.mw.phrases.length); });   // "rid" has only expressions (get rid of)
     if(entries.length) result = entries;
   }else if(Array.isArray(data)){
     result = {suggestions: data.filter(function(x){ return typeof x === 'string'; }).slice(0, 6)};
   }
   mwCache[w] = result;
   const keys = Object.keys(mwCache); if(keys.length > 400){ keys.slice(0, keys.length - 400).forEach(function(k){ delete mwCache[k]; }); }
-  deviceSet('mw-cache6', mwCache);
+  deviceSet('mw-cache7', mwCache);
   return result;
 }
 async function tryLearners(w){
@@ -17334,6 +17567,7 @@ function renderDictionary(){
   }
   if(dictResult){
     const entry = dictResult[0];
+    html += dictPhraseHTML();
     const phon = entry.phonetic || (entry.phonetics||[]).map(function(p){return p.text;}).filter(Boolean)[0] || '';
     const audioObj = (entry.phonetics||[]).filter(function(p){ return p.audio; })[0];
     html += '<div class="dict-card">' +
@@ -18674,7 +18908,7 @@ function embedHTML(b, isAudio){
    in the course content, so pasting a "Anyone with the link" Drive link into an audio block is all it takes.
    If the relay cannot play a file, Drive's direct link is tried once, then Drive's own player takes its place.
    The player: a waveform you tap or drag, the time so far and the time left, back / forward 10 seconds, speed
-   (1×, 1.25×, 1.5×, 0.75×), volume, "Play again" at the end, "Continue" from where you stopped (on this device),
+   (1×, 1.25×, 1.5×, 0.75×), volume, "Play again" at the end, (no "continue where you stopped": removed in v187),
    lock-screen and earphone controls (Media Session), one recording at a time, and keys on a computer
    (Space or K play/pause, ← → or J/L 10 seconds). */
 function driveIdOf(url){
@@ -18708,7 +18942,6 @@ function xpPlayerHTML(o){
       '<button type="button" class="xp-skip" data-xp="+10" aria-label="Forward 10 seconds">'+skip(true, 10)+'</button></span>' +
       '<span class="xp-vol"><button type="button" class="xp-mute" data-xp="mute" aria-label="Mute">'+I('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="xp-wv" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>', 1.9)+'</button><input type="range" class="xp-volume" min="0" max="1" step="0.05" value="1" aria-label="Volume"></span>' +
     '</div>' +
-    '<div class="xp-resume" hidden><span>You stopped at <b class="xp-rt">0:00</b></span><button type="button" data-xp="resume">Continue</button><button type="button" data-xp="restart">Start again</button></div>' +
     '<p class="xp-msg" hidden>This recording could not stream here, so Google Drive’s own player is below.'+(id ? ' <a href="https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view" target="_blank" rel="noopener">Open it in Google Drive ↗</a>' : '')+'</p>' +
   '</div>';
 }
@@ -18718,9 +18951,6 @@ function auPlayerHTML(b){ return xpPlayerHTML({ id: driveIdOf(b.url), over: 'Aud
   const fmt = function(s){ return isFinite(s) && s >= 0 ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '--:--'; };
   const SPEEDS = [1, 1.25, 1.5, 0.75];
   const box = function(a){ return a && a.closest ? a.closest('.xp') : null; };
-  const posKey = function(p){ return 'inspire-pos-' + (p.dataset.key || ''); };
-  const getPos = function(p){ try{ return +localStorage.getItem(posKey(p)) || 0; }catch(e){ return 0; } };
-  const setPos = function(p, t){ try{ t > 3 ? localStorage.setItem(posKey(p), String(Math.floor(t))) : localStorage.removeItem(posKey(p)); }catch(e){ /* private mode */ } };
   const q = function(p, s){ return p.querySelector(s); };
 
   function paint(p){ const a = q(p, 'audio'); if(!a) return;
@@ -18738,7 +18968,6 @@ function auPlayerHTML(b){ return xpPlayerHTML({ id: driveIdOf(b.url), over: 'Aud
 
   function play(p){ const a = q(p, 'audio'); p.dataset.wantPlay = '1';
     if(a.ended || (a.duration && a.currentTime >= a.duration - .05)) a.currentTime = 0;
-    q(p, '.xp-resume').hidden = true;
     p.classList.add('is-loading'); paint(p); const pr = a.play(); if(pr && pr.catch) pr.catch(function(){ p.classList.remove('is-loading'); paint(p); }); }
   const skip = function(a, s){ a.currentTime = Math.max(0, Math.min((a.duration || 1e9) - .1, a.currentTime + s)); };
 
@@ -18758,8 +18987,6 @@ function auPlayerHTML(b){ return xpPlayerHTML({ id: driveIdOf(b.url), over: 'Aud
     if(k === '-10' || k === '+10') skip(a, +k);
     else if(k === 'speed'){ const i = SPEEDS.indexOf(a.playbackRate); a.playbackRate = SPEEDS[(i + 1) % SPEEDS.length]; }
     else if(k === 'mute') a.muted = !a.muted;
-    else if(k === 'resume'){ const t = getPos(p); if(a.readyState >= 1) a.currentTime = t; else a.addEventListener('loadedmetadata', function(){ a.currentTime = t; }, { once: true }); q(p, '.xp-resume').hidden = true; play(p); }
-    else if(k === 'restart'){ a.currentTime = 0; setPos(p, 0); q(p, '.xp-resume').hidden = true; play(p); }
     paint(p); });
 
   /* the waveform: drag or tap to move; the time follows the finger */
@@ -18779,22 +19006,15 @@ function auPlayerHTML(b){ return xpPlayerHTML({ id: driveIdOf(b.url), over: 'Aud
     else if((e.key === 'ArrowLeft' || e.key === 'j') && !e.target.matches('.xp-seek')){ e.preventDefault(); skip(a, -10); }
     else if((e.key === 'ArrowRight' || e.key === 'l') && !e.target.matches('.xp-seek')){ e.preventDefault(); skip(a, 10); } });
 
-  let saveT = 0;
   ['play', 'pause', 'timeupdate', 'loadedmetadata', 'durationchange', 'ratechange', 'volumechange', 'ended', 'playing', 'waiting', 'canplay', 'seeked'].forEach(function(ev){ document.addEventListener(ev, function(e){
     const a = e.target, p = box(a); if(!(a instanceof HTMLAudioElement) || !p) return;
-    if(ev === 'play'){ document.querySelectorAll('audio').forEach(function(x){ if(x !== a && !x.paused) x.pause(); }); session(p); q(p, '.xp-resume').hidden = true; }   // one at a time
+    if(ev === 'play'){ document.querySelectorAll('audio').forEach(function(x){ if(x !== a && !x.paused) x.pause(); }); session(p); }   // one at a time
     if(ev === 'waiting') p.classList.add('is-loading'); if(ev === 'playing' || ev === 'canplay' || ev === 'pause' || ev === 'seeked') p.classList.remove('is-loading');
-    if(ev === 'loadedmetadata'){ const t = getPos(p); if(t > 5 && a.duration && t < a.duration - 5 && a.currentTime < 1){ q(p, '.xp-rt').textContent = fmt(t); q(p, '.xp-resume').hidden = false; } }
-    if(ev === 'timeupdate' && Date.now() - saveT > 4000){ saveT = Date.now(); setPos(p, a.currentTime); }
-    if(ev === 'pause') setPos(p, a.currentTime);
-    if(ev === 'ended') setPos(p, 0);
     if('mediaSession' in navigator && (ev === 'play' || ev === 'pause')) try{ navigator.mediaSession.playbackState = ev === 'play' ? 'playing' : 'paused'; }catch(err){ /* ignore */ }
     paint(p); }, true); });
 
-  /* the saved place shows before the recording loads, so "Continue" is there straight away */
-  const offer = function(){ document.querySelectorAll('.xp:not([data-offered])').forEach(function(p){ p.dataset.offered = '1'; const t = getPos(p); if(t > 5){ q(p, '.xp-rt').textContent = fmt(t); q(p, '.xp-resume').hidden = false; } }); };
-  const start = function(){ const app = document.getElementById('app'); if(app) new MutationObserver(offer).observe(app, { childList: true, subtree: true }); offer(); };
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  /* v187: the player no longer offers "Continue where you stopped"; forget places saved by earlier versions */
+  try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('inspire-pos-') === 0) localStorage.removeItem(k); }); }catch(e){ /* private mode */ }
 
   /* the relay failed: try Drive's direct link once, then Drive's own player takes over */
   document.addEventListener('error', function(e){ const a = e.target, p = box(a); if(!(a instanceof HTMLAudioElement) || !p) return;
