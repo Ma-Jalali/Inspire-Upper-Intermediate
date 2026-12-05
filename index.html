@@ -9821,6 +9821,49 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .xp-drive { width: 100%; height: 96px; border: 0; border-radius: 14px; background: var(--xp-soft); }
   html #app .xp-drive[hidden] { display: none; }
 
+
+  /* ===== v186: toggles, calm and neutral =====
+     Toggles no longer take the accent colour (no tinted rows, coloured chevrons, coloured guide line or ripple).
+     They read as a clean list: plain rows divided by hairlines, a soft neutral chevron button that turns as the
+     toggle opens, the title a touch stronger when open, and a quiet grey guide line beside the content.
+     "Explain this" toggles keep their own amber look. Dark mode uses the same design in white tints. */
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain){--tg-ink:15,25,50;border-radius:0;}
+  html[data-theme="dark"]:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain){--tg-ink:255,255,255;}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) + .b-toggle{margin-top:0;}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head,
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain).open > .toggle-head{
+    background:transparent;box-shadow:none;border:none;border-radius:14px;margin:0 -10px;padding:13px 10px 13px 8px;gap:13px;
+    font-size:15.5px;font-weight:600;letter-spacing:-.005em;color:var(--ink);
+    transition:background .25s ease, transform .3s var(--v-spring, ease);}
+  @media (hover:hover){
+    html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head:hover{background:rgba(var(--tg-ink),0.035);}
+    html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head:hover .arrow{box-shadow:0 0 0 1px rgba(var(--tg-ink),0.16), 0 2px 6px -2px rgba(15,25,50,0.18);}
+  }
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head:active{background:rgba(var(--tg-ink),0.05);transform:scale(.99);}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head:focus-visible{outline:2px solid rgba(var(--tg-ink),0.35);outline-offset:1px;}
+  /* the chevron: a small neutral button */
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head .arrow{
+    flex-shrink:0;width:28px;height:28px;border-radius:50%;color:rgba(var(--tg-ink),0.55);background:var(--surface);
+    box-shadow:0 0 0 1px rgba(var(--tg-ink),0.10), 0 1px 3px -1px rgba(15,25,50,0.12);transform:none;}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head .arrow svg{width:12px;height:12px;transition:transform .45s cubic-bezier(.34,1.45,.64,1);}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain).open > .toggle-head .arrow{
+    transform:none;color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px rgba(var(--tg-ink),0.16), 0 2px 6px -2px rgba(15,25,50,0.16);}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain).open > .toggle-head .arrow svg{transform:rotate(90deg);}
+  html[data-theme="dark"]:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head .arrow,
+  html[data-theme="dark"]:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain).open > .toggle-head .arrow{background:rgba(255,255,255,0.06);}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head .toggle-title{transition:color .2s ease;}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain):not(.open) > .toggle-head .toggle-title{color:rgba(var(--tg-ink),0.86);}
+  html[data-theme="dark"]:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain):not(.open) > .toggle-head .toggle-title{color:rgba(255,255,255,0.88);}
+  /* the content: a quiet grey guide line, lined up under the chevron */
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-body{padding:2px 0 12px 33px;}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-body::before{left:13px;top:2px;bottom:14px;width:1.5px;background:rgba(var(--tg-ink),0.12);opacity:1;}
+  /* the tap ripple and the item count, neutral too */
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head .tg-ripple{background:radial-gradient(circle, rgba(var(--tg-ink),0.08) 0%, rgba(var(--tg-ink),0.03) 45%, rgba(var(--tg-ink),0) 70%);}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) > .toggle-head .touch-glow{background:radial-gradient(circle, rgba(var(--tg-ink),0.07) 0%, rgba(var(--tg-ink),0.02) 34%, rgba(var(--tg-ink),0) 62%);}
+  html:not(.tg-x) #app .b-toggle:not(.vk-sec):not(.b-explain) .tg-count{color:rgba(var(--tg-ink),0.5);background:rgba(var(--tg-ink),0.05);box-shadow:none;}
+  /* rows divided by a hairline, inset to start under the title */
+  html:not(.tg-x) #app .blocks .block:has(> .b-toggle:not(.vk-sec):not(.b-explain)) + .block:has(> .b-toggle:not(.vk-sec):not(.b-explain)){border-top:0;box-shadow:inset 41px 0 0 0 var(--surface), inset 0 1px 0 0 var(--hair);}
+
 </style>
 </head>
 <body>
