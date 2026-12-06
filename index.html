@@ -9880,6 +9880,52 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .dph-miss b{color:var(--ink);}
   html[data-theme="dark"] #app .dph-miss{background:rgba(255,255,255,0.05);}
 
+  /* ===== v188: the student profile, tidied =====
+     Tabs: each is as wide as its word, and the bar turns solid once it reaches the top of the screen.
+     The three numbers on the card open their tabs. "Me" has shortcuts to its parts. Small repairs: the 90%
+     label no longer sits under a bar, the streak stays on one line, the "I'll be away" form fits its card. */
+  html #app .ma-root .ma-tabs{grid-template-columns:var(--cols, repeat(var(--n),1fr));transition:box-shadow .35s ease, background-color .35s ease;}
+  html #app .ma-root .ma-tabs button{font-size:14px;padding:10px 2px;min-width:0;}
+  html #app .ma-root .ma-thumb{left:calc(4px + (100% - 8px) * var(--tl, 0));width:calc((100% - 8px) * var(--tw, .25));transform:none;will-change:left,width;
+    transition:left .52s var(--ma-spring, cubic-bezier(.32,.72,0,1)), width .52s var(--ma-spring, cubic-bezier(.32,.72,0,1));}
+  html #app .ma-root .ma-tabs.dragging .ma-thumb{transition:none;}
+  html #app .ma-root .ma-tabs.stuck{background:linear-gradient(color-mix(in srgb, var(--line) 70%, transparent), color-mix(in srgb, var(--line) 70%, transparent)), var(--surface);
+    box-shadow:0 0 0 8px var(--paper), 0 16px 22px -14px rgba(15,25,60,.34);}
+  html[data-theme="dark"] #app .ma-root .ma-tabs.stuck{background:linear-gradient(rgba(255,255,255,.08), rgba(255,255,255,.08)), var(--paper);box-shadow:0 0 0 8px var(--paper), 0 16px 22px -12px rgba(0,0,0,.7);}
+  @keyframes maDotPulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.5);}70%,100%{box-shadow:0 0 0 6px rgba(var(--accent-rgb),0);}}
+  html #app .ma-root .ma-tab-dot{animation:maDotPulse 2.4s ease-out infinite;}
+  /* the three numbers are buttons */
+  html #app .ma-root button.ma-stat{-webkit-appearance:none;appearance:none;background:none;border-width:0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer;
+    border-radius:14px;padding:6px 4px;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--ma-spring, ease), background-color .2s ease;}
+  html #app .ma-root button.ma-stat + .ma-stat{border-left:1px solid color-mix(in srgb, var(--av-glow) 18%, transparent);border-radius:0 14px 14px 0;padding-left:14px;}
+  html #app .ma-root button.ma-stat:active{transform:scale(.95);background-color:color-mix(in srgb, var(--av-glow) 9%, transparent);}
+  html #app .ma-root button.ma-stat:focus-visible{outline:2px solid var(--crimson);outline-offset:2px;}
+  html #app .ma-root button.ma-stat > span{white-space:nowrap;}
+  html #app .ma-root .ma-stat > span i{display:inline-block;width:5px;height:5px;margin-left:4px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);opacity:.55;vertical-align:1.5px;transition:margin-left .25s ease, opacity .2s;}
+  @media (hover:hover){ html #app .ma-root button.ma-stat:hover{background-color:color-mix(in srgb, var(--av-glow) 7%, transparent);} html #app .ma-root button.ma-stat:hover > span i{margin-left:6px;opacity:.9;} }
+  /* shortcuts on top of "Me" */
+  html #app .me-jump{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:3px 16px 5px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding:0 16px;}
+  html #app .me-jump::-webkit-scrollbar{display:none;}
+  html #app .me-jump button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 13px/1 var(--font-head);padding:10px 14px;border-radius:999px;cursor:pointer;
+    box-shadow:0 1px 2px rgba(15,25,60,.05);-webkit-tap-highlight-color:transparent;transition:transform .25s var(--ma-spring, ease), border-color .2s, background-color .2s;}
+  html #app .me-jump button:active{transform:scale(.94);}
+  html #app .me-jump button:focus-visible{outline:2px solid var(--crimson);outline-offset:2px;}
+  @media (hover:hover){ html #app .me-jump button:hover{border-color:color-mix(in srgb, var(--ink) 28%, transparent);} }
+  html[data-theme="dark"] #app .me-jump button{background:rgba(255,255,255,.06);box-shadow:none;}
+  /* the card a shortcut went to glows once */
+  @keyframes maFound{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.0);}25%{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.38);}100%{box-shadow:0 0 0 10px rgba(var(--accent-rgb),0);}}
+  html #app .ma-root .ma-found{animation:maFound 1.2s ease-out 1;}
+  /* attendance: the 90% goal is named beside the title, where no bar can cover it */
+  html #app .ma-root .ma-wk-goal small{display:none;}
+  html #app .ma-root .ma-wks .ma-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  html #app .ma-root .ma-wk-key{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--font-head);color:var(--ink-soft);white-space:nowrap;}
+  html #app .ma-root .ma-wk-key i{width:16px;border-top:1.5px dashed color-mix(in srgb, var(--ink) 38%, transparent);}
+  html #app .ma-root .ma-streak{white-space:nowrap;max-width:100%;font-size:12.5px;padding-right:10px;}
+  /* "I'll be away": the date boxes keep inside the card (iPhones draw them wider than their column) */
+  html #app .ma-root .away-form label{min-width:0;}
+  html #app .ma-root .away-form input{width:100%;box-sizing:border-box;min-width:0;}
+  html #app .ma-root .away-form input[type="date"]{-webkit-appearance:none;appearance:none;min-height:44px;}
+  @media (prefers-reduced-motion:reduce){ html #app .ma-root .ma-thumb,html #app .ma-root .ma-tabs,html #app .ma-root button.ma-stat,html #app .me-jump button{transition:none;} html #app .ma-root .ma-tab-dot,html #app .ma-root .ma-found{animation:none;} }
 </style>
 </head>
 <body>
@@ -24161,9 +24207,59 @@ function acctSetTab(t, fromSwipe){
   }, 680);
 }
 function acctTabIndex(t){ for(let i = 0; i < ACCT_TABS.length; i++) if(ACCT_TABS[i][0] === t) return i; return 0; }
+/* v188: each tab is as wide as its word needs ("Attendance" and "Homework" are long, "Me" is short), so the
+   words no longer crowd each other on a phone. The highlight takes the place and width of the tab it is on;
+   p (-1 to 1) is how far a swipe has carried it towards the tab before or after. */
+const ACCT_TAB_W = {att:1.32, scores:.92, hw:1.26, me:.62};
+function acctTabGeom(i, p){
+  const w = ACCT_TABS.map(function(t){ return ACCT_TAB_W[t[0]] || 1; }), sum = w.reduce(function(a, b){ return a + b; }, 0);
+  const at = function(k){ let l = 0; for(let j = 0; j < k; j++) l += w[j]; return [l / sum, w[k] / sum]; };
+  const a = at(i), j = i + (p > 0 ? 1 : p < 0 ? -1 : 0);
+  if(!p || j < 0 || j >= w.length) return a;
+  const b = at(j), f = Math.min(1, Math.abs(p));
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+}
+function acctTabVars(i, p){
+  const g = acctTabGeom(i, p || 0);
+  return '--cols:' + ACCT_TABS.map(function(t){ return 'minmax(0,' + (ACCT_TAB_W[t[0]] || 1) + 'fr)'; }).join(' ') + ';--tl:' + g[0].toFixed(4) + ';--tw:' + g[1].toFixed(4);
+}
+function acctThumbAt(bar, p){
+  if(!bar) return;
+  const g = acctTabGeom(acctTabIndex(acctTab), p || 0);
+  bar.style.setProperty('--tl', g[0].toFixed(4)); bar.style.setProperty('--tw', g[1].toFixed(4));
+}
+/* open a tab from somewhere else on the page and bring it into view; sel is a part inside it to go to */
+function acctJump(t, sel){
+  const go = function(){ if(sel) return acctScrollTo(sel); const bar = document.querySelector('.ma-root .ma-tabs'); if(bar) acctScrollToEl(bar, 10); };
+  if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
+  if(acctTab !== t && !acctSwapping){ acctSetTab(t); setTimeout(go, motionOK() ? 720 : 30); } else go();
+}
+function acctScrollToEl(el, gap){
+  const top = el.getBoundingClientRect().top + window.scrollY - gap;
+  window.scrollTo({top:Math.max(0, top), behavior: motionOK() ? 'smooth' : 'auto'});
+}
+/* go to one card of the open tab: it stops just under the tabs and glows once, so the eye finds it */
+function acctScrollTo(sel){
+  const el = document.querySelector('.ma-root ' + sel); if(!el) return;
+  const bar = document.querySelector('.ma-root .ma-tabs');
+  acctScrollToEl(el, (bar ? bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 0) : 0) + 14);
+  if(motionOK()) setTimeout(function(){ el.classList.remove('ma-found'); void el.offsetWidth; el.classList.add('ma-found'); setTimeout(function(){ el.classList.remove('ma-found'); }, 1300); }, 260);
+}
+/* the tabs stay at the top while the page scrolls; once they are there they turn solid, so the page
+   passing underneath no longer shows through them */
+let _maStuckRaf = 0;
+window.addEventListener('scroll', function(){
+  if(_maStuckRaf || typeof selectedTab === 'undefined' || selectedTab !== 'account') return;
+  _maStuckRaf = requestAnimationFrame(function(){
+    _maStuckRaf = 0;
+    const bar = document.querySelector('.ma-root .ma-tabs'); if(!bar) return;
+    const top = parseFloat(getComputedStyle(bar).top) || 0;
+    bar.classList.toggle('stuck', window.scrollY > 8 && bar.getBoundingClientRect().top <= top + 1);
+  });
+}, {passive:true});
 function acctPaintTabs(){
   const bar = document.querySelector('.ma-tabs'); if(!bar) return;
-  bar.style.setProperty('--i', acctTabIndex(acctTab));
+  bar.style.setProperty('--i', acctTabIndex(acctTab)); acctThumbAt(bar, 0);
   bar.querySelectorAll('[role=tab]').forEach(function(b){
     const on = b.getAttribute('data-t') === acctTab;
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
@@ -24185,7 +24281,7 @@ function acctSwipeStart(e){
   if(acctSwapping || e.touches.length !== 1) return;
   const t = e.touches[0];
   if(t.clientX < 24 || t.clientX > window.innerWidth - 24) return;   /* leave the phone's own edge swipes alone */
-  if(e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  if(e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"], .me-jump')) return;
   _maSw = {x:t.clientX, y:t.clientY, lock:null, dx:0, vx:0, lx:t.clientX, lt:Date.now()};
 }
 function acctSwipeMove(e){
@@ -24211,12 +24307,13 @@ function acctSwipeMove(e){
   s.dx = d;
   s.panel.style.transform = 'translate3d(' + d.toFixed(1) + 'px,0,0)';
   s.panel.style.opacity = String(1 - Math.min(.4, Math.abs(d) / s.w * .6));
-  if(s.tabs) s.tabs.style.setProperty('--p', can ? Math.max(-1, Math.min(1, -d / s.w)).toFixed(3) : 0);
+  const sp = can ? Math.max(-1, Math.min(1, -d / s.w)) : 0;
+  if(s.tabs){ s.tabs.style.setProperty('--p', sp.toFixed(3)); acctThumbAt(s.tabs, sp); }
 }
 function acctSwipeEnd(){
   const s = _maSw; _maSw = null;
   if(!s || s.lock !== 'x' || !s.panel) return;
-  if(s.tabs){ s.tabs.classList.remove('dragging'); s.tabs.style.setProperty('--p', 0); }
+  if(s.tabs){ s.tabs.classList.remove('dragging'); s.tabs.style.setProperty('--p', 0); acctThumbAt(s.tabs, 0); }
   const n = acctTabIndex(acctTab) + (s.dx < 0 ? 1 : -1);
   const quick = Math.abs(s.vx) > .3 && (s.vx < 0) === (s.dx < 0) && Math.abs(s.dx) > 24;
   if(n >= 0 && n < ACCT_TABS.length && (Math.abs(s.dx) > s.w * .28 || quick)){
@@ -24334,7 +24431,7 @@ function acctDaysOffSoonHTML(p){
   /* days off one after another (Christmas to New Year) become one line */
   const runs = [];
   list.forEach(function(o){ const r = runs[runs.length - 1]; if(r && nextClass(r[r.length - 1].d) === o.d) r.push(o); else runs.push([o]); });
-  return '<section class="ma-card"><div class="ma-h"><h2>No class coming up</h2></div><div class="ma-soon">' + runs.map(function(r){
+  return '<section class="ma-card"><div class="ma-h"><h2>Days off coming up</h2></div><div class="ma-soon">' + runs.map(function(r){
     const a = r[0], dt = new Date(a.d + 'T00:00:00');
     let title, sub;
     if(r.length === 1){ title = a.n || 'No class'; sub = acctDate(a.d, false) + '.'; }
@@ -24370,7 +24467,8 @@ function renderAccount(){
     : '<span class="ma-chip full"><i></i>Full access</span>';
   const pct = att && att.percent !== null ? Math.round(att.percent) : null;
   const wk = acctCourseWeek(p);
-  const stat = function(v, label, tone){ return '<div class="ma-stat'+(tone ? ' '+tone : '')+'"><b>'+v+'</b><span>'+label+'</span></div>'; };
+  /* v188: each number is a button that opens the tab it comes from */
+  const stat = function(v, label, tone, tab, sel){ return '<button type="button" class="ma-stat'+(tone ? ' '+tone : '')+'" onclick="acctJump(\''+tab+'\''+(sel ? ',\''+sel+'\'' : '')+')"><b>'+v+'</b><span>'+label+'<i aria-hidden="true"></i></span></button>'; };
   const col = AV_COLOURS[avParse(acctAvatarValue()).c] || AV_COLOURS[0];
   h += '<div class="ma-root'+(acctAnimNext ? ' ma-intro' : '')+'">' +
     '<header class="ma-card-id" style="--av-glow:'+col[1]+'">' +
@@ -24382,15 +24480,15 @@ function renderAccount(){
         '<button class="ma-det-btn" onclick="acctOpenDetails()" aria-label="My details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>' +
       '</div>' +
       '<div class="ma-stats">' +
-        stat(pct !== null ? acctCount(pct, '<small>%</small>') : '–', 'Attendance', acctTone(pct)) +
-        stat(last && typeof last.exam === 'number' ? acctCount(Math.round(last.exam)) : '–', 'Last exam', last && last.exam >= 80 ? 'good' : '') +
-        stat(wk ? acctCount(wk) : '–', 'Course week') +
+        stat(pct !== null ? acctCount(pct, '<small>%</small>') : '–', 'Attendance', acctTone(pct), 'att') +
+        stat(last && typeof last.exam === 'number' ? acctCount(Math.round(last.exam)) : '–', 'Last exam', last && last.exam >= 80 ? 'good' : '', 'scores') +
+        stat(wk ? acctCount(wk) : '–', 'Course week', '', 'me', '.jr-card') +
       '</div>' +
     '</header>';
   if(acctBirthdayToday()) h += acctBdayCardHTML(acctCallName(p));
   if(a.state === 'ended') h += '<div class="ma-note"><span aria-hidden="true">📘</span><div>Your course has finished. You can still use the free parts of the app.</div></div>';
 
-  h += '<div class="ma-tabs" role="tablist" aria-label="My account" style="--i:'+acctTabIndex(acctTab)+';--n:'+ACCT_TABS.length+'" onkeydown="acctTabKey(event)"><span class="ma-thumb" aria-hidden="true"></span>' + ACCT_TABS.map(function(t){
+  h += '<div class="ma-tabs" role="tablist" aria-label="My account" style="--i:'+acctTabIndex(acctTab)+';--n:'+ACCT_TABS.length+';'+acctTabVars(acctTabIndex(acctTab), 0)+'" onkeydown="acctTabKey(event)"><span class="ma-thumb" aria-hidden="true"></span>' + ACCT_TABS.map(function(t){
     const on = acctTab === t[0];
     const dot = t[0] === 'hw' && acctHwWaiting(p) ? '<i class="ma-tab-dot" aria-label="(homework to do)"></i>'
       : t[0] === 'me' && acctMsgUnread(p).length ? '<i class="ma-tab-dot" aria-label="(new message)"></i>' : '';
@@ -24622,7 +24720,7 @@ function acctWeekBarsHTML(att){
   const ws = (att.weeks || []).filter(function(w){ return w.expected > 0; }).slice(0, 8).reverse();
   if(ws.length < 2) return '';
   acctWeekBarsHTML._w = ws;
-  return '<section class="ma-card ma-wks"><div class="ma-h"><h2>Your weeks</h2></div>' +
+  return '<section class="ma-card ma-wks"><div class="ma-h"><h2>Your weeks</h2><span class="ma-wk-key"><i aria-hidden="true"></i>90% goal</span></div>' +
     '<div class="ma-wkbars" style="--n:'+ws.length+'"><span class="ma-wk-goal" aria-hidden="true"><small>90%</small></span>' +
     ws.map(function(w, i){
       const v = Math.round((w.expected - w.absent) / w.expected * 100), t = acctTone(v);
@@ -24767,7 +24865,7 @@ function acctScoresPanel(p){
       '<div class="ma-insights">' +
         (ae !== null ? '<div><b>'+acctCount(ae)+'</b><span>exam average</span></div>' : '') +
         (aw !== null ? '<div><b>'+acctCount(aw)+'</b><span>writing average</span></div>' : '') +
-        (up !== null && up !== 0 ? '<div class="'+(up > 0 ? 'up' : 'down')+'"><b>'+(up > 0 ? '+' : '−')+acctCount(Math.abs(up))+'</b><span>exam, since '+escapeHtml(sc[0].label)+'</span></div>' : '') +
+        (up !== null && up !== 0 ? '<div class="'+(up > 0 ? 'up' : 'down')+'"><b>'+(up > 0 ? '+' : '−')+acctCount(Math.abs(up))+'</b><span>exam, since '+escapeHtml(sc[0].label).replace(/ /g, '&nbsp;')+'</span></div>' : '') +
       '</div>' +
       (best ? '<p class="ma-best"><span aria-hidden="true">🏆</span><span>Your best exam: <b>'+acctNum(best.exam)+'</b> in '+escapeHtml(best.label)+'.</span></p>' : '') +
     '</section>';
@@ -24836,7 +24934,13 @@ function acctScoresPanel(p){
 }
 
 function acctMePanel(p){
-  return acctMsgsHTML(p) + acctJourneyHTML(p) + acctGoalHTML(p) + acctBadgesHTML(p) + acctIdeasHTML(p) +
+  /* v188: "Me" is the longest tab, so a row of shortcuts sits on top; each one scrolls to its card */
+  const parts = [['.mn-card', 'Notes', acctMsgsHTML(p)], ['.jr-card', 'My weeks', acctJourneyHTML(p)], ['.goal-card', 'My goal', acctGoalHTML(p)],
+    ['.ach-card', 'Achievements', acctBadgesHTML(p)], ['#maIdea', 'Ideas', acctIdeasHTML(p)]].filter(function(x){ return x[2]; });
+  const unread = acctMsgUnread(p).length;
+  const jump = parts.length < 3 ? '' : '<nav class="me-jump" aria-label="Go to">' + parts.map(function(x){
+    return '<button type="button" onclick="acctScrollTo(\''+x[0]+'\')">'+x[1]+(x[0] === '.mn-card' && unread ? '<i class="ma-tab-dot" aria-label="(new)"></i>' : '')+'</button>'; }).join('') + '</nav>';
+  return jump + parts.map(function(x){ return x[2]; }).join('') +
     '<button class="dt-link" onclick="acctOpenDetails()"><span class="ma-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="11" r="2.3"/><path d="M5.8 16.2c.7-1.6 1.8-2.4 3.2-2.4s2.5.8 3.2 2.4M14.5 10h3.5M14.5 13.5h2.5"/></svg></span><span>My details and sign out</span><i aria-hidden="true"></i></button>';
 }
 
