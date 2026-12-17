@@ -8528,6 +8528,113 @@
     background:var(--surface);box-shadow:0 3px 10px -2px rgba(15,25,60,.16), 0 1px 2px rgba(15,25,60,.08), inset 0 0 0 .5px rgba(15,25,60,.04);
     transform:translate3d(calc((var(--i) + var(--p, 0)) * 100%),0,0);transition:transform .56s var(--ma-spring, cubic-bezier(.32,.72,0,1));will-change:transform;}
   .ma-tabs.dragging .ma-thumb{transition:none;}
+  /* ===== monthly reports (My account > Reports, and the report sheet) ===== */
+  .ma-root .ma-tabs button{font-size:14px;}
+  @media (max-width:390px){ .ma-root .ma-tabs button{font-size:13px;letter-spacing:-.01em;} }
+  .mr-ring{--sz:44px;position:relative;display:inline-grid;place-items:center;width:var(--sz);height:var(--sz);flex:none;}
+  .mr-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
+  .mr-ring circle{fill:none;stroke-width:9;stroke-linecap:round;}
+  .mr-ring .mr-ring-t{stroke:color-mix(in srgb, var(--line) 80%, transparent);}
+  .mr-ring b{position:relative;font:800 calc(var(--sz) * .27)/1 var(--font-display);letter-spacing:-.03em;color:var(--ink);}
+  .mr-ring.sm circle{stroke-width:11;} .mr-ring.sm b{font-size:13px;}
+  .mr-kick{display:inline-flex;align-items:center;gap:7px;font:800 11.5px/1 var(--font-head);letter-spacing:.09em;text-transform:uppercase;color:#B83F86;}
+  .mr-new-dot{width:8px;height:8px;border-radius:50%;background:#E0458F;box-shadow:0 0 0 3px rgba(224,69,143,.2);flex:none;}
+  .mr-badge{display:inline-flex;align-self:flex-start;padding:5px 11px;border-radius:99px;font:800 13px/1 var(--font-head);color:#B5307A;background:rgba(224,90,166,.14);}
+  /* the latest report, on top of the tab */
+  .mr-hero-card{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:14px;width:100%;text-align:left;cursor:pointer;font:inherit;
+    background:linear-gradient(150deg, rgba(255,240,248,.95), rgba(238,240,255,.95) 60%, rgba(232,246,255,.95));transition:transform .5s var(--ma-spring, ease);}
+  .mr-hero-card:active{transform:scale(.985);}
+  html[data-theme="dark"] .mr-hero-card{background:linear-gradient(150deg, rgba(224,90,166,.18), rgba(111,140,246,.14) 60%, rgba(60,190,230,.1)), var(--surface);}
+  .mr-hc-bg{position:absolute;z-index:-1;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(224,90,166,.22), transparent 65%);}
+  .mr-hc-top{display:flex;flex-direction:column;gap:6px;}
+  .mr-hc-m{font:800 30px/1.05 var(--font-display);letter-spacing:-.03em;color:var(--ink);}
+  .mr-hc-mid{display:flex;align-items:center;gap:16px;}
+  .mr-hc-t{display:flex;flex-direction:column;gap:8px;min-width:0;}
+  .mr-hc-sum{font-size:14.5px;line-height:1.45;color:var(--ink-soft);} .mr-hc-sum b{color:var(--ink);}
+  .mr-hc-go{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:14px;background:var(--ink);color:var(--surface);font:700 15px/1 var(--font-head);}
+  .mr-hc-go svg,.mr-chev{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+  .mr-mchart{display:block;width:100%;height:auto;overflow:visible;}
+  .mr-mline{fill:none;stroke:#D9549E;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+  .mr-mchart .ma-dot{fill:var(--surface);stroke:#D9549E;stroke-width:2.4;transform-box:fill-box;transform-origin:center;}
+  .mr-mv{font:800 11.5px/1 var(--font-head);fill:var(--ink);text-anchor:middle;}
+  .mr-ml{font:600 11px/1 var(--font-head);fill:var(--ink-soft);text-anchor:middle;}
+  .mr-delta{margin:8px 0 0;font:700 13.5px/1.3 var(--font-head);} .mr-delta.up{color:var(--good, #1F9D63);} .mr-delta.down{color:#C2410C;}
+  .mr-rows{display:flex;flex-direction:column;}
+  .mr-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 2px;border:none;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;border-radius:12px;}
+  .mr-row + .mr-row{border-top:1px solid var(--line);border-radius:0;}
+  .mr-row-t{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .mr-row-t b{font:700 15.5px/1.2 var(--font-head);} .mr-row-t span{font-size:13.5px;color:var(--ink-soft);} .mr-row-t em{font-style:normal;font-weight:700;color:#C93B88;}
+  .mr-chev{color:var(--ink-soft);}
+  .mr-fine{text-align:center;margin:4px 0 18px;}
+  /* the report sheet */
+  .mr-sheet{max-height:94vh;height:94vh;}
+  @media (min-width:700px){ .mr-sheet{height:auto;max-height:90vh;} }
+  .mr-head{grid-template-columns:auto 1fr auto;}
+  .mr-head b{text-align:center;}
+  .mr-head-r{display:flex;align-items:center;justify-self:end;}
+  .av-head .mr-nav{width:40px;height:40px;display:grid;place-items:center;padding:0;color:var(--ink);}
+  .av-head .mr-nav:disabled{opacity:.25;cursor:default;}
+  .mr-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+  .mr-body{padding:4px 14px 24px;background:color-mix(in srgb, var(--line) 28%, var(--surface));}
+  .mr-sheet{--c-exam:#AE3EC9;--c-wr:#15AABF;--good:#1F9D63;--ok:#E08A12;--low:#E0456B;--good-a:#7FD8A8;--ok-a:#F7C873;--low-a:#FF9DB3;}
+  html[data-theme="dark"] .mr-sheet{--c-exam:#DA77F2;--c-wr:#3BC9DB;--good:#3DCB7E;--ok:#F5A53B;--low:#FF5C84;}
+  .mr-sheet .ma-h{margin:0 0 14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .mr-sheet .ma-h h2{margin:0;font:800 17px/1.3 var(--font-head);color:var(--ink);letter-spacing:-.01em;}
+  .mr-sheet .ma-card{background:var(--surface);border:var(--edge);border-radius:22px;padding:18px;margin:0 0 12px;color:var(--ink);}
+  .mr-body .ma-card{box-shadow:var(--lift), 0 1px 2px rgba(15,25,60,.05);}
+  .mr-sh-hero{position:relative;overflow:hidden;isolation:isolate;margin:6px 0 12px;padding:20px 18px 18px;border-radius:24px;
+    background:linear-gradient(155deg, #FFF0F7, #F1EEFF 55%, #E8F4FF);color:#1E2340;}
+  html[data-theme="dark"] .mr-sh-hero{background:linear-gradient(155deg, rgba(224,90,166,.22), rgba(111,140,246,.18) 55%, rgba(60,190,230,.12));color:var(--ink);}
+  .mr-blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(6px);}
+  .mr-blob.a{right:-50px;top:-60px;width:200px;height:200px;background:radial-gradient(circle, rgba(224,90,166,.28), transparent 68%);}
+  .mr-blob.b{left:-70px;bottom:-90px;width:230px;height:230px;background:radial-gradient(circle, rgba(111,140,246,.25), transparent 68%);}
+  .mr-sh-m{margin:8px 0 2px;font:800 32px/1.05 var(--font-display);letter-spacing:-.03em;color:inherit;}
+  .mr-sh-who{margin:0 0 16px;font-size:14.5px;opacity:.75;}
+  .mr-sh-score{display:flex;align-items:center;gap:16px;}
+  .mr-sh-score .mr-ring .mr-ring-t{stroke:rgba(255,255,255,.75);}
+  html[data-theme="dark"] .mr-sh-score .mr-ring .mr-ring-t{stroke:rgba(255,255,255,.1);}
+  .mr-sh-score .mr-ring b{color:inherit;}
+  .mr-sh-st{display:flex;flex-direction:column;gap:8px;min-width:0;}
+  .mr-trend{font-size:14.5px;line-height:1.45;font-weight:600;} .mr-trend.up{color:#18845A;} .mr-trend.down{color:#B4570E;}
+  html[data-theme="dark"] .mr-trend.up{color:#4BE08F;} html[data-theme="dark"] .mr-trend.down{color:#FFB25C;}
+  .mr-sh-cap{font-size:12px;line-height:1.4;opacity:.6;}
+  .mr-weeks{display:grid;grid-template-columns:repeat(var(--n), minmax(0,1fr));gap:8px;}
+  .mr-wk{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;}
+  .mr-wk-bars{display:flex;align-items:flex-end;justify-content:center;gap:5px;width:100%;height:132px;padding-top:18px;border-bottom:1.5px solid var(--line);}
+  .mr-wb{position:relative;flex:0 1 18px;height:100%;display:flex;align-items:flex-end;}
+  .mr-wb i{display:block;width:100%;border-radius:9px 9px 3px 3px;}
+  .mr-wb.wr i{background:var(--c-wr);} .mr-wb.ex i{background:var(--c-exam);}
+  .mr-wb b{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--h, 0%) + 4px);font:800 11px/1 var(--font-head);white-space:nowrap;color:var(--ink);}
+  .mr-wk-off{align-self:center;margin:auto;padding:7px 6px;border:1.5px dashed var(--line);border-radius:10px;font:700 11.5px/1 var(--font-head);color:var(--ink-soft);}
+  .mr-wk.off .mr-wk-bars{align-items:center;}
+  .mr-wk-n{margin-top:6px;font:700 12.5px/1 var(--font-head);color:var(--ink);}
+  .mr-wk-u{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  .mr-att{margin-top:16px;grid-template-columns:82px 1fr 44px;}
+  .mr-mix{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden;margin:0 0 10px;}
+  .mr-mix i{transform-origin:left;}
+  .mr-mixk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:12.5px;color:var(--ink-soft);}
+  .mr-mixk span{display:inline-flex;align-items:center;gap:6px;} .mr-mixk i{width:9px;height:9px;border-radius:3px;} .mr-mixk b{color:var(--ink);}
+  .mr-skills{display:flex;flex-direction:column;}
+  .mr-sk{display:grid;grid-template-columns:minmax(0,1fr) auto 92px;align-items:center;gap:10px;padding:9px 0;}
+  .mr-sk + .mr-sk{border-top:1px solid var(--line);}
+  .mr-sk-n{font:600 14.5px/1.25 var(--font-head);color:var(--ink);}
+  .mr-stars{display:flex;gap:2px;}
+  .mr-star{width:17px;height:17px;fill:color-mix(in srgb, var(--line) 85%, transparent);transform-origin:center;}
+  .mr-star.on{fill:#F4B43C;}
+  .mr-lv{justify-self:end;padding:4px 9px;border-radius:99px;font:800 11.5px/1 var(--font-head);white-space:nowrap;color:var(--ink-soft);}
+  html[data-theme="dark"] .mr-lv{filter:brightness(1.35) saturate(.9);}
+  .mr-two{display:grid;gap:16px;}
+  .mr-two h3,.mr-note h3{display:flex;align-items:center;gap:7px;margin:0 0 10px;font:800 15.5px/1.2 var(--font-head);color:var(--ink);}
+  .mr-chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .mr-chip{padding:7px 12px;border-radius:99px;font:700 13.5px/1 var(--font-head);}
+  .mr-chip.good{background:rgba(31,157,99,.12);color:#18845A;} .mr-chip.next{background:rgba(79,107,240,.12);color:#3A55D0;}
+  html[data-theme="dark"] .mr-chip.good{color:#4BE08F;} html[data-theme="dark"] .mr-chip.next{color:#9DB0FF;}
+  .mr-note{position:relative;overflow:hidden;background:linear-gradient(160deg, rgba(240,236,255,.9), var(--surface) 70%);}
+  html[data-theme="dark"] .mr-note{background:linear-gradient(160deg, rgba(111,140,246,.14), var(--surface) 70%);}
+  .mr-q{position:absolute;right:14px;top:-6px;font:800 84px/1 Georgia, serif;color:rgba(184,63,134,.16);pointer-events:none;}
+  .mr-note p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink);}
+  .mr-sig{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-top:16px;font-size:12px;color:var(--ink-soft);}
+  .mr-sig-n{font:italic 600 18px/1.1 'Snell Roundhand','Segoe Script','Bradley Hand',cursive;color:#B83F86;}
   html[data-theme="dark"] .ma-thumb{background:rgba(255,255,255,.16);box-shadow:0 3px 10px -2px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08);}
   .ma-root .ma-tabs button{position:relative;z-index:1;border:none;background:none;border-radius:12px;padding:10px 4px;font:700 14.5px/1.2 var(--font-head);
     color:var(--ink-soft);cursor:pointer;transition:color .3s ease, transform .3s var(--ma-spring, ease);box-shadow:none;}
@@ -24153,7 +24260,7 @@ function acctPillHTML(){
    never redraws the screen: the thumb glides across, the old panel slips out, the new
    one glides in from the side it lives on, and the box between them changes height. */
 let acctTab = deviceGet('acct-tab', 'att');
-const ACCT_TABS = [['att','Attendance'],['scores','Scores'],['hw','Homework'],['me','Me']];
+const ACCT_TABS = [['att','Attendance'],['scores','Scores'],['rep','Reports'],['hw','Homework'],['me','Me']];
 if(!ACCT_TABS.some(function(t){ return t[0] === acctTab; })) acctTab = 'att';
 let acctAnimNext = false, acctSwapping = false;
 function acctSetTab(t, fromSwipe){
@@ -24210,7 +24317,7 @@ function acctTabIndex(t){ for(let i = 0; i < ACCT_TABS.length; i++) if(ACCT_TABS
 /* v188: each tab is as wide as its word needs ("Attendance" and "Homework" are long, "Me" is short), so the
    words no longer crowd each other on a phone. The highlight takes the place and width of the tab it is on;
    p (-1 to 1) is how far a swipe has carried it towards the tab before or after. */
-const ACCT_TAB_W = {att:1.32, scores:.92, hw:1.26, me:.62};
+const ACCT_TAB_W = {att:1.32, scores:.92, rep:1.04, hw:1.26, me:.62};
 function acctTabGeom(i, p){
   const w = ACCT_TABS.map(function(t){ return ACCT_TAB_W[t[0]] || 1; }), sum = w.reduce(function(a, b){ return a + b; }, 0);
   const at = function(k){ let l = 0; for(let j = 0; j < k; j++) l += w[j]; return [l / sum, w[k] / sum]; };
@@ -24491,7 +24598,8 @@ function renderAccount(){
   h += '<div class="ma-tabs" role="tablist" aria-label="My account" style="--i:'+acctTabIndex(acctTab)+';--n:'+ACCT_TABS.length+';'+acctTabVars(acctTabIndex(acctTab), 0)+'" onkeydown="acctTabKey(event)"><span class="ma-thumb" aria-hidden="true"></span>' + ACCT_TABS.map(function(t){
     const on = acctTab === t[0];
     const dot = t[0] === 'hw' && acctHwWaiting(p) ? '<i class="ma-tab-dot" aria-label="(homework to do)"></i>'
-      : t[0] === 'me' && acctMsgUnread(p).length ? '<i class="ma-tab-dot" aria-label="(new message)"></i>' : '';
+      : t[0] === 'me' && acctMsgUnread(p).length ? '<i class="ma-tab-dot" aria-label="(new message)"></i>'
+      : t[0] === 'rep' && mrUnseen(p) ? '<i class="ma-tab-dot" aria-label="(new report)"></i>' : '';
     return '<button role="tab" id="maTab-'+t[0]+'" data-t="'+t[0]+'" aria-controls="maPanel" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')">'+t[1]+dot+'</button>';
   }).join('') + '</div>';
   h += '<div class="ma-stage" id="maStage" ontouchstart="acctSwipeStart(event)" ontouchmove="acctSwipeMove(event)" ontouchend="acctSwipeEnd()" ontouchcancel="acctSwipeEnd()">' +
@@ -24502,7 +24610,199 @@ function renderAccount(){
   }
   return h;
 }
-function acctPanelHTML(p){ return acctTab === 'scores' ? acctScoresPanel(p) : acctTab === 'hw' ? acctHwPanel(p) : acctTab === 'me' ? acctMePanel(p) : acctAttPanel(p); }
+function acctPanelHTML(p){ return acctTab === 'scores' ? acctScoresPanel(p) : acctTab === 'rep' ? acctReportsPanel(p) : acctTab === 'hw' ? acctHwPanel(p) : acctTab === 'me' ? acctMePanel(p) : acctAttPanel(p); }
+
+/* ---------- v189: monthly reports ----------
+   The teacher writes a report for each student every month on the class dashboard and chooses when to
+   share it. A shared report arrives here in the profile (profile.reports, newest first) as a digital
+   version of the printed one: the monthly score, the Fridays, the ten skills, strengths, and the note.
+   Opening one for the first time tells the teacher it has been seen. */
+const MR_LV = [null,
+  {t:'Needs work', c:'#9A86BF', bg:'rgba(154,134,191,.16)'},
+  {t:'Average',    c:'#D98A12', bg:'rgba(232,160,40,.16)'},
+  {t:'Good',       c:'#4566E8', bg:'rgba(79,107,240,.14)'},
+  {t:'Excellent',  c:'#D42F86', bg:'rgba(214,47,134,.13)'}];
+const MR_MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function mrReports(p){ return ((p || (acct && acct.profile) || {}).reports || []).filter(function(r){ return r && r.data && /^\d{4}-\d\d$/.test(r.month); }); }
+function mrUnseen(p){ return mrReports(p).filter(function(r){ return !r.seen; }).length; }
+function mrMonthName(ym){ return MR_MON[Number(String(ym).slice(5, 7)) - 1] || ''; }
+function mrScoreTone(v){ return typeof v !== 'number' ? '' : v >= 80 ? 'good' : v >= 70 ? 'ok' : 'low'; }
+function mrRing(v, size, cls){
+  const R = 42, len = typeof v === 'number' ? Math.max(0, Math.min(100, v)) / 100 : 0;
+  return '<span class="mr-ring '+(cls || '')+' '+mrScoreTone(v)+'" style="--sz:'+size+'px">' +
+    '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mrG'+size+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA5F8"/><stop offset="1" stop-color="#E05AA6"/></linearGradient></defs>' +
+    '<circle class="mr-ring-t" cx="50" cy="50" r="'+R+'"/>' +
+    (typeof v === 'number' ? '<circle class="mr-ring-f ma-ring-fill" cx="50" cy="50" r="'+R+'" pathLength="1" stroke="url(#mrG'+size+')" stroke-dasharray="'+len+' 2" data-len="'+len+'"/>' : '') + '</svg>' +
+    '<b>'+(typeof v === 'number' ? acctCount(Math.round(v * 10) / 10) : '–')+'</b></span>';
+}
+function mrList(txt){ return String(txt || '').split(/\s*[,;\n]\s*|\s+and\s+/i).map(function(x){ return x.trim(); }).filter(Boolean); }
+
+function acctReportsPanel(p){
+  const reps = mrReports(p);
+  if(!reps.length) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">📄</span>No monthly reports yet. When your teacher shares your report for a month, it shows here with your scores, your skills and a note from your teacher.</div>';
+  const last = reps[0], d = last.data, lv = (d.levels || []).filter(Boolean);
+  const top = (d.skills || []).filter(function(_, k){ return d.levels[k] === 4; });
+  let h = '<button type="button" class="ma-card mr-hero-card" onclick="mrOpen(\''+escapeAttr(last.month)+'\')" aria-label="Open your '+escapeAttr(d.label || mrMonthName(last.month))+' report">' +
+      '<span class="mr-hc-bg" aria-hidden="true"></span>' +
+      '<span class="mr-hc-top"><span class="mr-kick">'+(last.seen ? 'Latest report' : '<i class="mr-new-dot"></i>New report')+'</span><span class="mr-hc-m">'+escapeHtml(mrMonthName(last.month))+'</span></span>' +
+      '<span class="mr-hc-mid">'+mrRing(d.score, 92, 'big') +
+        '<span class="mr-hc-t"><span class="mr-badge">'+escapeHtml(d.badge || '')+'</span>' +
+        '<span class="mr-hc-sum">'+(top.length ? 'Excellent in <b>'+escapeHtml(top.slice(0, 2).join(' and ').toLowerCase())+'</b>'+(top.length > 2 ? ' and '+(top.length - 2)+' more' : '') : lv.length ? escapeHtml(d.trend && d.trend.t || '') : '')+'</span></span></span>' +
+      '<span class="mr-hc-go">Read your report<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>' +
+    '</button>';
+  /* the monthly score over the months, once there are two or more */
+  const pts = reps.slice().reverse().filter(function(r){ return typeof r.data.score === 'number'; });
+  if(pts.length >= 2){
+    const W = 320, H = 120, L = 14, Rr = 14, T = 22, B = 26, n = pts.length;
+    const xs = function(i){ return L + (W - L - Rr) * (n === 1 ? .5 : i / (n - 1)); }, ys = function(v){ return T + (H - T - B) * (1 - (Math.max(40, Math.min(100, v)) - 40) / 60); };
+    const path = pts.map(function(r, i){ return (i ? 'L' : 'M') + xs(i).toFixed(1) + ' ' + ys(r.data.score).toFixed(1); }).join('');
+    const area = path + 'L' + xs(n - 1).toFixed(1) + ' ' + (H - B) + 'L' + xs(0).toFixed(1) + ' ' + (H - B) + 'Z';
+    const dlt = pts[n - 1].data.score - pts[0].data.score;
+    h += '<section class="ma-card"><div class="ma-h"><h2>Month by month</h2><small>your monthly score</small></div>' +
+      '<div class="ma-chart-wrap"><svg class="mr-mchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Monthly score for each month">' +
+        '<defs><linearGradient id="mrArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E05AA6" stop-opacity=".22"/><stop offset="1" stop-color="#8FA5F8" stop-opacity="0"/></linearGradient></defs>' +
+        '<path class="ma-area" d="'+area+'" fill="url(#mrArea)"/>' +
+        '<path class="ma-line mr-mline" d="'+path+'" pathLength="1" stroke-dasharray="1 1"/>' +
+        pts.map(function(r, i){ return '<circle class="ma-dot" cx="'+xs(i).toFixed(1)+'" cy="'+ys(r.data.score).toFixed(1)+'" r="4.5"/><text x="'+xs(i).toFixed(1)+'" y="'+(ys(r.data.score) - 10).toFixed(1)+'" class="mr-mv">'+acctNum(r.data.score)+'</text><text x="'+xs(i).toFixed(1)+'" y="'+(H - 6)+'" class="mr-ml">'+escapeHtml(mrMonthName(r.month).slice(0, 3))+'</text>'; }).join('') +
+      '</svg></div>' +
+      (Math.abs(dlt) >= .5 ? '<p class="mr-delta '+(dlt > 0 ? 'up' : 'down')+'">'+(dlt > 0 ? '↑ Up ' : '↓ Down ')+acctNum(Math.abs(dlt))+' since '+escapeHtml(mrMonthName(pts[0].month))+'</p>' : '') +
+    '</section>';
+  }
+  h += '<section class="ma-card"><div class="ma-h"><h2>All your reports</h2><small>'+reps.length+(reps.length === 1 ? ' month' : ' months')+'</small></div><div class="mr-rows">' +
+    reps.map(function(r){
+      const x = r.data;
+      return '<button type="button" class="mr-row" onclick="mrOpen(\''+escapeAttr(r.month)+'\')">'+mrRing(x.score, 44, 'sm') +
+        '<span class="mr-row-t"><b>'+escapeHtml(x.label || mrMonthName(r.month))+'</b><span>'+escapeHtml(x.badge || '')+(r.seen ? '' : ' · <em>New</em>')+'</span></span>' +
+        (r.seen ? '' : '<i class="mr-new-dot" aria-label="(new)"></i>') +
+        '<svg class="mr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
+    }).join('') + '</div></section>';
+  h += '<p class="ma-fine mr-fine">Your teacher also keeps a printed copy of each report.</p>';
+  return h;
+}
+
+/* the digital report: a sheet that slides up, with the month's report drawn like the printed one */
+let mrCur = null;
+function mrReportHTML(r){
+  const d = r.data || {}, lv = d.levels || [], sk = d.skills || [];
+  const cnt = [0, 0, 0, 0, 0]; lv.forEach(function(v){ cnt[v || 0]++; });
+  const name = [d.first, d.last].filter(Boolean).join(' ');
+  let h = '<div class="mr-sh-hero"><span class="mr-blob a" aria-hidden="true"></span><span class="mr-blob b" aria-hidden="true"></span>' +
+    '<span class="mr-kick">Monthly report · '+escapeHtml(d.school || 'Greenwich College')+'</span>' +
+    '<h2 class="mr-sh-m">'+escapeHtml(d.label || mrMonthName(r.month))+'</h2>' +
+    '<p class="mr-sh-who">'+escapeHtml(name)+(d.cls ? ' · '+escapeHtml(d.cls) : '')+'</p>' +
+    '<div class="mr-sh-score">'+mrRing(d.score, 118, 'big') +
+      '<div class="mr-sh-st"><span class="mr-badge">'+escapeHtml(d.badge || '')+'</span>' +
+      '<span class="mr-trend '+escapeAttr(d.trend && d.trend.k || '')+'">'+(d.trend && d.trend.k === 'up' ? '↑ ' : d.trend && d.trend.k === 'down' ? '↓ ' : '')+escapeHtml(d.trend && d.trend.t || '')+'</span>' +
+      '<span class="mr-sh-cap">Monthly score: the average of your Friday tests and writing</span></div></div></div>';
+  /* the Fridays */
+  const wk = d.weeks || [];
+  if(wk.length){
+    h += '<section class="ma-card mr-sec"><div class="ma-h"><h2>Your Fridays</h2><span class="ma-keys"><span class="k wr">Writing</span><span class="k ex">Test</span></span></div><div class="mr-weeks" style="--n:'+wk.length+'">' +
+      wk.map(function(w){
+        const off = w.absent || w.none || (typeof w.t !== 'number' && typeof w.w !== 'number');
+        const bar = function(v, c){ const hh = typeof v === 'number' ? Math.max(6, Math.min(100, v)) : 0; return '<span class="mr-wb '+c+'" style="--h:'+hh+'%">'+(typeof v === 'number' ? '<b>'+acctNum(v)+'</b><i class="mr-bar-f" style="height:var(--h)"></i>' : '')+'</span>'; };
+        return '<div class="mr-wk'+(off ? ' off' : '')+'"><div class="mr-wk-bars">'+(off ? '<span class="mr-wk-off">'+(w.none ? 'No test' : 'Away')+'</span>' : bar(w.w, 'wr') + bar(w.t, 'ex'))+'</div>' +
+          '<span class="mr-wk-n">Week '+escapeHtml(w.n)+'</span><span class="mr-wk-u">'+escapeHtml(w.unit || '')+'</span></div>';
+      }).join('') + '</div>' +
+      (d.attendance !== null && d.attendance !== undefined ? '<div class="ma-wbar '+(d.attendance >= 90 ? 'good' : d.attendance >= 80 ? '' : 'low')+' mr-att"><span class="ma-wbar-n">Attendance</span><span class="ma-wbar-t"><i class="ma-bar-fill" style="width:'+Math.max(4, Math.min(100, d.attendance))+'%"></i></span><b>'+acctCount(d.attendance, '%')+'</b></div>' : '') +
+    '</section>';
+  }
+  /* the ten skills */
+  if(lv.some(Boolean)){
+    h += '<section class="ma-card mr-sec"><div class="ma-h"><h2>How you’re doing</h2></div>' +
+      '<div class="mr-mix" aria-hidden="true">' + [4, 3, 2, 1].map(function(v){ return cnt[v] ? '<i style="flex:'+cnt[v]+';background:'+MR_LV[v].c+'"></i>' : ''; }).join('') + '</div>' +
+      '<div class="mr-mixk">' + [4, 3, 2, 1].map(function(v){ return cnt[v] ? '<span><i style="background:'+MR_LV[v].c+'"></i>'+MR_LV[v].t+' <b>'+cnt[v]+'</b></span>' : ''; }).join('') + '</div>' +
+      '<div class="mr-skills">' + sk.map(function(s, k){
+        const v = lv[k] || 0, L = MR_LV[v];
+        let stars = ''; for(let j = 1; j <= 4; j++) stars += '<svg class="mr-star'+(j <= v ? ' on' : '')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z"/></svg>';
+        return '<div class="mr-sk"><span class="mr-sk-n">'+escapeHtml(s)+'</span><span class="mr-stars" aria-label="'+(L ? L.t : 'Not rated')+'">'+stars+'</span>' +
+          (L ? '<span class="mr-lv" style="color:'+L.c+';background:'+L.bg+'">'+L.t+'</span>' : '<span class="mr-lv">–</span>')+'</div>';
+      }).join('') + '</div></section>';
+  }
+  /* strengths and next steps */
+  const st = mrList(d.strengths), im = mrList(d.improve);
+  if(st.length || im.length){
+    const chips = function(a, c){ return a.map(function(x){ return '<span class="mr-chip '+c+'">'+escapeHtml(x.charAt(0).toUpperCase() + x.slice(1))+'</span>'; }).join(''); };
+    h += '<section class="ma-card mr-sec mr-two">' +
+      (st.length ? '<div><h3><span aria-hidden="true">🌟</span>Your strengths</h3><div class="mr-chips">'+chips(st, 'good')+'</div></div>' : '') +
+      (im.length ? '<div><h3><span aria-hidden="true">🎯</span>Next steps</h3><div class="mr-chips">'+chips(im, 'next')+'</div></div>' : '') + '</section>';
+  }
+  /* the teacher's note */
+  if(String(d.note || '').trim()){
+    h += '<section class="ma-card mr-sec mr-note"><span class="mr-q" aria-hidden="true">“</span><h3>A note from your teacher</h3>' +
+      '<p>'+escapeHtml(String(d.note).trim()).replace(/\n+/g, '<br>')+'</p>' +
+      '<div class="mr-sig"><span class="mr-sig-n">'+escapeHtml(d.teacher || 'Your teacher')+'</span><span>Class Teacher'+(d.cls ? ' · '+escapeHtml(d.cls) : '')+'</span></div></section>';
+  }
+  h += '<p class="ma-fine mr-fine">Shared by your teacher'+(r.updated ? ' on '+escapeHtml(acctDate(String(r.updated).slice(0, 10), true)) : '')+'.</p>';
+  return h;
+}
+function mrOpen(month){
+  if(!acctSignedIn()) return;
+  const reps = mrReports(), i = reps.findIndex(function(r){ return r.month === month; }); if(i < 0) return;
+  const r = reps[i];
+  let scrim = document.querySelector('.av-scrim.mr-scrim'), fresh = false;
+  if(!scrim){
+    if(document.querySelector('.av-scrim')) return;
+    fresh = true; scrim = document.createElement('div'); scrim.className = 'av-scrim mr-scrim';
+    scrim.innerHTML = '<div class="av-sheet mr-sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="av-grab-zone"><span class="av-grab" aria-hidden="true"></span></div>' +
+      '<div class="av-head mr-head"><button class="mr-nav" data-d="1" aria-label="Older report"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b></b><span class="mr-head-r"><button class="mr-nav" data-d="-1" aria-label="Newer report"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="av-save" onclick="mrClose()">Done</button></span></div>' +
+      '<div class="av-body mr-body"></div></div>';
+    scrim.addEventListener('click', function(e){ if(e.target === scrim) mrClose(); });
+    scrim.querySelectorAll('.mr-nav').forEach(function(b){ b.addEventListener('click', function(){ const rs = mrReports(), j = rs.findIndex(function(x){ return x.month === mrCur; }) + Number(b.dataset.d); if(rs[j]) mrOpen(rs[j].month); }); });
+    document.body.appendChild(scrim); document.documentElement.classList.add('av-open');
+    document.addEventListener('keydown', mrKey);
+  }
+  const dir = mrCur && !fresh ? (month < mrCur ? -1 : 1) : 0;
+  mrCur = month;
+  const sheet = scrim.querySelector('.av-sheet'), body = scrim.querySelector('.mr-body');
+  sheet.setAttribute('aria-label', (r.data.label || mrMonthName(month)) + ' report');
+  scrim.querySelector('.mr-head b').textContent = r.data.label || mrMonthName(month);
+  scrim.querySelectorAll('.mr-nav').forEach(function(b){ b.disabled = !reps[i + Number(b.dataset.d)]; });
+  body.innerHTML = '<div class="mr-in">'+mrReportHTML(r)+'</div>'; body.scrollTop = 0;
+  const inner = body.firstChild;
+  if(fresh){
+    maAnim(scrim, [{opacity:0}, {opacity:1}], {duration:320, easing:'ease-out', fill:'none'});
+    maAnim(sheet, [{transform:'translate3d(0,100%,0)'}, {transform:'translate3d(0,0,0)'}], {duration:560, fill:'none'});
+    acctSheetDrag(sheet, mrClose);
+    setTimeout(function(){ sheet.focus({preventScroll:true}); }, 60);
+  } else if(dir) maAnim(inner, [{opacity:0, transform:'translate3d('+(dir * -18)+'px,0,0)'}, {opacity:1, transform:'none'}], {duration:520, easing:'cubic-bezier(.22,1,.36,1)'});
+  mrPlay(inner, fresh ? 280 : 60);
+  if(!r.seen){
+    r.seen = true; acctSave(); mrRepaint();
+    acctCall({action:'reportSeen', token:acct.token, month:month}).catch(function(){});
+  }
+}
+/* the ring fills, the Friday bars rise, the stars pop in one row at a time */
+function mrPlay(root, base){
+  if(!motionOK()) return;
+  root.querySelectorAll('.ma-count').forEach(function(el){ acctCountUp(el, base + 120); });
+  root.querySelectorAll('.ma-ring-fill').forEach(function(el){ maAnim(el, [{strokeDashoffset:Number(el.getAttribute('data-len') || 1)}, {strokeDashoffset:0}], {duration:1300, delay:base + 140, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}); });
+  root.querySelectorAll('.mr-bar-f').forEach(function(el, i){ acctRiseBar(el, base + 260 + i * 60, i); });
+  root.querySelectorAll('.ma-bar-fill').forEach(function(el, i){ acctGrowBar(el, base + 400, i); });
+  root.querySelectorAll('.mr-mix i').forEach(function(el, i){ maAnim(el, [{transform:'scaleX(0)'}, {transform:'none'}], {duration:900, delay:base + 300 + i * 90, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}); });
+  root.querySelectorAll('.mr-sk').forEach(function(row, k){
+    row.querySelectorAll('.mr-star.on').forEach(function(s, j){ maAnim(s, [{transform:'scale(.3)', opacity:0}, {transform:'scale(1.18)', opacity:1, offset:.6}, {transform:'none', opacity:1}], {duration:520, delay:base + 360 + k * 55 + j * 70, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}); });
+  });
+  root.querySelectorAll('.mr-sec, .mr-fine').forEach(function(el, i){ maAnim(el, [{opacity:0, transform:'translate3d(0,14px,0)'}, {opacity:1, transform:'none'}], {duration:640, delay:base + 120 + Math.min(i, 5) * 70, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}); });
+}
+function mrKey(e){
+  if(e.key === 'Escape') mrClose();
+  else if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ const b = document.querySelector('.mr-scrim .mr-nav[data-d="'+(e.key === 'ArrowLeft' ? 1 : -1)+'"]'); if(b && !b.disabled) b.click(); }
+}
+function mrClose(){
+  const scrim = document.querySelector('.mr-scrim'); if(!scrim || scrim.classList.contains('closing')) return;
+  scrim.classList.add('closing'); document.removeEventListener('keydown', mrKey);
+  const sheet = scrim.querySelector('.av-sheet'), from = sheet.style.transform || 'translate3d(0,0,0)';
+  const done = function(){ scrim.remove(); document.documentElement.classList.remove('av-open'); mrCur = null; };
+  if(!motionOK() || !sheet.animate){ done(); return; }
+  sheet.animate([{transform:from}, {transform:'translate3d(0,105%,0)'}], {duration:380, easing:MA_EASE_OUT, fill:'forwards'});
+  scrim.animate([{opacity:1}, {opacity:0}], {duration:380, easing:'ease', fill:'forwards'}).onfinish = done;
+}
+/* after a report is opened: the "new" dots go, without redrawing the page */
+function mrRepaint(){
+  const tab = document.getElementById('maTab-rep'); if(tab){ const dot = tab.querySelector('.ma-tab-dot'); if(dot && !mrUnseen()) dot.remove(); }
+  if(acctTab === 'rep'){ const pn = document.getElementById('maPanel'); if(pn) pn.innerHTML = acctReportsPanel(acct.profile); }
+}
 
 /* everything that moves when a panel arrives: the cards ease up one after another, numbers
    count up, the ring and the chart draw themselves, and the calendar fills in like a wave */

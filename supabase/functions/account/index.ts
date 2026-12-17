@@ -725,6 +725,20 @@ async function practiceSet(st: Student) {
   return { ok: true, items: all.slice(0, 12), more: Math.max(0, all.length - 12) };
 }
 
+/* ---------------- monthly reports ----------------
+   Shared by the teacher from the dashboard (Class tab > Reports). Newest month first; seen_at is set
+   the first time the student opens one, so the dashboard can show "Seen". */
+async function myReports(username: string) {
+  const { data } = await sb.from("acct_reports").select("month,data,shared_at,updated_at,seen_at").eq("username", username).order("month", { ascending: false }).limit(24);
+  return (data ?? []).map((r) => ({ month: r.month, data: r.data, shared: r.shared_at, updated: r.updated_at, seen: !!r.seen_at }));
+}
+async function reportSeen(st: Student, month: unknown) {
+  const m = String(month ?? "");
+  if (!/^\d{4}-\d{2}$/.test(m)) return { ok: false };
+  await sb.from("acct_reports").update({ seen_at: new Date().toISOString() }).eq("username", st.username).eq("month", m).is("seen_at", null);
+  return { ok: true };
+}
+
 async function profile(st: Student) {
   const cfg = await classCfg();
   const today = todayIn(cfg.tz);
@@ -747,6 +761,7 @@ async function profile(st: Student) {
     away: await myAways(st.username, today).catch(() => []),
     practice: await hwMistakes(st.username).then((x) => ({ count: x.length, units: [...new Set(x.map((i) => i.unit))] })).catch(() => ({ count: 0, units: [] })),
     hw: await homeworkSummary(st, cfg).catch((e) => { console.error(e); return null; }),
+    reports: await myReports(st.username).catch(() => []),
     updated: st.synced_at,
   };
 }
@@ -938,6 +953,11 @@ Deno.serve(async (req) => {
         if (!st) return json({ error: "signed-out" }, 401);
         const r: any = await hwSubmit(st, body.day, body.answers);
         return r.error ? json({ error: r.error }, r.status) : json(r);
+      }
+      case "reportSeen": {
+        const st = await studentForToken(body.token);
+        if (!st) return json({ error: "signed-out" }, 401);
+        return json(await reportSeen(st, body.month));
       }
       case "msgSeen": {
         const st = await studentForToken(body.token);
