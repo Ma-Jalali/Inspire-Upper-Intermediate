@@ -220,3 +220,11 @@ test('the app still opens when the pictures did not load', async () => {
   await account(page); assert.match(await text(page, '.hwc'), /Tonight’s homework/); assert.ok(await page.locator('.hwc .go').isVisible());
   await close();
 });
+
+test('the score boxes stay inside their card on every phone width', async () => {
+  for (const width of [360, 375, 390, 412, 430]) {
+    const { page, close } = await openApp({ width }); await page.evaluate(() => acctGo('prog')); await page.locator('.ma-tiles').waitFor();
+    assert.ok(await page.evaluate(() => { const c = document.querySelector('.ma-tiles').getBoundingClientRect(); return [...document.querySelectorAll('.ma-tile, .ma-tile *')].every((e) => e.getBoundingClientRect().right <= c.right + .5); }), 'too wide at ' + width);
+    await close();
+  }
+});
