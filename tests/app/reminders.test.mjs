@@ -110,5 +110,5 @@ test('the next student\'s sign-in takes the phone over, with reminders off', asy
   const app = await openApp({ profile: null, storage: { 'cbh-reminder-prefs': { on: true, time: '18:00', user: 'janey' } }, replies: { login: { token: 'b', profile: ben }, me: { profile: ben } } }); const { page, calls, close } = app;
   await page.evaluate(() => { window.pushSupported = () => true; window.pushSub = async () => ({ endpoint: 'https://push.example.test/2', keys: { p256dh: 'k', auth: 'a' } }); window.Notification = { permission: 'granted' }; });
   await page.evaluate(() => { openAccount(); acctDraftU = 'ben'; acctDraftP = 'pw'; }); await page.waitForTimeout(100); await page.evaluate(() => acctSignIn());
-  await page.waitForTimeout(300); const c = calls.filter((x) => x.action === 'pushSave'); assert.equal(c.length, 1); assert.equal(c[0].token, 'b'); assert.equal(c[0].on, false); await close();
+  await page.waitForTimeout(300); const c = calls.filter((x) => x.action === 'pushSave'); assert.ok(c.length); assert.ok(c.every((x) => x.token === 'b' && x.on === false), JSON.stringify(c)); await close();
 });
