@@ -10238,7 +10238,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .ma-root .ma-stat b{font-size:21px;} html #app .ma-root .ma-stat b small{font-size:13px;}
   html #app .idsky{position:absolute;right:-4px;top:33px;width:158px;color:color-mix(in srgb, var(--av-glow) 78%, #123);opacity:.2;pointer-events:none;stroke:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);}
   html[data-theme="dark"] #app .idsky{color:color-mix(in srgb, var(--av-glow) 45%, #fff);opacity:.17;}
-  html #app .ma-root .ma-tabs{margin:12px 0;} html #app .ma-root .ma-tabs .ma-tab-dot{position:absolute;right:4px;top:9px;margin:0;} html #app .ma-root .ma-tabs button{min-height:44px;}
+  html #app .ma-root .ma-tabs{margin:12px 0;} html #app .ma-root .ma-tabs .ma-tl{position:relative;} html #app .ma-root .ma-tabs .ma-tab-dot{position:absolute;right:-8px;top:-3px;margin:0;} html #app .ma-root .ma-tabs button{min-height:44px;}
 
   /* tonight's homework: the harbour, then the three parts */
   html #app .ma-root .hwc{padding:0;overflow:hidden;margin-bottom:0;}
@@ -10298,6 +10298,38 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .hw-ask{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:14px 16px;margin:0 0 14px;border-radius:20px;background:color-mix(in srgb, #1F74C4 10%, var(--surface));}
   .hw-ask-i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1F74C4;color:#fff;} .hw-ask-i svg{width:22px;height:22px;} .hw-ask p{flex:1;min-width:180px;margin:0;font:500 15px/1.4 var(--font-head);color:var(--ink);} .hw-ask p b{font-weight:700;}
   .hw-ask > div{display:flex;gap:8px;margin-left:auto;} html .hw-ask button{min-height:44px;padding:0 20px;border:0;border-radius:999px;font:700 15px/1 var(--font-head);cursor:pointer;} html .hw-ask .no{background:none;color:var(--ink-soft);} html .hw-ask .yes{background:#1F74C4;color:#fff;}
+
+  /* the Library: shelves of real things, not a wall of icons */
+  .lb2{display:flex;flex-direction:column;gap:22px;} .lb2 h2,.lbl h2{margin:0;font:800 19px/1.2 var(--font-head);letter-spacing:-.01em;color:var(--ink);}
+  .feat{display:flex;gap:18px;align-items:center;padding:4px 2px 0;} .ft{min-width:0;flex:1;} .ft p{margin:6px 0 0;font:italic 500 17px/1.42 'Source Serif 4',Georgia,serif;color:var(--ink);text-wrap:pretty;} html #app .ft .go{margin-top:14px;}
+  html #app .bk{position:relative;flex:none;width:112px;aspect-ratio:120/164;padding:0;border:0;border-radius:4px 9px 9px 4px;overflow:hidden;background:var(--bb);text-align:left;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 1px rgba(20,25,45,.25),0 10px 16px -7px rgba(20,25,45,.45);transition:transform .35s var(--ma-spring, ease);}
+  html #app .bk:active,html #app .pd:active .pd-a,html #app .rc:active .rc-a{transform:translateY(-3px);} html #app .bk > svg{position:absolute;inset:0;width:100%;height:100%;stroke:none;}
+  .bk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(255,255,255,.28) 3.5%,rgba(0,0,0,.14) 6.5%,transparent 9%,transparent 94%,rgba(255,255,255,.2));}
+  .bk b{position:absolute;left:14px;right:7px;top:10px;font:800 14.5px/1.1 var(--font-display);letter-spacing:-.015em;color:var(--bc);text-wrap:balance;overflow-wrap:break-word;} .bk.lg b{right:4px;font-size:12.5px;line-height:1.08;text-wrap:wrap;} html #app .gr .bk b{font-size:17px;left:18px;right:9px;top:13px;} html #app .gr .bk.lg b{font-size:15.5px;}
+  html #app .bk.big{width:142px;} .bk.big b{font-size:18.5px;top:13px;left:17px;} .bk.big.lg b{font-size:16px;}
+  .lb2 .ok,.lbl .ok{position:absolute;right:7px;bottom:7px;z-index:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFD978;color:#5B3B00;box-shadow:0 1px 3px rgba(0,0,0,.35);} html #app .ok svg{width:15px;height:15px;stroke:none;}
+  /* the title keeps its size against the cover, whatever the cover's width (older phones use the sizes above) */
+  @supports (width:1cqw){ html #app .bk{container-type:inline-size;} html #app .bk b,html #app .gr .bk b{font-size:12.4cqw;left:12cqw;right:5cqw;top:8.5cqw;} html #app .bk.lg b,html #app .gr .bk.lg b{font-size:10.8cqw;right:3cqw;} }
+  .sh{min-width:0;} .sh-h{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:-6px 2px 2px;} html #app .sh-h button{min-height:44px;border:0;background:none;padding:0 4px;margin-right:-4px;font:700 14px/1 var(--font-head);color:var(--hwt);cursor:pointer;}
+  .row{display:flex;gap:13px;margin:0 -16px;padding:2px 18px 0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:18px;scrollbar-width:none;} .row::-webkit-scrollbar{display:none;}
+  .bks{align-items:flex-end;gap:11px;padding-top:8px;margin-top:-6px;} .ledge{display:block;height:13px;margin:0 -16px;background:linear-gradient(#D9A06B,#B97A48 45%,#96592F);box-shadow:0 9px 13px -6px rgba(60,35,15,.4);position:relative;z-index:1;} html[data-theme="dark"] .ledge{background:linear-gradient(#8E6240,#6E4629 45%,#4E2F1A);}
+  html #app .pd,html #app .rc{flex:none;width:132px;align-self:flex-start;border:0;background:none;padding:0;text-align:left;color:var(--ink);cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;}
+  .pd-a{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:1;background:var(--hw2);transition:transform .35s var(--ma-spring, ease);} html #app .pd-a > svg{width:100%;height:100%;display:block;stroke:none;}
+  .pd-a .pl{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:#fff;color:#141824;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.25);} html #app .pd-a .pl svg{width:20px;height:20px;stroke:none;} .pd-a .ok{right:auto;left:8px;bottom:8px;}
+  .pd b{display:block;margin-top:9px;font:700 14.5px/1.27 var(--font-head);text-wrap:pretty;overflow-wrap:break-word;}
+  html #app .rc{width:150px;} .rc-a{position:relative;display:block;aspect-ratio:3/2;transition:transform .35s var(--ma-spring, ease);} html #app .rc-a > svg{width:100%;display:block;stroke:none;filter:drop-shadow(0 6px 7px rgba(20,25,45,.25));} .rc b{display:block;margin-top:8px;font:700 14.5px/1.25 var(--font-head);} .rc small{display:block;margin-top:1px;font:500 13px/1.3 var(--font-head);color:var(--ink-soft);}
+  .rc .dsc{transform-origin:98px 50px;}
+  .pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;} html #app .pr .qa{border:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  html #app .pr .qa-ico{width:66px;height:66px;border-radius:21px;} html #app .pr .qa > span:last-child{font:700 15px/1.1 var(--font-head);color:var(--ink);}
+  /* one list */
+  .lbl h2{margin:2px 2px 12px;font:800 26px/1.1 var(--font-display);letter-spacing:-.02em;} .lbl h3{margin:22px 2px 11px;font:700 15px/1.3 var(--font-head);color:var(--ink-soft);} .lbl h2 + section h3{margin-top:0;}
+  .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;} html #app .gr .bk,html #app .gr .pd,html #app .gr .rc{width:100%;}
+  @media (min-width:560px){ .lbl.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;} .lbl.duo > h2{grid-column:1/-1;margin-bottom:-8px;} .lbl.duo h3{margin-top:0;} .gr2{grid-template-columns:repeat(4,minmax(0,1fr));} .pr{grid-template-columns:repeat(6,minmax(0,1fr));} }
+  html #app .ma-root .lrs{padding:4px 16px;} html #app .lr{display:flex;align-items:center;gap:13px;width:100%;min-height:60px;padding:8px 0;border:0;background:none;text-align:left;color:var(--ink);cursor:pointer;} html #app .lr + .lr{border-top:1px solid var(--line);}
+  .lr-t{flex:1;min-width:0;} .lr-t b{display:block;font:700 16px/1.25 var(--font-head);} .lr-t small{display:block;margin-top:1px;font:500 13.5px/1.3 var(--font-head);color:var(--ink-soft);} html #app .lr svg.cv{flex:none;width:18px;height:18px;color:var(--ink-soft);stroke:none;}
+  .lr-n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 16px/1 var(--font-head);background:var(--hw2);color:var(--hwt);} .lr .ok{position:static;box-shadow:none;}
+  html #app .lr .qa{display:block;flex:none;width:40px;height:40px;padding:0;background:none;box-shadow:none;border:0;} html #app .lr .qa-ico{width:40px;height:40px;border-radius:12px;}
+  html #app .bk:focus-visible,html #app .pd:focus-visible,html #app .rc:focus-visible,html #app .lr:focus-visible,html #app .sh-h button:focus-visible{outline:2px solid var(--hw);outline-offset:2px;}
 
   /* the homework page */
   .hwp .hwp-h{margin:4px 2px 16px;} .hwp .hwp-h h1{margin:0;font:800 30px/1.1 var(--font-display);letter-spacing:-.025em;color:var(--ink);} .hwp .hwp-h p{margin:5px 0 0;font:500 15px/1.4 var(--font-head);color:var(--ink-soft);}
@@ -12517,7 +12549,7 @@ function switchTab(tab){
   const dir = main ? 'tab' : (TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(selectedTab) ? 'push' : 'pop');
   navigate(dir, function(){ selectedTab=tab; pageStack=[]; addMenuOpenFor=null; render(); }); }
 function openPage(id){ navigate('push', function(){ pageStack.push(id); addMenuOpenFor=null; noteRecentPage(id); render(); }); }
-function goBack(){ if(blogIsOpen()){ blogBack(); return; } if(readingIsOpen()){ closeReading(); return; } navigate('pop', function(){ pageStack.pop(); addMenuOpenFor=null; render(); }); }
+function goBack(){ if(blogIsOpen()){ blogBack(); return; } if(readingIsOpen()){ closeReading(); return; } if(libFrom && pageStack.length < 2){ libReturn(); return; } navigate('pop', function(){ pageStack.pop(); addMenuOpenFor=null; render(); }); }
 function goHome(){ navigate('pop', function(){ pageStack=[]; render(); }); }
 function goToStackIndex(j){ navigate('pop', function(){ pageStack = pageStack.slice(0,j+1); render(); }); }
 function pathToRoot(id){
@@ -16751,6 +16783,8 @@ function savePinSet(){
 let _lastViewKey = null;
 function render(){
   const app = document.getElementById('app');
+  /* back on a main page: whatever was opened from the Library is finished */
+  if(libFrom && !pageStack.length && !readingIsOpen() && ['home','dictionary','cards','settings','search','account','homework'].indexOf(selectedTab) >= 0) libFrom = null;
   const viewKey = selectedTab + '|' + pageStack.join('>') + (readingIsOpen() ? '|rd:' + readingOpen.block : '') + (blogIsOpen() ? '|cb:' + blogOpen.mode + ':' + (blogOpen.post||'') : '');
   const sameView = (viewKey === _lastViewKey);
   _lastViewKey = viewKey;
@@ -17736,6 +17770,7 @@ function goToCrumb(k){
   navigate('pop', function(){ pageStack = path.slice(0, k+1); addMenuOpenFor=null; render(); });
 }
 function backLabelFor(page){
+  if(libFrom && pageStack.length < 2) return 'Library';
   const path = pathToRoot(page.id);
   if(path.length < 2) return 'Home';
   const parent = findPage(state.pages, path[path.length-2]);
@@ -22147,7 +22182,7 @@ function xcolBannerHTML(){
 /* ---------- screens ---------- */
 function renderXcol(){
   if(!xcol){
-    xcolLoad();
+    if(!xcolErr) xcolLoad();  /* after an error, wait for "Try again" (it used to load and redraw for ever) */
     return '<button class="search-back" onclick="xcolHome()">← Back</button>' +
       (xcolErr ? '<div class="xc-empty"><b>Could not load the lessons</b><span>Check your internet connection and try again.</span><button class="chip-btn" onclick="xcolLoad(true);render()">Try again</button></div>'
                : '<div class="xc-loading"><span></span><span></span><span></span></div>');
@@ -22928,15 +22963,18 @@ function readingEditHTML(b){
 }
 function openReading(id){
   const page = currentPage(); if(!page) return;
-  const b = findBlockNode(page.blocks || [], id); if(!b) return;
-  const vis = readingVisibleTabs(b);
+  const b = findBlockNode(page.blocks || [], id); if(b) readingStart(page, b);
+}
+function readingStart(page, b, before){
+  const id = b.id, vis = readingVisibleTabs(b);
   const p = readingSeen(); if(!p[id]){ try{ logActivity('read'); }catch(e){} } p[id] = 1; deviceSet('reading-seen', p);
-  navigate('push', function(){ readingOpen = {page: page.id, block: id, depth: pageStack.length}; readingTab = vis.length ? vis[0].i : 0; render(); });
+  navigate('push', function(){ if(before) before(); readingOpen = {page: page.id, block: id, depth: pageStack.length}; readingTab = vis.length ? vis[0].i : 0; render(); });
 }
 function closeReading(){
   const id = readingOpen && readingOpen.block;
   xcolStopAudio();
   rdHideSelToolbar(); rdCloseNote(); rdCloseList();
+  if(libFrom && libFrom.kind === 'read' && pageStack.length < 2){ libReturn(); return; }
   _navScrollTo = id ? '[data-rd="'+id+'"]' : null;
   navigate('pop', function(){ readingOpen = null; render(); });
 }
@@ -22947,7 +22985,7 @@ function renderReadingScreen(page, b){
   const info = childPartInfo(page), unit = info && info.unitNum ? 'Unit ' + info.unitNum + ' · ' : '';
   const au = readingDriveId(b.audio), w = readingWords(b);
   let h = '<div class="rd-progress" aria-hidden="true"><i id="rdProg"></i></div>' +
-    '<button class="search-back" onclick="closeReading()">← ' + escapeHtml(info && info.name ? info.name : page.title) + '</button>' +
+    '<button class="search-back" onclick="closeReading()">← ' + escapeHtml(libFrom && libFrom.kind === 'read' ? 'Library' : info && info.name ? info.name : page.title) + '</button>' +
     '<div class="xc-hero rd-hero" style="background:'+GRAD_VAR[readingHue(b)]+'">' +
       '<span class="xc-hero-art" aria-hidden="true">'+readingGlyph()+'</span>' +
       '<div class="xc-hero-kicker">'+escapeHtml(unit + (info && info.name ? info.name : 'Reading'))+'</div>' +
@@ -24996,7 +25034,7 @@ function renderAccount(){
     const dot = t[0] === 'today' && acctHwWaiting(p) ? '<i class="ma-tab-dot" aria-label="(homework to do)"></i>'
       : t[0] === 'me' && acctMsgUnread(p).length ? '<i class="ma-tab-dot" aria-label="(new message)"></i>'
       : t[0] === 'rep' && mrUnseen(p) ? '<i class="ma-tab-dot" aria-label="(new report)"></i>' : '';
-    return '<button role="tab" id="maTab-'+t[0]+'" data-t="'+t[0]+'" aria-controls="maPanel" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')">'+t[1]+dot+'</button>';
+    return '<button role="tab" id="maTab-'+t[0]+'" data-t="'+t[0]+'" aria-controls="maPanel" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')"><span class="ma-tl">'+t[1]+dot+'</span></button>';
   }).join('') + '</div>';
   h += '<div class="ma-stage" id="maStage" ontouchstart="acctSwipeStart(event)" ontouchmove="acctSwipeMove(event)" ontouchend="acctSwipeEnd()" ontouchcancel="acctSwipeEnd()">' +
     '<div class="'+acctPanelCls()+'" id="maPanel" role="tabpanel" aria-labelledby="maTab-'+acctTab+'">' + acctPanelHTML(p) + '</div></div></div>';
@@ -28074,8 +28112,125 @@ function acctProgressPanel(p){
   return '<div class="prg">' + acctJourneyHTML(p) + (s.empty || (s.note + s.latest + s.fridays + s.trend + acctMoreRow('See every week', 'scores'))) + acctGoalHTML(p) +
     (p.attendance && p.attendance.percent !== null ? acctAttRingHTML(p) : '') + acctMoreRow('See every class day', 'att') + acctBadgesHTML(p) + '</div>';
 }
-function acctSubHead(t){ return '<button class="sub-back" onclick="acctGo(\'prog\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'+t+'</button>'; }
-function acctLibraryPanel(p){ return '<div class="lb2"></div>'; }
+function acctSubHead(t, place){ return '<button class="sub-back" onclick="acctGo(\''+(place || 'prog')+'\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'+t+'</button>'; }
+/* ---------- Library: everything to study, by skill ----------
+   Worked out from the course pages each time, so a new story, podcast or song appears by itself. Empty and hidden
+   pages never show. `libFrom` remembers that something was opened from here, so Back returns here. */
+let libFrom = null;
+function libOK(p){ return p && !p.hidden && !isLockedForViewer(p.id); }
+function libUnits(){
+  const now = Number(((acct && acct.profile && acct.profile.hw) || {}).unit) || 0;
+  const list = unitPages().filter(libOK).map(function(u){ const t = unitParts(u.title); return {page:u, n:t ? Number(t.num) : 99, name:t && t.name || u.title}; });
+  /* this week's unit, then the ones before it (newest first), then the ones still to come */
+  const rank = function(n){ return n === now ? 0 : n < now ? now - n : 100 + n; };
+  return list.sort(function(a, b){ return rank(a.n) - rank(b.n); });
+}
+function libKids(u, re){ return (u.children || []).filter(function(c){ return re.test(c.title || '') && libOK(c); }); }
+function libFull(p){ return (p.blocks || []).length > 0 || (p.children || []).some(function(c){ return libOK(c) && libFull(c); }); }
+function libBlocks(blocks, out){ (blocks || []).forEach(function(b){ if(!b) return; if(b.type === 'reading') out.push(b); else if(b.blocks) libBlocks(b.blocks, out); }); return out; }
+function libReadings(p){ let l = libBlocks(p.blocks, []).map(function(b){ return {page:p, block:b}; }); (p.children || []).forEach(function(c){ if(libOK(c)) l = l.concat(libReadings(c)); }); return l; }
+function libHasAudio(b){ return b && (b.type === 'audio' || (b.blocks || []).some(libHasAudio)); }
+function libFirstAudio(b){ if(b.type === 'audio') return b; for(const x of b.blocks || []){ const a = libFirstAudio(x); if(a) return a; } return null; }
+function libTracks(p){ return (p.blocks || []).filter(libHasAudio).map(function(b){ return {page:p, block:b, play:libFirstAudio(b), title:String(b.title || '').trim() || p.title}; }); }
+function libGroups(){
+  const units = libUnits(), seen = readingSeen(), heard = deviceGet('lib-heard', {}), g = {listen:[], read:[], grammar:[], words:[], speak:[], fun:[]};
+  const track = function(t, unit, song){ return {title:t.title.replace(/^\d+[\s.):-]+(?=\S)/, ''), unit:unit, song:song, id:t.block.id, open:'libPlay(\''+t.page.id+'\',\''+t.block.id+'\',\''+t.play.id+'\')', done:!!heard[t.block.id]}; };
+  const pod = podcastPage();
+  if(libOK(pod)) [pod].concat((pod.children || []).filter(libOK)).forEach(function(c){ libTracks(c).forEach(function(t){ g.listen.push(track(t, c.title, false)); }); });
+  units.forEach(function(u){
+    libKids(u.page, /song/i).forEach(function(c){ libTracks(c).forEach(function(t){ g.listen.push(track(t, u.name, true)); }); });
+    libKids(u.page, /reading/i).forEach(function(c){ libReadings(c).forEach(function(r){ g.read.push({title:r.block.title || 'A story', unit:u.name, n:u.n, id:r.block.id, open:'libRead(\''+r.page.id+'\',\''+r.block.id+'\')', done:!!seen[r.block.id]}); }); });
+    [['grammar', /grammar/i], ['words', /vocab/i]].forEach(function(x){ libKids(u.page, x[1]).filter(libFull).forEach(function(c){ g[x[0]].push({title:c.title.replace(/^\d+\.\s*/, ''), unit:u.name, n:u.n, id:c.id, open:'libPage(\''+c.id+'\')', done:partDone(c)}); }); });
+  });
+  g.speak = [{title:'Speaking', unit:'', open:'libHub(openExams)', done:false}, {title:'Sounds', unit:'', open:'libHub(openSounds)', done:false}];
+  g.fun = [{title:'Word practice', unit:'', open:'startFlashcards()', done:false}, {title:'Word games', unit:'', open:'libHub(openGames)', done:false}, {title:'Pairs', unit:'', open:'libHub(openXcol)', done:false}];
+  return [['listen','Podcasts'],['read','Stories'],['grammar','Grammar'],['words','Words'],['speak','Speaking'],['fun','Fun']].map(function(x){ return {k:x[0], title:x[1], items:g[x[0]]}; });
+}
+function libItems(k){ return libGroups().filter(function(g){ return g.k === k; })[0].items; }
+
+/* opening something, and coming back */
+function libMark(kind){ libFrom = {kind:kind, sub:acctSub, y:window.scrollY}; }
+function libHub(f){ const was = selectedTab, sub = acctSub, y = window.scrollY; f(); if(acctSheet) return; libFrom = {kind:'hub', sub:sub, y:y, was:was}; }
+function libPage(id){ if(memberLocked(id)) return openMembersOnly('This page'); libMark('page'); acctLeaveSub(); navigate('push', function(){ selectedTab = 'home'; pageStack = [id]; noteRecentPage(id); render(); }); }
+function libRead(pageId, id){
+  const page = findPage(state.pages, pageId), b = page && findBlockNode(page.blocks || [], id); if(!b) return;
+  if(memberLocked(pageId)) return openMembersOnly('This page');
+  libMark('read'); acctLeaveSub(); readingStart(page, b, function(){ selectedTab = 'home'; pageStack = [pageId]; });
+}
+function libPlay(pageId, id, play){
+  const page = findPage(state.pages, pageId); if(!page) return;
+  if(memberLocked(pageId)) return openMembersOnly('This page');
+  const heard = deviceGet('lib-heard', {}); heard[id] = 1; deviceSet('lib-heard', heard);
+  libMark('page'); acctLeaveSub();
+  openAncestorToggles(page.blocks, play);
+  navigate('push', function(){ selectedTab = 'home'; pageStack = [pageId]; render(); });
+  setTimeout(function(){ const el = document.querySelector('[data-bid="'+id+'"]'); if(el){ el.scrollIntoView({block:'center'}); el.classList.add('blk-flash'); setTimeout(function(){ el.classList.remove('blk-flash'); }, 2100); } }, motionOK() ? 420 : 60);
+}
+/* a list left open behind a page: drop its place in the phone's history without drawing anything */
+function acctLeaveSub(){ acctSetSub(''); }
+function libReturn(){
+  const f = libFrom; libFrom = null; readingOpen = null; acctAnimNext = false;
+  acctTab = 'lib'; acctSetSub(f.sub);
+  navigate('pop', function(){ selectedTab = 'account'; pageStack = []; render(); });
+  const y = function(){ window.scrollTo(0, f.y); }; if(document.startViewTransition && motionOK() && navigate.vt && navigate.vt.updateCallbackDone) navigate.vt.updateCallbackDone.then(y, y); else y();
+}
+/* the round Back button of a practice page goes Home, or back here when it was opened from here */
+document.addEventListener('click', function(e){
+  if(!libFrom || libFrom.kind !== 'hub' || pageStack.length) return;
+  const b = e.target.closest && e.target.closest('#app .search-back'); if(!b || !/switchTab\('(home|cards)'\)|xcolHome\(\)/.test(b.getAttribute('onclick') || '')) return;
+  e.preventDefault(); e.stopPropagation(); try{ window.speechSynthesis.cancel(); }catch(x){} if(selectedTab === 'xcol') xcolStopAudio(); libReturn();
+}, true);
+function libOpen(k){ acctShow('lib', k); }
+
+/* drawing */
+function libCover(it, big){
+  const c = window.ProfileArt ? ProfileArt.coverSVG(it.title) : {svg:'', ink:'#fff', bg:'#27325C'}, long = it.title.length > 23;
+  return '<button class="bk'+(big ? ' big' : '')+(long ? ' lg' : '')+'" style="--bc:'+c.ink+';--bb:'+c.bg+'" onclick="'+it.open+'">'+c.svg+'<b>'+escapeHtml(it.title)+'</b>'+libTick(it)+'</button>';
+}
+function libTick(it){ return it.done ? '<i class="ok" role="img" aria-label="Finished">'+HW_TICK+'</i>' : ''; }
+const LIB_PLAY = '<i class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.500 5.800v12.400l10-6.200z" fill="currentColor"/></svg></i>';
+function libPod(it){ return '<button class="pd" onclick="'+it.open+'"><span class="pd-a">'+(window.ProfileArt ? ProfileArt.podSVG(it.title) : '')+LIB_PLAY+libTick(it)+'</span><b>'+escapeHtml(it.title)+'</b></button>'; }
+function libSong(it){ return '<button class="rc" onclick="'+it.open+'"><span class="rc-a">'+(window.ProfileArt ? ProfileArt.songSVG(it.title) : '')+libTick(it)+'</span><b>'+escapeHtml(it.title)+'</b><small>'+escapeHtml(it.unit)+'</small></button>'; }
+function libShelf(t, k, h){ return '<section class="sh"><div class="sh-h"><h2>'+t+'</h2>'+(k ? '<button onclick="libOpen(\''+k+'\')" aria-label="See all: '+t+'">See all</button>' : '')+'</div>'+h+'</section>'; }
+/* the story in this week's homework, or the first story of the unit */
+function libWeekStory(p, read){
+  let t = ''; ((p.hw && p.hw.week) || []).forEach(function(e){ (e.parts || []).forEach(function(q){ if(!t && q.kind === 'reading') t = q.title; }); });
+  return read.filter(function(x){ return x.title === t; })[0] || read[0] || null;
+}
+function acctLibraryPanel(p){
+  if(!state || !state.pages) return '<div class="lb2"></div>';
+  if(acctSub) return acctSubHead('Library', 'lib') + libListHTML(acctSub);
+  const read = libItems('read'), listen = libItems('listen'), pods = listen.filter(function(x){ return !x.song; }), songs = listen.filter(function(x){ return x.song; }), f = libWeekStory(p, read);
+  let h = '<div class="lb2">';
+  if(f){
+    const hook = window.ProfileArt ? ProfileArt.coverSVG(f.title).hook : '';
+    h += '<section class="feat">'+libCover(f, true)+'<div class="ft"><h2>This week’s story</h2>'+(hook ? '<p>'+escapeHtml(hook)+'</p>' : '')+'<button class="go" onclick="'+f.open+'">'+(f.done ? 'Read again' : 'Read')+'</button></div></section>';
+  }
+  const rest = read.filter(function(x){ return x !== f; });
+  if(rest.length) h += libShelf('Stories', 'read', '<div class="row bks">'+rest.slice(0, 7).map(function(x){ return libCover(x); }).join('')+'</div><i class="ledge" aria-hidden="true"></i>');
+  if(pods.length) h += libShelf('Podcasts', 'listen', '<div class="row pds">'+pods.slice().sort(function(a, b){ return a.done - b.done; }).slice(0, 7).map(libPod).join('')+'</div>');
+  if(songs.length) h += libShelf('Songs', 'songs', '<div class="row rcs">'+songs.map(libSong).join('')+'</div>');
+  const tile = function(cls, art, t, go){ return '<button class="qa '+cls+'" onclick="'+go+'"><span class="qa-ico">'+qaArtSVG(art)+'</span><span>'+t+'</span></button>'; };
+  h += libShelf('Practise', '', '<div class="pr">' + (libItems('grammar').length ? tile('qa-green', 'gram', 'Grammar', 'libOpen(\'grammar\')') : '') + tile('qa-red', 'cards', 'Words', 'libOpen(\'words\')') +
+    tile('qa-purple', 'exam', 'Speaking', 'libHub(openExams)') + tile('qa-blue', 'snd', 'Sounds', 'libHub(openSounds)') + tile('qa-teal', 'xcol', 'Pairs', 'libHub(openXcol)') + tile('qa-amber', 'mist', 'Mistakes', 'libHub(openReview)') + '</div>');
+  return h + '</div>';
+}
+function libListHTML(k){
+  const by = function(items, draw){
+    const names = []; items.forEach(function(x){ if(names.indexOf(x.unit) < 0) names.push(x.unit); });
+    return names.map(function(n){ return '<section><h3>'+escapeHtml(n)+'</h3>' + draw(items.filter(function(x){ return x.unit === n; })) + '</section>'; }).join('');
+  };
+  const row = function(ico, t, sub, go, it){ return '<button class="lr" onclick="'+go+'">'+ico+'<span class="lr-t"><b>'+escapeHtml(t)+'</b>'+(sub ? '<small>'+escapeHtml(sub)+'</small>' : '')+'</span>'+(it ? libTick(it) : '')+HW_CV+'</button>'; };
+  const num = function(x){ return '<span class="lr-n">'+escapeHtml(x.n === 99 ? '' : String(x.n))+'</span>'; };
+  const art = function(cls, svg){ return '<span class="qa '+cls+'"><span class="qa-ico">'+svg+'</span></span>'; };
+  let t = '', h = '';
+  if(k === 'read'){ t = 'Stories'; h = by(libItems('read'), function(l){ return '<div class="gr">'+l.map(function(x){ return libCover(x); }).join('')+'</div>'; }); }
+  else if(k === 'songs'){ t = 'Songs'; h = '<div class="gr gr2">'+libItems('listen').filter(function(x){ return x.song; }).map(libSong).join('')+'</div>'; }
+  else if(k === 'listen'){ t = 'Podcasts'; h = by(libItems('listen').filter(function(x){ return !x.song; }), function(l){ return '<div class="gr gr2">'+l.map(libPod).join('')+'</div>'; }); }
+  else if(k === 'grammar'){ t = 'Grammar'; h = '<div class="ma-card lrs">'+row(art('qa-green', qaArtSVG('gram')), 'Find a grammar lesson', 'Search every lesson', 'libHub(openGrammarHub)')+libItems('grammar').map(function(x){ return row(num(x), x.unit, '', x.open, x); }).join('')+'</div>'; }
+  else { t = 'Words'; h = '<div class="ma-card lrs">'+row(art('qa-red', qaArtSVG('cards')), 'Word practice', 'Cards with words from the book', 'startFlashcards()')+row(art('qa-purple', hubArtGlyph('games')), 'Word games', 'Match, spell and choose', 'libHub(openGames)')+libItems('words').map(function(x){ return row(num(x), x.unit, '', x.open, x); }).join('')+'</div>'; }
+  return '<div class="lbl'+(k === 'read' ? ' duo' : '')+'"><h2>'+t+'</h2>'+h+'</div>';
+}
 
 /* ---------- the homework page: this week day by day, practice, the month, and how it works ---------- */
 let hwPageDay = '', hwPageFrom = null;

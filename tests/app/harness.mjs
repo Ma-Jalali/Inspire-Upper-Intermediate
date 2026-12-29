@@ -67,6 +67,7 @@ export async function openApp({ profile = profileWith(), course = makeCourse(), 
     }
     if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return fonts ? r.continue() : r.fulfill({ status: 200, contentType: 'text/css', body: '' });
     if (u.hostname === 'cdn.plyr.io') return r.fulfill({ status: 200, contentType: u.pathname.endsWith('.css') ? 'text/css' : 'text/javascript', body: '' });
+    if (u.hostname === 'example.test' && u.pathname.endsWith('.mp3')) return r.fulfill({ status: 200, contentType: 'audio/mpeg', body: '' });
     problems.push('Unexpected address: ' + q.method() + ' ' + u.origin + u.pathname); return r.fulfill({ status: 404, json: {} });
   });
   await page.addInitScript(({ profile, dark, large, storage }) => { try {
