@@ -8181,14 +8181,17 @@
   html #app .db-star{opacity:.35;filter:grayscale(1);}
   html #app .db-star.on{opacity:1;filter:none;}
   /* install */
-  html #app .ins-card{display:flex;align-items:center;gap:11px;margin:12px 0;padding:12px 12px 12px 14px;border-radius:20px;background:var(--surface);
-    box-shadow:var(--lift,0 10px 24px -18px rgba(10,16,40,0.4)), inset 0 0 0 1px rgba(var(--accent-rgb),0.1);}
-  html #app .ins-ico{width:42px;height:42px;border-radius:11px;flex-shrink:0;box-shadow:0 6px 12px -8px rgba(10,16,40,0.6);}
-  html #app .ins-t{flex:1;min-width:0;display:flex;flex-direction:column;}
-  html #app .ins-t b{font-family:var(--font-display);font-weight:800;font-size:15.5px;color:var(--ink);}
-  html #app .ins-t small{font-size:12px;color:var(--ink-soft);line-height:1.4;}
-  html #app .ins-go{border:none;cursor:pointer;font:inherit;font-family:var(--font-head);font-weight:800;font-size:13.5px;color:#fff;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--g-crimson);}
-  html #app .ins-x{border:none;background:none;color:var(--ink-soft);cursor:pointer;width:44px;height:44px;margin:0 -10px 0 -8px;padding:0;font-size:14px;flex:none;}
+  html #app .ins-bar{display:block;overflow:hidden;margin:calc(-18px - env(safe-area-inset-top, 0px)) -16px 14px;padding-top:env(safe-area-inset-top, 0px);background:var(--surface);border-bottom:1px solid var(--line);}
+  html #app .ins-bar.enter{animation:insIn .5s cubic-bezier(.32,.72,0,1);} @keyframes insIn{from{height:0;margin-bottom:0;}to{height:calc(69px + env(safe-area-inset-top, 0px));}}
+  html #app .ins-in{display:flex;align-items:center;gap:11px;box-sizing:border-box;min-height:68px;padding:9px 16px 9px 4px;}
+  html #app .ins-ico{width:46px;height:46px;border-radius:11px;flex-shrink:0;box-shadow:0 0 0 1px var(--line);}
+  html #app .ins-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  html #app .ins-t b{font:800 16px/1.2 var(--font-head);color:var(--ink);}
+  html #app .ins-t small{font:500 13.5px/1.25 var(--font-head);color:var(--ink-soft);}
+  html #app .ins-go{flex:none;border:none;cursor:pointer;font:800 15px/1 var(--font-head);color:#fff;min-height:44px;padding:0 20px;border-radius:999px;background:#1F74C4;} html[data-theme="dark"] #app .ins-go{background:#2C82D4;}
+  html #app .ins-x{border:none;background:none;color:var(--ink-soft);cursor:pointer;width:44px;height:44px;margin:0 -9px 0 0;padding:0;flex:none;display:grid;place-items:center;} html #app .ins-x svg{width:18px;height:18px;stroke:none;}
+  html #app .ins-go:focus-visible,html #app .ins-x:focus-visible{outline:2px solid #1F74C4;outline-offset:2px;} html #app .ins-x:focus-visible{outline-offset:-4px;}
+  @media (prefers-reduced-motion:reduce){ html #app .ins-bar.enter{animation:none;} }
   .ins-steps{margin:6px 0 10px;padding-left:22px;line-height:1.7;font-size:15px;color:var(--ink);}
   .ins-steps li{margin:6px 0;}
   .ins-i{width:18px;height:18px;vertical-align:-3px;color:#3D90F0;}
@@ -8568,6 +8571,7 @@
   .mr-fine{text-align:center;margin:4px 0 18px;}
   /* the report sheet */
   .mr-sheet{max-height:94vh;height:94vh;}
+  .av-head .mr-nav,.av-head .av-save,.av-head .av-x{min-width:44px;min-height:44px;} .mr-head .av-save{padding:0 18px;margin:0 4px 0 6px;border-radius:999px;background:color-mix(in srgb, var(--crimson) 11%, transparent);}
   @media (min-width:700px){ .mr-sheet{height:auto;max-height:90vh;} }
   .mr-head{grid-template-columns:auto 1fr auto;}
   .mr-head b{text-align:center;}
@@ -9491,7 +9495,7 @@
   html.hw-open,html.hw-open body{overflow:hidden;}
   .hw-sheet{position:fixed;inset:0;z-index:9000;background:var(--bg, var(--paper));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
     display:flex;flex-direction:column;color:var(--ink);}
-  .hw-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;
+  .hw-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(var(--clear) + 12px) 16px 12px;
     background:color-mix(in srgb, var(--bg, var(--paper)) 82%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);}
   .hw-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;box-shadow:var(--shadow-xs);}
   .hw-top-t{display:flex;flex-direction:column;font:500 13px/1.3 var(--font-head);color:var(--ink-soft);}
@@ -9642,6 +9646,15 @@
 
   /* ===== v141: the picture picker ===== */
   html.av-open,html.av-open body{overflow:hidden;}
+  /* iOS 26 and later blur the top of an app opened from the home screen, about 100 points down, and an icon that is
+     already installed can't turn that off. So a page that opens on top of another starts its buttons below it.
+     --sat is the notch or island; --clear is where it is safe to put something to read or tap */
+  :root{--sat:env(safe-area-inset-top, 0px);--clear:var(--sat);}
+  @media (orientation:portrait){
+    html.edge-blur{--clear:calc(var(--sat) + 46px);}
+    html.edge-blur .av-scrim .av-sheet,html.edge-blur .acct-scrim .acct-sheet{max-height:calc(100% - var(--clear));}
+    html.edge-blur .modal-overlay .modal.modal-lg,html.edge-blur .flash-picker{max-height:calc(100vh - 2*var(--clear));}
+  }
   .av-scrim{position:fixed;inset:0;z-index:420;background:rgba(8,10,22,.44);display:flex;align-items:flex-end;justify-content:center;}
   .av-sheet{width:100%;max-width:520px;max-height:90vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);
     border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);will-change:transform;padding-bottom:env(safe-area-inset-bottom);}
@@ -10064,7 +10077,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .mbx-page.go .mbx-chat{box-shadow:-18px 0 40px -20px rgba(10,14,30,.34);}
 
   /* the top line */
-  .mbx-top{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:calc(env(safe-area-inset-top,0px) + 9px) 14px 9px 6px;background:var(--pane);box-shadow:0 1px 0 var(--hr);}
+  .mbx-top{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:calc(var(--clear) + 9px) 14px 9px 6px;background:var(--pane);box-shadow:0 1px 0 var(--hr);}
   .mbx-back{flex:none;width:44px;height:44px;margin-right:-4px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;transition:background-color .3s ease;}
   .mbx-back:active{background:var(--fill);}
   .mbx-back svg{width:25px;height:25px;stroke-width:2.2;}
@@ -10081,7 +10094,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* the list */
   .mbx-rooms{z-index:1;}
   .mbx-rooms-in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 28px);}
-  .mbx-rooms > .mbx-back{margin:calc(env(safe-area-inset-top,0px) + 8px) 0 0 6px;}
+  .mbx-rooms > .mbx-back{margin:calc(var(--clear) + 8px) 0 0 6px;}
   .mbx-h1{margin:4px 4px 18px;font:700 34px/1.1 var(--font-display);letter-spacing:-.028em;}
   .mbx-lab{margin:26px 6px 9px;font:600 14.5px/1.3 var(--font-head);color:var(--ink-soft);}
   .mbx-set{background:var(--pane);border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--hr);}
@@ -10209,7 +10222,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .mbx-view{position:fixed;inset:0;z-index:8600;overflow:hidden;color:#fff;font-family:var(--font-head);touch-action:none;}
   .mbx-view-bg{position:absolute;inset:0;background:#070A12;}
   .mbx-view img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;cursor:zoom-in;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;}
-  .mbx-view-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;}
+  .mbx-view-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(var(--clear) + 10px) 12px 10px;}
   .mbx-view-top button,.mbx-view-top a{min-width:46px;height:46px;border:0;border-radius:23px;display:inline-grid;place-items:center;background:rgba(40,46,62,.82);color:#fff;font:600 15.5px/1 var(--font-head);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;} .mbx-view-top a{padding:0 18px;}
   .mbx-view-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;} .mbx-view-top :focus-visible{outline:2.5px solid #fff;outline-offset:2px;}
 
@@ -10225,9 +10238,9 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   @media (prefers-reduced-motion: reduce){ .mbx-page *,.mbx-send::after{transition:none !important;animation:none !important;} }
 
   /* ===== v193: the profile as the student's home base =====
-     Today, Progress, Reports, Library, Me. One blue for "do this", one filled button per screen. */
-  html #app .ma-root,html #app .hwp{--hw:#1F74C4;--hwt:#1A67B0;--hw2:#DCEBFA;}
-  html[data-theme="dark"] #app .ma-root,html[data-theme="dark"] #app .hwp{--hw:#2C82D4;--hwt:#8CC6FA;--hw2:#24405F;}
+     Homework and Library in one place; Attendance, Scores, Reports and Me in the other. One blue for "do this", one filled button per screen. */
+  html #app .ma-root{--hw:#1F74C4;--hwt:#1A67B0;--hw2:#DCEBFA;}
+  html[data-theme="dark"] #app .ma-root{--hw:#2C82D4;--hwt:#8CC6FA;--hw2:#24405F;}
   /* the student card, smaller, so that tonight's homework is on the first screen */
   html #app .ma-root .ma-card-id{padding:14px 16px 8px;margin:4px 0 12px;}
   html #app .ma-root .ma-card-id .acct-av.xl{width:58px;height:58px;font-size:26px;} html #app .ma-root .ma-card-id .acct-av.xl.av-emoji{font-size:58px;}
@@ -10256,7 +10269,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .pt.so .n,.pt.ov .n{background:var(--line);color:var(--ink-soft);}
   .pt.xt .n{background:color-mix(in srgb, #F5B93E 24%, var(--surface));} .pt.xt .n svg{width:19px;height:19px;color:#A86A00;} html[data-theme="dark"] .pt.xt .n svg{color:#FFD27A;}
   html #app .go{flex:none;border:0;border-radius:999px;background:var(--hw);color:#fff;font:800 16px/1 var(--font-head);min-height:44px;padding:0 26px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--ma-spring, ease);}
-  html #app .go:active,html #app button.pt:active .n{transform:scale(.95);} html #app .go:focus-visible,html #app .pt:focus-visible,html #app .wk button:focus-visible,html #app .td-h button:focus-visible,html #app .more:focus-visible{outline:2px solid var(--hw);outline-offset:2px;}
+  html #app .go:active,html #app button.pt:active .n{transform:scale(.95);} html #app .go:focus-visible,html #app .pt:focus-visible,html #app .wk button:focus-visible,html #app .sub-back:focus-visible{outline:2px solid var(--hw);outline-offset:2px;}
   .cnt{margin:4px 0 0;padding-top:11px;border-top:1px solid var(--line);font:500 13.5px/1.4 var(--font-head);color:var(--ink-soft);}
   html[data-textsize="large"] .sea{height:158px;}
   @media (max-width:370px){ html #app .sea-t h2{font-size:20.5px;} html #app .idsky{width:132px;} }
@@ -10270,7 +10283,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* this week */
   html #app .ma-root .wkc{padding:12px 14px 15px;margin-bottom:0;}
   .td-h{display:flex;align-items:center;justify-content:space-between;padding:0 4px;} .td-h h2{margin:0;font:800 18px/1.2 var(--font-head);color:var(--ink);}
-  html #app .td-h button{border:0;background:none;min-height:44px;font:700 14px/1 var(--font-head);color:var(--hwt);padding:0 4px;margin-right:-4px;cursor:pointer;}
   .wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:2px;}
   html #app .wk button{background:none;border:0;border-radius:18px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0 9px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s;}
   .wk b{font:700 14px/1 var(--font-head);} .wk small{font:600 12px/1 var(--font-head);color:var(--ink-soft);white-space:nowrap;} .wk svg,.hwd-r svg{display:block;width:46px;height:46px;stroke:none;}
@@ -10279,10 +10291,16 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .wk .dim{opacity:.5;}
   .wk-say{margin:10px 4px 0;font:500 13.5px/1.4 var(--font-head);color:var(--ink-soft);} .wk-say:empty{display:none;}
 
-  /* Progress */
-  html #app .more{display:flex;align-items:center;justify-content:space-between;width:100%;padding:17px 18px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;} html #app .more b{font:700 16px/1.2 var(--font-head);color:var(--ink);} html #app .more svg{width:18px;height:18px;color:var(--ink-soft);stroke:none;}
-  .prg .ma-legend{display:none;} html #app .prg .goal-change{min-height:44px;margin:-12px 0;}
-  html #app .prg .goal-opt{min-height:44px;}
+  .td-h small{font:600 14px/44px var(--font-head);color:var(--ink-soft);}
+  html #app .wk button[aria-expanded="true"]{background:color-mix(in srgb, var(--ink) 7%, transparent);}
+  .wk-open .hwd{margin-top:12px;border-top:1px solid var(--line);} .wk-open .hwd .hwd-s{padding:12px 4px 9px;min-height:0;} .wk-open .hwd-b{padding:0 4px;}
+
+  /* the top of the homework page: Back, and the student's picture */
+  .hwp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;} html #app .hwp-top .search-back{margin:0;}
+  html #app .hw-me{position:relative;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--ma-spring, ease);} html #app .hw-me:active{transform:scale(.92);} html #app .hw-me:focus-visible{outline:2px solid var(--hw);outline-offset:2px;}
+  html #app .hw-me .hd-dot{width:11px;height:11px;top:0;right:0;}
+
+  html #app .goal-card .goal-change{min-height:44px;margin:-12px 0;} html #app .goal-card .goal-opt{min-height:44px;} html #app .me-jump button{min-height:44px;}
   html #app .sub-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;margin:-4px 0 6px -4px;border:0;background:none;font:700 15px/1 var(--font-head);color:var(--hwt);cursor:pointer;} html #app .sub-back svg{width:18px;height:18px;stroke:none;}
 
   /* a note on Home: the same postcard */
@@ -10336,13 +10354,12 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   @media (max-width:420px){ html #app .ma-root .ma-tile{gap:9px;padding:12px 10px;} html #app .ma-root .ma-tile-v{font-size:27px;} html #app .ma-root .ma-tile-v small{font-size:11.5px;margin-left:1px;} }
   @media (max-width:370px){ .ma-root .ma-tiles{grid-template-columns:1fr;} }
   /* the homework page */
-  .hwp .hwp-h{margin:4px 2px 16px;} .hwp .hwp-h h1{margin:0;font:800 30px/1.1 var(--font-display);letter-spacing:-.025em;color:var(--ink);} .hwp .hwp-h p{margin:5px 0 0;font:500 15px/1.4 var(--font-head);color:var(--ink-soft);}
-  html #app .hwp .hwd{padding:0;overflow:hidden;} .hwd summary,.hwd .hwd-s{display:flex;align-items:center;gap:13px;min-height:62px;padding:9px 16px;box-sizing:border-box;list-style:none;} .hwd summary{cursor:pointer;} .hwd summary::-webkit-details-marker{display:none;}
+  html #app .ma-root .hwd{padding:0;overflow:hidden;} .hwd summary,.hwd .hwd-s{display:flex;align-items:center;gap:13px;min-height:62px;padding:9px 16px;box-sizing:border-box;list-style:none;} .hwd summary{cursor:pointer;} .hwd summary::-webkit-details-marker{display:none;}
   .hwd-r{flex:none;} .hwd-r svg{width:42px;height:42px;} .hwd-t{flex:1;min-width:0;} .hwd-t b{display:block;font:800 17px/1.25 var(--font-head);color:var(--ink);} .hwd-t small{display:block;margin-top:1px;font:500 13.5px/1.35 var(--font-head);color:var(--ink-soft);}
   html #app .hwd summary > svg{flex:none;width:18px;height:18px;color:var(--ink-soft);stroke:none;transition:transform .35s var(--ma-spring, ease);} html #app .hwd[open] summary > svg{transform:rotate(90deg);}
   .hwd-b{padding:0 16px 12px;} .hwd-b > .pt:first-child{border-top:1px solid var(--line);} .hwd .cnt{padding-bottom:2px;}
-  html #app .hwp .jfy-card{min-height:62px;box-sizing:border-box;} html #app .hwp .jfy-card .go{padding:0 20px;font-size:15px;}
-  html #app .hwp .hw-how summary{min-height:44px;}
+  html #app .td .jfy-card{margin-top:14px;min-height:62px;box-sizing:border-box;} html #app .td .jfy-card .go{padding:0 20px;font-size:15px;}
+  html #app .td .hw-how summary{min-height:44px;}
   .hwp-sec{margin:20px 4px 9px;font:800 18px/1.2 var(--font-head);color:var(--ink);}
 </style>
 </head>
@@ -15388,7 +15405,7 @@ function todayCardHTML(){
   let cta, go;
   if(due) { cta = 'Practise '+due+(due===1?' card':' cards'); go = 'startFlashcards()'; }
   else if(wrong) { cta = 'Fix '+wrong+(wrong===1?' mistake':' mistakes'); go = 'openReview()'; }
-  else if(done < units) { const next = unitPages().filter(function(u){ return !isUnitDone(u.id) && !isLockedForViewer(u.id); })[0]; const up = next && unitParts(next.title); cta = next ? ('Continue Unit '+(up ? up.num : '')).trim() : 'See my progress'; go = next ? 'openPage(\''+next.id+'\')' : 'openBadges()'; }
+  else if(done < units) { const next = unitPages().filter(function(u){ return !isUnitDone(u.id) && !isLockedForViewer(u.id); })[0]; const up = next && unitParts(next.title); cta = next ? ('Continue Unit '+(up ? up.num : '')).trim() : 'See my badges'; go = next ? 'openPage(\''+next.id+'\')' : 'openBadges()'; }
   else { cta = 'See my badges'; go = 'openBadges()'; }
   const r = 26, c = 2*Math.PI*r, off = c*(1-pct/100);
   return '<div class="td-card">' +
@@ -15558,7 +15575,7 @@ function qaArtSVG(id){
 function quickGridHTML(pod){
   const wrong = mistakeCount();
   const items = [
-    {id:'prog', cls:'qa-gold', icon:'trophy', label:'My progress', go:'openBadges()'},
+    {id:'prog', cls:'qa-gold', icon:'trophy', label:'My badges', go:'openBadges()'},
     {id:'cards', cls:'qa-red', icon:'cards', label:'Word practice', go:'startFlashcards()'},
     {id:'mist', cls:'qa-amber', icon:'target', label:'My mistakes', go:'openReview()', badge: wrong || 0},
     {id:'snd', cls:'qa-blue', icon:'ear', label:'Sounds', go:'openSounds()'},
@@ -15604,7 +15621,7 @@ function renderBadges(){
   const got = {}; earnedBadges().forEach(function(b){ got[b.id]=1; });
   const n = Object.keys(got).length;
   let h = '<button class="search-back" onclick="switchTab(\'home\')">\u2190 Back</button>' +
-    '<div class="eyebrow" style="margin:6px 0 4px;">Just for you</div><div class="big-title serif" style="margin-bottom:6px;">My progress</div>' +
+    '<div class="eyebrow" style="margin:6px 0 4px;">Just for you</div><div class="big-title serif" style="margin-bottom:6px;">My badges</div>' +
     (progressPanelHTML() ? '<div class="section-label">Units done</div>' + progressPanelHTML() : '') +
     '<div class="section-label">Daily streak</div>' + streakHTML() +
     '<div class="section-label">This week</div><div class="hw-card bd-week-card"><div class="bd-xp"><b>'+weekXP()+'</b><span>XP this week</span><button class="chip-btn" onclick="openLeague()">Class league \u203A</button></div>' + weekGoalHTML() + '</div>' +
@@ -16379,8 +16396,8 @@ function openDeepLink(){
   if(openDuelFromHash()) return true;
   /* a phone notification about a new message opens it: ./#messages */
   if(location.hash === '#messages'){ history.replaceState(null, '', location.href.split('#')[0]); mbxPoll(true).then(function(ok){ if(ok) mbxOpen(); }); return true; }
-  /* a homework reminder opens Today: ./#today */
-  if(location.hash === '#today'){ history.replaceState(null, '', location.href.split('#')[0]); acctGo('today'); return true; }
+  /* a homework reminder opens homework: ./#today */
+  if(location.hash === '#today'){ history.replaceState(null, '', location.href.split('#')[0]); acctGo('hw'); return true; }
   const m = (location.hash||'').match(/^#b=([^:]+):(.+)$/);
   if(!m) return false;
   const pageId = m[1], blockId = m[2];
@@ -16792,7 +16809,7 @@ let _lastViewKey = null;
 function render(){
   const app = document.getElementById('app');
   /* back on a main page: whatever was opened from the Library is finished */
-  if(libFrom && !pageStack.length && !readingIsOpen() && ['home','dictionary','cards','settings','search','account','homework'].indexOf(selectedTab) >= 0) libFrom = null;
+  if(libFrom && !pageStack.length && !readingIsOpen() && ['home','dictionary','cards','settings','search','account'].indexOf(selectedTab) >= 0) libFrom = null;
   const viewKey = selectedTab + '|' + pageStack.join('>') + (readingIsOpen() ? '|rd:' + readingOpen.block : '') + (blogIsOpen() ? '|cb:' + blogOpen.mode + ':' + (blogOpen.post||'') : '');
   const sameView = (viewKey === _lastViewKey);
   _lastViewKey = viewKey;
@@ -16815,7 +16832,6 @@ function render(){
   else if(selectedTab==='mission') body = renderMission();
   else if(selectedTab==='duel') body = renderDuel();
   else if(selectedTab==='account') body = renderAccount();
-  else if(selectedTab==='homework') body = renderHomeworkPage();
   else body = renderSettings();
   app.classList.toggle('editing', !!editMode);
   app.innerHTML =
@@ -17646,7 +17662,7 @@ function renderHomeGrid(){
   const units = unitPages();
   const heroStyle = state.heroColor ? ' style="background:'+GRAD_VAR[state.heroColor]+';"' : '';
   const today = new Date().toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
-  return '' +
+  return installBarHTML() +   /* the very top of the page, only while the app isn't on the home screen */
     '<div class="home-date"><span>'+escapeHtml(today)+'</span>'+statusPillsHTML()+'</div>' +
     '<div class="hero-card'+(state.heroColor?' custom':'')+'"'+heroStyle+'>' +
       /* every decorative layer lives in one rounded, masked wrapper so nothing can poke past the corners (Safari) */
@@ -17667,7 +17683,6 @@ function renderHomeGrid(){
       '</div>' +
       '<div class="hero-tagline" contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(state.tagline)+'</div>' +
     '</div>' +
-    installCardHTML() +   /* right under the banner, only while the app isn't on the home screen */
     homeChatHTML() + acctBirthdayHTML() + announcementHTML() +
     liveJoinCardHTML() + starHTML() + homeMsgHTML() + homeHwHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
     '<div class="section-label">Practice</div>' +
@@ -23780,7 +23795,7 @@ function statusPillsHTML(){
   const bolt = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z" fill="currentColor"/></svg>';
   const ch = challenge() && chActive() && deviceGet('ch-done','') !== challenge().id;
   return '<span class="hd-pills">' + acctPillHTML() +
-    '<button class="hd-pill hd-streak'+(lit?' lit':'')+'" onclick="openBadges()" aria-label="'+n+'-day streak. My progress">'+flame+'<b>'+n+'</b></button>' +
+    '<button class="hd-pill hd-streak'+(lit?' lit':'')+'" onclick="openBadges()" aria-label="'+n+'-day streak. My badges">'+flame+'<b>'+n+'</b></button>' +
     '<button class="hd-pill hd-xp" onclick="openLeague()" aria-label="'+weekXP()+' XP this week. Class league">'+bolt+'<b>'+weekXP()+'</b>'+(ch ? '<i class="hd-dot" aria-hidden="true"></i>' : '')+'</button>' +
   '</span>';
 }
@@ -24309,6 +24324,9 @@ let installEvt = null;
 const PUSH_FN = SUPABASE_URL + '/functions/v1/push';
 function isStandalone(){ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
 function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+/* the iPhone's own blur at the top: see `edge-blur` in the styles. Scroll timelines arrived in the same iOS version */
+function edgeBlurSet(){ document.documentElement.classList.toggle('edge-blur', isIOS() && isStandalone() && !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))); }
+edgeBlurSet();
 window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); installEvt = e; if(selectedTab === 'home' && !pageStack.length) render(); });
 if(appJustUpdated) setTimeout(function(){ try{ showMiniToast('Updated to the newest version'); }catch(e){} }, 900);
 window.addEventListener('appinstalled', function(){ installEvt = null; deviceSet('installed', 1); showMiniToast('Installed! Open it from your home screen'); render(); });
@@ -24365,10 +24383,20 @@ function openIosInstall(){
     '<div class="ws-top"><div class="ws-word-wrap"><div class="ex-kicker">Install the app</div><div class="ex-q-big">Add it to your Home Screen</div></div><button class="ws-x" onclick="document.getElementById(\'exHost\').innerHTML=\'\'">✕</button></div>' +
     '<ol class="ins-steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button '+share+' at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the app from your Home Screen, sign in, and turn on reminders in Settings.</li></ol></div></div>';
 }
-function installCardHTML(){
-  if(editMode || !canInstall() || deviceGet('install-hide', 0) > Date.now()) return '';
-  return '<div class="ins-card"><img class="ins-ico" src="'+appIconSrc()+'" alt=""/><span class="ins-t"><b>Get the app</b><small>Open it in one tap and get a reminder so you never lose your streak.</small></span>' +
-    '<button class="ins-go" onclick="installApp()">Install</button><button class="ins-x" onclick="deviceSet(\'install-hide\', Date.now()+14*86400000);render()" aria-label="Not now">✕</button></div>';
+/* the bar at the very top of Home. The cross closes it for now; it is back the next time the app is opened */
+let installHidden = false, installShown = false;
+function installBarHTML(){
+  if(editMode || installHidden || !canInstall()) return '';
+  const first = !installShown; installShown = true;
+  return '<aside class="ins-bar'+(first ? ' enter' : '')+'" aria-label="Get the app"><div class="ins-in"><button class="ins-x" onclick="installHide()" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+    '<img class="ins-ico" src="'+appIconSrc()+'" alt=""/><span class="ins-t"><b>Get the app</b><small>Opens in one tap</small></span>' +
+    '<button class="ins-go" onclick="installApp()">Install</button></div></aside>';
+}
+function installHide(){
+  installHidden = true;
+  const el = document.querySelector('.ins-bar'), a = el && maAnim(el, [{height:el.offsetHeight + 'px'}, {height:'0px'}], {duration:320, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
+  const done = function(){ if(el) el.remove(); };
+  if(a) a.onfinish = done; else done();
 }
 function b64ToBytes(s){
   s = s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length % 4) s += '=';
@@ -24520,7 +24548,7 @@ async function acctRefresh(){
   }
   acctRefresh._busy = false;
   if(acctSwapping){ setTimeout(function(){ if(selectedTab === 'account') render(); }, 700); return; }
-  if(selectedTab === 'account' || selectedTab === 'homework' || membersOnlyOn()) render();
+  if(selectedTab === 'account' || membersOnlyOn()) render();
 }
 /* reminders that were already on follow the student who is signed in now, never someone who used this phone before */
 function acctPushStart(){
@@ -24540,9 +24568,14 @@ function acctSignOut(){
 }
 function acctContinueFree(){ deviceSet('acct-welcome', 1); acctCloseSheet(); }
 function openAccount(tab, sub){
-  acctSheet = null; acctAnimNext = selectedTab !== 'account';
-  acctTab = tab || 'today'; acctSetSub(sub || '');
-  navigate('push', function(){ selectedTab = 'account'; pageStack = []; render(); });
+  acctSheet = null; acctFrom = ''; hwPicked = '';
+  acctLand(tab || acctLastTab(), sub, 'push');
+}
+/* draw the page with this tab open; `dir` is the way the screen slides */
+function acctLand(tab, sub, dir){
+  acctAnimNext = selectedTab !== 'account' || acctPlace(tab) !== acctPlace(acctTab);
+  acctTab = tab; acctSetSub(sub || ''); acctKeepTab();
+  navigate(dir, function(){ selectedTab = 'account'; pageStack = []; render(); });
   /* fetch fresh numbers once the screen has finished sliding in, so nothing redraws mid-glide */
   const vt = navigate.vt;
   if(vt && vt.finished) vt.finished.then(acctRefresh, acctRefresh); else setTimeout(acctRefresh, 600);
@@ -24666,19 +24699,32 @@ function acctAvatarHTML(cls, v){
 /* ---------- the home pill ---------- */
 function acctPillHTML(){
   if(editMode) return '';
-  if(acctSignedIn()) return '<button class="hd-pill acct-pill on" onclick="openAccount()" aria-label="My account">'+acctAvatarHTML()+'</button>';
+  if(acctSignedIn()) return '<button class="hd-pill acct-pill on" onclick="openAccount()" aria-label="'+acctPicSay()+'">'+acctAvatarHTML()+acctPicDot()+'</button>';
   if(!membersOnlyOn()) return '';
   return '<button class="hd-pill acct-pill" onclick="openAccount()" aria-label="Sign in">'+iconHTML('person')+'<b>Sign in</b></button>';
 }
+
+/* something new behind the picture: a note from the teacher or a monthly report */
+function acctPicNew(){ return acctMsgUnread(acct.profile).length || mrUnseen(acct.profile); }
+function acctPicDot(){ return acctPicNew() ? '<i class="hd-dot" aria-hidden="true"></i>' : ''; }
+function acctPicSay(){ return 'My attendance, scores and reports' + (acctPicNew() ? ' (something new)' : ''); }
 
 /* ---------- the account page ----------
    A student card on top (picture, name, three numbers), then three tabs. Changing tab
    never redraws the screen: the thumb glides across, the old panel slips out, the new
    one glides in from the side it lives on, and the box between them changes height. */
-/* v193: the profile always opens on Today. `acctSub` is a full page inside a tab ("Attendance" and "Scores"
-   inside Progress, one list inside the Library); the phone's own back button closes it. */
-let acctTab = 'today', acctSub = '', acctSubHist = false, acctSubY = 0;
-const ACCT_TABS = [['today','Today'],['prog','Progress'],['rep','Reports'],['lib','Library'],['me','Me']];
+/* v194: two places share this page. Homework (from the Homework row on Home) has homework and the library;
+   the profile (from the student's picture) has attendance, scores, reports and me. The open tab says which place
+   it is. `acctSub` is a full page inside a tab (one list of the Library); the phone's own back button closes it. */
+const ACCT_PLACES = {hw:[['hw','Homework'],['lib','Library']], me:[['att','Attendance'],['scores','Scores'],['rep','Reports'],['me','Me']]};
+let acctTab = 'att', acctSub = '', acctSubHist = false, acctSubY = 0;
+let acctFrom = '';   /* the homework tab the picture was tapped on, so Back returns there */
+function acctPlace(t){ return t === 'hw' || t === 'lib' ? 'hw' : 'me'; }
+function acctTabs(){ return ACCT_PLACES[acctPlace(acctTab)]; }
+/* the profile opens on the tab the student used last; homework always opens on homework */
+function acctLastTab(){ const t = deviceGet('acct-tab', 'att'); return ACCT_PLACES.me.some(function(x){ return x[0] === t; }) ? t : 'att'; }
+function acctKeepTab(){ if(acctPlace(acctTab) === 'me') deviceSet('acct-tab', acctTab); }
+function acctBack(){ const t = acctFrom; acctFrom = ''; if(t) acctLand(t, '', 'pop'); else switchTab('home'); }
 function acctSetSub(sub){
   if(sub && !acctSubHist){ try{ history.scrollRestoration = 'manual'; history.pushState({acctSub:1}, ''); acctSubHist = true; }catch(e){} }
   else if(!sub && acctSubHist){ acctSubHist = false; try{ history.back(); }catch(e){} }
@@ -24690,7 +24736,7 @@ window.addEventListener('popstate', function back(e){
   acctSubHist = false;
   if(selectedTab === 'account' && !pageStack.length) acctShow(acctTab, ''); else acctSub = '';
 });
-function acctPanelCls(){ return 'ma-panel' + (acctTab === 'prog' && acctSub !== 'att' ? ' sc-tone' : ''); }
+function acctPanelCls(){ return 'ma-panel' + (acctTab === 'scores' ? ' sc-tone' : ''); }
 let acctAnimNext = false, acctSwapping = false;
 function acctSetTab(t, fromSwipe){
   if((t === acctTab && !acctSub) || acctSwapping) return;
@@ -24698,7 +24744,7 @@ function acctSetTab(t, fromSwipe){
 }
 function acctShow(t, sub, fromSwipe){
   const old = acctTab, oldSub = acctSub, stage = document.getElementById('maStage'), y = window.scrollY;
-  acctTab = t; acctSetSub(sub);
+  acctTab = t; acctSetSub(sub); acctKeepTab();
   if(sub && !oldSub) acctSubY = y;
   if(!stage || selectedTab !== 'account'){ render(); return; }
   if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
@@ -24753,13 +24799,13 @@ function acctShow(t, sub, fromSwipe){
     acctSwapping = false; stage.classList.remove('swapping');
   }, 680);
 }
-function acctTabIndex(t){ for(let i = 0; i < ACCT_TABS.length; i++) if(ACCT_TABS[i][0] === t) return i; return 0; }
+function acctTabIndex(t){ const l = acctTabs(); for(let i = 0; i < l.length; i++) if(l[i][0] === t) return i; return 0; }
 /* v188: each tab is as wide as its word needs ("Attendance" and "Homework" are long, "Me" is short), so the
    words no longer crowd each other on a phone. The highlight takes the place and width of the tab it is on;
    p (-1 to 1) is how far a swipe has carried it towards the tab before or after. */
-const ACCT_TAB_W = {today:.92, prog:1.2, rep:1.16, lib:1, me:.6};
+const ACCT_TAB_W = {att:1.32, scores:.92, rep:1.04, me:.62};
 function acctTabGeom(i, p){
-  const w = ACCT_TABS.map(function(t){ return ACCT_TAB_W[t[0]] || 1; }), sum = w.reduce(function(a, b){ return a + b; }, 0);
+  const w = acctTabs().map(function(t){ return ACCT_TAB_W[t[0]] || 1; }), sum = w.reduce(function(a, b){ return a + b; }, 0);
   const at = function(k){ let l = 0; for(let j = 0; j < k; j++) l += w[j]; return [l / sum, w[k] / sum]; };
   const a = at(i), j = i + (p > 0 ? 1 : p < 0 ? -1 : 0);
   if(!p || j < 0 || j >= w.length) return a;
@@ -24768,7 +24814,7 @@ function acctTabGeom(i, p){
 }
 function acctTabVars(i, p){
   const g = acctTabGeom(i, p || 0);
-  return '--cols:' + ACCT_TABS.map(function(t){ return 'minmax(0,' + (ACCT_TAB_W[t[0]] || 1) + 'fr)'; }).join(' ') + ';--tl:' + g[0].toFixed(4) + ';--tw:' + g[1].toFixed(4);
+  return '--cols:' + acctTabs().map(function(t){ return 'minmax(0,' + (ACCT_TAB_W[t[0]] || 1) + 'fr)'; }).join(' ') + ';--tl:' + g[0].toFixed(4) + ';--tw:' + g[1].toFixed(4);
 }
 function acctThumbAt(bar, p){
   if(!bar) return;
@@ -24776,17 +24822,21 @@ function acctThumbAt(bar, p){
   bar.style.setProperty('--tl', g[0].toFixed(4)); bar.style.setProperty('--tw', g[1].toFixed(4));
 }
 function acctGo(place, sel){
-  /* one way to every part of the profile, from inside it or from anywhere in the app. Attendance and Scores
-     are full pages inside Progress, homework has a page of its own */
-  if(place === 'hw') return openHomeworkPage(sel);
-  const sub = place === 'att' || place === 'scores' ? place : '';
-  let t = sub ? 'prog' : place; if(!ACCT_TABS.some(function(x){ return x[0] === t; })) t = 'today';
-  const there = selectedTab === 'account' && !pageStack.length && document.querySelector('.ma-root');
-  if(!there){ openAccount(t, sub); if(sel) setTimeout(function(){ acctScrollTo(sel); }, motionOK() ? 700 : 40); return; }
+  /* one way to every part of homework and the profile, from inside them or from anywhere in the app.
+     'today' and 'prog' are the names the first v193 used. For homework, `sel` can be a day: it opens that day */
+  const t = place === 'today' ? 'hw' : place === 'prog' ? 'att' : place, day = t === 'hw' && /^\d{4}-/.test(sel || '') ? sel : '';
+  const there = selectedTab === 'account' && !pageStack.length && document.querySelector('.ma-root'), same = there && acctPlace(t) === acctPlace(acctTab);
+  const scroll = function(){ if(day) hwPick(day, true); else if(sel) acctScrollTo(sel); };
+  if(!same){
+    const from = there && acctPlace(t) === 'me' ? acctTab : '';
+    openAccount(t); acctFrom = from;
+    if(sel) setTimeout(scroll, motionOK() ? 700 : 40);
+    return;
+  }
   if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
-  const back = t === acctTab && acctSub && !sub && !sel;
-  const go = function(){ if(sel) return acctScrollTo(sel); if(back) return; const bar = document.querySelector('.ma-root .ma-tabs'); if(bar) acctScrollToEl(bar, 10); };
-  if((acctTab !== t || acctSub !== sub) && !acctSwapping){ acctShow(t, sub); setTimeout(go, motionOK() ? 720 : 0); } else go();
+  const back = t === acctTab && acctSub && !sel;
+  const go = function(){ if(sel) return scroll(); if(back) return; const bar = document.querySelector('.ma-root .ma-tabs'); if(bar) acctScrollToEl(bar, 10); };
+  if((acctTab !== t || acctSub) && !acctSwapping){ acctShow(t, ''); setTimeout(go, motionOK() ? 720 : 0); } else go();
 }
 function acctScrollToEl(el, gap){
   const top = el.getBoundingClientRect().top + window.scrollY - gap;
@@ -24822,9 +24872,9 @@ function acctPaintTabs(){
 function acctTabKey(e){
   const i = acctTabIndex(acctTab);
   const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
-  if(n < 0 || n >= ACCT_TABS.length) return;
-  e.preventDefault(); acctSetTab(ACCT_TABS[n][0]);
-  const b = document.getElementById('maTab-' + ACCT_TABS[n][0]); if(b) b.focus();
+  if(n < 0 || n >= acctTabs().length) return;
+  e.preventDefault(); acctSetTab(acctTabs()[n][0]);
+  const b = document.getElementById('maTab-' + acctTabs()[n][0]); if(b) b.focus();
 }
 /* swipe left or right on the panel to change tab */
 /* Swiping between tabs: the page follows the finger, the tab highlight slides along with it,
@@ -24856,7 +24906,7 @@ function acctSwipeMove(e){
   const now = Date.now();
   s.vx = 0.6 * (t.clientX - s.lx) / Math.max(1, now - s.lt) + 0.4 * s.vx; s.lx = t.clientX; s.lt = now;
   let d = t.clientX - s.x;
-  const i = acctTabIndex(acctTab), can = d < 0 ? i < ACCT_TABS.length - 1 : i > 0;
+  const i = acctTabIndex(acctTab), can = d < 0 ? i < acctTabs().length - 1 : i > 0;
   if(!can) d = d / (1 + Math.abs(d) / 90);   /* at the first or last tab it stretches a little, then stops */
   s.dx = d;
   s.panel.style.transform = 'translate3d(' + d.toFixed(1) + 'px,0,0)';
@@ -24870,8 +24920,8 @@ function acctSwipeEnd(){
   if(s.tabs){ s.tabs.classList.remove('dragging'); s.tabs.style.setProperty('--p', 0); acctThumbAt(s.tabs, 0); }
   const n = acctTabIndex(acctTab) + (s.dx < 0 ? 1 : -1);
   const quick = Math.abs(s.vx) > .3 && (s.vx < 0) === (s.dx < 0) && Math.abs(s.dx) > 24;
-  if(n >= 0 && n < ACCT_TABS.length && (Math.abs(s.dx) > s.w * .28 || quick)){
-    acctSetTab(ACCT_TABS[n][0], {dx:s.dx, w:s.w});
+  if(n >= 0 && n < acctTabs().length && (Math.abs(s.dx) > s.w * .28 || quick)){
+    acctSetTab(acctTabs()[n][0], {dx:s.dx, w:s.w});
     return;
   }
   const p = s.panel, from = p.style.transform, op = p.style.opacity;
@@ -25012,12 +25062,17 @@ function acctCount(v, suffix){ return '<span class="ma-count" data-to="'+v+'">'+
 /* the harbour bridge behind the name, in the colour of the student's picture */
 const ACCT_SKY = '<svg class="idsky" viewBox="0 0 200 70" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M8 56C40 8 100 8 132 56" stroke-width="2.600"/><path d="M18 56c30-34 74-34 104 0" stroke-width="1.400"/><path d="M-10 56h220" stroke-width="2.400"/><path d="M30 37.0V56" stroke-width=".9"/><path d="M42 28.7V56" stroke-width=".9"/><path d="M54 22.9V56" stroke-width=".9"/><path d="M66 20.2V56" stroke-width=".9"/><path d="M78 20.7V56" stroke-width=".9"/><path d="M90 24.5V56" stroke-width=".9"/><path d="M102 31.2V56" stroke-width=".9"/><path d="M112 38.5V56" stroke-width=".9"/></g><path d="M4 36h6v22H4zM130 36h6v22h-6zM146 58c1-12 8-20 17-23 1 10-3 18-8 23zM158 58c2-9 9-16 17-18 0 8-3 14-8 18zM172 58c1-7 7-11 14-12 0 5-3 9-7 12z" fill="currentColor"/></svg>';
 function renderAccount(){
-  let h = '<button class="search-back" onclick="switchTab(\'home\')">← Back</button>';
+  let h = '<button class="search-back" onclick="acctBack()">← Back</button>';
   if(!acctSignedIn()){
-    return h + '<div class="ma-signin-h"><div class="big-title serif">Sign in</div><p>See your attendance and your weekly scores.</p></div>' +
+    return h + '<div class="ma-signin-h"><div class="big-title serif">Sign in</div><p>'+(acctPlace(acctTab) === 'hw' ? 'See your homework, and the scores you get for it.' : 'See your attendance and your weekly scores.')+'</p></div>' +
       acctFormHTML() + acctPlansHTML();
   }
-  const p = acct.profile, a = p.access || {}, att = p.attendance, last = acctLastExam(p);
+  const p = acct.profile, a = p.access || {};
+  if(acctPlace(acctTab) === 'hw'){
+    return '<div class="ma-root'+(acctAnimNext ? ' ma-intro' : '')+'"><h1 class="sr-only">Homework</h1><div class="hwp-top">' + h +
+      '<button class="hw-me" onclick="acctGo(acctLastTab())" aria-label="'+acctPicSay()+'">'+acctAvatarHTML('md')+acctPicDot()+'</button></div>' + acctTabsHTML(p);
+  }
+  const att = p.attendance, last = acctLastExam(p);
   const badge = a.state === 'ended' ? '<span class="ma-chip free">Free version</span>'
     : a.state === 'grace' ? '<span class="ma-chip grace">Full access until '+escapeHtml(acctDate(a.until, true))+'</span>'
     : '<span class="ma-chip full"><i></i>Full access</span>';
@@ -25038,15 +25093,19 @@ function renderAccount(){
       '<div class="ma-stats">' +
         stat(pct !== null ? acctCount(pct, '<small>%</small>') : '–', 'Attendance', acctTone(pct), 'att') +
         stat(last && typeof last.exam === 'number' ? acctCount(Math.round(last.exam)) : '–', 'Last exam', last && last.exam >= 80 ? 'good' : '', 'scores') +
-        stat(wk ? acctCount(wk) : '–', 'Course week', '', 'prog', '.jr-card') +
+        stat(wk ? acctCount(wk) : '–', 'Course week', '', 'me', '.jr-card') +
       '</div>' +
     '</header>';
   if(acctBirthdayToday()) h += acctBdayCardHTML(acctCallName(p));
   if(a.state === 'ended') h += '<div class="ma-note"><span aria-hidden="true">📘</span><div>Your course has finished. You can still use the free parts of the app.</div></div>';
 
-  h += '<div class="ma-tabs" role="tablist" aria-label="My account" style="--i:'+acctTabIndex(acctTab)+';--n:'+ACCT_TABS.length+';'+acctTabVars(acctTabIndex(acctTab), 0)+'" onkeydown="acctTabKey(event)"><span class="ma-thumb" aria-hidden="true"></span>' + ACCT_TABS.map(function(t){
+  return h + acctTabsHTML(p);
+}
+/* the tabs and the open panel, the same in both places. It also closes the page's outer box */
+function acctTabsHTML(p){
+  let h = '<div class="ma-tabs" role="tablist" aria-label="'+(acctPlace(acctTab) === 'hw' ? 'Homework and library' : 'My account')+'" style="--i:'+acctTabIndex(acctTab)+';--n:'+acctTabs().length+';'+acctTabVars(acctTabIndex(acctTab), 0)+'" onkeydown="acctTabKey(event)"><span class="ma-thumb" aria-hidden="true"></span>' + acctTabs().map(function(t){
     const on = acctTab === t[0];
-    const dot = t[0] === 'today' && acctHwWaiting(p) ? '<i class="ma-tab-dot" aria-label="(homework to do)"></i>'
+    const dot = t[0] === 'hw' && acctHwWaiting(p) ? '<i class="ma-tab-dot" aria-label="(homework to do)"></i>'
       : t[0] === 'me' && acctMsgUnread(p).length ? '<i class="ma-tab-dot" aria-label="(new message)"></i>'
       : t[0] === 'rep' && mrUnseen(p) ? '<i class="ma-tab-dot" aria-label="(new report)"></i>' : '';
     return '<button role="tab" id="maTab-'+t[0]+'" data-t="'+t[0]+'" aria-controls="maPanel" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')"><span class="ma-tl">'+t[1]+dot+'</span></button>';
@@ -25060,8 +25119,7 @@ function renderAccount(){
   return h;
 }
 function acctPanelHTML(p){
-  if(acctTab === 'prog') return acctSub === 'att' ? acctSubHead('Progress') + acctAttPanel(p) : acctSub === 'scores' ? acctSubHead('Progress') + acctScoresPanel(p) : acctProgressPanel(p);
-  return acctTab === 'rep' ? acctReportsPanel(p) : acctTab === 'lib' ? acctLibraryPanel(p) : acctTab === 'me' ? acctMePanel(p) : acctTodayPanel(p);
+  return acctTab === 'hw' ? acctHomeworkPanel(p) : acctTab === 'lib' ? acctLibraryPanel(p) : acctTab === 'scores' ? acctScoresPanel(p) : acctTab === 'rep' ? acctReportsPanel(p) : acctTab === 'me' ? acctMePanel(p) : acctAttPanel(p);
 }
 
 /* ---------- v189: monthly reports ----------
@@ -25696,8 +25754,13 @@ function acctScoresParts(p){
 function acctScoresPanel(p){ const o = acctScoresParts(p); return o.empty || o.note + o.latest + o.fridays + o.trend + o.rest + o.fine; }
 
 function acctMePanel(p){
-  /* v193: weeks, goal and achievements moved to Progress; Me keeps the notes, writing to Mark, ideas and details */
-  return acctMsgsHTML(p) + '<div class="mbx-slot">' + mbxRowHTML() + '</div>' + acctIdeasHTML(p) +
+  /* "Me" is the longest tab, so a row of shortcuts sits on top; each one scrolls to its card */
+  const parts = [['.mn-card', 'Notes', acctMsgsHTML(p)], ['', '', '<div class="mbx-slot">' + mbxRowHTML() + '</div>'], ['.jr-card', 'My weeks', acctJourneyHTML(p)], ['.goal-card', 'My goal', acctGoalHTML(p)],
+    ['.ach-card', 'Achievements', acctBadgesHTML(p)], ['#maIdea', 'Ideas', acctIdeasHTML(p)]].filter(function(x){ return x[2]; });
+  const unread = acctMsgUnread(p).length, cards = parts.filter(function(x){ return x[1]; });
+  const jump = cards.length < 3 ? '' : '<nav class="me-jump" aria-label="Go to">' + cards.map(function(x){
+    return '<button type="button" onclick="acctScrollTo(\''+x[0]+'\')">'+x[1]+(x[0] === '.mn-card' && unread ? '<i class="ma-tab-dot" aria-label="(new)"></i>' : '')+'</button>'; }).join('') + '</nav>';
+  return jump + parts.map(function(x){ return x[2]; }).join('') +
     '<button class="dt-link" onclick="acctOpenDetails()"><span class="ma-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="11" r="2.3"/><path d="M5.8 16.2c.7-1.6 1.8-2.4 3.2-2.4s2.5.8 3.2 2.4M14.5 10h3.5M14.5 13.5h2.5"/></svg></span><span>My details and sign out</span><i aria-hidden="true"></i></button>';
 }
 
@@ -27895,9 +27958,9 @@ function homeHwHTML(){
     return '<div class="msn-row qa-hw hwh'+(cls ? ' ' + cls : '')+'" role="button" tabindex="0" onclick="'+go+'" onkeydown="if(event.key===\'Enter\')'+go.replace(/"/g,'&quot;')+'">' + art +
       '<span class="msn-t"><span class="msn-k">Homework</span><span class="msn-s">'+sub+'</span>'+(dots || '')+'</span>' + (btn || '<span class="msn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>') + '</div>';
   };
-  if(!acctSignedIn()) return row('Sign in to see your homework', '<button class="hwh-btn soft" onclick="event.stopPropagation();openAccount()">Sign in</button>', '', 'openAccount()');
+  if(!acctSignedIn()) return row('Sign in to see your homework', '<button class="hwh-btn soft" onclick="event.stopPropagation();openAccount(\'hw\')">Sign in</button>', '', "openAccount('hw')");
   const hw = acct.profile.hw; if(!hw) return '';
-  const toTab = "acctGo('today')";
+  const toTab = "acctGo('hw')";
   if(hw.startsOn){
     const on = new Date(hw.startsOn + 'T00:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
     return row('Starts on ' + escapeHtml(on), '', 'calm', toTab);
@@ -27929,8 +27992,8 @@ function acctHwWaiting(p){
   const hw = p && p.hw; if(!hw) return false;
   return (hw.week || []).concat(hw.lastWeek || []).some(function(e){ return e.s === 'open' || e.s === 'started' || e.s === 'late'; });
 }
-/* ---------- v193: Today ----------
-   Three cards at most: what to do now, anything from Mark, and the week. The first card is worked out
+/* ---------- the Homework tab ----------
+   What to do now, anything from Mark, the week, then older homework. The first card is worked out
    by todayMain, which only reads the profile, so it can be checked on its own. */
 const HW_TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const HW_CV = '<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -28064,7 +28127,7 @@ function tdFromHTML(p){
 /* a note that was on the screen for a moment has been read, unless it is waiting in its envelope */
 function tdSeenSoon(ids){
   clearTimeout(tdSeenSoon.t);
-  tdSeenSoon.t = setTimeout(function(){ if(selectedTab === 'account' && acctTab === 'today' && !document.querySelector('.mnp-scrim') && !document.hidden) acctMsgSeen(ids); }, 2600);
+  tdSeenSoon.t = setTimeout(function(){ if(selectedTab === 'account' && acctTab === 'hw' && !document.querySelector('.mnp-scrim') && !document.hidden) acctMsgSeen(ids); }, 2600);
 }
 function tdFromPaint(){
   const td = document.querySelector('#maPanel .td'); if(!td || !acctSignedIn()) return;
@@ -28100,9 +28163,9 @@ function tdWeekHTML(p){
       art = hwDayRing(e); say = e.s === 'done' ? 'Done' : e.s === 'soon' ? '5 pm' : e.s === 'missed' || (e.s === 'over' && !n) ? 'Closed' : now ? 'Today' : n ? n + ' of ' + e.parts.length : 'To do';
     }
     const plain = off || d === fri || !e || e.s === 'out' || e.s === 'leave' || e.s === 'off';
-    cells.push('<button class="'+cls.trim()+'" onclick="'+(plain ? 'tdWeekSay(\''+d+'\')' : 'acctGo(\'hw\',\''+d+'\')')+'"'+(now ? ' aria-current="date"' : '')+'><b>'+hwDayName(d).slice(0, 3)+'</b>'+art+'<small>'+say+'</small></button>');
+    cells.push('<button class="'+cls.trim()+'" onclick="'+(plain ? 'tdWeekSay(\''+d+'\')' : 'hwPick(\''+d+'\')" aria-controls="wkDay" aria-expanded="'+(hwPicked === d))+'"'+(now ? ' aria-current="date"' : '')+'><b>'+hwDayName(d).slice(0, 3)+'</b>'+art+'<small>'+say+'</small></button>');
   }
-  return '<section class="ma-card wkc"><div class="td-h"><h2>This week</h2><button onclick="acctGo(\'hw\')">All homework</button></div><div class="wk">'+cells.join('')+'</div><p class="wk-say" id="wkSay" aria-live="polite">'+escapeHtml(tdWeekLine(p, week, offs, fri))+'</p></section>';
+  return '<section class="ma-card wkc"><div class="td-h"><h2>This week</h2>'+(p.hw.unit ? '<small>Unit '+escapeHtml(String(p.hw.unit))+'</small>' : '')+'</div><div class="wk">'+cells.join('')+'</div><p class="wk-say" id="wkSay" aria-live="polite">'+(hwPicked ? '' : escapeHtml(tdWeekLine(p, week, offs, fri)))+'</p><div class="wk-open" id="wkDay">'+hwPickedHTML(p)+'</div></section>';
 }
 /* one line under the week: an earlier day still open first, then why a day has no homework */
 function tdWeekLine(p, week, offs, fri){
@@ -28114,20 +28177,50 @@ function tdWeekLine(p, week, offs, fri){
 }
 function tdWeekSay(d){
   const el = document.getElementById('wkSay'), p = acct && acct.profile; if(!el || !p) return;
+  if(hwPicked) hwPickShow('');
   const e = hwEntry(p, d), fri = hwDow(d) === 5, u = p.hw && p.hw.unit;
   el.textContent = hwDayOff(p, d) ? hwOffSay(p, d, fri) : fri ? 'On Friday there’s a test' + (u ? ' about Unit ' + u : '') + ', and no homework.' : e && e.s === 'leave' ? 'You’re on leave on ' + hwDayName(d) + ', so there’s no homework.' : 'There’s no homework for ' + hwDayName(d) + '.';
   maAnim(el, [{opacity:0}, {opacity:1}], {duration:300, fill:'none'});
 }
-function acctTodayPanel(p){ return '<div class="td">' + tdMainHTML(p) + tdFromHTML(p) + tdWeekHTML(p) + '</div>'; }
-
-/* ---------- Progress: the most useful parts of attendance and scores on one page; the full pages are one tap away ---------- */
-function acctMoreRow(t, place){ return '<button class="ma-card more" onclick="acctGo(\''+place+'\')"><b>'+t+'</b>'+HW_CV+'</button>'; }
-function acctProgressPanel(p){
-  const s = acctScoresParts(p);
-  return '<div class="prg">' + acctJourneyHTML(p) + (s.empty || (s.note + s.latest + s.fridays + s.trend + acctMoreRow('See every week', 'scores'))) + acctGoalHTML(p) +
-    (p.attendance && p.attendance.percent !== null ? acctAttRingHTML(p) : '') + acctMoreRow('See every class day', 'att') + acctBadgesHTML(p) + '</div>';
+/* the day picked in the week: its parts open under it. A day that is in the first card already is shown there */
+let hwPicked = '';
+function hwInMain(p, d){ const m = todayMain(p); return !!(m.day && m.day.d === d && (m.k === 'tonight' || m.k === 'catchup' || (m.day.s === 'done' && m.day.parts))); }
+function hwPickedHTML(p){
+  const week = (p.hw && p.hw.week) || [], e = week.filter(function(x){ return x.d === hwPicked; })[0];
+  return e && !hwInMain(p, e.d) ? hwDayCardHTML(p, e, true, week, true) : '';
 }
-function acctSubHead(t, place){ return '<button class="sub-back" onclick="acctGo(\''+(place || 'prog')+'\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'+t+'</button>'; }
+function hwPickShow(d){
+  hwPicked = d; const p = acct.profile, box = document.getElementById('wkDay'), h0 = box.offsetHeight;
+  box.innerHTML = hwPickedHTML(p);
+  document.querySelectorAll('.wk button[aria-expanded]').forEach(function(b){ b.setAttribute('aria-expanded', !!d && b.getAttribute('onclick').indexOf(d) > 0); });
+  maAnim(box, [{height:h0 + 'px', opacity:d ? 0 : 1}, {height:box.offsetHeight + 'px', opacity:1}], {duration:380, fill:'none'});
+}
+function hwPick(d, stay){
+  const p = acct && acct.profile, say = document.getElementById('wkSay'); if(!p) return;
+  if(hwInMain(p, d)){ if(hwPicked && say) hwPickShow(''); acctScrollTo('.hwc'); return; }
+  /* a day of last week has its own card further down */
+  const last = document.querySelector('details.hwd[data-d="'+d+'"]'); if(last){ last.open = true; acctScrollTo('details.hwd[data-d="'+d+'"]'); return; }
+  if(!say) return;
+  say.textContent = ''; hwPickShow(hwPicked === d && !stay ? '' : d);
+  const el = document.querySelector('.wk-open .hwd'); if(el && el.getBoundingClientRect().bottom > window.innerHeight - 90) acctScrollTo('.wkc');
+}
+function acctHomeworkPanel(p){
+  const hw = p.hw || {}, week = hw.week || [], main = todayMain(p, {cardsDue:cardsDue().length, unitPage:(hwUnitPage(p) || {}).id}), mo = hw.month || {done:0, set:0};
+  const late = (hw.lastWeek || []).filter(function(e){ return !hwInMain(p, e.d); }), last = hw.lastParts || [];
+  const cards = function(t, l, w){ return l.length ? '<section class="hwp-old"><h2 class="hwp-sec">'+t+'</h2>' + l.map(function(e){ return hwDayCardHTML(p, e, false, w); }).join('') + '</section>' : ''; };
+  let h = '<div class="td">' + tdMainHTML(p) + tdFromHTML(p) + tdWeekHTML(p) + cards('Still to do from last week', late, week);
+  if(main.optional !== 'practice') h += acctPracticeHTML(p);
+  h += cards('Last week', last, last);
+  if(mo.set) h += '<section class="ma-card hw-month"><div class="hw-month-t"><b><span class="ma-count" data-to="'+mo.done+'">'+mo.done+'</span> of '+mo.set+'</b><span>parts done this month</span></div>' +
+    '<span class="hw-month-bar"><i class="ma-bar-fill" style="width:'+Math.max(3, Math.round(mo.done / mo.set * 100))+'%"></i></span></section>';
+  return h + '<details class="ma-card ma-how hw-how"><summary><span>How homework works</span><i aria-hidden="true"></i></summary><div class="ma-how-b"><ul class="hw-rules">' +
+    '<li><b>15 minutes</b> a night, Monday to Thursday, in three short parts. Do them in any order, together or one at a time.</li>' +
+    '<li>It opens at <b>5 pm</b>. Try to do it before the next class. It counts until <b>Sunday, 11:59 pm</b>.</li>' +
+    '<li>Answer every question, then send the part. You see the right answers straight away. Only your <b>first try</b> counts.</li>' +
+    '<li><b>Fix my mistakes</b> brings back questions you got wrong, so you remember them.</li>' +
+    '<li>No homework on Fridays, holidays or your approved leave.</li></ul></div></details></div>';
+}
+function acctSubHead(t, place){ return '<button class="sub-back" onclick="acctGo(\''+place+'\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'+t+'</button>'; }
 /* ---------- Library: everything to study, by skill ----------
    Worked out from the course pages each time, so a new story, podcast or song appears by itself. Empty and hidden
    pages never show. `libFrom` remembers that something was opened from here, so Back returns here. */
@@ -28247,54 +28340,26 @@ function libListHTML(k){
   return '<div class="lbl'+(k === 'read' ? ' duo' : '')+'"><h2>'+t+'</h2>'+h+'</div>';
 }
 
-/* ---------- the homework page: this week day by day, practice, the month, and how it works ---------- */
-let hwPageDay = '', hwPageFrom = null;
-function openHomeworkPage(day){
-  if(selectedTab !== 'homework') hwPageFrom = {tab:selectedTab, stack:pageStack.slice()};
-  hwPageDay = day || '';
-  navigate('push', function(){ selectedTab = 'homework'; pageStack = []; render(); });
-  if(day) setTimeout(function(){ const el = document.querySelector('.hwd[data-d="'+day+'"]'); if(el && el.getBoundingClientRect().bottom > window.innerHeight - 90) acctScrollToEl(el, 20); }, motionOK() ? 420 : 30);
-}
-function closeHomeworkPage(){
-  const f = hwPageFrom || {tab:'home', stack:[]}; hwPageFrom = null;
-  navigate('pop', function(){ selectedTab = f.tab; pageStack = f.stack; render(); });
-}
-function hwDayCardHTML(p, e, open, week){
+/* one day of homework: a card that opens, or `flat` inside the week card */
+function hwDayCardHTML(p, e, open, week, flat){
   const name = hwDayName(e.d), head = function(art, sub, tag, end){ return '<'+tag+(tag === 'div' ? ' class="hwd-s"' : '')+'><span class="hwd-r">'+art+'</span><span class="hwd-t"><b>'+name+'</b><small>'+escapeHtml(sub)+'</small></span>'+(end || '')+'</'+tag+'>'; };
-  const card = function(inner){ return '<section class="ma-card hwd" data-d="'+e.d+'">'+inner+'</section>'; };
+  const card = function(inner){ return '<section class="'+(flat ? '' : 'ma-card ')+'hwd" data-d="'+e.d+'">'+inner+'</section>'; };
+  const fold = function(art, sub, inner){
+    if(flat) return card(head(art, sub, 'div') + '<div class="hwd-b">' + inner + '</div>');
+    return '<details class="ma-card hwd" data-d="'+e.d+'"'+(open ? ' open' : '')+'>' + head(art, sub, 'summary', HW_CV) + '<div class="hwd-b">' + inner + '</div></details>';
+  };
   if(e.s === 'out') return '';
   if(e.s === 'off'){ const o = hwDayOff(p, e.d); return card(head('<span class="rg">'+hwBeach()+'</span>', (o && o.n ? o.n + '. ' : '') + 'No homework', 'div')); }
   if(e.s === 'leave') return card(head(hwRing(0, 3), 'You’re on leave. No homework', 'div'));
   if(!e.parts){
     const pc = e.s === 'done' && e.total ? e.correct + '/' + e.total : '';
-    if(hwIsOpen(e)) return '<details class="ma-card hwd" data-d="'+e.d+'"'+(open ? ' open' : '')+'>' + head(hwRing(0, 1), e.s === 'late' ? 'Late, but you can still do it' : e.title, 'summary', HW_CV) + '<div class="hwd-b">' + hwPartsHTML(e) + '<p class="cnt">'+hwCountsSay(p, e)+'</p></div></details>';
+    if(hwIsOpen(e)) return fold(hwRing(0, 1), e.s === 'late' ? 'Late, but you can still do it' : e.title, hwPartsHTML(e) + '<p class="cnt">'+hwCountsSay(p, e)+'</p>');
     return card(head(hwRing(e.s === 'done' ? 1 : 0, 1), e.title + (e.s === 'done' ? (e.late ? ', sent late' : ', sent') : e.s === 'soon' ? ', opens at 5 pm' : ', closed'), 'div', pc ? '<span class="pt"  style="width:auto"><span class="sc">'+pc+'</span></span>' : ''));
   }
   const sent = e.parts.filter(function(q){ return q.s === 'done'; }).length, n = e.parts.length;
   const sub = e.s === 'soon' ? 'Opens at 5 pm' : (sent === n ? 'All sent' : sent + ' of ' + n + ' parts sent') + (e.total ? ', ' + Math.round(e.correct / e.total * 100) + '%' + (e.soFar ? ' so far' : '') : '');
   const foot = e.s === 'over' ? 'This homework closed on Sunday. You can still use it for practice.' : e.s === 'done' || e.s === 'soon' ? '' : hwCountsSay(p, e);
-  return '<details class="ma-card hwd" data-d="'+e.d+'"'+(open ? ' open' : '')+'>' + head(hwDayRing(e), sub, 'summary', HW_CV) + '<div class="hwd-b">' + hwPartsHTML(e, week) + (foot ? '<p class="cnt">'+foot+'</p>' : '') + '</div></details>';
-}
-function renderHomeworkPage(){
-  const back = '<button class="search-back" onclick="closeHomeworkPage()">← Back</button>';
-  if(!acctSignedIn()) return back + '<div class="hwp"></div>';
-  const p = acct.profile, hw = p.hw || {}, week = (hw.week || []).filter(function(e){ return e.s !== 'out'; }), m = todayMain(p);
-  const pick = hwPageDay || (m.day && m.day.d) || p.today, late = hw.lastWeek || [];
-  let h = '<div class="hwp ma-root"><header class="hwp-h"><h1>Homework</h1><p>' + (hw.startsOn ? 'It starts on ' + escapeHtml(hwLongDay(hw.startsOn)) + '.' : 'This week' + (hw.unit ? ', Unit ' + escapeHtml(String(hw.unit)) : '')) + '</p></header>';
-  if(late.length) h += '<h2 class="hwp-sec">Still to do from last week</h2>' + late.map(function(e){ return hwDayCardHTML(p, e, pick === e.d || !week.some(hwIsOpen), week); }).join('') + (week.length ? '<h2 class="hwp-sec">This week</h2>' : '');
-  h += week.length ? week.map(function(e){ return hwDayCardHTML(p, e, pick === e.d, week); }).join('') : hw.startsOn ? '' : '<section class="ma-card"><p class="ma-fine" style="margin:0">No homework this week.</p></section>';
-  h += acctPracticeHTML(p);
-  if((hw.lastParts || []).length) h += '<div class="hwp-last"><h2 class="hwp-sec">Last week</h2>' + hw.lastParts.map(function(e){ return hwDayCardHTML(p, e, pick === e.d, hw.lastParts); }).join('') + '</div>';
-  const mo = hw.month || {done:0, set:0};
-  if(mo.set) h += '<section class="ma-card hw-month"><div class="hw-month-t"><b><span class="ma-count" data-to="'+mo.done+'">'+mo.done+'</span> of '+mo.set+'</b><span>parts done this month</span></div>' +
-    '<span class="hw-month-bar"><i class="ma-bar-fill" style="width:'+Math.max(3, Math.round(mo.done / mo.set * 100))+'%"></i></span></section>';
-  h += '<details class="ma-card ma-how hw-how"><summary><span>How homework works</span><i aria-hidden="true"></i></summary><div class="ma-how-b"><ul class="hw-rules">' +
-    '<li><b>15 minutes</b> a night, Monday to Thursday, in three short parts. Do them in any order, together or one at a time.</li>' +
-    '<li>It opens at <b>5 pm</b>. Try to do it before the next class. It counts until <b>Sunday, 11:59 pm</b>.</li>' +
-    '<li>Answer every question, then send the part. You see the right answers straight away. Only your <b>first try</b> counts.</li>' +
-    '<li><b>Fix my mistakes</b> brings back questions you got wrong, so you remember them.</li>' +
-    '<li>No homework on Fridays, holidays or your approved leave.</li></ul></div></details>';
-  return back + h + '</div>';
+  return fold(hwDayRing(e), sub, hwPartsHTML(e, week) + (foot ? '<p class="cnt">'+foot+'</p>' : ''));
 }
 function acctHwWhen(d){ const x = new Date(d + 'T00:00:00'); return x.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}); }
 
@@ -28361,7 +28426,7 @@ function acctHwClose(){
   document.documentElement.classList.remove('hw-open');
   if(!el) return;
   const a = maAnim(el, [{opacity:1, transform:'none'}, {opacity:0, transform:'translate3d(0,24px,0)'}], {duration:260, easing:'ease-in', fill:'forwards'});
-  const done = function(){ el.remove(); if(selectedTab === 'account' || selectedTab === 'homework' || (selectedTab === 'home' && !pageStack.length)) render(); };
+  const done = function(){ el.remove(); if(selectedTab === 'account' || (selectedTab === 'home' && !pageStack.length)) render(); };
   if(a) a.onfinish = done; else done();
 }
 function acctHwAnswered(){
@@ -28503,7 +28568,7 @@ async function acctHwSend(){
     if(!d.already) logActivity('homework');
     const askNow = acctHw === h && hwRemindAsk();
     /* the student closed the screen while it was sending: only bring the page behind it up to date */
-    if(acctHw !== h){ if(!acctHw && (selectedTab === 'account' || selectedTab === 'homework' || (selectedTab === 'home' && !pageStack.length))) render(); return; }
+    if(acctHw !== h){ if(!acctHw && (selectedTab === 'account' || (selectedTab === 'home' && !pageStack.length))) render(); return; }
     h.data = d; h.answers = d.answers; h.busy = false; h.confirm = false; h.ask = askNow ? 'ask' : '';
     if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
     const el = document.getElementById('hwSheet'); if(el) el.scrollTop = 0;
@@ -28993,7 +29058,7 @@ function mbxPaintHome(arrives){
     }
   }
   document.querySelectorAll('.mbx-slot').forEach(function(x){ const h = mbxRowHTML(); if(x._h !== h){ x._h = h; x.innerHTML = h; } });
-  if(selectedTab === 'account' && acctTab === 'today') tdFromPaint();
+  if(selectedTab === 'account' && acctTab === 'hw') tdFromPaint();
   const icon = document.querySelector('#app .tab-item[data-tab="home"] .tab-icon'); if(!icon) return;
   const n = mbxNewAll(), old = icon.querySelector('.mbx-tb');
   if(!n){ if(old) old.remove(); return; }

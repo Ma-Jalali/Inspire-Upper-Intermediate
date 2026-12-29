@@ -74,9 +74,9 @@ test('sending: one call, answers cleared, one activity, then the next part', asy
   await close();
 });
 
-test('the last part says "Done for today" and Today is up to date', async () => {
+test('the last part says "Done for today" and the page is up to date', async () => {
   const { page, close } = await start({ profile: profileWith({ hw: week(['done', 'open', 'done']) }), replies: { hwSubmit: () => ({ ...open(), answers: FILLED, result: RES, late: false, hw: week(DONE) }) } });
-  await page.evaluate(() => openAccount()); await go(page); await fill(page); await send(page); await page.locator('.hw-result').waitFor();
+  await page.evaluate(() => acctGo('hw')); await go(page); await fill(page); await send(page); await page.locator('.hw-result').waitFor();
   await page.getByText('Done for today').click(); await page.locator('#hwSheet').waitFor({ state: 'detached' });
   assert.match(await text(page, '.hwc'), /You’re done for today/);
   await close();
@@ -129,7 +129,7 @@ test('part 3 on Tuesday shows the story, open, above the questions', async () =>
 
 test('closing while it sends is safe', async () => {
   const { page, close } = await start({ replies: { hwSubmit: async () => { await new Promise((r) => setTimeout(r, 400)); return { ...open(), answers: FILLED, result: RES, hw: week(['done', 'done', 'open']) }; } } });
-  await page.evaluate(() => openAccount()); await go(page); await fill(page); await send(page); await closeSheet(page); await page.waitForTimeout(1200);
+  await page.evaluate(() => acctGo('hw')); await go(page); await fill(page); await send(page); await closeSheet(page); await page.waitForTimeout(1200);
   assert.match(await text(page, '.hwc'), /5 minutes left/); assert.equal(await page.evaluate(() => Object.keys(deviceGet('hw-keep', { parts: {} }).parts).length), 0);
   await close();
 });
