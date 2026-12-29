@@ -8571,6 +8571,7 @@
   .mr-fine{text-align:center;margin:4px 0 18px;}
   /* the report sheet */
   .mr-sheet{max-height:94vh;height:94vh;}
+  .av-head .mr-nav,.av-head .av-save,.av-head .av-x{min-width:44px;min-height:44px;} .mr-head .av-save{padding:0 18px;margin:0 4px 0 6px;border-radius:999px;background:color-mix(in srgb, var(--crimson) 11%, transparent);}
   @media (min-width:700px){ .mr-sheet{height:auto;max-height:90vh;} }
   .mr-head{grid-template-columns:auto 1fr auto;}
   .mr-head b{text-align:center;}
@@ -9494,7 +9495,7 @@
   html.hw-open,html.hw-open body{overflow:hidden;}
   .hw-sheet{position:fixed;inset:0;z-index:9000;background:var(--bg, var(--paper));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
     display:flex;flex-direction:column;color:var(--ink);}
-  .hw-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;
+  .hw-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(var(--clear) + 12px) 16px 12px;
     background:color-mix(in srgb, var(--bg, var(--paper)) 82%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);}
   .hw-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;box-shadow:var(--shadow-xs);}
   .hw-top-t{display:flex;flex-direction:column;font:500 13px/1.3 var(--font-head);color:var(--ink-soft);}
@@ -9645,6 +9646,15 @@
 
   /* ===== v141: the picture picker ===== */
   html.av-open,html.av-open body{overflow:hidden;}
+  /* iOS 26 and later blur the top of an app opened from the home screen, about 100 points down, and an icon that is
+     already installed can't turn that off. So a page that opens on top of another starts its buttons below it.
+     --sat is the notch or island; --clear is where it is safe to put something to read or tap */
+  :root{--sat:env(safe-area-inset-top, 0px);--clear:var(--sat);}
+  @media (orientation:portrait){
+    html.edge-blur{--clear:calc(var(--sat) + 46px);}
+    html.edge-blur .av-scrim .av-sheet,html.edge-blur .acct-scrim .acct-sheet{max-height:calc(100% - var(--clear));}
+    html.edge-blur .modal-overlay .modal.modal-lg,html.edge-blur .flash-picker{max-height:calc(100vh - 2*var(--clear));}
+  }
   .av-scrim{position:fixed;inset:0;z-index:420;background:rgba(8,10,22,.44);display:flex;align-items:flex-end;justify-content:center;}
   .av-sheet{width:100%;max-width:520px;max-height:90vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);
     border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);will-change:transform;padding-bottom:env(safe-area-inset-bottom);}
@@ -10067,7 +10077,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .mbx-page.go .mbx-chat{box-shadow:-18px 0 40px -20px rgba(10,14,30,.34);}
 
   /* the top line */
-  .mbx-top{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:calc(env(safe-area-inset-top,0px) + 9px) 14px 9px 6px;background:var(--pane);box-shadow:0 1px 0 var(--hr);}
+  .mbx-top{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:calc(var(--clear) + 9px) 14px 9px 6px;background:var(--pane);box-shadow:0 1px 0 var(--hr);}
   .mbx-back{flex:none;width:44px;height:44px;margin-right:-4px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;transition:background-color .3s ease;}
   .mbx-back:active{background:var(--fill);}
   .mbx-back svg{width:25px;height:25px;stroke-width:2.2;}
@@ -10084,7 +10094,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* the list */
   .mbx-rooms{z-index:1;}
   .mbx-rooms-in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 28px);}
-  .mbx-rooms > .mbx-back{margin:calc(env(safe-area-inset-top,0px) + 8px) 0 0 6px;}
+  .mbx-rooms > .mbx-back{margin:calc(var(--clear) + 8px) 0 0 6px;}
   .mbx-h1{margin:4px 4px 18px;font:700 34px/1.1 var(--font-display);letter-spacing:-.028em;}
   .mbx-lab{margin:26px 6px 9px;font:600 14.5px/1.3 var(--font-head);color:var(--ink-soft);}
   .mbx-set{background:var(--pane);border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--hr);}
@@ -10212,7 +10222,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .mbx-view{position:fixed;inset:0;z-index:8600;overflow:hidden;color:#fff;font-family:var(--font-head);touch-action:none;}
   .mbx-view-bg{position:absolute;inset:0;background:#070A12;}
   .mbx-view img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;cursor:zoom-in;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;}
-  .mbx-view-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;}
+  .mbx-view-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(var(--clear) + 10px) 12px 10px;}
   .mbx-view-top button,.mbx-view-top a{min-width:46px;height:46px;border:0;border-radius:23px;display:inline-grid;place-items:center;background:rgba(40,46,62,.82);color:#fff;font:600 15.5px/1 var(--font-head);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;} .mbx-view-top a{padding:0 18px;}
   .mbx-view-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;} .mbx-view-top :focus-visible{outline:2.5px solid #fff;outline-offset:2px;}
 
@@ -24314,6 +24324,9 @@ let installEvt = null;
 const PUSH_FN = SUPABASE_URL + '/functions/v1/push';
 function isStandalone(){ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
 function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+/* the iPhone's own blur at the top: see `edge-blur` in the styles. Scroll timelines arrived in the same iOS version */
+function edgeBlurSet(){ document.documentElement.classList.toggle('edge-blur', isIOS() && isStandalone() && !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))); }
+edgeBlurSet();
 window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); installEvt = e; if(selectedTab === 'home' && !pageStack.length) render(); });
 if(appJustUpdated) setTimeout(function(){ try{ showMiniToast('Updated to the newest version'); }catch(e){} }, 900);
 window.addEventListener('appinstalled', function(){ installEvt = null; deviceSet('installed', 1); showMiniToast('Installed! Open it from your home screen'); render(); });
