@@ -16,13 +16,16 @@
 //   POST { action: "goal",     token, goal }         -> { goal }     (the student's own goal, or null to clear it)
 //   POST { action: "away",     token, from, to, why } / { remove: id } -> { away } ("I'll be away")
 //   POST { action: "aways",    secret, after }       -> { away }     (Google Sheet only: away notes newer than id `after`)
+//   POST { action: "pushSave", token, device, sub, on, time } -> { ok } (this phone's homework reminder)
+//   POST { action: "pushDrop", token, device }       -> { ok }       (forget this phone)
+//   POST { action: "waiting",  secret, users? }      -> { waiting }  (push function only: who has homework waiting, and the words to send)
 //   POST { action: "practice", token }               -> { items }    (Just for you: practice from their homework mistakes)
 //
 // All data lives in private tables (acct_students, acct_sessions, acct_config) that the
 // app's public key cannot read. Passwords are kept as PBKDF2 hashes; the phone only ever
 // holds a random session token. Setup: see ACCOUNTS-SETUP.md in the repository root.
-import { addDays, before, buildPart, childPage, dayEntry, dayOut, grammarPart, hasParts, HW_KIND_BY_DAY, HW_MAX, HW_OPEN_MIN, HW_TARGET, HW_TITLE, hwAllAnswered, hwPublic,
-  hwResults, isDemo, iso, isIso, makeItem, mistakesFrom, mondayOf, monthTotals, nextClassDay, openPart, packList, quizzesIn, quizzesInPage, registerDays, rng, seedOf,
+import { addDays, before, buildPart, childPage, cleanSub, dayEntry, dayOut, grammarPart, hasParts, HW_KIND_BY_DAY, HW_MAX, HW_OPEN_MIN, HW_TARGET, HW_TITLE, hwAllAnswered, hwPublic,
+  hwResults, isDemo, iso, isIso, makeItem, mistakesFrom, mondayOf, monthTotals, nextClassDay, openPart, packList, quizzesIn, quizzesInPage, registerDays, reminderFor, reminderText, rng, seedOf,
   sendPart, takeQuestions, toDate, totals, unitPage, waitingQids, type Built, type Db, type Mistake, type Now, type PartN, type PartRow } from "./homework.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -641,6 +644,40 @@ async function listAways(after: unknown) {
   return { ok: true, away: data ?? [] };
 }
 
+/* ---------------- phone reminders ----------------
+   Which phone belongs to which student is private, so it is kept in acct_push and not in the app's public
+   storage. The push function asks `waiting` what to say, just before it sends. */
+const deviceOk = (d: unknown): d is string => typeof d === "string" && /^[\w-]{4,80}$/.test(d);
+async function pushSave(st: Student, body: any) {
+  const sub = cleanSub(body.sub), at_time = String(body.time ?? "12:30");
+  if (!deviceOk(body.device) || !sub || !/^([01]\d|2[0-3]):[0-5]\d$/.test(at_time)) return { error: "Reminders couldn't be saved on this phone.", status: 400 };
+  const { error } = await sb.from("acct_push").upsert({ device: body.device, username: st.username, sub, is_on: body.on !== false, at_time, updated_at: new Date().toISOString() });
+  if (error) throw error;
+  await sb.from("app_storage").delete().in("key", ["push:" + body.device, "pushsent:" + body.device]);
+  return { ok: true };
+}
+async function pushDrop(st: Student, device: unknown) {
+  if (deviceOk(device)) await sb.from("acct_push").delete().eq("device", device).eq("username", st.username);
+  return { ok: true };
+}
+async function waitingFor(users: unknown) {
+  const cfg = await classCfg(), now = nowIn(cfg.tz), out: Record<string, unknown> = {};
+  let q = sb.from("acct_students").select("*").lte("start_date", now.day);
+  if (Array.isArray(users)) q = q.in("username", users.map(String).slice(0, 200));
+  const { data, error } = await q;
+  if (error) throw error;
+  const isClassDay = cfg.classDays.includes(toDate(now.day).getUTCDay());
+  for (const st of data ?? []) {
+    try {
+      const active = !(st.end_date && st.end_date < now.day);
+      const days = active ? (await homeworkSummary(st, cfg)).week.filter((e: any) => e.parts) : [];
+      const r = reminderFor({ active, now, days, dayOff: isClassDay && cfg.daysOff.includes(now.day), leave: Array.isArray(st.leave_days) && st.leave_days.includes(now.day) });
+      if (r) out[st.username] = { ...r, ...reminderText(r) };
+    } catch (e) { console.error(e); }   /* one student's problem doesn't stop the others */
+  }
+  return { ok: true, waiting: out };
+}
+
 /* ---------------- just for you ----------------
    Practice made from the student's own homework mistakes (newest first). It is only practice: the
    answers come with it and nothing is recorded. */
@@ -923,6 +960,21 @@ Deno.serve(async (req) => {
         const st = await studentForToken(body.token);
         if (!st) return json({ error: "signed-out" }, 401);
         return json(await practiceSet(st));
+      }
+      case "pushSave": {
+        const st = await studentForToken(body.token);
+        if (!st) return json({ error: "signed-out" }, 401);
+        const r: any = await pushSave(st, body);
+        return r.error ? json({ error: r.error }, r.status) : json(r);
+      }
+      case "pushDrop": {
+        const st = await studentForToken(body.token);
+        if (!st) return json({ error: "signed-out" }, 401);
+        return json(await pushDrop(st, body.device));
+      }
+      case "waiting": {
+        if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);
+        return json(await waitingFor(body.users));
       }
       case "homework": {
         if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);

@@ -398,3 +398,27 @@ export function registerDays(oldRows: any[], partRows: any[], v?: unknown) {
   }
   return out;
 }
+
+/* ---------------- reminders ---------------- */
+export type Reminder = { day: string; parts: number; minutes: number; last: boolean; topic: boolean };
+/** What to remind a student about today, or null. `topic`: the first part of that day is still open. */
+export function reminderFor(a: { active: boolean; dayOff: boolean; leave: boolean; now: Now; days: { d: string; parts: { s: PartState }[] }[] }): Reminder | null {
+  const dow = toDate(a.now.day).getUTCDay(), waiting = (p: { s: PartState }) => p.s === "open" || p.s === "started";
+  if (!a.active || a.dayOff || a.leave || dow === 6) return null;
+  const days = a.days.filter((d) => d.parts.some(waiting)).sort((x, y) => x.d < y.d ? 1 : -1);
+  if (!days.length) return null;
+  const parts = days.reduce((n, d) => n + d.parts.filter(waiting).length, 0);
+  return { day: days[0].d, parts, minutes: parts * 5, last: dow === 0, topic: waiting(days[0].parts[0]) };
+}
+export function reminderText(r: Reminder) {
+  if (r.last) return { title: "Last day for this week's homework", body: `${r.minutes} minutes left to do. It counts until tonight.` };
+  const dow = toDate(r.day).getUTCDay(), name = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][dow];
+  const topic = r.topic ? ({ 1: "vocabulary", 2: "reading", 3: "grammar", 4: "grammar" } as Record<number, string>)[dow] : "homework";
+  return { title: `${r.minutes} minutes of homework is waiting`, body: `${name}'s ${topic}, whenever you have a break.` };
+}
+/** The part of a browser's push subscription we keep, or null when it isn't one. */
+export function cleanSub(s: any) {
+  const { p256dh, auth } = s?.keys ?? {}, ok = (x: unknown, max: number) => typeof x === "string" && x.length > 0 && x.length <= max;
+  if (!ok(s?.endpoint, 1500) || !/^https:\/\/[^\s/]+\//.test(s.endpoint) || !ok(p256dh, 300) || !ok(auth, 100)) return null;
+  return { endpoint: s.endpoint as string, keys: { p256dh, auth } };
+}
