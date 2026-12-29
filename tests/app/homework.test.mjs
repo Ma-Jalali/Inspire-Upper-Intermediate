@@ -28,7 +28,8 @@ const closeSheet = async (page) => { await page.locator('.hw-x').click(); await 
 test('the title says which part this is', async () => {
   const { page, calls, close } = await start(); await go(page);
   assert.match(await text(page, '.hw-top-t'), /Tuesday homework\s+Part 2 of 3 · Fix my mistakes · 5 min/);
-  assert.deepEqual([calls.at(-1).action, calls.at(-1).day, calls.at(-1).part], ['hw', D, 2]);
+  /* the app also looks for chat messages in the background, so the last call may be that one */
+  assert.deepEqual(calls.filter((c) => c.action === 'hw').map((c) => [c.day, c.part]), [[D, 2]]);
   await close();
 });
 
