@@ -8187,8 +8187,8 @@
   html #app .ins-t{flex:1;min-width:0;display:flex;flex-direction:column;}
   html #app .ins-t b{font-family:var(--font-display);font-weight:800;font-size:15.5px;color:var(--ink);}
   html #app .ins-t small{font-size:12px;color:var(--ink-soft);line-height:1.4;}
-  html #app .ins-go{border:none;cursor:pointer;font:inherit;font-family:var(--font-head);font-weight:800;font-size:13px;color:#fff;padding:8px 14px;border-radius:999px;background:var(--g-crimson);}
-  html #app .ins-x{border:none;background:none;color:var(--ink-soft);cursor:pointer;padding:4px;font-size:13px;}
+  html #app .ins-go{border:none;cursor:pointer;font:inherit;font-family:var(--font-head);font-weight:800;font-size:13.5px;color:#fff;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--g-crimson);}
+  html #app .ins-x{border:none;background:none;color:var(--ink-soft);cursor:pointer;width:44px;height:44px;margin:0 -10px 0 -8px;padding:0;font-size:14px;flex:none;}
   .ins-steps{margin:6px 0 10px;padding-left:22px;line-height:1.7;font-size:15px;color:var(--ink);}
   .ins-steps li{margin:6px 0;}
   .ins-i{width:18px;height:18px;vertical-align:-3px;color:#3D90F0;}
@@ -17667,13 +17667,13 @@ function renderHomeGrid(){
       '</div>' +
       '<div class="hero-tagline" contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(state.tagline)+'</div>' +
     '</div>' +
+    installCardHTML() +   /* right under the banner, only while the app isn't on the home screen */
     homeChatHTML() + acctBirthdayHTML() + announcementHTML() +
     liveJoinCardHTML() + starHTML() + homeMsgHTML() + homeHwHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
     '<div class="section-label">Practice</div>' +
     quickGridHTML(pod) +
     (generals.length ? ('<div class="section-label">Course</div>' + courseRowHTML(generals)) : '') +
     (units.length ? ('<div class="section-label">Units<span class="sl-count">'+units.length+'</span></div><div class="unit-grid">' + units.map(function(p,i){ return unitCard(p,i); }).join('') + '</div>') : '') +
-    installCardHTML() +
     (editMode ? '<button class="btn primary full" onclick="openNewPageModal(null)">+ New page</button>' : '');
 }
 /* a numbered page inside a unit ("1. Vocabulary") reads as a part of that unit */
