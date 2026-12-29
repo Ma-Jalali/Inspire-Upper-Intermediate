@@ -10034,116 +10034,195 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .ma-root .away-form input[type="date"]{-webkit-appearance:none;appearance:none;min-height:44px;}
   @media (prefers-reduced-motion:reduce){ html #app .ma-root .ma-thumb,html #app .ma-root .ma-tabs,html #app .ma-root button.ma-stat,html #app .me-jump button{transition:none;} html #app .ma-root .ma-tab-dot,html #app .ma-root .ma-found{animation:none;} }
 
-  /* ================= v190: Messages, a conversation with the teacher =================
-     One row on Home opens a full-screen page: the teacher's conversation, and any group the teacher made.
-     Own messages are mint, the others white. Nothing here shows until the server has the chat switched on. */
+  /* ================= v192: Messages, a conversation with the teacher =================
+     Home row -> list (the teacher, then the groups) -> conversation. One conversation only: straight to it.
+     One colour, teal, and only where it says something: mine, new, ready to send, seen. Nothing here shows until the server has the chat.
+     Screens move with transform only, and Home stands still behind them. */
   html #app .mbx-row{margin:14px 0 6px;}
   html #app .mbx-row + .hwh{margin-top:10px;}
   html #app .mbx-row .qa-ico{--qc:14,140,125;background:linear-gradient(155deg,#8BEBDD 0%,#2FBFAE 48%,#0B8577 100%);box-shadow:0 10px 22px -12px rgba(14,140,125,.7), inset 0 1px 0 rgba(255,255,255,.35);}
   html #app .mbx-row .qa-ico svg{width:50px;height:50px;animation:none;}
   html #app .mbx-row-n{flex:none;min-width:26px;height:26px;padding:0 8px;box-sizing:border-box;border-radius:999px;display:grid;place-items:center;
     font:800 14px/1 var(--font-head);font-variant-numeric:tabular-nums;color:#fff;background:#0E8C7D;}
-  html #app .mbx-row.new .msn-s{color:#0B7568;font-weight:700;}
-  html[data-theme="dark"] #app .mbx-row.new .msn-s{color:#6FE0D0;}
+  html #app .mbx-row.new .msn-s{color:var(--ink);font-weight:600;font-size:13.5px;}
   html #app .tab-badge.mbx-tb{background:#0E8C7D;}
   html #app .mbx-row-in{overflow:hidden;}
 
-  html.mbx-open,html.mbx-open body{overflow:hidden;}
-  .mbx-page{--mbx:#0E8C7D;--mbx-ink:#0B7568;--mbx-mine:#D8F3EA;--mbx-mine-l:rgba(14,140,125,.16);--mbx-them:#fff;--mbx-them-l:rgba(17,22,38,.08);
-    position:fixed;left:0;right:0;top:0;height:100%;z-index:8500;display:flex;justify-content:center;background:var(--paper);color:var(--ink);font-family:var(--font-head);}
-  html[data-theme="dark"] .mbx-page{--mbx:#19A594;--mbx-ink:#6FE0D0;--mbx-mine:#12403A;--mbx-mine-l:rgba(111,224,208,.18);--mbx-them:var(--surface);--mbx-them-l:rgba(255,255,255,.08);}
+  html.mbx-open{overflow:hidden;}
+  .mbx-page{--t:#0E8C7D;--t-ink:#0B7568;--mine:#0D7F72;--mine-ink:#FFFFFF;--mine-soft:#CDEDE7;--them:#FFFFFF;--pane:#FFFFFF;--back:#EEF2F8;--fill:#EEF1F6;--off:#C6CEDB;--hr:rgba(15,25,50,.085);--link:#1763B0;--warn:#8A5200;--warn-b:#FDF0DC;--veil:rgba(12,18,34,.34);--lift:0 1px 1.5px rgba(16,28,52,.10);
+    --slow:cubic-bezier(.32,.72,0,1);
+    position:fixed;left:0;right:0;top:0;height:100%;z-index:8500;overflow:hidden;contain:strict;background:var(--back);color:var(--ink);font-family:var(--font-head);letter-spacing:0;}
+  html[data-theme="dark"] .mbx-page{--t:#1DA896;--t-ink:#6FE0D0;--mine:#12695F;--mine-ink:#F4FFFC;--mine-soft:#B2DED6;--them:#1B2338;--pane:#121829;--back:#0A0F1D;--fill:#1D263C;--off:#3A4763;--hr:rgba(255,255,255,.085);--link:#8CC4F8;--warn:#FFC76E;--warn-b:#3A2C16;--veil:rgba(0,0,0,.5);--lift:none;}
   .mbx-page *{box-sizing:border-box;}
-  .mbx-page button{font-family:inherit;color:inherit;-webkit-tap-highlight-color:transparent;}
-  .mbx-col{position:relative;width:100%;max-width:640px;height:100%;display:flex;flex-direction:column;min-width:0;}
-  @media (min-width:700px){ .mbx-col{box-shadow:0 0 0 1px var(--line);background:color-mix(in srgb, var(--surface) 35%, var(--paper));} }
+  .mbx-page button{font-family:inherit;color:inherit;letter-spacing:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+  .mbx-page svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .mbx-page [hidden]{display:none !important;}
+  .mbx-pane{position:absolute;inset:0;display:flex;flex-direction:column;contain:layout paint style;background:var(--back);}
+  .mbx-chat{z-index:2;}
+  .mbx-page[data-v="list"] .mbx-chat,.mbx-page[data-v="chat"] .mbx-rooms{visibility:hidden;}
+  .mbx-page.go .mbx-pane{visibility:visible;will-change:transform;}
+  .mbx-page.go .mbx-chat{box-shadow:-18px 0 40px -20px rgba(10,14,30,.34);}
 
-  .mbx-top{flex:none;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:color-mix(in srgb, var(--surface) 78%, var(--paper));border-bottom:1px solid var(--line);}
-  .mbx-bar{display:flex;align-items:center;gap:11px;}
-  .mbx-back{flex:none;width:44px;height:44px;margin:0 -4px 0 -6px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;}
-  .mbx-back svg{width:24px;height:24px;}
-  .mbx-face{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 18px/1 var(--font-head);background:linear-gradient(150deg,#86C8F7,#2E8FE0 60%,#1E73C2);}
-  .mbx-face.g{border-radius:14px;background:linear-gradient(150deg,#7FE3D3,#0E8C7D);}
-  .mbx-face svg{width:23px;height:23px;}
-  .mbx-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
-  .mbx-who h2{margin:0;font:800 18px/1.25 var(--font-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .mbx-who span{font:500 13px/1.35 var(--font-head);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .mbx-rooms{display:flex;gap:7px;margin:10px -14px 0;padding:1px 14px 2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;}
-  .mbx-rooms::-webkit-scrollbar{display:none;}
-  .mbx-room{flex:none;display:inline-flex;align-items:center;gap:7px;max-width:230px;height:40px;padding:0 15px;border:0;border-radius:999px;cursor:pointer;
-    font:700 14px/1 var(--font-head);color:var(--ink-soft);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transition:background .35s ease,color .35s ease;}
-  .mbx-page .mbx-room[aria-selected="true"]{background:var(--mbx);color:#fff;box-shadow:none;}
-  .mbx-room > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;}
-  .mbx-room b{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;font:800 12px/1 var(--font-head);font-variant-numeric:tabular-nums;color:#fff;background:var(--mbx);}
+  /* the top line */
+  .mbx-top{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:calc(env(safe-area-inset-top,0px) + 9px) 14px 9px 6px;background:var(--pane);box-shadow:0 1px 0 var(--hr);}
+  .mbx-back{flex:none;width:44px;height:44px;margin-right:-4px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;transition:background-color .3s ease;}
+  .mbx-back:active{background:var(--fill);}
+  .mbx-back svg{width:25px;height:25px;stroke-width:2.2;}
+  .mbx-chat .mbx-back{margin-right:-11px;}
+  .mbx-who{flex:1;min-width:0;}
+  .mbx-who h2{margin:0;font:700 17.5px/1.25 var(--font-head);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mbx-who span{display:block;font:400 13.5px/1.35 var(--font-head);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
+  /* faces: the teacher and classmates are round, a group is square */
+  .mbx-face{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 19px/1 var(--font-display);letter-spacing:-.02em;background:linear-gradient(160deg,#2FB5A4,#0B7568);}
+  .mbx-face.g{border-radius:14px;font-size:16px;color:var(--t-ink);background:color-mix(in srgb, var(--t) 15%, var(--pane));}
+  .mbx-rooms .mbx-face{width:56px;height:56px;font-size:24px;} .mbx-rooms .mbx-face.g{border-radius:18px;font-size:19px;}
+
+  /* the list */
+  .mbx-rooms{z-index:1;}
+  .mbx-rooms-in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 28px);}
+  .mbx-rooms > .mbx-back{margin:calc(env(safe-area-inset-top,0px) + 8px) 0 0 6px;}
+  .mbx-h1{margin:4px 4px 18px;font:700 34px/1.1 var(--font-display);letter-spacing:-.028em;}
+  .mbx-lab{margin:26px 6px 9px;font:600 14.5px/1.3 var(--font-head);color:var(--ink-soft);}
+  .mbx-set{background:var(--pane);border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--hr);}
+  .mbx-li{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:13px 16px 13px 14px;border:0;background:none;text-align:left;cursor:pointer;transition:background-color .35s ease;}
+  .mbx-li:active,.mbx-li.on{background:var(--fill);}
+  .mbx-li + .mbx-li::before{content:"";position:absolute;left:84px;right:0;top:0;height:1px;background:var(--hr);}
+  .mbx-lt{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;}
+  .mbx-lt b{font:700 17px/1.3 var(--font-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mbx-lt time{font:500 13px/1.3 var(--font-head);color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .mbx-lt > span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font:400 15px/1.4 var(--font-head);color:var(--ink-soft);overflow-wrap:anywhere;}
+  .mbx-lt > i{min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;justify-self:end;font:700 13px/1 var(--font-head);font-style:normal;font-variant-numeric:tabular-nums;color:#fff;background:var(--t);}
+  html[data-theme="dark"] .mbx-lt > i{color:#04211D;}
+  .mbx-li.new .mbx-lt > span{color:var(--ink);font-weight:500;} .mbx-li.new time{color:var(--t-ink);font-weight:600;}
+  .mbx-lt svg{display:inline-block;width:17px;height:17px;margin:0 5px 0 0;vertical-align:-3px;}
+  .mbx-li.lead{min-height:104px;} .mbx-li.lead .mbx-lt > span{-webkit-line-clamp:2;}
+  .mbx-safe{display:flex;gap:9px;margin:16px 8px 0;font:400 13.5px/1.45 var(--font-head);color:var(--ink-soft);}
+  .mbx-safe svg{flex:none;width:17px;height:17px;margin-top:1px;}
+
+  /* the conversation. column-reverse keeps it at the newest message by itself, whatever changes height */
   .mbx-mid{position:relative;flex:1;min-height:0;}
-  .mbx-list{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 14px 14px;display:flex;flex-direction:column;}
-  .mbx-list > :first-child{margin-top:auto;}
-  .mbx-note{align-self:center;max-width:320px;padding:8px 0 4px;text-align:center;font:500 13px/1.45 var(--font-head);color:var(--ink-soft);}
-  .mbx-day{align-self:center;margin-top:16px;margin-bottom:8px;font:700 12.5px/1 var(--font-head);color:var(--ink-soft);}
-  .mbx-empty{margin:auto;text-wrap:balance;padding:20px;max-width:310px;text-align:center;font:500 15px/1.5 var(--font-head);color:var(--ink-soft);}
-  .mbx-empty .mbx-face{width:66px;height:66px;margin:0 auto 14px;font-size:28px;}
-  .mbx-empty .mbx-face.g{border-radius:22px;} .mbx-empty .mbx-face svg{width:34px;height:34px;}
-  .mbx-empty b{display:block;margin-bottom:5px;font:800 19px/1.3 var(--font-head);color:var(--ink);}
-
-  .mbx-m{display:flex;gap:8px;max-width:86%;margin-top:3px;align-self:flex-start;}
-  .mbx-m.first{margin-top:12px;}
-  .mbx-m.me{align-self:flex-end;flex-direction:row-reverse;}
-  .mbx-av{flex:none;width:30px;height:30px;margin-top:20px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--font-head);color:#fff;}
-  .mbx-m:not(.first) .mbx-av{visibility:hidden;margin-top:0;height:1px;}
+  /* a few class things in thin, pale lines behind the words. It is one still picture: only the messages move over it */
+  .mbx-chat::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22340%22 viewBox=%220 0 300 340%22 fill=%22none%22 stroke=%22%231B3A52%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22translate(26 24) rotate(-8)%22%3E%3Cpath d=%22M0 4c7-4 15-4 22 0v26c-7-4-15-4-22 0zM22 4c7-4 15-4 22 0v26c-7-4-15-4-22 0z%22/%3E%3C/g%3E%3Cg transform=%22translate(128 34) rotate(14)%22%3E%3Cpath d=%22M0 0h30a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H14l-8 7v-7H0a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zM3 9h22M3 16h13%22/%3E%3C/g%3E%3Cg transform=%22translate(232 30) rotate(38)%22%3E%3Cpath d=%22M0 0h9v36l-4.500 8L0 36zM0 7h9M0 36h9%22/%3E%3C/g%3E%3Cg transform=%22translate(66 118) rotate(6)%22%3E%3Crect width=%2230%22 height=%2238%22 rx=%226%22/%3E%3Cpath d=%22M8 11h14M8 19h14M8 27h8%22/%3E%3C/g%3E%3Cg transform=%22translate(170 122) rotate(-10)%22%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%2217%22/%3E%3Cpath d=%22M17 7v10l7 5%22/%3E%3C/g%3E%3Cg transform=%22translate(252 134)%22%3E%3Cpath d=%22M0 22 12-6l12 28M4.500 12h15%22/%3E%3C/g%3E%3Cg transform=%22translate(18 214) rotate(-14)%22%3E%3Cpath d=%22M0 14V6a6 6 0 0 1 12 0v18a10 10 0 0 1-20 0V8%22/%3E%3C/g%3E%3Cg transform=%22translate(112 212)%22%3E%3Cpath d=%22M0 10 24 0l24 10-24 10zM10 15v12c8 7 20 7 28 0V15M48 10v14%22/%3E%3C/g%3E%3Cg transform=%22translate(224 222) rotate(10)%22%3E%3Cpath d=%22M0 14a14 14 0 0 1 28 0c0 8-6 10-7 17H7C6 24 0 22 0 14zM9 37h10%22/%3E%3C/g%3E%3Cg transform=%22translate(46 292) rotate(8)%22%3E%3Cpath d=%22M0 0h34a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7h-2v7l-8-7H0a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zM9 12l5 5 11-11%22/%3E%3C/g%3E%3Cg transform=%22translate(164 296) rotate(-6)%22%3E%3Cpath d=%22M0 0c12-8 22 8 34 0s22 8 34 0%22/%3E%3C/g%3E%3C/svg%3E") 0 0/300px 340px;opacity:.062;pointer-events:none;}
+  html[data-theme="dark"] .mbx-chat::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22340%22 viewBox=%220 0 300 340%22 fill=%22none%22 stroke=%22%23A9C4E8%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22translate(26 24) rotate(-8)%22%3E%3Cpath d=%22M0 4c7-4 15-4 22 0v26c-7-4-15-4-22 0zM22 4c7-4 15-4 22 0v26c-7-4-15-4-22 0z%22/%3E%3C/g%3E%3Cg transform=%22translate(128 34) rotate(14)%22%3E%3Cpath d=%22M0 0h30a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H14l-8 7v-7H0a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zM3 9h22M3 16h13%22/%3E%3C/g%3E%3Cg transform=%22translate(232 30) rotate(38)%22%3E%3Cpath d=%22M0 0h9v36l-4.500 8L0 36zM0 7h9M0 36h9%22/%3E%3C/g%3E%3Cg transform=%22translate(66 118) rotate(6)%22%3E%3Crect width=%2230%22 height=%2238%22 rx=%226%22/%3E%3Cpath d=%22M8 11h14M8 19h14M8 27h8%22/%3E%3C/g%3E%3Cg transform=%22translate(170 122) rotate(-10)%22%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%2217%22/%3E%3Cpath d=%22M17 7v10l7 5%22/%3E%3C/g%3E%3Cg transform=%22translate(252 134)%22%3E%3Cpath d=%22M0 22 12-6l12 28M4.500 12h15%22/%3E%3C/g%3E%3Cg transform=%22translate(18 214) rotate(-14)%22%3E%3Cpath d=%22M0 14V6a6 6 0 0 1 12 0v18a10 10 0 0 1-20 0V8%22/%3E%3C/g%3E%3Cg transform=%22translate(112 212)%22%3E%3Cpath d=%22M0 10 24 0l24 10-24 10zM10 15v12c8 7 20 7 28 0V15M48 10v14%22/%3E%3C/g%3E%3Cg transform=%22translate(224 222) rotate(10)%22%3E%3Cpath d=%22M0 14a14 14 0 0 1 28 0c0 8-6 10-7 17H7C6 24 0 22 0 14zM9 37h10%22/%3E%3C/g%3E%3Cg transform=%22translate(46 292) rotate(8)%22%3E%3Cpath d=%22M0 0h34a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7h-2v7l-8-7H0a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zM9 12l5 5 11-11%22/%3E%3C/g%3E%3Cg transform=%22translate(164 296) rotate(-6)%22%3E%3Cpath d=%22M0 0c12-8 22 8 34 0s22 8 34 0%22/%3E%3C/g%3E%3C/svg%3E");opacity:.055;}
+  .mbx-list{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column-reverse;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:var(--off) transparent;}
+  .mbx-flow{flex:none;width:100%;max-width:760px;margin:0 auto;padding:14px 12px 12px;display:flex;flex-direction:column;}
+  .mbx-flow.bare{flex:1 0 auto;}
+  .mbx-m{display:flex;max-width:82%;margin-top:3px;align-self:flex-start;}
+  .mbx-m.first{margin-top:14px;}
+  .mbx-m.me{align-self:flex-end;}
+  .mbx-m.ph{max-width:min(82%,276px);}
+  .mbx-av{flex:none;align-self:flex-end;width:30px;height:30px;margin-right:8px;border-radius:50%;display:grid;place-items:center;font:700 13.5px/1 var(--font-display);color:#fff;}
+  .mbx-m.last .mbx-av{margin-bottom:22px;}
   .mbx-c{min-width:0;display:flex;flex-direction:column;align-items:flex-start;}
   .mbx-m.me .mbx-c{align-items:flex-end;}
-  .mbx-name{margin:0 0 4px 3px;font:700 12.5px/1.25 var(--font-head);color:var(--ink-soft);}
-  .mbx-b{max-width:100%;padding:10px 14px;border-radius:18px;background:var(--mbx-them);box-shadow:inset 0 0 0 1px var(--mbx-them-l);font:500 16px/1.45 var(--font-read, var(--font-head));color:var(--ink);overflow-wrap:anywhere;}
-  .mbx-m.me .mbx-b{background:var(--mbx-mine);box-shadow:inset 0 0 0 1px var(--mbx-mine-l);}
-  .mbx-m.last:not(.me) .mbx-b{border-bottom-left-radius:6px;} .mbx-m.me.last .mbx-b{border-bottom-right-radius:6px;}
-  .mbx-b a{color:#1E73C2;} html[data-theme="dark"] .mbx-b a{color:#86C8F7;}
-  .mbx-t{margin:4px 4px 0;font:600 12px/1.3 var(--font-head);color:var(--ink-soft);font-variant-numeric:tabular-nums;}
-  .mbx-m.wait .mbx-b,.mbx-m.wait .mbx-pic{opacity:.62;}
-  .mbx-b,.mbx-pic{transition:opacity .4s ease;}
-  .mbx-fail{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 4px;margin:5px 2px 0;padding:3px 6px 3px 13px;border-radius:18px;font:600 13px/1.35 var(--font-head);background:color-mix(in srgb, #E58A12 16%, var(--surface));}
-  .mbx-fail{line-height:1.6;} .mbx-fail button{min-height:34px;padding:0 7px;border:0;background:none;cursor:pointer;font:700 13px/1 var(--font-head);text-decoration:underline;text-underline-offset:3px;}
-  .mbx-page .mbx-fail{color:#8A5200;} html[data-theme="dark"] .mbx-page .mbx-fail{color:#FFC76E;}
+  .mbx-name{margin:0 0 5px 14px;font:600 13px/1.25 var(--font-head);color:var(--ink-soft);}
+  .mbx-b{--r:20px;--s:7px;max-width:100%;padding:9px 14px 10px;border-radius:var(--s) var(--r) var(--r) var(--s);background:var(--them);box-shadow:var(--lift);font:400 16.5px/1.42 var(--font-read, var(--font-head));color:var(--ink);overflow-wrap:anywhere;transition:transform .4s var(--slow);}
+  .mbx-m.first .mbx-b{border-top-left-radius:var(--r);} .mbx-m.last .mbx-b{border-bottom-left-radius:var(--r);}
+  .mbx-m.me .mbx-b{border-radius:var(--r) var(--s) var(--s) var(--r);background:var(--mine);color:var(--mine-ink);}
+  .mbx-m.me.first .mbx-b{border-top-right-radius:var(--r);} .mbx-m.me.last .mbx-b{border-bottom-right-radius:var(--r);}
+  .mbx-b.held{transform:scale(.97);}
+  .mbx-b.emo{padding:2px 4px;background:none !important;font-size:42px;line-height:1.2;}
+  .mbx-b a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px;} .mbx-m.me .mbx-b a{color:inherit;}
+  @media (hover:none){ .mbx-b,.mbx-pic,.mbx-pdf{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;} }
+  .mbx-meta{display:flex;align-items:center;gap:4px;height:16px;margin:5px 6px 1px;font:500 12.5px/16px var(--font-head);color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .mbx-meta:empty{display:none;}
+  .mbx-meta svg{width:16px;height:16px;stroke-width:2.1;margin-left:3px;} .mbx-meta .seen{color:var(--t-ink);}
+  .mbx-meta span{display:inline-flex;align-items:center;gap:4px;}
+  .mbx-meta .late{animation:mbxLate .5s ease .7s both;} @keyframes mbxLate{from{opacity:0}}
+  .mbx-fail{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;margin-top:6px;padding:2px 5px 2px 14px;border-radius:18px;font:500 14px/1.6 var(--font-head);background:var(--warn-b);color:var(--warn);}
+  .mbx-page .mbx-fail button{min-height:40px;padding:0 9px;border:0;background:none;cursor:pointer;font:700 14px/1 var(--font-head);color:var(--warn);}
+  .mbx-day{align-self:center;margin:20px 0 6px;padding:5px 13px;border-radius:999px;font:600 12.5px/1.4 var(--font-head);color:var(--ink-soft);background:var(--pane);box-shadow:var(--lift);}
+  .mbx-day:first-child{margin-top:4px;} .mbx-day + .mbx-m.first{margin-top:8px;}
+  .mbx-new{display:flex;align-items:center;gap:12px;margin:18px 4px 2px;font:600 13px/1.3 var(--font-head);color:var(--t-ink);}
+  .mbx-new::before,.mbx-new::after{content:"";flex:1;height:1px;background:color-mix(in srgb, var(--t) 34%, transparent);}
+  .mbx-note{align-self:center;max-width:290px;padding:4px 0;text-align:center;text-wrap:balance;font:400 13.5px/1.45 var(--font-head);color:var(--ink-soft);}
 
-  .mbx-pic{position:relative;display:block;width:250px;max-width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:color-mix(in srgb, var(--ink) 7%, var(--surface));box-shadow:0 0 0 1px var(--mbx-them-l);}
+  /* photos: their shape is known before they arrive, so nothing moves */
+  .mbx-pic{position:relative;display:block;width:264px;max-width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;cursor:pointer;background:color-mix(in srgb, var(--ink) 8%, var(--pane));color:var(--ink-soft);}
+  .mbx-pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(15,25,50,.09);pointer-events:none;}
   .mbx-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
-  .mbx-pic span{position:absolute;inset:0;display:grid;place-items:center;padding:12px;font:600 13px/1.4 var(--font-head);color:var(--ink-soft);}
-  .mbx-pic + .mbx-b,.mbx-pdf + .mbx-b{margin-top:3px;}
-  .mbx-pdf{display:flex;align-items:center;gap:12px;width:264px;max-width:100%;padding:11px 14px 11px 11px;border:0;border-radius:18px;text-align:left;text-decoration:none;cursor:pointer;color:var(--ink);background:var(--mbx-them);box-shadow:inset 0 0 0 1px var(--mbx-them-l);}
-  .mbx-m.me .mbx-pdf{background:var(--mbx-mine);box-shadow:inset 0 0 0 1px var(--mbx-mine-l);}
-  .mbx-pdf i{flex:none;width:38px;height:46px;border-radius:9px;display:grid;place-items:center;font:800 11px/1 var(--font-head);font-style:normal;color:#fff;background:linear-gradient(160deg,#5DA9FF,#2263CF);}
-  .mbx-pdf span{min-width:0;display:flex;flex-direction:column;gap:3px;font:500 13px/1.3 var(--font-head);color:var(--ink-soft);}
-  .mbx-pdf b{font:700 14.5px/1.3 var(--font-head);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+  .mbx-pic > span{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;padding:12px;font:500 14px/1.4 var(--font-head);} .mbx-pic > span svg{width:30px;height:30px;stroke-width:1.5;opacity:.6;}
+  .mbx-pic + .mbx-b{margin-top:3px;} .mbx-pdf + .mbx-b{margin-top:3px;}
+  .mbx-pdf{display:flex;align-items:center;gap:13px;width:276px;max-width:100%;padding:12px 16px 12px 12px;border:0;border-radius:20px;text-align:left;text-decoration:none;cursor:pointer;color:var(--ink);background:var(--them);box-shadow:var(--lift);}
+  .mbx-m.me .mbx-pdf{background:var(--mine);color:var(--mine-ink);}
+  .mbx-doc{flex:none;width:40px;height:50px;color:var(--t);} .mbx-page .mbx-doc svg{width:40px;height:50px;stroke-width:1.5;}
+  .mbx-m.me .mbx-doc{color:inherit;}
+  .mbx-pdf span{min-width:0;display:flex;flex-direction:column;gap:2px;font:400 13.5px/1.35 var(--font-head);color:var(--ink-soft);} .mbx-m.me .mbx-pdf span{color:var(--mine-soft);}
+  .mbx-pdf b{font:600 15.5px/1.3 var(--font-head);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;} .mbx-m.me .mbx-pdf b{color:var(--mine-ink);}
 
-  .mbx-down{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);height:40px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;font:700 14px/1 var(--font-head);background:var(--mbx);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s;}
-  .mbx-page .mbx-down{color:#fff;} .mbx-down.on{opacity:1;visibility:visible;}
+  /* the first message */
+  .mbx-empty{margin:auto;padding:44px 34px 48px;background:radial-gradient(closest-side,var(--back) 72%,transparent);max-width:390px;text-align:center;text-wrap:balance;font:400 16px/1.5 var(--font-head);color:var(--ink-soft);}
+  .mbx-empty > svg{width:168px;height:118px;margin:0 auto 20px;stroke-width:1.6;color:var(--ink-soft);} .mbx-empty > svg .p{fill:var(--pane);} .mbx-empty > svg .q{fill:var(--mine);stroke:var(--mine);} .mbx-empty > svg .k{stroke:#fff;stroke-width:2.2;}
+  .mbx-empty b{display:block;margin-bottom:6px;font:700 23px/1.2 var(--font-display);letter-spacing:-.02em;color:var(--ink);}
+  .mbx-starts{display:grid;gap:9px;margin-top:22px;}
+  .mbx-starts button{min-height:48px;padding:11px 18px;border:0;border-radius:24px;background:var(--pane);box-shadow:0 0 0 1px var(--hr);cursor:pointer;font:500 15.5px/1.35 var(--font-head);color:var(--ink);transition:background-color .35s ease;} .mbx-starts button:active{background:var(--fill);}
 
-  .mbx-foot{flex:none;padding:9px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:color-mix(in srgb, var(--surface) 78%, var(--paper));border-top:1px solid var(--line);}
+  /* back to the newest, only while reading above */
+  .mbx-down{position:absolute;right:14px;bottom:12px;min-width:46px;height:46px;padding:0 11px;border:0;border-radius:23px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font:600 14.5px/1 var(--font-head);background:var(--pane);box-shadow:0 0 0 1px var(--hr),0 6px 18px -6px rgba(10,16,34,.28);opacity:0;visibility:hidden;transform:translate3d(0,12px,0);transition:opacity .4s ease,transform .5s var(--slow),visibility 0s .4s;}
+  .mbx-down svg{width:23px;height:23px;} .mbx-down b{font-weight:600;padding-left:6px;} .mbx-down b:empty{display:none;}
+  .mbx-down.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .5s var(--slow),visibility 0s;} .mbx-page .mbx-down.fresh{background:var(--t);color:#fff;} html[data-theme="dark"] .mbx-page .mbx-down.fresh{color:#04211D;}
+
+  /* the writing line */
+  .mbx-foot{position:relative;flex:none;padding:6px 10px calc(env(safe-area-inset-bottom,0px) + 10px);}
   .mbx-page.kb .mbx-foot{padding-bottom:9px;}
-  .mbx-err{margin:0 4px 8px;font:600 13.5px/1.4 var(--font-head);color:#8A5200;} html[data-theme="dark"] .mbx-err{color:#FFC76E;}
-  .mbx-err:empty{display:none;}
-  .mbx-picks{display:flex;gap:10px;padding:2px 2px 10px;overflow-x:auto;scrollbar-width:none;} .mbx-picks:empty{display:none;}
-  .mbx-pk{position:relative;flex:none;width:76px;height:76px;border-radius:15px;overflow:hidden;display:grid;place-items:center;padding:6px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font:600 11.5px/1.3 var(--font-head);color:var(--ink-soft);text-align:center;overflow-wrap:anywhere;}
-  .mbx-pk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .mbx-pk > span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-  .mbx-pk button{position:absolute;top:0;right:0;width:36px;height:36px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center;}
-  .mbx-pk button i{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:rgba(13,18,32,.72);color:#fff;font:700 11px/1 var(--font-head);font-style:normal;}
-  .mbx-in{display:flex;align-items:flex-end;gap:7px;}
-  .mbx-add,.mbx-send{flex:none;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background .35s ease,opacity .35s ease;}
-  .mbx-add{position:relative;overflow:hidden;background:none;color:var(--ink-soft);} .mbx-add svg{width:26px;height:26px;} .mbx-send svg{width:23px;height:23px;}
-  .mbx-add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;}
-  .mbx-page .mbx-send{background:var(--mbx);color:#fff;} .mbx-send:disabled{opacity:.35;cursor:default;}
-  .mbx-in textarea{flex:1;min-width:0;height:46px;max-height:138px;resize:none;border:0;outline:none;border-radius:23px;padding:11px 17px;font:500 16px/24px var(--font-head);color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .3s ease;-webkit-appearance:none;}
-  .mbx-in textarea::placeholder{color:var(--ink-soft);opacity:.85;}
-  .mbx-in textarea:focus{box-shadow:inset 0 0 0 1.5px var(--mbx);}
-  .mbx-page button:focus-visible,.mbx-page a:focus-visible,.mbx-add:focus-within{outline:2.5px solid var(--mbx);outline-offset:2px;}
+  .mbx-foot-in{max-width:760px;margin:0 auto;}
+  .mbx-err{margin:2px 6px 9px;font:500 14.5px/1.4 var(--font-head);color:var(--warn);} .mbx-err:empty{display:none;}
+  .mbx-box{border-radius:26px;background:var(--pane);box-shadow:0 0 0 1px var(--hr),0 8px 22px -12px rgba(16,28,52,.28);}
+  .mbx-in{display:flex;align-items:flex-end;padding:4px;}
+  .mbx-clip,.mbx-send{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:none;}
+  .mbx-clip{transition:background-color .3s ease;} .mbx-page .mbx-clip{color:var(--ink);} .mbx-clip:active{background:color-mix(in srgb, var(--ink) 9%, transparent);} .mbx-clip svg{width:24px;height:24px;stroke-width:1.9;}
+  .mbx-in textarea{flex:1;min-width:0;height:44px;max-height:140px;resize:none;border:0;outline:none;margin:0;padding:10px 8px 10px 5px;font:400 17px/24px var(--font-head);letter-spacing:0;color:var(--ink);background:none;overflow-y:hidden;transition:height .26s var(--slow);-webkit-appearance:none;appearance:none;border-radius:0;}
+  .mbx-in textarea::placeholder{color:var(--ink-soft);opacity:1;}
+  .mbx-send{position:relative;}
+  .mbx-page .mbx-send{color:#fff;} html[data-theme="dark"] .mbx-page .mbx-send:not(:disabled){color:#04211D;}
+  .mbx-send::before,.mbx-send::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--off);} .mbx-send::after{background:var(--t);opacity:1;transition:opacity .4s ease,transform .5s var(--slow);}
+  .mbx-send:disabled{cursor:default;} .mbx-send:disabled::after{opacity:0;transform:scale(.72);} .mbx-send svg{position:relative;z-index:1;width:22px;height:22px;stroke-width:2.3;transition:transform .5s var(--slow);} .mbx-send:not(:disabled):active svg{transform:translate3d(0,-2px,0);}
+  .mbx-size{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;white-space:pre-wrap;overflow-wrap:break-word;font:400 17px/24px var(--font-head);letter-spacing:0;padding:10px 8px 10px 5px;contain:layout paint;}
+  .mbx-picks{display:flex;gap:9px;padding:10px 10px 4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;} .mbx-picks::-webkit-scrollbar{display:none;} .mbx-picks:empty{display:none;}
+  .mbx-pk{position:relative;flex:none;width:96px;height:118px;border-radius:16px;overflow:hidden;background:var(--fill);}
+  .mbx-pk > button:first-child{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer;} .mbx-pk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .mbx-pk.doc{width:150px;} .mbx-pk > div{position:absolute;inset:0;padding:12px 12px 10px;display:flex;flex-direction:column;justify-content:space-between;} .mbx-pk .mbx-doc,.mbx-page .mbx-pk .mbx-doc svg{width:32px;height:40px;}
+  .mbx-pk > div b{font:600 13.5px/1.3 var(--font-head);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+  .mbx-pk > em{position:absolute;inset:0;display:grid;place-items:center;font:500 13px/1.3 var(--font-head);font-style:normal;color:var(--ink-soft);}
+  .mbx-x{position:absolute;top:0;right:0;width:42px;height:42px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center;} .mbx-x i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:rgba(12,18,34,.66);color:#fff;} .mbx-x svg{width:13px;height:13px;stroke-width:2.8;}
 
-  .mbx-view{position:fixed;inset:0;z-index:8600;display:flex;flex-direction:column;background:#0B0F1A;color:#fff;font-family:var(--font-head);}
-  .mbx-view-top{flex:none;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;}
-  .mbx-view-top button,.mbx-view-top a{min-width:44px;height:44px;padding:0 14px;border:0;border-radius:999px;display:inline-grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;font:700 14.5px/1 var(--font-head);text-decoration:none;cursor:pointer;}
-  .mbx-view-in{flex:1;min-height:0;overflow:auto;display:grid;touch-action:pan-x pan-y pinch-zoom;}
-  .mbx-view-in img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;}
-  .mbx-view-in.big img{max-width:none;max-height:none;width:240%;cursor:zoom-out;}
-  @media (prefers-reduced-motion: reduce){ .mbx-page *,.mbx-down{transition:none;} }
+  /* what to attach */
+  .mbx-veil{position:absolute;inset:0;z-index:5;background:var(--veil);}
+  .mbx-sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:20px 14px calc(env(safe-area-inset-bottom,0px) + 14px);border-radius:28px 28px 0 0;background:var(--pane);}
+  .mbx-sheet h3{margin:0 8px 10px;font:700 20px/1.25 var(--font-display);letter-spacing:-.018em;}
+  .mbx-opt{position:relative;display:flex;align-items:center;gap:15px;min-height:66px;padding:9px 8px;border-radius:18px;cursor:pointer;overflow:hidden;transition:background-color .3s ease;} .mbx-opt:active{background:var(--fill);}
+  .mbx-opt + .mbx-opt::before{content:"";position:absolute;left:71px;right:0;top:0;height:1px;background:var(--hr);}
+  .mbx-opt > i{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb, var(--t) 13%, var(--pane));color:var(--t-ink);} .mbx-opt > i svg{width:25px;height:25px;stroke-width:1.7;}
+  .mbx-opt b{display:block;font:600 17px/1.3 var(--font-head);} .mbx-opt span span{display:block;font:400 14px/1.4 var(--font-head);color:var(--ink-soft);}
+  .mbx-opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;}
+  .mbx-page .mbx-no{display:block;width:100%;height:52px;margin-top:10px;border:0;border-radius:26px;background:var(--fill);font:600 16.5px/1 var(--font-head);cursor:pointer;}
+
+  /* hold a message: when it came, and Copy */
+  .mbx-pop{position:absolute;z-index:5;display:flex;align-items:center;gap:2px;height:48px;padding:0 5px 0 16px;border-radius:24px;background:var(--ink);color:var(--back);font:500 14px/1 var(--font-head);font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 12px 30px -10px rgba(10,16,34,.5);}
+  html[data-theme="dark"] .mbx-pop{background:#E8EDF8;color:#101729;}
+  .mbx-pop button{height:38px;margin-left:12px;padding:0 15px;border:0;border-radius:19px;background:rgba(255,255,255,.16);font:600 15px/1 var(--font-head);cursor:pointer;} html[data-theme="dark"] .mbx-pop button{background:rgba(16,23,41,.1);}
+
+  .mbx-page button:focus-visible,.mbx-page a:focus-visible,.mbx-opt:focus-within:has(:focus-visible){outline:2.5px solid var(--t);outline-offset:2px;} .mbx-li:focus-visible{outline-offset:-3px !important;border-radius:20px;}
+
+  /* a photo, full screen */
+  .mbx-view{position:fixed;inset:0;z-index:8600;overflow:hidden;color:#fff;font-family:var(--font-head);touch-action:none;}
+  .mbx-view-bg{position:absolute;inset:0;background:#070A12;}
+  .mbx-view img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;cursor:zoom-in;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;}
+  .mbx-view-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;}
+  .mbx-view-top button,.mbx-view-top a{min-width:46px;height:46px;border:0;border-radius:23px;display:inline-grid;place-items:center;background:rgba(40,46,62,.82);color:#fff;font:600 15.5px/1 var(--font-head);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;} .mbx-view-top a{padding:0 18px;}
+  .mbx-view-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;} .mbx-view-top :focus-visible{outline:2.5px solid #fff;outline-offset:2px;}
+
+  /* a computer: the list stays beside the conversation */
+  @media (min-width:860px){
+    .mbx-page.two .mbx-rooms{right:auto;width:372px;visibility:visible;border-right:1px solid var(--hr);background:var(--pane);} .mbx-page.two .mbx-chat{left:372px;visibility:visible;}
+    .mbx-page.two .mbx-chat .mbx-top{padding-left:20px;} .mbx-page.two .mbx-chat .mbx-back{display:none;}
+    .mbx-page.two .mbx-rooms-in{padding:0 12px 20px;} .mbx-page.two .mbx-set{border-radius:0;box-shadow:none;} .mbx-page.two .mbx-li{border-radius:18px;padding:11px 12px;} .mbx-page.two .mbx-li + .mbx-li::before{display:none;} .mbx-page.two .mbx-lab{margin:18px 12px 6px;} .mbx-page.two .mbx-h1{margin:2px 12px 14px;font-size:30px;}
+    .mbx-m{max-width:min(76%,540px);} .mbx-m.ph{max-width:300px;} .mbx-pic{width:300px;}
+  }
+  @media (hover:hover){ .mbx-li:hover{background:color-mix(in srgb, var(--fill) 60%, transparent);} .mbx-li.on:hover{background:var(--fill);} .mbx-back:hover,.mbx-starts button:hover,.mbx-opt:hover{background:var(--fill);} .mbx-clip:hover{background:color-mix(in srgb, var(--ink) 7%, transparent);}
+    .mbx-page .mbx-sheet{left:max(10px,calc(50% - 380px));right:auto;bottom:74px;width:292px;padding:8px;border-radius:24px;box-shadow:0 0 0 1px var(--hr),0 24px 50px -18px rgba(10,16,34,.4);} .mbx-sheet h3,.mbx-page .mbx-no{display:none;} .mbx-veil{background:none;} .mbx-opt{min-height:58px;} .mbx-opt > i{width:42px;height:42px;border-radius:14px;} .mbx-opt + .mbx-opt::before{left:65px;} }
+  @media (prefers-reduced-motion: reduce){ .mbx-page *,.mbx-send::after{transition:none !important;animation:none !important;} }
 </style>
 </head>
 <body>
@@ -24195,8 +24274,8 @@ function openMembersOnly(what){
 })();
 
 /* ---------- talking to the server ---------- */
-async function acctCall(body, fn){
-  const res = await fetch(fn || ACCT_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify(body)});
+async function acctCall(body){
+  const res = await fetch(ACCT_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify(body)});
   let data = {}; try{ data = await res.json(); }catch(e){}
   if(!res.ok){ const e = new Error(data.error || 'Could not reach the app. Check your internet.'); e.status = res.status; throw e; }
   return data;
@@ -28130,25 +28209,31 @@ function acctSetMembersOnly(v){
   showMiniToast(v ? 'Members-only features are on' : 'Everyone has every feature again');
 }
 
-/* ================= v190: Messages =================
+/* ================= v192: Messages =================
    A student writes to the teacher from Home, in one tap. They see their own conversation with the teacher
    and any shared group the teacher made. They can't make groups or write to other students.
    Calls (chat, chatSend, chatSeen, chatFile) go to a function of their own named `chat`, with the student's usual token.
    Until that function exists there is no answer, and nothing on this page ever shows. */
 const MBX_FN = SUPABASE_URL + '/functions/v1/chat';
-function mbxCall(body){ return acctCall(body, MBX_FN); }
-const MBX_TEXT_MAX = 2000, MBX_PDF_MAX = 3 * 1024 * 1024, MBX_PIC_AIM = 150 * 1024, MBX_PIC_MAX = 400 * 1024, MBX_PICKS = 4;
+const MBX_TEXT_MAX = 2000, MBX_PDF_MAX = 3 * 1024 * 1024, MBX_PIC_AIM = 150 * 1024, MBX_PIC_MAX = 400 * 1024, MBX_PICKS = 4, MBX_STEP = 40;
+const MBX_SLOW = 'cubic-bezier(.32,.72,0,1)', MBX_WIDE = window.matchMedia ? matchMedia('(min-width:860px)') : {matches:false};
 let mbx = mbxFresh();
-let mbxTimer = 0, mbxPolling = null, mbxPumping = false, mbxFiles = {}, mbxFileQ = [], mbxFileN = 0, mbxEye = null, mbxLastBack = null;
+let mbxTimer = 0, mbxAsk = null, mbxPumping = false, mbxFiles = {}, mbxFileQ = [], mbxFileN = 0, mbxEye = null, mbxLastBack = null, mbxFroze = null, mbxSkipPop = 0;
 
-function mbxFresh(){ return {user:'', on:false, rooms:[], msgs:[], seen:{}, out:[], keys:{}, picks:[], open:false, room:'', full:0, tick:0, err:''}; }
+function mbxFresh(){ return {user:'', on:false, rooms:[], msgs:[], seen:{}, out:[], keys:{}, picks:[], open:false, view:'', room:'', full:0, tick:0, err:'', sig:'', gap:{}, fails:0, show:MBX_STEP, mark:0, below:0}; }
 function mbxUser(){ return acctSignedIn() ? String(acct.profile.username || '') : ''; }
 function mbxAllowed(){ return !!mbxUser() && !editMode && !teacherView; }
+async function mbxCall(body, signal){
+  const res = await fetch(MBX_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify(body), signal:signal});
+  let data = {}; try{ data = await res.json(); }catch(e){ if(signal && signal.aborted) throw e; }
+  if(!res.ok){ const e = new Error(data.error || ''); e.status = res.status; throw e; }
+  return data;
+}
 /* the last known conversation is kept on this phone, so the row on Home is there at once and old messages open offline */
 function mbxLoad(){
   const u = mbxUser();
   if(mbx.user === u) return;
-  mbxDropFiles(); mbx = mbxFresh(); mbx.user = u;
+  mbxStop(); mbxDropFiles(); mbx = mbxFresh(); mbx.user = u;
   const c = u && deviceGet('chat', null);
   if(c && c.user === u){ mbx.on = !!c.on; mbx.rooms = c.rooms || []; mbx.msgs = c.msgs || []; mbx.seen = c.seen || {};
     mbx.out = (c.out || []).map(function(o){ return Object.assign(o, {state:'failed', err:''}); }); }
@@ -28162,7 +28247,7 @@ function mbxStore(){
 /* signing out takes the messages off this phone */
 function mbxForget(){
   if(mbx.open) mbxClose(true);
-  mbxDropFiles(); mbx = mbxFresh(); clearTimeout(mbxTimer);
+  mbxStop(); mbxDropFiles(); mbx = mbxFresh(); clearTimeout(mbxTimer);
   try{ localStorage.removeItem('cbh-chat'); localStorage.removeItem('cbh-chat-draft'); }catch(e){}
 }
 function mbxDropFiles(){
@@ -28178,38 +28263,49 @@ function mbxNewAll(){ return mbx.on && mbxAllowed() ? mbx.rooms.reduce(function(
 /* the page reloads itself for a new version only when no message, photo or file could be lost */
 function mbxBusy(){ return mbx.open || mbx.out.some(function(o){ return o.state !== 'failed'; }); }
 
-/* ---------- talking to the server ---------- */
-function mbxPoll(full){
+/* ---------- talking to the server ----------
+   With Messages open one call waits at the server and is answered the moment something changes (`wait` and `sig`).
+   A server that doesn't know that yet answers at once without a `sig`: then the app looks every 7 seconds. */
+function mbxStop(){ if(mbxAsk){ const a = mbxAsk; mbxAsk = null; a.dead = true; clearTimeout(a.t); if(a.ctl) a.ctl.abort(); } }
+function mbxPoll(full, wait){
   mbxLoad();
   if(!mbxAllowed()){ mbxPaintHome(); return Promise.resolve(false); }
-  if(mbxPolling) return mbxPolling;
+  if(mbxAsk){ if(wait || (!mbxAsk.wait && !(full && mbxAsk.since))) return mbxAsk.p; mbxStop(); }
   const user = mbx.user, room = mbxTeacherRoom();
-  /* "Seen" changes old messages, so the whole list is read again now and then while the teacher hasn't read the last one */
+  /* without `seenTo` only the whole list says that an old message was seen, so it is read again now and then */
   const unseen = room && !('seenTo' in room) && mbx.msgs.some(function(m){ return m.room === room.id && m.from === 'me' && !m.seen; });
-  const all = full || !mbx.full || Date.now() - mbx.full > 10 * 60000 || (unseen && ++mbx.tick % 5 === 0);
+  const all = full || !mbx.full || (!wait && !mbx.sig && Date.now() - mbx.full > 10 * 60000) || (!mbx.sig && unseen && ++mbx.tick % 5 === 0);
   const last = mbx.msgs.reduce(function(n, m){ return Math.max(n, m.id); }, 0);
   const ask = {action:'chat', token:acct.token}; if(!all && last) ask.since = last;
-  mbxPolling = mbxCall(ask).then(function(d){
-    if(mbxUser() !== user || mbx.user !== user) return false;
+  if(wait && mbx.sig){ ask.wait = 25; ask.sig = mbx.sig; }
+  const job = {wait:!!ask.wait, since:ask.since, ctl:window.AbortController ? new AbortController() : null}; mbxAsk = job;
+  job.t = setTimeout(function(){ if(job.ctl) job.ctl.abort(); }, job.wait ? 45000 : 20000);
+  let again = false;
+  job.p = mbxCall(ask, job.ctl && job.ctl.signal).then(function(d){
+    if(job.dead || mbxUser() !== user || mbx.user !== user) return false;
     if(!d || d.on !== true || !Array.isArray(d.rooms)){ mbxOff(); return false; }
-    const was = mbx.on;
-    mbx.on = true; mbx.rooms = d.rooms;
-    if(!ask.since){ mbx.full = Date.now(); }
+    const was = mbx.on, before = JSON.stringify([mbx.rooms, mbx.msgs.length, mbx.out.length]);
+    mbx.on = true; mbx.rooms = d.rooms; mbx.sig = d.sig ? String(d.sig) : ''; mbx.fails = 0;
+    if(!ask.since) mbx.full = Date.now();
     mbxMerge(d.msgs || [], !ask.since);
-    if(mbx.open && !mbxRoom()){ const r = mbxTeacherRoom(); if(r) mbxGo(r.id); else mbxClose(true); }
-    mbxStore(); mbxPaintHome(!was); if(mbx.open) mbxPaint();
+    /* one was taken back, or one is missing: the numbers don't fit any more, so read the whole list once */
+    d.rooms.forEach(function(r){ if(typeof r.count !== 'number') return; const g = r.count - mbx.msgs.filter(function(m){ return m.room === r.id; }).length;
+      if(ask.since && r.id in mbx.gap && mbx.gap[r.id] !== g) again = true; else if(!ask.since || !(r.id in mbx.gap)) mbx.gap[r.id] = g; });
+    if(mbx.open && mbx.room && !mbxRoom()) mbxRoomGone();
+    if(!ask.since || !was || before !== JSON.stringify([mbx.rooms, mbx.msgs.length, mbx.out.length]) || (d.msgs || []).length){ mbxPaintHome(!was); if(mbx.open) mbxPaint(); mbxLater(mbxStore); }
     return true;
   }, function(e){
-    if(mbx.user !== user) return false;
+    if(job.dead || mbx.user !== user) return false;
     /* the server is there but has no chat: take Messages away. No answer at all: keep what we have. */
     if(e.status === 401){ if(mbx.on) acctRefresh(); }
     else if(e.status === 400 || e.status === 403 || e.status === 404) mbxOff();
+    mbx.fails++;
     return false;
-  }).then(function(ok){ mbxPolling = null; mbxNext(); return ok; });
-  return mbxPolling;
+  }).then(function(ok){ clearTimeout(job.t); if(job.dead) return ok; mbxAsk = null; if(again && mbx.on) return mbxPoll(true); mbxNext(); return ok; });
+  return job.p;
 }
 function mbxOff(){
-  const was = mbx.on; mbx.on = false; mbx.full = 0;
+  const was = mbx.on; mbx.on = false; mbx.full = 0; mbx.sig = ''; mbx.gap = {};
   if(was){ mbx.rooms = []; mbx.msgs = []; mbxStore(); }
   if(mbx.open) mbxClose(true);
   mbxPaintHome();
@@ -28229,29 +28325,33 @@ function mbxMerge(list, all){
   if(!all) mbx.msgs.forEach(function(m){ if(!got[m.id]) got[m.id] = m; });
   mbx.msgs = Object.keys(got).map(function(k){ return got[k]; }).sort(function(a, b){ return a.id - b.id; }).slice(-400);
 }
-/* look for new messages: often while the page is open, once a minute on the other screens, never in the background */
+/* never in the background; at once when the app comes back */
 function mbxNext(){
   clearTimeout(mbxTimer);
-  if(!mbx.on || !mbxAllowed() || document.hidden) return;
-  mbxTimer = setTimeout(function(){ mbxPoll(); }, mbx.open ? 7000 : 60000);
+  if(document.hidden || !mbx.open){ if(mbxAsk && mbxAsk.wait) mbxStop(); }
+  if(!mbx.on || !mbxAllowed() || document.hidden || mbxAsk) return;
+  const ms = mbx.fails ? [3000, 6000, 15000][Math.min(mbx.fails, 3) - 1] : mbx.open ? (mbx.sig ? 150 : 7000) : 20000;
+  mbxTimer = setTimeout(function(){ mbxPoll(false, mbx.open); }, mbx.open ? ms : Math.max(ms, 20000));
 }
 document.addEventListener('visibilitychange', function(){
-  if(document.hidden){ clearTimeout(mbxTimer); return; }
-  if(mbx.on) mbxPoll();
+  if(document.hidden){ mbxNext(); return; }
+  if(mbx.on){ mbx.fails = 0; mbxPoll(); }
 });
 window.addEventListener('online', function(){
   if(!mbx.on) return;
   mbxPoll().then(function(ok){ if(!ok) return; mbx.out.forEach(function(o){ if(o.state === 'failed' && !o.err) o.state = 'wait'; }); mbxPump(); if(mbx.open) mbxPaint(); });
 });
 function mbxBoot(){ mbxLoad(); mbxPaintHome(); mbxPoll(true); }
+/* work that nobody waits for: after the screen has been drawn */
+function mbxLater(fn){ if(fn._w) return; fn._w = 1; requestAnimationFrame(function(){ setTimeout(function(){ fn._w = 0; fn(); }, 30); }); }
 
 /* ---------- the row on Home ---------- */
 function homeChatHTML(){ return acctSignedIn() && !editMode && !teacherView ? '<div id="homeChat">' + mbxRowHTML() + '</div>' : ''; }
 function mbxRowHTML(){
   mbxLoad();
   if(!mbx.on || !mbxAllowed() || !mbx.rooms.length) return '';
-  const n = mbxNewAll(), from = mbx.rooms.filter(mbxNew), groups = from.filter(function(r){ return r.kind === 'group'; });
-  const sub = n ? 'New from ' + (from.length === 1 ? mbxRoomName(from[0]) : (groups.length < from.length ? ACCT_TEACHER + ' and ' : '') + (groups.length === 1 ? 'a group' : groups.length + ' groups')) : 'Write to ' + ACCT_TEACHER;
+  const n = mbxNewAll(); let sub = 'Write to ' + ACCT_TEACHER;
+  if(n){ const m = mbx.msgs.filter(function(x){ const r = x.from !== 'me' && mbxRoom(x.room); return r && mbxNew(r); }).pop(); sub = m ? (m.from === 'teacher' ? ACCT_TEACHER : m.from) + ': ' + mbxShort(m) : n + ' new'; }
   return '<div class="msn-row all mbx-row'+(n ? ' new' : '')+'" role="button" tabindex="0" aria-label="Messages. '+escapeAttr(n ? n + ' new. ' + sub : sub)+'" onclick="mbxOpen()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();mbxOpen();}">' +
     '<span class="qa-ico" aria-hidden="true">'+qaArtSVG('chat')+'</span>' +
     '<span class="msn-t"><span class="msn-k">Messages</span><span class="msn-s">'+escapeHtml(sub)+'</span></span>' +
@@ -28279,237 +28379,506 @@ function mbxPaintHome(arrives){
 }
 function mbxTabBadgeHTML(){ const n = mbxNewAll(); return n ? '<span class="tab-badge mbx-tb">'+(n > 99 ? '99+' : n)+'</span>' : ''; }
 
-/* ---------- the page ---------- */
+/* ---------- small pieces ---------- */
 const MBX_I = {
-  back:'<path d="M14.5 5.5 8 12l6.5 6.5"/>', add:'<path d="M12 5.5v13M5.5 12h13"/>', send:'<path d="M12 19V5.5M6 11.5l6-6 6 6"/>',
-  group:'<circle cx="9" cy="9" r="3.1"/><path d="M3.5 18.5c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><path d="M15.2 6.3a2.8 2.8 0 0 1 0 5.4M17.2 14.4c1.8.6 2.9 2 3.3 4.1"/>'
+  back:'<path d="M14.5 5.5 8 12l6.5 6.5"/>', send:'<path d="M12 19V5.6M6.2 11.2 12 5.4l5.8 5.8"/>', down:'<path d="m6.5 9.5 5.5 5.5 5.5-5.5"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  clip:'<path d="m20 11.2-8.3 8.3a5.2 5.2 0 0 1-7.4-7.4l8.4-8.4a3.5 3.5 0 0 1 4.9 4.9l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/>',
+  photo:'<rect x="3.5" y="4.5" width="17" height="15" rx="3.4"/><circle cx="8.9" cy="9.7" r="1.6"/><path d="m4 17 4.6-4 3.2 2.7 3.7-4 4.8 4.6"/>',
+  camera:'<path d="M4 8.6A2.1 2.1 0 0 1 6.1 6.5h1.6l1.4-2h5.8l1.4 2h1.6A2.1 2.1 0 0 1 20 8.6v8.3a2.1 2.1 0 0 1-2.1 2.1H6.1A2.1 2.1 0 0 1 4 16.900z"/><circle cx="12" cy="12.7" r="3.5"/>',
+  pdf:'<path d="M13.500 3.500H7.700A2.200 2.200 0 0 0 5.500 5.700v12.600a2.200 2.200 0 0 0 2.200 2.200h8.600a2.200 2.200 0 0 0 2.200-2.200V8.500z"/><path d="M13.500 3.500v5h5M9 13h6M9 16.500h4"/>',
+  lock:'<rect x="5" y="10.500" width="14" height="9.500" rx="2.600"/><path d="M8.300 10.500V8a3.700 3.700 0 0 1 7.400 0v2.500"/>',
+  clock:'<circle cx="12" cy="12" r="7.800"/><path d="M12 7.800V12l2.700 1.700"/>', sent:'<path d="m5.500 12.600 4.200 4.200 8.800-9.400"/>', seen:'<path d="m2.500 12.600 4.200 4.200 8.800-9.400M11.800 16.200l.7.600 8.800-9.400"/>'
 };
-function mbxIcon(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+MBX_I[k]+'</svg>'; }
-function mbxFaceHTML(r){ return r.kind === 'group' ? '<span class="mbx-face g" aria-hidden="true">'+mbxIcon('group')+'</span>' : '<span class="mbx-face" aria-hidden="true">'+ACCT_TEACHER.charAt(0)+'</span>'; }
+function mbxIcon(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+MBX_I[k]+'</svg>'; }
+const MBX_DOC = '<span class="mbx-doc" aria-hidden="true"><svg viewBox="0 0 40 50"><path d="M25.500 2H8.500A5.500 5.500 0 0 0 3 7.500v35A5.500 5.500 0 0 0 8.500 48h23a5.500 5.500 0 0 0 5.500-5.500v-29z"/><path d="M25.500 2v8.500a3 3 0 0 0 3 3H37"/><text x="20" y="35.500" text-anchor="middle" font-size="10.500" font-weight="700" fill="currentColor" stroke="none">PDF</text></svg></span>';
+function mbxInitials(name){ const w = String(name).trim().split(/\s+/).filter(function(x){ return /[\p{L}\p{N}]/u.test(x); }); return (w.length > 1 ? Array.from(w[0])[0] + Array.from(w[1])[0] : Array.from(w[0] || 'G').slice(0, 2).join('')).toUpperCase(); }
+function mbxFaceHTML(r){ return r.kind === 'group' ? '<span class="mbx-face g" aria-hidden="true">'+escapeHtml(mbxInitials(mbxRoomName(r)))+'</span>' : '<span class="mbx-face" aria-hidden="true">'+ACCT_TEACHER.charAt(0)+'</span>'; }
 function mbxPeople(r){ const p = (r.people || []).map(String).filter(function(n){ return n && n !== ACCT_TEACHER; }).concat([ACCT_TEACHER]); return p.length < 2 ? p.join('') : p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1]; }
-function mbxTime(at){ return new Date(at).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', hour12:false}); }
+function mbxTime(at){ const d = new Date(at), p = function(n){ return (n < 10 ? '0' : '') + n; }; return p(d.getHours()) + ':' + p(d.getMinutes()); }
+function mbxWhen(at){
+  const d = new Date(at), now = new Date(), days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  return days <= 0 ? mbxTime(at) : days === 1 ? 'Yesterday' : days < 7 ? d.toLocaleDateString('en-GB', {weekday:'short'}) : d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+}
+function mbxPic(f){ return !!f && /^image\/(jpeg|png|webp)$/.test(f.mime); }
+function mbxShort(m){ return m.text ? String(m.text).replace(/\s+/g, ' ') : mbxPic(m.file) ? 'Photo' : (m.file && m.file.name) || 'File'; }
 function mbxLinks(t){
   return String(t || '').split(/(https?:\/\/[^\s<>"']+)/g).map(function(x, i){
     return i % 2 ? '<a href="'+escapeAttr(x)+'" target="_blank" rel="noopener noreferrer nofollow">'+escapeHtml(x)+'</a>' : escapeHtml(x).replace(/\n/g, '<br>'); }).join('');
 }
 function mbxSize(n){ return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round((n || 0) / 1024)) + ' KB'; }
+function mbxKeys(){ return !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches); }
+function mbxEl(id){ return document.getElementById(id); }
 
+/* ---------- Home stands still behind Messages ----------
+   Home has some forty small movements that never end. On a phone they cost more than everything Messages does,
+   so they stop while it is open, and Home isn't drawn at all until it is needed again. */
+function mbxStill(){
+  const app = mbxEl('app'); if(!app || mbxFroze) return;
+  mbxFroze = {y:window.scrollY, a:[]};
+  if(document.getAnimations) mbxFroze.a = document.getAnimations().filter(function(a){ return a.playState === 'running' && a.timeline === document.timeline && a.effect && a.effect.target && app.contains(a.effect.target); });
+  mbxFroze.a.forEach(function(a){ a.pause(); });
+}
+function mbxHideHome(){
+  const app = mbxEl('app'); if(!app || !mbx.open || !mbxFroze || mbxFroze.hid) return; mbxFroze.hid = 1;
+  if(window.CSS && CSS.supports && CSS.supports('content-visibility', 'hidden')){ app.style.height = getComputedStyle(app).height; app.style.contentVisibility = 'hidden'; }
+  else app.inert = true;
+}
+function mbxShowHome(){
+  const app = mbxEl('app'), f = mbxFroze; if(!app || !f) return;
+  if(f.hid){ f.hid = 0; app.style.contentVisibility = ''; app.style.height = ''; app.inert = false; }
+  if(Math.abs(window.scrollY - f.y) > 1) window.scrollTo(0, f.y);
+}
+function mbxMoveHome(){ const f = mbxFroze; mbxFroze = null; if(f) f.a.forEach(function(a){ try{ if(a.playState === 'paused') a.play(); }catch(e){} }); }
+
+/* ---------- opening, closing, and going from the list to a conversation ---------- */
+function mbxTwo(){ return MBX_WIDE.matches && mbx.rooms.length > 1; }
+function mbxChatOn(){ return mbx.open && !!mbx.room && (mbx.view === 'chat' || mbxTwo()); }
 function mbxOpen(id){
   mbxLoad();
   if(!mbx.on || !mbxAllowed() || mbx.open || !mbx.rooms.length) return;
-  const fresh = mbx.rooms.filter(mbxNew)[0];
-  mbx.room = (id && mbxRoom(id) && id) || (fresh || mbxTeacherRoom()).id;
+  const many = mbx.rooms.length > 1, fresh = mbx.rooms.filter(mbxNew)[0];
+  mbx.view = many && !(id && mbxRoom(id)) ? 'list' : 'chat';
+  mbx.room = mbx.view === 'chat' || mbxTwo() ? ((id && mbxRoom(id)) || fresh || mbxTeacherRoom()).id : '';
   mbx.open = true; mbx.err = ''; mbxLastBack = document.activeElement;
+  mbxStill();
   const el = document.createElement('div');
   el.className = 'mbx-page'; el.id = 'mbxPage'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Messages');
-  el.innerHTML = '<div class="mbx-col"><header class="mbx-top"><div class="mbx-bar"><button class="mbx-back" onclick="mbxClose()" aria-label="Back">'+mbxIcon('back')+'</button><span id="mbxHead" style="display:contents"></span></div><div class="mbx-rooms" id="mbxRooms" role="tablist" aria-label="Conversations"></div></header>' +
-    '<div class="mbx-mid"><div class="mbx-list" id="mbxList" role="log" aria-live="polite" tabindex="-1" onscroll="mbxScrolled()"></div><button class="mbx-down" id="mbxDown" onclick="mbxBottom(true)" tabindex="-1">New messages</button></div>' +
-    '<form class="mbx-foot" onsubmit="event.preventDefault();mbxSend()"><p class="mbx-err" id="mbxErr" role="alert"></p><div class="mbx-picks" id="mbxPicks"></div>' +
-      '<div class="mbx-in"><label class="mbx-add" title="Photo or PDF">'+mbxIcon('add')+'<input type="file" id="mbxFile" accept="image/*,application/pdf" multiple onchange="mbxPicked(this)" aria-label="Add a photo or a PDF"></label>' +
-      '<textarea id="mbxText" rows="1" maxlength="'+MBX_TEXT_MAX+'" enterkeyhint="enter" oninput="mbxTyped(this)" onkeydown="mbxKey(event)"></textarea>' +
-      '<button class="mbx-send" id="mbxOut" type="submit" aria-label="Send" disabled>'+mbxIcon('send')+'</button></div></form></div>';
+  el.innerHTML = '<section class="mbx-pane mbx-rooms" id="mbxRooms" aria-label="Conversations"><button class="mbx-back" onclick="mbxClose()" aria-label="Back to Home">'+mbxIcon('back')+'</button><div class="mbx-rooms-in" id="mbxRoomsIn"></div></section>' +
+    '<section class="mbx-pane mbx-chat" id="mbxChat"><header class="mbx-top"><button class="mbx-back" onclick="mbxBack()" aria-label="Back">'+mbxIcon('back')+'</button><span id="mbxHead" style="display:contents"></span></header>' +
+    '<div class="mbx-mid"><div class="mbx-list" id="mbxList" tabindex="-1"><div class="mbx-flow" id="mbxFlow" role="log" aria-live="polite"></div></div><button class="mbx-down" id="mbxDown" onclick="mbxBottom(true)" tabindex="-1" aria-label="Go to the newest message"><b></b>'+mbxIcon('down')+'</button></div>' +
+    '<form class="mbx-foot" id="mbxFoot" onsubmit="event.preventDefault();mbxSend()"><div class="mbx-foot-in"><p class="mbx-err" id="mbxErr" role="alert"></p><div class="mbx-box"><div class="mbx-picks" id="mbxPicks"></div>' +
+      '<div class="mbx-in" style="position:relative"><button type="button" class="mbx-clip" id="mbxClip" onclick="mbxAttach()" aria-label="Attach a photo or a PDF" aria-haspopup="menu">'+mbxIcon('clip')+'</button>' +
+      '<textarea id="mbxText" rows="1" maxlength="'+MBX_TEXT_MAX+'" enterkeyhint="enter" oninput="mbxTyped(this)" onkeydown="mbxKey(event)" onpaste="mbxPaste(event)"></textarea><div class="mbx-size" id="mbxSizer" aria-hidden="true"></div>' +
+      '<button class="mbx-send" id="mbxOut" type="submit" aria-label="Send" disabled>'+mbxIcon('send')+'</button></div></div></div></form></section>';
+  mbxView2(el);
   document.body.appendChild(el);
   document.documentElement.classList.add('mbx-open');
-  const app = document.getElementById('app'); if(app) app.inert = true;
-  if('IntersectionObserver' in window) mbxEye = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ mbxEye.unobserve(e.target); mbxFetch(e.target.dataset.f); } }); }, {root:document.getElementById('mbxList'), rootMargin:'300px'});
-  mbxDraftIn(); mbxPaint(true); mbxFit(); mbxBottom();
+  mbxFit(true);
+  mbxEl('mbxList').addEventListener('scroll', mbxScrolled, {passive:true});
+  mbxHoldOn(mbxEl('mbxFlow'));
+  if(mbxChatOn()) mbxEnter(); else mbxPaint(true);
   document.addEventListener('keydown', mbxEsc);
   if(window.visualViewport){ visualViewport.addEventListener('resize', mbxFit); visualViewport.addEventListener('scroll', mbxFit); }
-  maAnim(el, [{opacity:0, transform:'translate3d(0,26px,0)'}, {opacity:1, transform:'none'}], {duration:460, easing:'cubic-bezier(.32,.72,0,1)', fill:'none'});
-  if(mbxKeys()) document.getElementById('mbxText').focus({preventScroll:true}); else el.querySelector('.mbx-back').focus({preventScroll:true});
-  mbxPoll();
+  try{ history.pushState({mbx:1}, ''); mbx.hist = true; }catch(e){}
+  /* focus makes the phone measure everything, so it waits until the slide is over */
+  mbxSlide(el, 'translate3d(100%,0,0)', 'none', function(){ if(!mbx.open || mbxEl('mbxPage') !== el) return; mbxHideHome(); mbxWatch(); mbxFocus(); });
+  mbxPoll(false, true);
+}
+function mbxFocus(){
+  const p = mbxEl('mbxPage'); if(!p || (p.contains(document.activeElement) && document.activeElement.offsetParent && document.activeElement.closest('.mbx-chat') === (mbx.view === 'chat' ? mbxEl('mbxChat') : null))) return;
+  (mbxKeys() && mbxChatOn() ? mbxEl('mbxText') : (mbx.view === 'list' && !mbxTwo() ? mbxEl('mbxRooms') : mbxEl('mbxChat')).querySelector('.mbx-back')).focus({preventScroll:true});
+}
+function mbxView2(el){ el = el || mbxEl('mbxPage'); el.dataset.v = mbx.view; el.classList.toggle('two', mbxTwo()); }
+/* slow and only with transform, so the phone moves a finished picture */
+function mbxSlide(el, from, to, done, ms){
+  const a = maAnim(el, [{transform:from}, {transform:to}], {duration:ms || 520, easing:MBX_SLOW, fill:'both'});
+  if(!a){ if(done) done(); return null; }
+  a.onfinish = function(){ if(done) done(); a.cancel(); };
+  return a;
 }
 function mbxClose(now){
-  const el = document.getElementById('mbxPage'); if(!el || !mbx.open) return;
-  mbxViewClose(true);
-  mbx.open = false; mbx.picks.forEach(mbxPickDrop); mbx.picks = [];
+  const el = mbxEl('mbxPage'); if(!el || !mbx.open) return;
+  mbxViewClose(true); mbxPopClose(); mbxSheetClose(true); mbxDraftKeep();
+  mbx.open = false; mbx.view = ''; mbx.room = ''; mbx.picks.forEach(mbxPickDrop); mbx.picks = [];
   if(mbxEye){ mbxEye.disconnect(); mbxEye = null; }
   document.removeEventListener('keydown', mbxEsc);
   if(window.visualViewport){ visualViewport.removeEventListener('resize', mbxFit); visualViewport.removeEventListener('scroll', mbxFit); }
   document.documentElement.classList.remove('mbx-open');
-  const app = document.getElementById('app'); if(app) app.inert = false;
-  el.style.pointerEvents = 'none'; el.removeAttribute('id');
-  mbxPaintHome(); mbxNext();
-  const back = mbxLastBack && document.contains(mbxLastBack) ? mbxLastBack : document.querySelector('#homeChat .mbx-row'); if(back && back.focus) back.focus({preventScroll:true});
-  const a = now === true ? null : maAnim(el, [{opacity:1, transform:'none'}, {opacity:0, transform:'translate3d(0,26px,0)'}], {duration:340, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
-  if(a) a.onfinish = function(){ el.remove(); }; else el.remove();
+  if(mbx.hist){ mbx.hist = false; mbxSkipPop++; try{ history.back(); }catch(e){ mbxSkipPop--; } }
+  if(document.activeElement && el.contains(document.activeElement)) document.activeElement.blur();
+  el.style.pointerEvents = 'none'; el.removeAttribute('id'); mbxShowHome(); mbxPaintHome(); mbxNext();
+  const end = function(){ el.remove(); if(mbx.open) return; mbxMoveHome(); const b = mbxLastBack && document.contains(mbxLastBack) ? mbxLastBack : document.querySelector('#homeChat .mbx-row'); if(b && b.focus) b.focus({preventScroll:true}); };
+  if(now === true) end(); else mbxSlide(el, 'none', 'translate3d(100%,0,0)', end, 460);
 }
-/* a keyboard with an Enter key: Enter sends. On a phone, Enter makes a new line and the button sends. */
-function mbxKeys(){ return !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches); }
-function mbxEsc(e){ if(e.key !== 'Escape' || e.isComposing) return; e.preventDefault(); if(document.querySelector('.mbx-view')) mbxViewClose(); else mbxClose(); }
-function mbxKey(e){ if(e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229 && mbxKeys()){ e.preventDefault(); mbxSend(); } }
-/* keep the page inside what the phone's keyboard leaves free */
-function mbxFit(){
-  const el = document.getElementById('mbxPage'), v = window.visualViewport; if(!el || !v || v.scale > 1.05) return;
-  const list = document.getElementById('mbxList'), low = mbxAtEnd(), kb = window.innerHeight - v.height > 120;
-  el.style.height = v.height + 'px'; el.style.top = v.offsetTop + 'px'; el.classList.toggle('kb', kb);
-  if(low && list) list.scrollTop = list.scrollHeight;
+/* from the conversation: to the list when there is one, else to Home */
+function mbxBack(now){
+  if(mbx.view !== 'chat' || mbx.rooms.length < 2 || mbxTwo()) return mbxClose(now);
+  mbxPopClose(); mbxSheetClose(true); mbxDraftKeep(); mbxDropPicks(); if(document.activeElement) document.activeElement.blur();
+  const p = mbxEl('mbxPage'), c = mbxEl('mbxChat'), l = mbxEl('mbxRooms'), was = mbx.room;
+  mbx.view = 'list'; mbx.room = ''; mbxPaint(); p.classList.add('go');
+  const end = function(){ if(mbx.view !== 'list') return; p.classList.remove('go'); mbxView2(p); };
+  if(now === true) end(); else { mbxSlide(l, 'translate3d(-26%,0,0)', 'none'); mbxSlide(c, 'none', 'translate3d(104%,0,0)', end, 460); }
+  const b = Array.prototype.filter.call(l.querySelectorAll('.mbx-li'), function(x){ return x.dataset.r === was; })[0]; if(b) b.focus({preventScroll:true});
 }
 function mbxGo(id){
-  if(id === mbx.room || !mbxRoom(id)) return;
-  mbx.picks.forEach(mbxPickDrop); mbx.picks = []; mbx.err = '';
-  mbx.room = id; mbxDraftIn(); mbxPaint(true); mbxBottom();
-  maAnim(document.getElementById('mbxList'), [{opacity:0, transform:'translate3d(0,8px,0)'}, {opacity:1, transform:'none'}], {duration:420, easing:'cubic-bezier(.32,.72,0,1)', fill:'none'});
+  if(!mbxRoom(id) || (id === mbx.room && mbxChatOn())) return;
+  mbxDraftKeep(); mbxDropPicks(); mbxPopClose(); mbxSheetClose(true); mbx.err = '';
+  const p = mbxEl('mbxPage'), over = !mbxTwo() && mbx.view === 'list';
+  mbx.room = id; mbx.view = 'chat'; mbxEnter();
+  if(over){ p.classList.add('go'); mbxSlide(mbxEl('mbxRooms'), 'none', 'translate3d(-26%,0,0)'); mbxSlide(mbxEl('mbxChat'), 'translate3d(104%,0,0)', 'none', function(){ if(!mbx.open || mbx.view !== 'chat') return; p.classList.remove('go'); mbxView2(p); mbxWatch(); mbxFocus(); }); }
+  else { mbxView2(p); mbxWatch(); maAnim(mbxEl('mbxFlow'), [{opacity:0}, {opacity:1}], {duration:420, easing:'ease', fill:'none'}); mbxFocus(); }
+}
+/* a conversation starts: where the new messages begin, the unsent words, the newest at the bottom */
+function mbxEnter(){
+  const r = mbxRoom(), n = mbxNew(r), them = mbx.msgs.filter(function(m){ return m.room === r.id && m.from !== 'me'; });
+  mbx.mark = n && them.length ? them[Math.max(0, them.length - n)].id : 0; mbx.show = Math.max(MBX_STEP, n + 12); mbx.below = 0;
+  mbxDraftIn(); mbxPaint(true);
+}
+function mbxRoomGone(){ const r = mbxTeacherRoom(); if(!r) return mbxClose(true); if(mbxTwo() || mbx.rooms.length < 2){ mbx.room = r.id; mbx.view = 'chat'; mbxView2(); mbxEnter(); mbxWatch(); } else mbxBack(true); }
+/* the phone's own way back: one step at a time */
+window.addEventListener('popstate', function(e){
+  if(mbxSkipPop){ mbxSkipPop--; return; }
+  if(!mbx.open) return;
+  const now = !!e.hasUAVisualTransition; mbx.hist = false;
+  if(document.querySelector('.mbx-view')) mbxViewClose(); else if(mbxEl('mbxSheet')) mbxSheetClose();
+  else if(mbx.view === 'chat' && mbx.rooms.length > 1 && !mbxTwo()) mbxBack(now); else { mbxClose(now); return; }
+  try{ history.pushState({mbx:1}, ''); mbx.hist = true; }catch(x){}
+});
+if(MBX_WIDE.addEventListener) MBX_WIDE.addEventListener('change', function(){
+  if(!mbx.open) return;
+  if(mbxTwo() && !mbx.room){ mbx.room = mbxTeacherRoom().id; mbx.view = 'chat'; mbxView2(); mbxEnter(); mbxWatch(); } else { mbxView2(); mbxPaint(); }
+});
+function mbxEsc(e){
+  if(e.key !== 'Escape' || e.isComposing) return; e.preventDefault();
+  if(document.querySelector('.mbx-view')) mbxViewClose(); else if(mbxEl('mbxPop')) mbxPopClose(); else if(mbxEl('mbxSheet')) mbxSheetClose(); else mbxBack();
+}
+/* keep the page inside what the keyboard leaves free. The new sizes are set once; what has to travel travels with transform */
+function mbxFit(first){
+  const el = mbxEl('mbxPage'), v = window.visualViewport; if(!el || !v || v.scale > 1.05) return;
+  const z = document.documentElement.dataset.textsize ? parseFloat(getComputedStyle(document.body).zoom) || 1 : 1, h = Math.round(v.height / z), top = Math.round(v.offsetTop / z); if(el._ht === h && el._tp === top) return;
+  const h0 = el._ht, t0 = el._tp || 0; el._ht = h; el._tp = top;
+  el.style.height = h + 'px'; el.style.top = top + 'px'; el.classList.toggle('kb', window.innerHeight - v.height > 120);
+  if(first === true || h0 == null) return;
+  mbxPopClose();
+  const low = Math.round(t0 + h0 - top - h), high = t0 - top, go = {duration:320, easing:MBX_SLOW, fill:'none'};
+  if(Math.abs(low) > 24 && Math.abs(low) < 500) [mbxEl('mbxFoot'), mbxEl('mbxFlow')].forEach(function(x){ maAnim(x, [{transform:'translate3d(0,'+low+'px,0)'}, {transform:'none'}], go); });
+  if(Math.abs(high) > 24) maAnim(el.querySelector('.mbx-chat .mbx-top'), [{transform:'translate3d(0,'+high+'px,0)'}, {transform:'none'}], go);
 }
 
-/* ---------- drawing ---------- */
+/* ---------- drawing: only what changed ---------- */
 function mbxPaint(clear){
-  const r = mbxRoom(), list = document.getElementById('mbxList'); if(!r || !list) return;
-  const low = clear || mbxAtEnd(), group = r.kind === 'group';
+  if(!mbx.open || !mbxEl('mbxPage')) return;
+  if(mbx.rooms.length > 1 && (mbx.view === 'list' || mbxTwo())) mbxPaintRooms();
+  if(mbxEl('mbxPage').classList.contains('two') !== mbxTwo()) mbxView2();
+  if(mbxChatOn()) mbxPaintChat(clear);
+}
+function mbxPaintRooms(){
+  const box = mbxEl('mbxRoomsIn'), row = function(r, lead){
+    const n = mbxTwo() && r.id === mbx.room ? 0 : mbxNew(r), out = mbx.out.filter(function(o){ return o.room === r.id; }).pop();
+    const m = out ? {from:'me', text:out.text, file:out.file, at:out.at} : mbx.msgs.filter(function(x){ return x.room === r.id; }).pop();
+    const who = !m ? '' : m.from === 'me' ? 'You: ' : r.kind === 'group' ? (m.from === 'teacher' ? ACCT_TEACHER : m.from) + ': ' : '';
+    const sub = !m ? escapeHtml(lead ? 'Ask a question, or send your work.' : 'No messages yet') : out && out.state === 'failed' ? 'Not sent. Open it to try again.' : escapeHtml(who) + (m.text ? '' : mbxIcon(mbxPic(m.file) ? 'photo' : 'pdf')) + escapeHtml(mbxShort(m).slice(0, 160));
+    return '<button type="button" class="mbx-li'+(lead ? ' lead' : '')+(n ? ' new' : '')+(mbxTwo() && r.id === mbx.room ? ' on' : '')+'" data-r="'+escapeAttr(r.id)+'" onclick="mbxGo(this.dataset.r)">'+mbxFaceHTML(r)+
+      '<span class="mbx-lt"><b>'+escapeHtml(mbxRoomName(r))+'</b>'+(m ? '<time>'+mbxWhen(m.at)+'</time>' : '<time></time>')+'<span>'+sub+'</span>'+(n ? '<i aria-label="'+n+' new">'+(n > 99 ? '99+' : n)+'</i>' : '')+'</span></button>'; };
+  const t = mbxTeacherRoom(), last = function(r){ return mbx.msgs.reduce(function(n, m){ return m.room === r.id ? Math.max(n, m.id) : n; }, 0); };
+  const g = mbx.rooms.filter(function(r){ return r !== t; }).sort(function(a, b){ return last(b) - last(a); });
+  const h = '<h1 class="mbx-h1">Messages</h1><div class="mbx-set">'+row(t, true)+'</div><h2 class="mbx-lab">'+(g.length === 1 ? 'Your group' : 'Your groups')+'</h2><div class="mbx-set">'+g.map(function(r){ return row(r); }).join('')+'</div>' +
+    '<p class="mbx-safe">'+mbxIcon('lock')+'<span>What you write to '+ACCT_TEACHER+' is only for '+ACCT_TEACHER+'. A group can read what you write in it.</span></p>';
+  if(box._h === h) return;
+  const f = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.r : null;
+  box._h = h; box.innerHTML = h;
+  if(f) Array.prototype.forEach.call(box.querySelectorAll('.mbx-li'), function(b){ if(b.dataset.r === f) b.focus({preventScroll:true}); });
+}
+function mbxPaintChat(clear){
+  const r = mbxRoom(), list = mbxEl('mbxList'), flow = mbxEl('mbxFlow'); if(!r || !list) return;
+  const group = r.kind === 'group', end = clear || mbxAtEnd();
   const head = mbxFaceHTML(r) + '<div class="mbx-who"><h2>'+escapeHtml(mbxRoomName(r))+'</h2><span>'+escapeHtml(group ? mbxPeople(r) : 'Your teacher')+'</span></div>';
-  const hd = document.getElementById('mbxHead'); if(hd._h !== head){ hd._h = head; hd.innerHTML = head; }
-  const rooms = document.getElementById('mbxRooms'), many = mbx.rooms.length > 1;
-  const rh = many ? mbx.rooms.map(function(x){ const n = x.id === mbx.room ? 0 : mbxNew(x);
-    return '<button type="button" class="mbx-room" role="tab" data-r="'+escapeAttr(x.id)+'" aria-selected="'+(x.id === mbx.room)+'" onclick="mbxGo(this.dataset.r)"><span>'+escapeHtml(mbxRoomName(x))+'</span>'+(n ? '<b aria-label="'+n+' new">'+(n > 99 ? '99+' : n)+'</b>' : '')+'</button>'; }).join('') : '';
-  if(rooms._h !== rh){ rooms._h = rh; const x = rooms.scrollLeft; rooms.innerHTML = rh; rooms.scrollLeft = x; rooms.style.display = many ? '' : 'none';
-    const on = rooms.querySelector('[aria-selected="true"]'); if(on && clear) on.scrollIntoView({block:'nearest', inline:'center'}); }
-  document.getElementById('mbxText').placeholder = group ? 'Write to the group' : 'Write to ' + ACCT_TEACHER;
-  document.getElementById('mbxErr').textContent = mbx.err;
-
-  /* the messages: each one is a node of its own, so a new message never redraws the photos above it */
-  const want = mbxNodes(r); if(clear) list.textContent = '';
-  const old = {}; Array.prototype.slice.call(list.children).forEach(function(n){ old[n._k] = n; });
-  const grew = !clear && want.length && list.lastChild && want[want.length - 1].k !== list.lastChild._k;
-  let at = list.firstChild;
+  const hd = mbxEl('mbxHead'); if(hd._h !== head){ hd._h = head; hd.innerHTML = head; }
+  const ph = group ? 'Write to the group' : 'Write to ' + ACCT_TEACHER, t = mbxEl('mbxText'); if(t.placeholder !== ph) t.placeholder = ph;
+  if(mbxEl('mbxErr').textContent !== mbx.err) mbxEl('mbxErr').textContent = mbx.err;
+  const want = mbxNodes(r), h0 = clear ? 0 : flow.offsetHeight, tail0 = flow.lastChild && flow.lastChild._k;
+  if(clear) flow.textContent = '';
+  flow.classList.toggle('bare', want.length === 1 && want[0].k === 'empty');
+  const old = {}; for(let n = flow.firstChild; n; n = n.nextSibling) old[n._k] = n;
+  let at = flow.firstChild, fresh = 0; const born = [];
   want.forEach(function(w){
     let n = old[w.k];
-    if(n && n._s !== w.h){ const t = mbxNode(w); n.replaceWith(t); if(at === n) at = t; n = t; }
-    else if(!n){ n = mbxNode(w); list.insertBefore(n, at); if(!clear && w.m) maAnim(n, [{opacity:0, transform:'translate3d(0,10px,0)'}, {opacity:1, transform:'none'}], {duration:420, easing:'cubic-bezier(.32,.72,0,1)', fill:'none'}); }
-    else if(n !== at) list.insertBefore(n, at);
+    if(n){ mbxPatch(n, w); if(n !== at) flow.insertBefore(n, at); }
+    else { n = mbxMake(w); flow.insertBefore(n, at); born.push(n); if(w.them) fresh++; }
     delete old[w.k]; at = n.nextSibling;
   });
   Object.keys(old).forEach(function(k){ old[k].remove(); });
-  list.querySelectorAll('[data-f]').forEach(function(n){ if(mbxFiles[n.dataset.f] || n._w) return; n._w = 1; if(mbxEye) mbxEye.observe(n); else mbxFetch(n.dataset.f); });
-  if(low){ if(grew) mbxBottom(true); else list.scrollTop = list.scrollHeight; }
-  else if(grew && want[want.length - 1].them) document.getElementById('mbxDown').classList.add('on');
-  mbxSeenNow(); mbxPicksPaint();
+  mbxWatch();
+  if(clear){
+    list.scrollTop = 0; const nw = Array.prototype.filter.call(flow.children, function(n){ return n._k === 'new'; })[0];
+    if(nw){ const d = nw.getBoundingClientRect().top - list.getBoundingClientRect().top - 12; if(d < 0) list.scrollTop = d; }
+  } else {
+    const d = flow.offsetHeight - h0, grew = tail0 !== want[want.length - 1].k;
+    if(end){
+      if(list.scrollTop) list.scrollTop = 0;
+      if(d) maAnim(flow, [{transform:'translate3d(0,'+d+'px,0)'}, {transform:'none'}], {duration:Math.abs(d) > 40 ? 460 : 300, easing:MBX_SLOW, fill:'none'});
+      if(grew) born.forEach(function(n){ maAnim(n, [{opacity:0}, {opacity:1}], {duration:340, easing:'ease', fill:'none'}); });
+    } else if(grew && d){ list.scrollTop -= d; mbx.below += fresh; }
+  }
+  mbxDownPaint(); mbxSeenNow(); mbxPicksPaint();
 }
-function mbxNode(w){ const t = document.createElement('div'); t.innerHTML = w.h; const n = t.firstChild; n._k = w.k; n._s = w.h; return n; }
+function mbxMake(w){
+  const n = document.createElement('div'); n._k = w.k;
+  if(w.h != null){ n.innerHTML = w.h; const c = n.firstChild; c._k = w.k; c._h = w.h; return c; }
+  mbxFillNode(n, w); return n;
+}
+function mbxFillNode(n, w){
+  n.className = w.c; n._c = w.c; n._a = w.a; n._b = w.b; n._u = w.u; n._f = w.f;
+  n.innerHTML = w.a + '<div class="mbx-c">' + w.b + '<div class="mbx-u">' + w.u + '</div></div>';
+  if(w.f){ const p = n.querySelector('.mbx-pic,.mbx-pdf'); if(p){ p.dataset.id = w.f; mbxPicIn(p, true); } }
+}
+function mbxPatch(n, w){
+  if(w.h != null){ if(n._h !== w.h){ const c = mbxMake(w); n.innerHTML = c.innerHTML; n.className = c.className; n._h = w.h; } return; }
+  if(n._b !== w.b){ mbxFillNode(n, w); return; }
+  if(n._c !== w.c){ n.className = w.c; n._c = w.c; }
+  if(n._a !== w.a){ const a = n.querySelector('.mbx-av'); if(a && w.a){ a.outerHTML = w.a; } n._a = w.a; }
+  if(n._f !== w.f){ n._f = w.f; const p = n.querySelector('.mbx-pic,.mbx-pdf'); if(p) p.dataset.id = w.f; }
+  if(n._u !== w.u){ const was = n._u; n._u = w.u; const u = n.querySelector('.mbx-u'); u.innerHTML = w.u; if(was && w.u) maAnim(u, [{opacity:.35}, {opacity:1}], {duration:420, easing:'ease', fill:'none'}); }
+}
+const MBX_EMO = /^(?:\p{Extended_Pictographic}(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}])*(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}])*)*\s*){1,3}$/u;
+const MBX_ART = '<svg viewBox="0 0 168 118" aria-hidden="true"><path class="p" d="M22 18h74a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14H46L30 95V82h-8A14 14 0 0 1 8 68V32a14 14 0 0 1 14-14z"/><path d="M28 38h62M28 50h62M28 62h34"/><path class="q" d="M84 48h60a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-6v12l-15-12H84a14 14 0 0 1-14-14V62a14 14 0 0 1 14-14z"/><path class="k" d="m100 76 9.500 9.500L129 65"/></svg>';
 function mbxNodes(r){
   const group = r.kind === 'group', out = [];
-  const all = mbx.msgs.filter(function(m){ return m.room === r.id; }).concat(mbx.out.filter(function(o){ return o.room === r.id; }).map(function(o){ return {id:'o' + o.cid, from:'me', text:o.text, at:o.at, file:o.file, o:o}; }));
-  if(!all.length) return [{k:'empty', h:'<div class="mbx-empty">'+mbxFaceHTML(r)+(group ? '<b>'+escapeHtml(mbxRoomName(r))+'</b>Everyone in this group can read what you write.' : '<b>Write to '+ACCT_TEACHER+'</b>Ask a question, or send a photo of your work. Other students can’t see it.')+'</div>'}];
-  if(group) out.push({k:'note', h:'<div class="mbx-note">Everyone in this group can read what you write.</div>'});
+  let all = mbx.msgs.filter(function(m){ return m.room === r.id; }).concat(mbx.out.filter(function(o){ return o.room === r.id; }).map(function(o){ return {id:'o' + o.cid, from:'me', text:o.text, at:o.at, file:o.file, o:o}; }));
+  if(!all.length) return [{k:'empty', h:'<div class="mbx-empty">'+MBX_ART+(group ? '<b>Say hello</b>'+escapeHtml(mbxPeople(r))+' can read what you write here.' :
+    '<b>Write to '+ACCT_TEACHER+'</b>Only '+ACCT_TEACHER+' can read it.<div class="mbx-starts"><button type="button" onclick="mbxStart(this)">I have a question about the lesson.</button><button type="button" onclick="mbxStart(this)">Can you check my writing, please?</button></div>')+'</div>'}];
   let lastMine = null; all.forEach(function(m){ if(m.from === 'me' && !m.o) lastMine = m.id; });
-  const seenTo = Number(r.seenTo) || 0, gap = 5 * 60000;
+  const cut = Math.max(0, all.length - mbx.show); mbx.more = cut > 0;
+  if(group && !cut) out.push({k:'note', h:'<div class="mbx-note">Everyone in this group can read what you write.</div>'});
+  const seenTo = Number(r.seenTo) || 0, gap = 5 * 60000, day = function(m){ return new Date(m.at).toDateString(); }, tm = function(m){ return new Date(m.at).getTime(); };
   all.forEach(function(m, i){
-    const p = all[i - 1], n = all[i + 1], day = new Date(m.at).toDateString(), t = new Date(m.at).getTime();
-    const newDay = !p || new Date(p.at).toDateString() !== day;
-    if(newDay) out.push({k:'d' + day, h:'<div class="mbx-day">'+escapeHtml(acctMsgDay(m.at))+'</div>'});
-    const first = newDay || p.from !== m.from || t - new Date(p.at).getTime() > gap;
-    const last = !n || n.from !== m.from || new Date(n.at).toDateString() !== day || new Date(n.at).getTime() - t > gap;
-    const me = m.from === 'me', who = m.from === 'teacher' ? ACCT_TEACHER : String(m.from || ''), wait = m.o && m.o.state !== 'failed', bad = m.o && m.o.state === 'failed';
-    const c = m.from === 'teacher' ? null : AV_COLOURS[Array.from(who).reduce(function(a, x){ return a + x.codePointAt(0); }, 0) % 10];
-    const say = wait ? 'Sending' : mbxTime(m.at) + (me && !group && m.id === lastMine ? (m.seen || m.id <= seenTo ? ' · Seen' : ' · Sent') : '');
-    out.push({k:mbx.keys[m.id] || 'm' + m.id, m:true, them:!me, h:'<div class="mbx-m'+(me ? ' me' : '')+(first ? ' first' : '')+(last ? ' last' : '')+(wait ? ' wait' : '')+'">' +
-      (group && !me ? '<span class="mbx-av" aria-hidden="true" style="background:'+(c ? 'linear-gradient(150deg,'+c[0]+','+c[1]+')' : 'linear-gradient(150deg,#86C8F7,#1E73C2)')+'">'+(first ? escapeHtml((Array.from(who)[0] || '?').toUpperCase()) : '')+'</span>' : '') +
-      '<div class="mbx-c">' + (group && !me && first ? '<span class="mbx-name">'+escapeHtml(who)+'</span>' : '') + (m.file ? mbxFileHTML(m) : '') +
-      (m.text ? '<div class="mbx-b">'+mbxLinks(m.text)+'</div>' : '') +
-      (bad ? '<span class="mbx-fail">'+escapeHtml(m.o.err || 'Not sent.')+' <button type="button" data-c="'+escapeAttr(m.o.cid)+'" onclick="mbxAgain(this.dataset.c)">Send again</button><button type="button" data-c="'+escapeAttr(m.o.cid)+'" onclick="mbxDrop(this.dataset.c)">Delete</button></span>' : (last || (me && m.id === lastMine)) || wait ? '<span class="mbx-t">'+say+'</span>' : '') +
-      '</div></div>'});
+    if(i < cut) return;
+    const p = i > cut ? all[i - 1] : null, n = all[i + 1], d = day(m), newDay = !p || day(p) !== d, mark = m.id === mbx.mark;
+    if(newDay) out.push({k:'d' + d, h:'<div class="mbx-day">'+escapeHtml(acctMsgDay(m.at))+'</div>'});
+    if(mark) out.push({k:'new', h:'<div class="mbx-new">New</div>'});
+    const first = newDay || mark || p.from !== m.from || tm(m) - tm(p) > gap;
+    const last = !n || n.from !== m.from || n.id === mbx.mark || day(n) !== d || tm(n) - tm(m) > gap;
+    const me = m.from === 'me', who = m.from === 'teacher' ? ACCT_TEACHER : String(m.from || ''), bad = m.o && m.o.state === 'failed', wait = m.o && !bad;
+    const c = m.from === 'teacher' ? ['#2FB5A4','#0B7568'] : AV_COLOURS[Array.from(who).reduce(function(a, x){ return a + x.codePointAt(0); }, 0) % 10];
+    const tell = me && !group && m.id === lastMine && !mbx.out.some(function(o){ return o.room === r.id && o.state !== 'failed'; }), seen = m.seen || (seenTo && m.id <= seenTo);
+    const u = bad ? '<span class="mbx-fail">'+escapeHtml(m.o.err || 'Not sent.')+' <button type="button" data-c="'+escapeAttr(m.o.cid)+'" onclick="mbxAgain(this.dataset.c)">Send again</button><button type="button" data-c="'+escapeAttr(m.o.cid)+'" onclick="mbxDrop(this.dataset.c)">Delete</button></span>'
+      : last || tell ? '<div class="mbx-meta"><span>'+mbxTime(m.at)+'</span>'+(wait ? '<span class="late">'+mbxIcon('clock')+'Sending</span>' : tell ? (seen ? '<span class="seen">'+mbxIcon('seen')+'Seen</span>' : '<span>'+mbxIcon('sent')+'Sent</span>') : '')+'</div>' : '';
+    const f = m.file, pic = mbxPic(f), ratio = pic ? Math.max(.75, Math.min(1.8, (Number(f.w) || 4) / (Number(f.h) || 3))) : 0;
+    out.push({k:mbx.keys[m.id] || 'm' + m.id, them:!me, c:'mbx-m'+(me ? ' me' : '')+(first ? ' first' : '')+(last ? ' last' : '')+(pic ? ' ph' : ''), f:f ? (m.o ? m.id : String(f.id)) : '',
+      a:group && !me ? '<span class="mbx-av" aria-hidden="true"'+(last ? ' style="background:linear-gradient(160deg,'+c[0]+','+c[1]+')"' : '')+'>'+(last ? escapeHtml((Array.from(who)[0] || '?').toUpperCase()) : '')+'</span>' : '',
+      b:(group && !me && first ? '<span class="mbx-name">'+escapeHtml(who)+'</span>' : '') +
+        (pic ? '<button type="button" class="mbx-pic" style="aspect-ratio:'+ratio.toFixed(3)+'" onclick="mbxView(this)" aria-label="Photo. Open it"><span>'+mbxIcon('photo')+'</span></button>' :
+         f ? '<button type="button" class="mbx-pdf" onclick="mbxPdf(this)">'+MBX_DOC+'<span><b>'+escapeHtml(f.name || 'File')+'</b><span class="s">'+mbxSize(f.size)+'</span></span></button>' : '') +
+        (m.text ? '<div class="mbx-b'+(MBX_EMO.test(m.text) ? ' emo' : '')+'" data-at="'+escapeAttr(String(m.at))+'">'+mbxLinks(m.text)+'</div>' : ''), u:u});
   });
   return out;
 }
-function mbxFileHTML(m){
-  const f = m.file, id = m.o ? m.id : String(f.id), got = mbxFiles[id] || {};
-  if(/^image\/(jpeg|png|webp)$/.test(f.mime)){
-    const ratio = Math.max(.62, Math.min(1.9, (Number(f.w) || 4) / (Number(f.h) || 3)));
-    return '<button type="button" class="mbx-pic" data-'+(m.o ? 'o' : 'f')+'="'+escapeAttr(id)+'" style="aspect-ratio:'+ratio.toFixed(3)+'" onclick="mbxView(this)" aria-label="Photo. Open it">' +
-      (got.url ? '<img src="'+got.url+'" alt="Photo">' : '<span>'+(got.bad ? 'Couldn’t load. Tap to try again.' : '')+'</span>') + '</button>';
-  }
-  const inner = '<i aria-hidden="true">PDF</i><span><b>'+escapeHtml(f.name || 'File')+'</b>'+(got.busy ? 'Opening' : got.bad ? 'Couldn’t open. Try again.' : mbxSize(f.size))+'</span>';
-  return got.url ? '<a class="mbx-pdf" href="'+got.url+'" target="_blank" rel="noopener">'+inner+'</a>'
-    : '<button type="button" class="mbx-pdf" data-p="'+escapeAttr(id)+'" onclick="mbxPdf(this.dataset.p)">'+inner+'</button>';
+
+/* ---------- where the reader is ---------- */
+function mbxAtEnd(){ const l = mbxEl('mbxList'); return !l || l.scrollTop > -70; }
+function mbxBottom(smooth){
+  const l = mbxEl('mbxList'); if(!l) return;
+  /* from far up: jump most of the way first, so the last part is a calm glide and not a race */
+  const far = -l.scrollTop, near = l.clientHeight * 1.2; if(smooth && motionOK()){ if(far > near) l.scrollTop = -near; l.scrollTo({top:0, behavior:'smooth'}); } else l.scrollTop = 0;
+  mbx.below = 0; mbxDownPaint(true);
 }
-function mbxAtEnd(){ const l = document.getElementById('mbxList'); return !l || l.scrollHeight - l.scrollTop - l.clientHeight < 90; }
-function mbxBottom(smooth){ const l = document.getElementById('mbxList'); if(!l) return; l.scrollTo({top:l.scrollHeight, behavior:smooth && motionOK() ? 'smooth' : 'auto'}); document.getElementById('mbxDown').classList.remove('on'); }
-function mbxScrolled(){ if(mbxAtEnd()){ document.getElementById('mbxDown').classList.remove('on'); mbxSeenNow(); } }
+function mbxDownPaint(off){
+  const b = mbxEl('mbxDown'), l = mbxEl('mbxList'); if(!b || !l) return; const on = !off && (l.scrollTop < -360 || (mbx.below > 0 && !mbxAtEnd()));
+  if(b._on !== on){ b._on = on; b.classList.toggle('on', on); b.tabIndex = on ? 0 : -1; }
+  if(on || off){ const t = mbx.below ? mbx.below + ' new' : ''; if(on && b._t !== t){ b._t = t; b.firstChild.textContent = t; b.classList.toggle('fresh', !!t); } }
+}
+function mbxScrolled(){
+  const l = mbxEl('mbxList'); if(!l || !mbxChatOn()) return;
+  if(mbxEl('mbxPop')) mbxPopClose();
+  if(mbxAtEnd()){ mbx.below = 0; mbxSeenNow(); }
+  mbxDownPaint();
+  if(mbx.more && l.scrollHeight + l.scrollTop - l.clientHeight < 900){ mbx.show += MBX_STEP; mbx.more = false; requestAnimationFrame(function(){ if(mbxChatOn()) mbxPaintChat(); }); }
+}
 function mbxSeenNow(){
-  const r = mbxRoom(); if(!r || !mbx.open || document.hidden || !mbxAtEnd()) return;
+  const r = mbxRoom(); if(!r || !mbxChatOn() || document.hidden || !mbxAtEnd()) return;
   const last = mbxLastIn(r.id); if(!last || last <= (mbx.seen[r.id] || 0)) return;
-  const had = mbxNew(r); mbx.seen[r.id] = last; r.new = 0; mbxStore(); mbxPaintHome();
+  const had = mbxNew(r); mbx.seen[r.id] = last; r.new = 0; mbxLater(mbxStore); mbxLater(mbxPaintHome); if(mbxTwo()) mbxPaintRooms();
   if(had) mbxCall({action:'chatSeen', token:acct.token, room:r.id, id:last}).catch(function(){ if(mbx.seen[r.id] === last){ delete mbx.seen[r.id]; } });
 }
 
 /* ---------- photos and PDFs in the conversation ---------- */
-function mbxBlob(b64, mime){ const s = atob(b64), u = new Uint8Array(s.length); for(let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Blob([u], {type:mime}); }
+/* photos come only when they are near, and only after the screen has stopped sliding */
+function mbxWatch(){
+  const flow = mbxEl('mbxFlow'), p = mbxEl('mbxPage'); if(!flow || !mbxChatOn() || p.classList.contains('go')) return;
+  if(!mbxEye && 'IntersectionObserver' in window) mbxEye = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && mbxEye){ mbxEye.unobserve(e.target); mbxFetch(e.target.dataset.id); } }); }, {root:mbxEl('mbxList'), rootMargin:'500px 0px'});
+  flow.querySelectorAll('.mbx-pic:not([data-w])').forEach(function(n){ if(mbxFiles[n.dataset.id]) return; n.dataset.w = 1; if(mbxEye) mbxEye.observe(n); else mbxFetch(n.dataset.id); });
+}
+async function mbxBlob(b64, mime){
+  try{ return await (await fetch('data:' + mime + ';base64,' + b64)).blob(); }
+  catch(e){ const s = atob(b64), u = new Uint8Array(s.length); for(let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Blob([u], {type:mime}); }
+}
+/* the picture is unpacked before it is put on the screen, then it comes up softly in the space that was kept for it */
+function mbxPicIn(btn, now){
+  const f = mbxFiles[btn.dataset.id]; if(!f || !btn.classList.contains('mbx-pic')) return;
+  const s = btn.querySelector('span'); if(f.bad){ if(s) s.innerHTML = mbxIcon('photo') + 'Tap to load the photo'; return; }
+  if(!f.url || btn.querySelector('img')) return;
+  const im = new Image(); im.alt = 'Photo'; im.decoding = 'async'; im.src = f.url;
+  const put = function(){ if(btn.querySelector('img')) return; btn.appendChild(im); if(!now) maAnim(im, [{opacity:0}, {opacity:1}], {duration:420, easing:'ease', fill:'none'}); };
+  if(im.decode) im.decode().then(put, put); else im.onload = put;
+}
 /* two at a time, so opening a long conversation stays light */
 function mbxFetch(id, done){
-  if(mbxFiles[id] && (mbxFiles[id].url || mbxFiles[id].busy)) return;
+  if(!id || (mbxFiles[id] && (mbxFiles[id].url || mbxFiles[id].busy))) return;
   mbxFiles[id] = {busy:true}; mbxFileQ.push([id, done]); mbxFetchGo();
 }
 function mbxFetchGo(){
   while(mbxFileN < 2 && mbxFileQ.length){
     const job = mbxFileQ.shift(), id = job[0], user = mbx.user; mbxFileN++;
-    mbxCall({action:'chatFile', token:acct && acct.token, id:id}).then(function(d){
+    mbxCall({action:'chatFile', token:acct && acct.token, id:id}).then(async function(d){
       /* only these kinds ever open, whatever the answer says */
       const mime = ['image/jpeg','image/png','image/webp','application/pdf'].indexOf(d.mime) >= 0 ? d.mime : null;
-      if(mbx.user !== user) return;
       if(!mime || !d.data) throw new Error('bad file');
-      mbxFiles[id] = {url:URL.createObjectURL(mbxBlob(d.data, mime))};
-    }).catch(function(){ if(mbx.user === user) mbxFiles[id] = {bad:true}; }).then(function(){ mbxFileN--; if(mbx.open) mbxPaint(); if(job[1]) job[1](mbxFiles[id]); mbxFetchGo(); });
+      const b = await mbxBlob(d.data, mime); if(mbx.user === user) mbxFiles[id] = {url:URL.createObjectURL(b)};
+    }).catch(function(){ if(mbx.user === user) mbxFiles[id] = {bad:true}; }).then(function(){ mbxFileN--;
+      const fl = mbxEl('mbxFlow'); if(fl) fl.querySelectorAll('.mbx-pic').forEach(function(n){ if(n.dataset.id === id) mbxPicIn(n); });
+      if(job[1]) job[1](mbxFiles[id]); mbxFetchGo(); });
   }
 }
-function mbxPdf(id){
-  mbxFetch(id, function(f){
-    if(!f || !f.url) return;
+function mbxPdf(btn){
+  const s = btn.querySelector('.s'), size = s.textContent, open = function(f){
+    if(!f || !f.url){ s.textContent = 'Couldn’t open. Tap to try again.'; return; }
     /* some phones only open a new page straight after a tap: then the card is a link now, and the next tap opens it */
-    const a = document.querySelector('.mbx-pdf[href="'+f.url+'"]'); if(a) a.click();
-  });
-  if(mbx.open) mbxPaint();
+    const a = document.createElement('a'); a.className = 'mbx-pdf'; a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.dataset.id = btn.dataset.id; a.innerHTML = btn.innerHTML; a.querySelector('.s').textContent = /^\d/.test(size) ? size : 'Tap to open';
+    if(btn.isConnected) btn.replaceWith(a); a.click();
+  };
+  const f = mbxFiles[btn.dataset.id]; if(f && f.url) return open(f); if(f && f.busy) return;
+  s.textContent = 'Opening'; mbxFetch(btn.dataset.id, open);
 }
-function mbxView(btn){
-  const id = btn.dataset.f || btn.dataset.o, f = mbxFiles[id];
-  if(!f || !f.url){ if(btn.dataset.f){ mbxFetch(id); mbxPaint(); } return; }
-  const v = document.createElement('div'); v.className = 'mbx-view'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Photo');
-  v.innerHTML = '<div class="mbx-view-top"><button type="button" onclick="mbxViewClose()">Close</button><a href="'+f.url+'" download="photo.jpg">Save</a></div><div class="mbx-view-in" onclick="this.classList.toggle(\'big\')"><img src="'+f.url+'" alt="Photo"></div>';
-  document.body.appendChild(v); document.getElementById('mbxPage').inert = true; v._back = btn;
-  maAnim(v, [{opacity:0}, {opacity:1}], {duration:360, easing:'ease', fill:'none'});
+
+/* ---------- a photo, full screen: it grows out of the conversation, and goes back into it ---------- */
+function mbxView(btn, url){
+  const f = url ? {url:url} : mbxFiles[btn.dataset.id];
+  if(!f || !f.url){ if(f && f.bad){ btn.querySelector('span').innerHTML = mbxIcon('photo'); mbxFetch(btn.dataset.id); } return; }
+  const small = btn.querySelector('img'), v = document.createElement('div'); v.className = 'mbx-view'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Photo');
+  v.innerHTML = '<div class="mbx-view-bg"></div><img alt="Photo" src="'+f.url+'"><div class="mbx-view-top"><button type="button" onclick="mbxViewClose()" aria-label="Close"><svg viewBox="0 0 24 24">'+MBX_I.x+'</svg></button><a href="'+f.url+'" download="photo.jpg">Save</a></div>';
+  if(document.activeElement && document.activeElement !== btn) document.activeElement.blur();
+  document.body.appendChild(v); mbxEl('mbxPage').inert = true;
+  const im = v.querySelector('img'), bg = v.firstChild, W = v.clientWidth, H = v.clientHeight, nw = (small && small.naturalWidth) || im.naturalWidth || 3, nh = (small && small.naturalHeight) || im.naturalHeight || 4;
+  const k = Math.min(W / nw, H / nh), w = nw * k, h = nh * k, S = {z:1, x:(W - w) / 2, y:(H - h) / 2}; im.style.width = w + 'px'; im.style.height = h + 'px';
+  const css = function(s){ return 'translate3d('+s.x+'px,'+s.y+'px,0) scale('+s.z+')'; };
+  const set = function(s, ms){ const was = getComputedStyle(im).transform; Object.assign(S, s); im.style.transform = css(S); im.style.cursor = S.z > 1.01 ? 'zoom-out' : ''; if(ms) maAnim(im, [{transform:was}, {transform:css(S)}], {duration:ms, easing:MBX_SLOW, fill:'none'}); };
+  /* never lets the photo leave the screen */
+  const keep = function(s){ const z = Math.max(1, Math.min(5, s.z)), iw = w * z, ih = h * z; return {z:z, x:iw <= W ? (W - iw) / 2 : Math.min(0, Math.max(W - iw, s.x)), y:ih <= H ? (H - ih) / 2 : Math.min(0, Math.max(H - ih, s.y))}; };
+  const about = function(z, px, py){ const q = z / S.z; return {z:z, x:px - (px - S.x) * q, y:py - (py - S.y) * q}; };
+  const home = function(){ const b = btn.isConnected && btn.getBoundingClientRect(); return b && b.width && b.bottom > 0 && b.top < H ? {z:b.width / w, x:b.left, y:b.top + (b.height - h * b.width / w) / 2} : null; };
+  set(S); const from = home(); v._back = btn; v._small = small; if(small) small.style.visibility = 'hidden';
+  if(from) maAnim(im, [{transform:css(from), borderRadius:(18 / from.z) + 'px'}, {transform:css(S), borderRadius:'0px'}], {duration:480, easing:MBX_SLOW, fill:'none'});
+  maAnim(bg, [{opacity:0}, {opacity:1}], {duration:420, easing:'ease', fill:'none'}); maAnim(v.lastChild, [{opacity:0}, {opacity:1}], {duration:420, easing:'ease', fill:'none'});
+  v._out = function(done){
+    const to = home(), o = getComputedStyle(bg).opacity, was = getComputedStyle(im).transform, a = maAnim(bg, [{opacity:o}, {opacity:0}], {duration:400, easing:'ease', fill:'forwards'}); if(!a) return done();
+    maAnim(v.lastChild, [{opacity:1}, {opacity:0}], {duration:240, easing:'ease', fill:'forwards'});
+    maAnim(im, to ? [{transform:was, borderRadius:'0px'}, {transform:css(to), borderRadius:(18 / to.z) + 'px'}] : [{opacity:1}, {opacity:0}], {duration:400, easing:MBX_SLOW, fill:'forwards'}).onfinish = done;
+  };
+  /* pinch, double tap, move about; pull down to close */
+  const P = new Map(); let g = null, tap = 0;
+  v.addEventListener('pointerdown', function(e){ if(e.target.closest('button,a')) return; try{ v.setPointerCapture(e.pointerId); }catch(x){} P.set(e.pointerId, [e.clientX, e.clientY]); const p = Array.from(P.values());
+    g = p.length > 1 ? {two:true, d:Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) || 1, z:S.z} : {x:e.clientX, y:e.clientY, sx:S.x, sy:S.y, t:e.timeStamp}; });
+  v.addEventListener('pointermove', function(e){ if(!P.has(e.pointerId) || !g) return; P.set(e.pointerId, [e.clientX, e.clientY]); const p = Array.from(P.values());
+    if(g.two){ if(p.length < 2) return; set(about(Math.max(.8, Math.min(6, g.z * Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) / g.d)), (p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2)); return; }
+    const dx = e.clientX - g.x, dy = e.clientY - g.y; if(Math.hypot(dx, dy) > 7) g.moved = true; if(!g.moved) return;
+    if(S.z > 1.01) set({x:g.sx + dx, y:g.sy + dy}); else { set({x:g.sx + dx * .35, y:g.sy + dy}); bg.style.opacity = Math.max(.25, 1 - Math.abs(dy) / 480); } });
+  const up = function(e){ if(!P.delete(e.pointerId) || !g) return; if(P.size){ const p = Array.from(P.values())[0]; g = {x:p[0], y:p[1], sx:S.x, sy:S.y, moved:true, t:e.timeStamp}; return; }
+    const q = g; g = null;
+    if(!q.two && !q.moved && e.type === 'pointerup'){ const twice = e.timeStamp - tap < 320; tap = twice ? 0 : e.timeStamp; if(twice || e.pointerType === 'mouse'){ tap = 0; set(keep(S.z > 1.01 ? {z:1, x:0, y:0} : about(2.6, e.clientX, e.clientY)), 420); } return; }
+    if(!q.two && S.z <= 1.01){ const dy = e.clientY - q.y; if(Math.abs(dy) > 110 || (Math.abs(dy) > 36 && Math.abs(dy) / Math.max(1, e.timeStamp - q.t) > .55)) return mbxViewClose(); }
+    bg.style.opacity = ''; set(keep(S), 380); };
+  v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+  v.addEventListener('wheel', function(e){ e.preventDefault(); set(keep(about(Math.max(1, Math.min(5, S.z * Math.exp(-e.deltaY / 300))), e.clientX, e.clientY))); }, {passive:false});
   v.querySelector('button').focus({preventScroll:true});
 }
 function mbxViewClose(now){
   const v = document.querySelector('.mbx-view'); if(!v || v._x) return; v._x = 1;
-  const p = document.getElementById('mbxPage'); if(p) p.inert = false;
+  const p = mbxEl('mbxPage'), end = function(){ if(v._small) v._small.style.visibility = ''; v.remove(); }; if(p) p.inert = false; v.style.pointerEvents = 'none';
   if(v._back && document.contains(v._back)) v._back.focus({preventScroll:true});
-  const a = now === true ? null : maAnim(v, [{opacity:1}, {opacity:0}], {duration:300, easing:'ease', fill:'forwards'});
-  if(a) a.onfinish = function(){ v.remove(); }; else v.remove();
+  if(now === true) end(); else v._out(end);
+}
+
+/* ---------- hold a message: the time, and Copy ---------- */
+function mbxHoldOn(flow){
+  let t = 0, x = 0, y = 0, b = null; const stop = function(){ clearTimeout(t); if(b){ b.classList.remove('held'); b = null; } };
+  flow.addEventListener('pointerdown', function(e){ stop(); if(e.pointerType === 'mouse' || e.target.closest('a')) return; const k = e.target.closest('.mbx-b'); if(!k) return; b = k; x = e.clientX; y = e.clientY;
+    t = setTimeout(function(){ if(b){ const c = b; c.classList.add('held'); setTimeout(function(){ c.classList.remove('held'); }, 260); if(typeof hapticTap === 'function') try{ hapticTap(); }catch(q){} b = null; mbxPop(c); } }, 420); });
+  flow.addEventListener('pointermove', function(e){ if(b && Math.hypot(e.clientX - x, e.clientY - y) > 9) stop(); });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(k){ flow.addEventListener(k, stop); });
+  flow.addEventListener('contextmenu', function(e){ const k = e.target.closest('.mbx-b'); if(!k || e.target.closest('a') || String(window.getSelection())) return; e.preventDefault(); stop(); if(!mbxEl('mbxPop')) mbxPop(k); });
+}
+function mbxPop(b){
+  mbxPopClose(); const c = mbxEl('mbxChat'), p = document.createElement('div'), at = b.dataset.at, d = acctMsgDay(at); p.className = 'mbx-pop'; p.id = 'mbxPop';
+  p.innerHTML = '<span>'+escapeHtml((d === 'Today' ? '' : d === 'Yesterday' ? d + ', ' : mbxWhen(at) + ', ') + mbxTime(at))+'</span><button type="button">Copy</button>'; c.appendChild(p);
+  const R = c.getBoundingClientRect(), r = b.getBoundingClientRect(), z = R.width / c.offsetWidth || 1, w = p.offsetWidth, me = !!b.closest('.me');
+  const up = (r.top - R.top) / z - 56, top = c.querySelector('.mbx-top').offsetHeight + 6, low = (r.bottom - R.top) / z + 8;
+  p.style.top = (up > top ? up : Math.min(low, c.offsetHeight - 130)) + 'px'; p.style.left = Math.max(10, Math.min(c.offsetWidth - w - 10, me ? (r.right - R.left) / z - w : (r.left - R.left) / z)) + 'px';
+  maAnim(p, [{opacity:0, transform:'translate3d(0,6px,0)'}, {opacity:1, transform:'none'}], {duration:280, easing:MBX_SLOW, fill:'none'});
+  const k = p.querySelector('button'); k.onclick = function(){ const ok = function(){ k.textContent = 'Copied'; setTimeout(function(){ if(mbxEl('mbxPop') === p) mbxPopClose(); }, 800); };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.innerText).then(ok, function(){ legacyCopy(b.innerText, ok); }); else legacyCopy(b.innerText, ok); };
+  p._off = function(e){ if(!p.contains(e.target)) mbxPopClose(); }; setTimeout(function(){ if(p.isConnected) document.addEventListener('pointerdown', p._off, true); }, 0);
+}
+function mbxPopClose(){
+  const p = mbxEl('mbxPop'); if(!p) return; p.removeAttribute('id'); if(p._off) document.removeEventListener('pointerdown', p._off, true);
+  p.style.pointerEvents = 'none'; const a = maAnim(p, [{opacity:1}, {opacity:0}], {duration:220, easing:'ease', fill:'forwards'}); if(a) a.onfinish = function(){ p.remove(); }; else p.remove();
+}
+
+/* ---------- what to attach ---------- */
+function mbxAttach(){
+  if(mbxEl('mbxSheet')){ mbxSheetClose(); return; }
+  if(mbx.picks.length >= MBX_PICKS){ mbxSay('You can send ' + MBX_PICKS + ' at a time.'); return; }
+  const c = mbxEl('mbxChat'), veil = document.createElement('div'), s = document.createElement('div'), touch = !mbxKeys();
+  if(c.offsetHeight < 440 && document.activeElement) document.activeElement.blur();
+  const opt = function(k, name, say, attr){ return '<label class="mbx-opt"><i>'+mbxIcon(k)+'</i><span><b>'+name+'</b><span>'+say+'</span></span><input type="file" '+attr+' onchange="mbxTake(this.files);this.value=\'\'" aria-label="'+name+'"></label>'; };
+  veil.className = 'mbx-veil'; veil.id = 'mbxVeil'; veil.onclick = function(){ mbxSheetClose(); };
+  s.className = 'mbx-sheet'; s.id = 'mbxSheet'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', 'Attach');
+  s.innerHTML = '<h3>Attach</h3>' + opt('photo', 'Photo', 'From your ' + (touch ? 'phone' : 'computer'), 'accept="image/*" multiple') + (touch ? opt('camera', 'Camera', 'Take a photo of your work', 'accept="image/*" capture="environment"') : '') + opt('pdf', 'PDF', 'Up to 3 MB', 'accept="application/pdf,.pdf" multiple') + '<button type="button" class="mbx-no" onclick="mbxSheetClose()">Cancel</button>';
+  c.append(veil, s);
+  if(touch){ maAnim(veil, [{opacity:0}, {opacity:1}], {duration:420, easing:'ease', fill:'none'}); maAnim(s, [{transform:'translate3d(0,100%,0)'}, {transform:'none'}], {duration:460, easing:MBX_SLOW, fill:'none'}); }
+  else { maAnim(s, [{opacity:0, transform:'translate3d(0,8px,0)'}, {opacity:1, transform:'none'}], {duration:320, easing:MBX_SLOW, fill:'none'}); s.querySelector('input').focus({preventScroll:true}); }
+}
+function mbxSheetClose(now){
+  const s = mbxEl('mbxSheet'), v = mbxEl('mbxVeil'); if(!s) return; s.removeAttribute('id'); v.removeAttribute('id'); s.style.pointerEvents = v.style.pointerEvents = 'none';
+  const end = function(){ s.remove(); v.remove(); }; if(s.contains(document.activeElement)) mbxEl('mbxClip').focus({preventScroll:true});
+  const a = now === true ? null : maAnim(s, mbxKeys() ? [{opacity:1}, {opacity:0}] : [{transform:'none'}, {transform:'translate3d(0,100%,0)'}], {duration:360, easing:MBX_SLOW, fill:'forwards'});
+  if(!a) return end(); maAnim(v, [{opacity:1}, {opacity:0}], {duration:340, easing:'ease', fill:'forwards'}); a.onfinish = end;
 }
 
 /* ---------- writing ---------- */
 function mbxDrafts(){ const d = deviceGet('chat-draft', null); return d && d.user === mbx.user ? d : {user:mbx.user, t:{}}; }
-function mbxDraftSave(text){ const d = mbxDrafts(); if(text) d.t[mbx.room] = text; else delete d.t[mbx.room]; deviceSet('chat-draft', d); }
-function mbxDraftIn(){ const t = document.getElementById('mbxText'); if(!t) return; t.value = mbxDrafts().t[mbx.room] || ''; mbxGrow(t); mbxReady(); }
-function mbxGrow(t){ t.style.height = '46px'; t.style.height = Math.min(138, Math.max(46, t.scrollHeight)) + 'px'; t.style.overflowY = t.scrollHeight > 140 ? 'auto' : 'hidden'; }
-function mbxTyped(t){
-  const low = mbxAtEnd(); mbxGrow(t); mbxReady(); if(low) mbxBottom();
-  mbxSay(t.value.length >= MBX_TEXT_MAX ? 'That’s the longest one message can be.' : '');
-  clearTimeout(mbxTyped.t); const v = t.value, room = mbx.room; mbxTyped.t = setTimeout(function(){ if(mbx.open && mbx.room === room && document.getElementById('mbxText').value === v) mbxDraftSave(v); }, 300);
+function mbxDraftSave(text){ if(!mbx.room) return; const d = mbxDrafts(); if((d.t[mbx.room] || '') === text) return; if(text) d.t[mbx.room] = text; else delete d.t[mbx.room]; deviceSet('chat-draft', d); }
+function mbxDraftKeep(){ clearTimeout(mbxTyped.t); const t = mbxEl('mbxText'); if(t && mbx.room && mbxUser()) mbxDraftSave(t.value); }
+function mbxDraftIn(){ const t = mbxEl('mbxText'); if(!t) return; t.value = mbxDrafts().t[mbx.room] || ''; mbxGrow(t); mbxReady(); }
+/* the height is measured on a small copy beside it, so typing never makes the phone measure the whole page */
+function mbxGrow(t){
+  const s = mbxEl('mbxSizer'); if(!s) return; if(!t.value){ if(t._h !== 44){ t._h = 44; t.style.height = '44px'; t.style.overflowY = 'hidden'; } return; }
+  const w = t.clientWidth; if(s._w !== w){ s._w = w; s.style.width = w + 'px'; }
+  s.textContent = t.value + '\u200b'; const full = s.offsetHeight, h = Math.min(140, Math.max(44, full)); if(t._h !== h){ t._h = h; t.style.height = h + 'px'; } const o = full > 141 ? 'auto' : 'hidden'; if(t.style.overflowY !== o) t.style.overflowY = o;
 }
-function mbxSay(s){ mbx.err = s; const e = document.getElementById('mbxErr'); if(e && e.textContent !== s) e.textContent = s; }
+function mbxTyped(t){
+  mbxGrow(t); mbxReady();
+  mbxSay(t.value.length >= MBX_TEXT_MAX ? 'That’s the longest one message can be.' : '');
+  clearTimeout(mbxTyped.t); mbxTyped.t = setTimeout(mbxDraftKeep, 400);
+}
+/* a keyboard with an Enter key: Enter sends. On a phone, Enter makes a new line and the button sends. */
+function mbxKey(e){ if(e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229 && mbxKeys()){ e.preventDefault(); mbxSend(); } }
+function mbxPaste(e){ const f = e.clipboardData && e.clipboardData.files; if(f && f.length){ e.preventDefault(); mbxTake(f); } }
+function mbxStart(b){ const t = mbxEl('mbxText'); t.value = b.textContent + ' '; mbxTyped(t); t.focus({preventScroll:true}); t.setSelectionRange(t.value.length, t.value.length); }
+function mbxSay(s){ if(mbx.err === s) return; mbx.err = s; const e = mbxEl('mbxErr'); if(e) e.textContent = s; }
 function mbxReady(){
-  const t = document.getElementById('mbxText'), b = document.getElementById('mbxOut'); if(!t || !b) return;
-  b.disabled = mbx.picks.some(function(p){ return !p.file; }) || !(t.value.trim() || mbx.picks.length);
+  const t = mbxEl('mbxText'), b = mbxEl('mbxOut'); if(!t || !b) return;
+  const off = mbx.picks.some(function(p){ return !p.file; }) || !(t.value.trim() || mbx.picks.length); if(b.disabled !== off) b.disabled = off;
 }
 function mbxPickDrop(p){ if(p.url && !p.sent) URL.revokeObjectURL(p.url); }
+function mbxDropPicks(){ mbx.picks.forEach(function(p){ p.gone = true; mbxPickDrop(p); }); mbx.picks = []; mbxPicksPaint(); }
+/* each one keeps its own tile, so adding a second photo never redraws the first */
 function mbxPicksPaint(){
-  const el = document.getElementById('mbxPicks'); if(!el) return;
-  const h = mbx.picks.map(function(p, i){ return '<div class="mbx-pk">'+(p.url && p.file && p.file.w ? '<img src="'+p.url+'" alt="Photo">' : '<span>'+escapeHtml(p.file ? p.file.name : 'Getting ready')+'</span>')+'<button type="button" onclick="mbxUnpick('+i+')" aria-label="Remove"><i>✕</i></button></div>'; }).join('');
-  if(el._h !== h){ const low = mbxAtEnd(); el._h = h; el.innerHTML = h; if(low){ const l = document.getElementById('mbxList'); l.scrollTop = l.scrollHeight; } }
+  const el = mbxEl('mbxPicks'); if(!el) return;
+  Array.prototype.slice.call(el.children).forEach(function(n){ if(mbx.picks.indexOf(n._p) < 0) n.remove(); });
+  mbx.picks.forEach(function(p){
+    let n = p.el; if(!n || n.parentNode !== el){ n = p.el = document.createElement('div'); n.className = 'mbx-pk'; n._p = p; el.appendChild(n); maAnim(n, [{opacity:0, transform:'scale(.92)'}, {opacity:1, transform:'none'}], {duration:380, easing:MBX_SLOW, fill:'none'}); }
+    const st = p.file ? 'ok' : 'wait'; if(n._s === st) return; n._s = st;
+    const pic = p.file && p.file.w; n.classList.toggle('doc', !!p.file && !pic);
+    n.innerHTML = '<button type="button" aria-label="'+(pic ? 'Look at the photo' : 'File')+'"'+(pic ? '' : ' hidden')+'>'+(pic ? '<img src="'+p.url+'" alt="Photo">' : '')+'</button>'+(!p.file ? '<em>Getting ready</em>' : pic ? '' : '<div>'+MBX_DOC+'<b>'+escapeHtml(p.file.name)+'</b></div>')+'<button type="button" class="mbx-x" aria-label="Remove"><i>'+mbxIcon('x')+'</i></button>';
+    n.firstChild.onclick = function(){ mbxView(this, p.url); }; n.lastChild.onclick = function(){ p.gone = true; mbxPickDrop(p); mbx.picks.splice(mbx.picks.indexOf(p), 1); mbxPicksPaint(); };
+  });
   mbxReady();
 }
-function mbxUnpick(i){ const p = mbx.picks.splice(i, 1)[0]; if(p){ p.gone = true; mbxPickDrop(p); } mbxPicksPaint(); }
-function mbxPicked(inp){
-  const files = Array.prototype.slice.call(inp.files || []); inp.value = ''; if(!files.length) return;
+function mbxTake(list){
+  const files = Array.prototype.slice.call(list || []); if(!files.length || !mbxChatOn()) return; mbxSheetClose();
   mbxSay(files.length + mbx.picks.length > MBX_PICKS ? 'You can send ' + MBX_PICKS + ' at a time.' : '');
   files.slice(0, Math.max(0, MBX_PICKS - mbx.picks.length)).forEach(function(f){
     const p = {file:null, url:''}; mbx.picks.push(p);
-    mbxPrepare(f).then(function(r){ if(p.gone || mbx.picks.indexOf(p) < 0) return; p.file = r.file; p.url = r.url; mbxPicksPaint(); },
-      function(e){ const i = mbx.picks.indexOf(p); if(i < 0) return; mbx.picks.splice(i, 1); mbxSay(e.say || 'That file can’t be used. Try another one.'); mbxPicksPaint(); });
+    /* one after the other: two big photos at once could be too much for an old phone */
+    const go = function(){ return p.gone ? null : mbxPrepare(f).then(function(r){ if(p.gone || mbx.picks.indexOf(p) < 0){ if(r.url) URL.revokeObjectURL(r.url); return; } p.file = r.file; p.url = r.url; mbxPicksPaint(); },
+      function(e){ const i = mbx.picks.indexOf(p); if(i < 0) return; mbx.picks.splice(i, 1); mbxSay(e.say || 'That file can’t be used. Try another one.'); mbxPicksPaint(); }); };
+    mbxTake.q = (mbxTake.q || Promise.resolve()).then(go, go);
   });
   mbxPicksPaint();
 }
 function mbxNo(say){ const e = new Error(say); e.say = say; return e; }
 function mbxB64(blob){ return new Promise(function(ok, no){ const r = new FileReader(); r.onload = function(){ ok(String(r.result).split(',')[1] || ''); }; r.onerror = no; r.readAsDataURL(blob); }); }
+function mbxBreath(){ return new Promise(function(ok){ setTimeout(ok, 0); }); }
 async function mbxPrepare(f){
   if(f.type === 'application/pdf' || /\.pdf$/i.test(f.name)){
     if(f.size > MBX_PDF_MAX) throw mbxNo('This PDF is too big. The limit is 3 MB.');
@@ -28520,14 +28889,16 @@ async function mbxPrepare(f){
   const src = URL.createObjectURL(f), img = new Image();
   try{
     await new Promise(function(ok, no){ img.onload = ok; img.onerror = no; img.src = src; });
+    if(img.decode) await img.decode().catch(function(){});
     const W = img.naturalWidth, H = img.naturalHeight; if(!W || !H) throw new Error('empty');
     /* drawn again on a canvas: small, turned the right way up, and with no place or time hidden inside */
     let blob = null, w = 0, h = 0;
     for(const side of [1280, 1120, 960, 800, 640]){
+      await mbxBreath();
       const k = Math.min(1, side / Math.max(W, H)); w = Math.max(1, Math.round(W * k)); h = Math.max(1, Math.round(H * k));
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d');
       g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, w, h);
-      for(const q of [.82, .72, .62, .54]){ blob = await new Promise(function(ok){ cv.toBlob(ok, 'image/jpeg', q); }); if(!blob) throw new Error('canvas'); if(blob.size <= MBX_PIC_AIM) break; }
+      for(const q of [.82, .72, .62, .54]){ await mbxBreath(); blob = await new Promise(function(ok){ cv.toBlob(ok, 'image/jpeg', q); }); if(!blob) throw new Error('canvas'); if(blob.size <= MBX_PIC_AIM) break; }
       cv.width = cv.height = 0;
       /* a busy page of writing stays readable at 1280 even above the aim; it only gets smaller past 260 KB */
       if(blob.size <= 260 * 1024) break;
@@ -28537,8 +28908,9 @@ async function mbxPrepare(f){
   }catch(e){ throw e.say ? e : mbxNo('This photo can’t be opened. Try a screenshot of it.'); }
   finally{ URL.revokeObjectURL(src); }
 }
+/* the message is on the screen in the same frame as the tap; everything else comes after */
 function mbxSend(){
-  const t = document.getElementById('mbxText'); if(!t || document.getElementById('mbxOut').disabled) return;
+  const t = mbxEl('mbxText'); if(!t || mbxEl('mbxOut').disabled) return;
   const text = t.value.trim().slice(0, MBX_TEXT_MAX), picks = mbx.picks.slice(), now = Date.now();
   const add = function(txt, p, i){
     const o = {cid:uid() + uid(), room:mbx.room, text:txt, at:now + i, state:'wait', err:''};
@@ -28547,10 +28919,12 @@ function mbxSend(){
   };
   picks.forEach(function(p, i){ add('', p, i); });
   if(text) add(text, null, picks.length);
-  mbx.picks = []; t.value = ''; clearTimeout(mbxTyped.t); mbxDraftSave(''); mbxGrow(t); mbxSay('');
-  if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
-  mbxStore(); mbxPaint(); mbxBottom(true); mbxPump();
+  mbx.picks = []; t.value = ''; clearTimeout(mbxTyped.t); mbxGrow(t); mbxSay('');
+  const l = mbxEl('mbxList'); if(l.scrollTop) l.scrollTop = 0; mbx.below = 0;
+  mbxPaint();
   if(document.activeElement !== t) t.focus({preventScroll:true});
+  if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
+  const room = mbx.room; requestAnimationFrame(function(){ setTimeout(function(){ if(mbx.room === room && !t.value) mbxDraftSave(''); mbxStore(); mbxPump(); }, 0); });
 }
 function mbxAgain(cid){ const o = mbx.out.filter(function(x){ return x.cid === cid; })[0]; if(!o || o.state !== 'failed') return; o.state = 'wait'; o.err = ''; mbxPaint(); mbxPoll().then(mbxPump); }
 function mbxDrop(cid){
@@ -28581,7 +28955,7 @@ async function mbxPump(){
         if(!e.status || e.status === 401 || e.status >= 500) mbx.out.forEach(function(x){ if(x.state === 'wait') x.state = 'failed'; });
         if(e.status === 401) acctRefresh();
       }
-      mbxStore(); if(mbx.open) mbxPaint();
+      if(mbx.open) mbxPaint(); mbxLater(mbxStore);
     }
   }finally{ mbxPumping = false; }
   mbxNext();
@@ -28591,7 +28965,7 @@ function mbxArrived(o, m){
   const i = mbx.out.indexOf(o); if(i >= 0) mbx.out.splice(i, 1);
   mbx.keys[m.id] = 'mo' + o.cid;   /* the same bubble on the screen, now with its real number */
   const k = 'o' + o.cid, f = mbxFiles[k]; if(!f) return;
-  delete mbxFiles[k]; if(m.file && m.file.id && !mbxFiles[m.file.id]) mbxFiles[m.file.id] = f; else URL.revokeObjectURL(f.url);
+  delete mbxFiles[k]; if(m.file && m.file.id && !(mbxFiles[m.file.id] && mbxFiles[m.file.id].url)) mbxFiles[m.file.id] = f; else URL.revokeObjectURL(f.url);
 }
 
 loadState();
