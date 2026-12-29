@@ -24195,8 +24195,8 @@ function openMembersOnly(what){
 })();
 
 /* ---------- talking to the server ---------- */
-async function acctCall(body){
-  const res = await fetch(ACCT_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify(body)});
+async function acctCall(body, fn){
+  const res = await fetch(fn || ACCT_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify(body)});
   let data = {}; try{ data = await res.json(); }catch(e){}
   if(!res.ok){ const e = new Error(data.error || 'Could not reach the app. Check your internet.'); e.status = res.status; throw e; }
   return data;
@@ -28133,8 +28133,10 @@ function acctSetMembersOnly(v){
 /* ================= v190: Messages =================
    A student writes to the teacher from Home, in one tap. They see their own conversation with the teacher
    and any shared group the teacher made. They can't make groups or write to other students.
-   Calls go to the same `account` function as everything else (chat, chatSend, chatSeen, chatFile).
-   Until the server knows the "chat" action it answers with an error, and nothing on this page ever shows. */
+   Calls (chat, chatSend, chatSeen, chatFile) go to a function of their own named `chat`, with the student's usual token.
+   Until that function exists there is no answer, and nothing on this page ever shows. */
+const MBX_FN = SUPABASE_URL + '/functions/v1/chat';
+function mbxCall(body){ return acctCall(body, MBX_FN); }
 const MBX_TEXT_MAX = 2000, MBX_PDF_MAX = 3 * 1024 * 1024, MBX_PIC_AIM = 150 * 1024, MBX_PIC_MAX = 400 * 1024, MBX_PICKS = 4;
 let mbx = mbxFresh();
 let mbxTimer = 0, mbxPolling = null, mbxPumping = false, mbxFiles = {}, mbxFileQ = [], mbxFileN = 0, mbxEye = null, mbxLastBack = null;
@@ -28187,7 +28189,7 @@ function mbxPoll(full){
   const all = full || !mbx.full || Date.now() - mbx.full > 10 * 60000 || (unseen && ++mbx.tick % 5 === 0);
   const last = mbx.msgs.reduce(function(n, m){ return Math.max(n, m.id); }, 0);
   const ask = {action:'chat', token:acct.token}; if(!all && last) ask.since = last;
-  mbxPolling = acctCall(ask).then(function(d){
+  mbxPolling = mbxCall(ask).then(function(d){
     if(mbxUser() !== user || mbx.user !== user) return false;
     if(!d || d.on !== true || !Array.isArray(d.rooms)){ mbxOff(); return false; }
     const was = mbx.on;
@@ -28235,7 +28237,7 @@ function mbxNext(){
 }
 document.addEventListener('visibilitychange', function(){
   if(document.hidden){ clearTimeout(mbxTimer); return; }
-  if(mbx.on) mbxPoll(); 
+  if(mbx.on) mbxPoll();
 });
 window.addEventListener('online', function(){
   if(!mbx.on) return;
@@ -28426,7 +28428,7 @@ function mbxSeenNow(){
   const r = mbxRoom(); if(!r || !mbx.open || document.hidden || !mbxAtEnd()) return;
   const last = mbxLastIn(r.id); if(!last || last <= (mbx.seen[r.id] || 0)) return;
   const had = mbxNew(r); mbx.seen[r.id] = last; r.new = 0; mbxStore(); mbxPaintHome();
-  if(had) acctCall({action:'chatSeen', token:acct.token, room:r.id, id:last}).catch(function(){ if(mbx.seen[r.id] === last){ delete mbx.seen[r.id]; } });
+  if(had) mbxCall({action:'chatSeen', token:acct.token, room:r.id, id:last}).catch(function(){ if(mbx.seen[r.id] === last){ delete mbx.seen[r.id]; } });
 }
 
 /* ---------- photos and PDFs in the conversation ---------- */
@@ -28439,7 +28441,7 @@ function mbxFetch(id, done){
 function mbxFetchGo(){
   while(mbxFileN < 2 && mbxFileQ.length){
     const job = mbxFileQ.shift(), id = job[0], user = mbx.user; mbxFileN++;
-    acctCall({action:'chatFile', token:acct && acct.token, id:id}).then(function(d){
+    mbxCall({action:'chatFile', token:acct && acct.token, id:id}).then(function(d){
       /* only these kinds ever open, whatever the answer says */
       const mime = ['image/jpeg','image/png','image/webp','application/pdf'].indexOf(d.mime) >= 0 ? d.mime : null;
       if(mbx.user !== user) return;
@@ -28567,7 +28569,7 @@ async function mbxPump(){
       if(o.text) body.text = o.text;
       if(o.file){ body.file = {name:o.file.name, mime:o.file.mime, data:o.file.data}; if(o.file.w){ body.file.w = o.file.w; body.file.h = o.file.h; } }
       try{
-        const d = await acctCall(body); if(mbx.user !== user) break;
+        const d = await mbxCall(body); if(mbx.user !== user) break;
         if(!d.msg || !d.msg.id) throw new Error('');
         d.msg.id = Number(d.msg.id);
         if(!mbx.msgs.some(function(m){ return m.id === d.msg.id; })) mbx.msgs = mbx.msgs.concat([d.msg]).sort(function(a, b){ return a.id - b.id; });
