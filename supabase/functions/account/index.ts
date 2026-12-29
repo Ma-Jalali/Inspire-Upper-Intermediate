@@ -8,9 +8,9 @@
 //   POST { action: "prune",  secret, keep: [usernames] }       -> { removed }    (Google Sheet only)
 //   POST { action: "idea",   token, text }         -> { ideas }     (a student's idea for the app)
 //   POST { action: "ideas",  secret, after }       -> { ideas }     (Google Sheet only: ideas newer than id `after`)
-//   POST { action: "hw",       token, day }          -> one homework day: questions (no answers) or, once sent, the results
-//   POST { action: "hwSubmit", token, day, answers } -> marks the first try and returns the results
-//   POST { action: "homework", secret, after }       -> { homework } (Google Sheet only: everyone's results since `after`)
+//   POST { action: "hw",       token, day, part? }   -> one homework part: questions (no answers) or, once sent, the results
+//   POST { action: "hwSubmit", token, day, part?, answers } -> marks the first try and returns the results
+//   POST { action: "homework", secret, after, v? }       -> { homework } (Google Sheet only: everyone's results since `after`)
 //   POST { action: "messages", secret, messages }    -> { messages } (Google Sheet only: the whole Messages tab; returns who has seen each)
 //   POST { action: "msgSeen",  token, ids }          -> { ok }       (a student has read these messages)
 //   POST { action: "goal",     token, goal }         -> { goal }     (the student's own goal, or null to clear it)
@@ -21,8 +21,9 @@
 // All data lives in private tables (acct_students, acct_sessions, acct_config) that the
 // app's public key cannot read. Passwords are kept as PBKDF2 hashes; the phone only ever
 // holds a random session token. Setup: see ACCOUNTS-SETUP.md in the repository root.
-import { addDays, before, childPage, grammarPart, HW_KIND_BY_DAY, HW_MAX, HW_OPEN_MIN, HW_TARGET, HW_TITLE, hwAllAnswered, hwResults, iso, isIso, makeItem,
-  mondayOf, quizzesIn, quizzesInPage, rng, seedOf, takeQuestions, toDate, unitPage } from "./homework.ts";
+import { addDays, before, buildPart, childPage, dayEntry, dayOut, grammarPart, hasParts, HW_KIND_BY_DAY, HW_MAX, HW_OPEN_MIN, HW_TARGET, HW_TITLE, hwAllAnswered, hwPublic,
+  hwResults, isDemo, iso, isIso, makeItem, mistakesFrom, mondayOf, monthTotals, nextClassDay, openPart, packList, quizzesIn, quizzesInPage, registerDays, rng, seedOf,
+  sendPart, takeQuestions, toDate, totals, unitPage, waitingQids, type Built, type Db, type Mistake, type Now, type PartN, type PartRow } from "./homework.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -92,11 +93,14 @@ function validTz(tz: string) {
 
 
 /* ---------------- class settings ---------------- */
-type ClassCfg = { hoursPerDay: number; classDays: number[]; daysOff: string[]; holidayNames: Record<string, string>; tz: string; weekUnits?: Record<string, number>; weekNotes?: Record<string, string> };
+type ClassCfg = { hoursPerDay: number; classDays: number[]; daysOff: string[]; holidayNames: Record<string, string>; tz: string; weekUnits?: Record<string, number>; weekNotes?: Record<string, string>; partsFrom?: string };
 const DEFAULT_CFG: ClassCfg = { hoursPerDay: 4, classDays: [1, 2, 3, 4, 5], daysOff: [], holidayNames: {}, tz: "Australia/Sydney" };
 async function classCfg(): Promise<ClassCfg> {
-  const { data } = await sb.from("acct_config").select("value").eq("id", "class").maybeSingle();
-  return { ...DEFAULT_CFG, ...(data?.value ?? {}) };
+  /* the day homework in parts begins has its own row, because each register sync rewrites "class" */
+  const { data } = await sb.from("acct_config").select("id,value").in("id", ["class", "hw-parts"]);
+  const get = (id: string) => (data ?? []).find((r) => r.id === id)?.value;
+  const from = get("hw-parts")?.from;
+  return { ...DEFAULT_CFG, ...(get("class") ?? {}), partsFrom: isIso(from) ? from : undefined };
 }
 function cleanCfg(c: any): ClassCfg {
   const hpd = Number(c?.hoursPerDay);
@@ -321,25 +325,18 @@ async function buildHomework(st: Student, cfg: ClassCfg, day: string) {
 }
 
 /* time in the class's time zone, as minutes since midnight on a yyyy-mm-dd day */
-function nowIn(tz: string) {
+function nowIn(tz: string, at = new Date()) {
   const f = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
-  const p: Record<string, string> = {}; for (const x of f.formatToParts(new Date())) p[x.type] = x.value;
+  const p: Record<string, string> = {}; for (const x of f.formatToParts(at)) p[x.type] = x.value;
   return { day: `${p.year}-${p.month}-${p.day}`, min: (Number(p.hour) % 24) * 60 + Number(p.minute) };
-}
-function nextClassDay(cfg: ClassCfg, d: string) {
-  const off = new Set(cfg.daysOff);
-  for (let i = 1; i < 30; i++) { const x = addDays(d, i); if (cfg.classDays.includes(toDate(x).getUTCDay()) && !off.has(x)) return x; }
-  return addDays(d, 1);
 }
 /** What a homework day looks like for this student right now. */
 function hwDayState(st: Student, cfg: ClassCfg, d: string, row: any, now: { day: string; min: number }) {
-  const off = new Set(cfg.daysOff), leave = new Set<string>(Array.isArray(st.leave_days) ? st.leave_days : []);
   const kind = HW_KIND_BY_DAY[toDate(d).getUTCDay()];
   const e: any = { d, kind, title: HW_TITLE[kind] };
-  if (!isIso(st.start_date) || d < st.start_date || (st.end_date && d > st.end_date)) { e.s = "out"; return e; }
-  if (d < (isIso((cfg as any).hwFrom) ? (cfg as any).hwFrom : HW_FROM) && !String(st.username).startsWith("demo:")) { e.s = "out"; return e; }
-  if (!cfg.classDays.includes(toDate(d).getUTCDay()) || off.has(d)) { e.s = "off"; return e; }
-  if (leave.has(d)) { e.s = "leave"; return e; }
+  if (d < (isIso((cfg as any).hwFrom) ? (cfg as any).hwFrom : HW_FROM) && !isDemo(st)) { e.s = "out"; return e; }
+  const out = dayOut(st, cfg, d);
+  if (out) { e.s = out; return e; }
   const due = nextClassDay(cfg, d); e.due = due;
   if (row?.submitted_at) { e.s = "done"; e.correct = row.correct; e.total = row.total; e.late = !!row.late; return e; }
   if (before(now, { day: d, min: HW_OPEN_MIN })) { e.s = "soon"; return e; }
@@ -347,26 +344,82 @@ function hwDayState(st: Student, cfg: ClassCfg, d: string, row: any, now: { day:
   e.s = now.day <= addDays(due, HW_LATE_DAYS) ? "late" : "missed";
   return e;
 }
+/* ---------------- homework in three parts ----------------
+   From the "hw-parts" day on, each homework day is three parts of about five minutes: the topic, a review
+   of the student's own mistakes, and something to read. The rules are in homework.ts. */
+const partsDb: Db = {
+  async get(username, day, part) {
+    const { data, error } = await sb.from("acct_hw_parts").select("*").eq("username", username).eq("day", day).eq("part", part).maybeSingle();
+    if (error) throw error;
+    return data;
+  },
+  async create(row) {
+    const { error } = await sb.from("acct_hw_parts").upsert(row, { onConflict: "username,day,part", ignoreDuplicates: true });
+    if (error) throw error;
+  },
+  async finish(id, fields) {
+    const { data, error } = await sb.from("acct_hw_parts").update(fields).eq("id", id).is("submitted_at", null).select("id");
+    if (error) throw error;
+    return !!data?.length;
+  },
+};
+/** What this student has been asked, old homework and parts together (the last 20 weeks). */
+type History = { parts: PartRow[]; used: { day: string; qids: string[] }[]; mistakes: Mistake[] };
+async function history(st: Student, tz: string): Promise<History> {
+  const from = addDays(iso(new Date()), -140), cols = "day,unit,kind,items,answers,correct,total,late,seconds,submitted_at";
+  const [a, b] = await Promise.all([
+    sb.from("acct_hw").select(cols).eq("username", st.username).gte("day", from).order("day"),
+    sb.from("acct_hw_parts").select(cols + ",part").eq("username", st.username).gte("day", from).order("day").order("part"),
+  ]);
+  if (a.error || b.error) throw a.error || b.error;
+  const parts = (b.data ?? []) as unknown as PartRow[], all = [...(a.data ?? []) as any[], ...parts];
+  /* a mistake's day is the day it was answered, so late homework is ordered correctly */
+  const sent = all.filter((r) => r.submitted_at).sort((x, y) => x.submitted_at < y.submitted_at ? -1 : 1).map((r) => ({ ...r, day: nowIn(tz, new Date(r.submitted_at)).day }));
+  return { parts, used: all.map((r) => ({ day: r.day, qids: packList(r.items).map((it) => it.qid) })), mistakes: mistakesFrom(sent) };
+}
+async function makePart(st: Student, cfg: ClassCfg, day: string, part: PartN, now: Now, h: History): Promise<Built | null> {
+  const monday = mondayOf(day), unit = await weekUnit(cfg as any, monday);
+  const round = (Array.isArray(st.scores) ? st.scores : []).filter((s: any) => Number(s?.unit) === unit && isIso(s?.date) && s.date < monday).length;
+  const sameDay = h.parts.filter((r) => r.day === day).flatMap((r) => packList(r.items).map((it) => it.qid));
+  return buildPart({ tree: await pageTree(), username: st.username, day, part, unit, round, scores: st.scores, mistakes: h.mistakes,
+    used: new Set(h.used.filter((u) => u.day < day).flatMap((u) => u.qids)), taken: new Set([...waitingQids(h.parts, now), ...sameDay]) });
+}
+async function partCtx(st: Student, cfg: ClassCfg, day: string, part: unknown) {
+  const now = nowIn(cfg.tz);
+  return { st, cfg, day, part, now, at: new Date().toISOString(),
+    build: async () => await makePart(st, cfg, day, (part ?? 1) as PartN, now, await history(st, cfg.tz)) };
+}
+
 /** The homework part of "My account": this week's four days, and how much is done this month. */
-async function homeworkSummary(st: Student, cfg: ClassCfg) {
+async function homeworkSummary(st: Student, cfg: ClassCfg, h?: History) {
   const now = nowIn(cfg.tz), monday = mondayOf(now.day);
   const monthStart = now.day.slice(0, 8) + "01";
   const from = monthStart < addDays(monday, -7) ? monthStart : addDays(monday, -7);
   const { data: rows } = await sb.from("acct_hw").select("day,kind,unit,items,submitted_at,correct,total,late").eq("username", st.username).gte("day", from);
   const byDay: Record<string, any> = {}; for (const r of rows ?? []) byDay[r.day] = r;
-  const week = [0, 1, 2, 3].map((i) => hwDayState(st, cfg, addDays(monday, i), byDay[addDays(monday, i)], now));
-  /* last week's homework that is still open (late, but can still be done) */
-  const lastWeek = [0, 1, 2, 3].map((i) => hwDayState(st, cfg, addDays(monday, i - 7), byDay[addDays(monday, i - 7)], now)).filter((e) => e.s === "late");
-  let set = 0, done = 0;
-  for (let d = monthStart; d <= now.day; d = addDays(d, 1)) {
-    if (!HW_KIND_BY_DAY[toDate(d).getUTCDay()]) continue;
-    const e = hwDayState(st, cfg, d, byDay[d], now);
-    if (e.s === "done" || e.s === "late" || e.s === "missed") set++;   /* homework whose time has come */
-    if (e.s === "done") done++;
+  h ??= await history(st, cfg.tz);
+  /* parts of this week that aren't opened yet: a review is always there, the others depend on the unit */
+  const planned = new Map<string, Built | null>();
+  for (const i of [0, 1, 2, 3]) for (const n of [1, 3] as PartN[]) {
+    const d = addDays(monday, i);
+    if (!hasParts(st, cfg, d) || dayOut(st, cfg, d) || h.parts.some((r) => r.day === d && r.part === n)) continue;
+    planned.set(d + n, await makePart(st, cfg, d, n, now, h));
   }
+  const week = [0, 1, 2, 3].map((i) => { const d = addDays(monday, i);
+    return hasParts(st, cfg, d) ? dayEntry({ st, cfg, day: d, now, rows: h!.parts, built: (n) => n === 2 ? { kind: "review", title: "Fix my mistakes" } : planned.get(d + n) || null })
+      : hwDayState(st, cfg, d, byDay[d], now); });
+  /* last week's homework that is still open (late, but can still be done) */
+  const lastWeek = [-7, -6, -5, -4].map((i) => addDays(monday, i)).filter((d) => !hasParts(st, cfg, d)).map((d) => hwDayState(st, cfg, d, byDay[d], now)).filter((e) => e.s === "late");
+  const month = monthTotals({ st, cfg, now, rows: h.parts, old: (d) => hwDayState(st, cfg, d, byDay[d], now).s });
   /* quizzes in the unit pages that are part of homework not done yet: the app asks students to do the homework first */
   const locks = new Set<string>();
+  for (const e of week) for (const p of e.parts || []) {
+    if (p.kind === "review" || !["open", "started"].includes(p.s)) continue;
+    const row = h.parts.find((r) => r.day === e.d && r.part === p.n);
+    for (const it of row ? packList(row.items) : planned.get(e.d + p.n)?.items || []) if (it.quiz) locks.add(it.quiz);
+  }
   for (const e of week.concat(lastWeek)) {
+    if (e.parts) continue;
     if (!["open", "started", "late"].includes(e.s)) continue;
     const saved = byDay[e.d]?.items;
     let items = saved ? (Array.isArray(saved) ? saved : saved.list) : null;
@@ -374,17 +427,19 @@ async function homeworkSummary(st: Student, cfg: ClassCfg) {
     for (const it of items || []) if (it.quiz) locks.add(it.quiz);
   }
   const startsOn = isIso((cfg as any).hwFrom) ? (cfg as any).hwFrom : HW_FROM;
-  const { data: allRows } = await sb.from("acct_hw").select("late,correct,total").eq("username", st.username).not("submitted_at", "is", null);
-  const ever = { done: (allRows ?? []).length, onTime: (allRows ?? []).filter((r) => !r.late).length,
-    perfect: (allRows ?? []).filter((r) => r.total && r.correct === r.total).length };
-  return { unit: await weekUnit(cfg as any, monday), week, lastWeek, month: { done, set }, ever, locks: [...locks],
-    startsOn: String(st.username).startsWith("demo:") || now.day >= startsOn ? null : startsOn };
+  const [{ data: oldSent }, { data: partSent }] = await Promise.all([
+    sb.from("acct_hw").select("late,correct,total").eq("username", st.username).not("submitted_at", "is", null),
+    sb.from("acct_hw_parts").select("day,part,kind,late,correct,total,submitted_at").eq("username", st.username).not("submitted_at", "is", null),
+  ]);
+  const ever = totals(oldSent ?? [], (partSent ?? []) as unknown as PartRow[]);
+  return { unit: await weekUnit(cfg as any, monday), week, lastWeek, month, ever, locks: [...locks],
+    startsOn: isDemo(st) || now.day >= startsOn ? null : startsOn };
 }
 
-const hwPublic = (items: any[]) => items.map((it) => ({ ...it.pub, pts: it.pts, instr: it.instr }));
-async function hwOpen(st: Student, day: unknown) {
+async function hwOpen(st: Student, day: unknown, part?: unknown) {
   if (!isIso(day)) return { error: "Bad day", status: 400 };
   const cfg = await classCfg(); const now = nowIn(cfg.tz);
+  if (hasParts(st, cfg, day)) return await openPart(partsDb, await partCtx(st, cfg, day, part));
   const { data: row0 } = await sb.from("acct_hw").select("*").eq("username", st.username).eq("day", day).maybeSingle();
   const state = hwDayState(st, cfg, day, row0, now);
   if (!["open", "started", "late", "done"].includes(state.s)) return { error: "This homework isn't open.", status: 400 };
@@ -402,9 +457,13 @@ async function hwOpen(st: Student, day: unknown) {
   if (row.submitted_at) Object.assign(out, { answers: row.answers, result: hwResults(pack.list, row.answers || []), late: row.late, seconds: row.seconds });
   return out;
 }
-async function hwSubmit(st: Student, day: unknown, answers: unknown) {
+async function hwSubmit(st: Student, day: unknown, answers: unknown, part?: unknown) {
   if (!isIso(day)) return { error: "Bad day", status: 400 };
   const cfg = await classCfg(); const now = nowIn(cfg.tz);
+  if (hasParts(st, cfg, day)) {
+    const r = await sendPart(partsDb, await partCtx(st, cfg, day, part), answers);
+    return r.error ? r : { ...r, hw: await homeworkSummary(st, cfg) };
+  }
   const { data: row } = await sb.from("acct_hw").select("*").eq("username", st.username).eq("day", day).maybeSingle();
   if (!row) return { error: "Open the homework first.", status: 400 };
   const pack = Array.isArray(row.items) ? { list: row.items } : row.items;
@@ -419,14 +478,18 @@ async function hwSubmit(st: Student, day: unknown, answers: unknown) {
   const out = await hwOpen(st, day);
   return { ...out, hw: await homeworkSummary(st, cfg) };
 }
-async function listHomework(after: unknown) {
-  const from = isIso(after) ? after : addDays(iso(new Date()), -70);
-  const { data } = await sb.from("acct_hw").select("username,day,kind,unit,correct,total,seconds,late,submitted_at,items")
-    .gte("day", from).not("submitted_at", "is", null).order("day").limit(5000);
-  return { ok: true, homework: (data ?? []).map((r) => {
-    const list = Array.isArray(r.items) ? r.items : (r.items?.list || []);
-    return { username: r.username, day: r.day, kind: r.kind, unit: r.unit, correct: r.correct, total: r.total, seconds: r.seconds, late: r.late, at: r.submitted_at, points: list.reduce((n: number, it: any) => n + (it.pts || 1), 0) };
-  }) };
+async function listHomework(after: unknown, v: unknown) {
+  const from = isIso(after) ? after : addDays(iso(new Date()), -70), cols = "username,day,kind,unit,correct,total,seconds,late,submitted_at,items";
+  const parts: any[] = [];
+  /* three rows a day for each student: read them in pages, because one answer holds 1,000 rows at most */
+  for (let at = 0; ; at += 1000) {
+    const { data, error } = await sb.from("acct_hw_parts").select(cols + ",part").gte("day", from).not("submitted_at", "is", null).order("id").range(at, at + 999);
+    if (error) throw error;
+    parts.push(...(data ?? []));
+    if ((data ?? []).length < 1000) break;
+  }
+  const { data } = await sb.from("acct_hw").select(cols).gte("day", from).not("submitted_at", "is", null).order("day").limit(5000);
+  return { ok: true, homework: registerDays(data ?? [], parts, v) };
 }
 
 /* ---------------- messages from the teacher ----------------
@@ -581,23 +644,17 @@ async function listAways(after: unknown) {
 /* ---------------- just for you ----------------
    Practice made from the student's own homework mistakes (newest first). It is only practice: the
    answers come with it and nothing is recorded. */
-async function hwMistakes(username: string) {
-  const since = addDays(iso(new Date()), -70);
-  const { data } = await sb.from("acct_hw").select("day,unit,kind,items,answers").eq("username", username).not("submitted_at", "is", null).gte("day", since).order("day", { ascending: false }).limit(40);
-  const out: any[] = [], seen = new Set<string>();
-  for (const r of data ?? []) {
-    const list = Array.isArray(r.items) ? r.items : (r.items?.list || []);
-    const res = hwResults(list, r.answers || []).res;
-    list.forEach((it: any, i: number) => {
-      if (res[i].ok.every(Boolean) || seen.has(it.qid)) return;
-      seen.add(it.qid);
-      out.push({ ...it.pub, instr: it.instr, pts: it.pts, right: res[i].right, explain: res[i].explain, unit: r.unit, kind: r.kind, day: r.day });
-    });
-  }
-  return out;
+async function hwMistakes(st: Student, h?: History) {
+  const { tz } = await classCfg();
+  h ??= await history(st, tz);
+  const since = addDays(iso(new Date()), -70), waiting = waitingQids(h.parts, nowIn(tz));
+  return h.mistakes.filter((m) => m.day >= since && !waiting.has(m.item.qid)).reverse().map(({ item: it, unit, kind, day }) => {
+    const { right, explain } = hwResults([it], []).res[0];
+    return { ...it.pub, instr: it.instr, pts: it.pts, right, explain, unit, kind, day };
+  });
 }
 async function practiceSet(st: Student) {
-  const all = await hwMistakes(st.username);
+  const all = await hwMistakes(st);
   return { ok: true, items: all.slice(0, 12), more: Math.max(0, all.length - 12) };
 }
 
@@ -618,6 +675,7 @@ async function reportSeen(st: Student, month: unknown) {
 async function profile(st: Student) {
   const cfg = await classCfg();
   const today = todayIn(cfg.tz);
+  const h = await history(st, cfg.tz).catch((e) => { console.error(e); return undefined; });
   return {
     username: st.username, name: st.name, preferred: st.preferred || null, email: st.email,
     start: st.start_date, end: st.end_date, today,
@@ -635,8 +693,8 @@ async function profile(st: Student) {
     week: await weekInfo(st, cfg).catch((e) => { console.error(e); return null; }),
     goal: st.goal || null,
     away: await myAways(st.username, today).catch(() => []),
-    practice: await hwMistakes(st.username).then((x) => ({ count: x.length, units: [...new Set(x.map((i) => i.unit))] })).catch(() => ({ count: 0, units: [] })),
-    hw: await homeworkSummary(st, cfg).catch((e) => { console.error(e); return null; }),
+    practice: await hwMistakes(st, h).then((x) => ({ count: x.length, units: [...new Set(x.map((i) => i.unit))] })).catch(() => ({ count: 0, units: [] })),
+    hw: await homeworkSummary(st, cfg, h).catch((e) => { console.error(e); return null; }),
     reports: await myReports(st.username).catch(() => []),
     updated: st.synced_at,
   };
@@ -821,14 +879,14 @@ Deno.serve(async (req) => {
       case "hw": {
         const st = await studentForToken(body.token);
         if (!st) return json({ error: "signed-out" }, 401);
-        const r: any = await hwOpen(st, body.day);
+        const r: any = await hwOpen(st, body.day, body.part);
         return r.error ? json({ error: r.error }, r.status) : json(r);
       }
       case "hwSubmit": {
         const st = await studentForToken(body.token);
         if (!st) return json({ error: "signed-out" }, 401);
-        const r: any = await hwSubmit(st, body.day, body.answers);
-        return r.error ? json({ error: r.error }, r.status) : json(r);
+        const r: any = await hwSubmit(st, body.day, body.answers, body.part);
+        return r.error ? json({ error: r.error, ...(r.closed ? { closed: true } : {}) }, r.status) : json(r);
       }
       case "reportSeen": {
         const st = await studentForToken(body.token);
@@ -868,7 +926,7 @@ Deno.serve(async (req) => {
       }
       case "homework": {
         if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);
-        return json(await listHomework(body.after));
+        return json(await listHomework(body.after, body.v));
       }
       case "ideas": {
         if (!(await checkSecret(body.secret))) return json({ error: "Wrong sync key" }, 403);

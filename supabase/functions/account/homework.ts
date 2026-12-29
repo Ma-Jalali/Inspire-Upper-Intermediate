@@ -276,3 +276,125 @@ export function totals(oldRows: any[], partRows: PartRow[]): { done: number; onT
   }
   return out;
 }
+
+/* ---------------- which days have homework ---------------- */
+export const isDemo = (st: any) => String(st.username).startsWith("demo:");
+export function nextClassDay(cfg: any, d: string) {
+  const off = new Set(cfg.daysOff);
+  for (let i = 1; i < 30; i++) { const x = addDays(d, i); if (cfg.classDays.includes(toDate(x).getUTCDay()) && !off.has(x)) return x; }
+  return addDays(d, 1);
+}
+/** Why there is no homework on this day for this student, or null when there is. */
+export function dayOut(st: any, cfg: any, d: string): "out" | "off" | "leave" | null {
+  if (!isIso(st.start_date) || d < st.start_date || (st.end_date && d > st.end_date)) return "out";
+  if (!HW_KIND_BY_DAY[toDate(d).getUTCDay()] || !cfg.classDays.includes(toDate(d).getUTCDay()) || cfg.daysOff.includes(d)) return "off";
+  return Array.isArray(st.leave_days) && st.leave_days.includes(d) ? "leave" : null;
+}
+/** Homework in three parts begins on `partsFrom`; days before it keep the single homework. */
+export const hasParts = (st: any, cfg: any, d: string) => isDemo(st) || (isIso(cfg.partsFrom) && d >= cfg.partsFrom);
+
+/* ---------------- opening and sending a part ----------------
+   `db` is the table of parts. `create` does nothing when the part is already there, and `finish` saves
+   only a part that isn't sent yet, so two phones can never both count. */
+export type Db = { get(username: string, day: string, part: PartN): Promise<any>; create(row: any): Promise<void>; finish(id: any, fields: any): Promise<boolean> };
+export type Ctx = { st: any; cfg: any; day: string; part?: unknown; now: Now; at: string; build: () => Built | null | Promise<Built | null> };
+const partNo = (p: unknown): PartN | null => p === undefined || p === null ? 1 : p === 1 || p === 2 || p === 3 ? p : null;
+export const hwPublic = (items: Item[]) => items.map((it) => ({ ...it.pub, pts: it.pts, instr: it.instr }));
+
+export async function openPart(db: Db, c: Ctx): Promise<any> {
+  const part = partNo(c.part), notOpen = { error: "This homework isn't open.", status: 400 };
+  if (!part || dayOut(c.st, c.cfg, c.day)) return notOpen;
+  let row = await db.get(c.st.username, c.day, part);
+  const s = partState(c.day, row || undefined, c.now);
+  if (s === "soon") return notOpen;
+  if (!row) {
+    const b = await c.build();
+    if (!b) return { error: "There's no homework for this day.", status: 404 };
+    row = { username: c.st.username, day: c.day, part, unit: b.unit, kind: b.kind, started_at: c.at, items: { list: b.items, lesson: b.lesson, reading: b.reading, title: b.title } };
+    if (s !== "over") { await db.create(row); row = await db.get(c.st.username, c.day, part); }
+  }
+  const list = packList(row.items);
+  const out: any = { day: c.day, part, kind: row.kind, title: row.items.title, unit: row.unit, due: nextClassDay(c.cfg, c.day), closes: lastDay(c.day), state: s,
+    lesson: row.items.lesson || null, reading: row.items.reading || null, items: hwPublic(list), practiceOnly: s === "over" };
+  if (s === "over") out.result = hwResults(list, []);
+  if (row.submitted_at) Object.assign(out, { answers: row.answers, result: hwResults(list, row.answers || []), late: row.late, seconds: row.seconds });
+  return out;
+}
+export async function sendPart(db: Db, c: Ctx, answers: unknown): Promise<any> {
+  const part = partNo(c.part), row = part && await db.get(c.st.username, c.day, part);
+  if (!row) return { error: "Open the homework first.", status: 400 };
+  if (row.submitted_at) return { ...(await openPart(db, c)), already: true };   /* only the first try counts */
+  if (partState(c.day, row, c.now) === "over") return { error: "This homework closed on Sunday. You can still use it as practice.", closed: true, status: 409 };
+  const list = packList(row.items);
+  if (!hwAllAnswered(list, answers)) return { error: "Answer every question first.", status: 400 };
+  const r = hwResults(list, answers as any[]);
+  const late = !before(c.now, { day: nextClassDay(c.cfg, c.day), min: HW_OPEN_MIN });
+  const seconds = Math.max(1, Math.round((Date.parse(c.at) - Date.parse(row.started_at)) / 1000));
+  const first = await db.finish(row.id, { answers, correct: r.correct, total: r.total, seconds, late, submitted_at: c.at });
+  const out = await openPart(db, c);
+  return first ? out : { ...out, already: true };
+}
+
+/* ---------------- what the profile shows ---------------- */
+/** One day with its parts. `built(n)` says what a part that isn't opened yet will be. */
+export function dayEntry(a: { st: any; cfg: any; day: string; now: Now; rows: PartRow[]; built: (n: PartN) => { kind: string; title: string } | null }) {
+  const kind = HW_KIND_BY_DAY[toDate(a.day).getUTCDay()], e: any = { d: a.day, kind, title: HW_TITLE[kind] };
+  const why = dayOut(a.st, a.cfg, a.day);
+  if (why) { e.s = why; return e; }
+  e.due = nextClassDay(a.cfg, a.day); e.closes = lastDay(a.day); e.parts = [];
+  for (const n of [1, 2, 3] as PartN[]) {
+    const row = a.rows.find((r) => r.day === a.day && r.part === n), b = row ? { kind: row.kind, title: row.items?.title || HW_TITLE[row.kind] || "" } : a.built(n);
+    if (!b) continue;
+    const p: any = { n, kind: b.kind, title: b.title, min: 5, s: partState(a.day, row, a.now) };
+    if (row?.submitted_at) Object.assign(p, { late: !!row.late, correct: row.correct, total: row.total });
+    e.parts.push(p);
+  }
+  if (!e.parts.length) return { d: a.day, kind, title: e.title, s: "off" };
+  e.s = dayState(e.parts);
+  e.doneParts = e.parts.filter((p: any) => p.s === "done").length;
+  e.late = e.parts.some((p: any) => p.late);
+  const score = dayScore(kind, a.rows.filter((r) => r.day === a.day));
+  if (score) Object.assign(e, score);
+  return e;
+}
+/** Parts done this month, out of those whose time has come. An old homework day is three parts. */
+export function monthTotals(a: { st: any; cfg: any; now: Now; rows: PartRow[]; old: (d: string) => string }) {
+  let done = 0, set = 0;
+  for (let d = a.now.day.slice(0, 8) + "01"; d <= a.now.day; d = addDays(d, 1)) {
+    if (!HW_KIND_BY_DAY[toDate(d).getUTCDay()]) continue;
+    if (!hasParts(a.st, a.cfg, d)) {
+      const s = a.old(d);
+      if (s === "done" || s === "late" || s === "missed") set += 3;
+      if (s === "done") done += 3;
+      continue;
+    }
+    if (dayOut(a.st, a.cfg, d)) continue;
+    const sent = a.rows.filter((r) => r.day === d && r.submitted_at).length;
+    done += sent; set += before(a.now, { day: nextClassDay(a.cfg, d), min: HW_OPEN_MIN }) ? sent : 3;
+  }
+  return { done, set };
+}
+/** Questions in parts that are opened but not sent: practice must not show their answers. */
+export function waitingQids(rows: PartRow[], now: Now): Set<string> {
+  return new Set(rows.filter((r) => partState(r.day, r, now) === "started").flatMap((r) => packList(r.items).map((it) => it.qid)));
+}
+
+/* ---------------- for the register ---------------- */
+/** One line for each student and day. `v` 2 is the script that knows about parts; the old one would show
+ *  a day without a score as 0%, so it doesn't get those days. */
+export function registerDays(oldRows: any[], partRows: any[], v?: unknown) {
+  const pts = (rows: any[]) => rows.reduce((n, r) => n + packList(r.items).reduce((m, it) => m + (it.pts || 1), 0), 0);
+  const out: any[] = oldRows.map((r) => ({ username: r.username, day: r.day, kind: r.kind, unit: r.unit, correct: r.correct, total: r.total, seconds: r.seconds, late: r.late,
+    at: r.submitted_at, points: pts([r]), ...(v === 2 ? { partsDone: 3, partsSet: 3, soFar: false } : {}) }));
+  const days = new Map<string, any[]>();
+  for (const r of partRows) if (r.submitted_at) { const k = r.username + "|" + r.day; days.set(k, [...(days.get(k) || []), r]); }
+  for (const rows of days.values()) {
+    const { username, day, unit } = rows[0], kind = HW_KIND_BY_DAY[toDate(day).getUTCDay()], score = dayScore(kind, rows);
+    if (!score && v !== 2) continue;
+    const scored = score ? rows.filter((r) => r.part === 1 || (kind === "reading" && r.part === 3)) : [];
+    out.push({ username, day, kind, unit, correct: score?.correct ?? null, total: score?.total ?? null,
+      seconds: scored.reduce((n, r) => n + (r.seconds || 0), 0), late: rows.some((r) => r.late), at: rows.map((r) => r.submitted_at).sort().pop(),
+      points: score?.total ?? 0, ...(v === 2 ? { partsDone: rows.length, partsSet: 3, soFar: !!score?.soFar } : {}) });
+  }
+  return out;
+}
