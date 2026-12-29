@@ -10295,6 +10295,10 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #hwSheet .hw-foot .hw-send:last-child:not(:first-child){flex:1 1 auto;} html #hwSheet .hw-lesson{min-height:44px;}
   html #hwSheet .hw-inline .hw-ctl{margin-top:4px;margin-bottom:4px;} html #hwSheet .hw-fix{font-size:14px;} html #hwSheet .hw-match-opts span{padding-left:1.7em;} html #hwSheet .hw-match-opts b{display:inline-block;width:1.7em;margin:0 0 0 -1.7em;}
 
+  .hw-ask{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:14px 16px;margin:0 0 14px;border-radius:20px;background:color-mix(in srgb, #1F74C4 10%, var(--surface));}
+  .hw-ask-i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1F74C4;color:#fff;} .hw-ask-i svg{width:22px;height:22px;} .hw-ask p{flex:1;min-width:180px;margin:0;font:500 15px/1.4 var(--font-head);color:var(--ink);} .hw-ask p b{font-weight:700;}
+  .hw-ask > div{display:flex;gap:8px;margin-left:auto;} html .hw-ask button{min-height:44px;padding:0 20px;border:0;border-radius:999px;font:700 15px/1 var(--font-head);cursor:pointer;} html .hw-ask .no{background:none;color:var(--ink-soft);} html .hw-ask .yes{background:#1F74C4;color:#fff;}
+
   /* the homework page */
   .hwp .hwp-h{margin:4px 2px 16px;} .hwp .hwp-h h1{margin:0;font:800 30px/1.1 var(--font-display);letter-spacing:-.025em;color:var(--ink);} .hwp .hwp-h p{margin:5px 0 0;font:500 15px/1.4 var(--font-head);color:var(--ink-soft);}
   html #app .hwp .hwd{padding:0;overflow:hidden;} .hwd summary,.hwd .hwd-s{display:flex;align-items:center;gap:13px;min-height:62px;padding:9px 16px;box-sizing:border-box;list-style:none;} .hwd summary{cursor:pointer;} .hwd summary::-webkit-details-marker{display:none;}
@@ -14103,7 +14107,52 @@ function soundsBannerHTML(){
 /* ================= v98: study reminders (local notifications) ================= */
 let reminderPrefs = Object.assign({on:false, time:'19:00'}, deviceGet('reminder-prefs', null) || {});
 let _reminderTimer = null;
+/* v193: a signed-in student gets homework reminders instead: one message a day at most, only when a part is waiting.
+   The server decides what to say; the phone keeps only on/off and the time */
+function hwRemindTime(){
+  const k = deviceGet('reminder-prefs', null);
+  return k && k.time && (k.on || k.time !== '19:00') ? k.time : '12:30';
+}
+async function hwRemindOn(){
+  const time = hwRemindTime();
+  if(!pushSupported()) return 'no';
+  if(Notification.permission === 'default'){ try{ await Notification.requestPermission(); }catch(e){} }
+  if(Notification.permission !== 'granted') return 'blocked';
+  reminderPrefs = {on:true, time:time, user:acct.profile.username}; deviceSet('reminder-prefs', reminderPrefs);
+  if(await pushSync()) return 'on';
+  reminderPrefs.on = false; deviceSet('reminder-prefs', reminderPrefs);
+  return 'error';
+}
+const HW_REMIND_SAY = {no:'Reminders don\u2019t work in this browser.', blocked:'Notifications are blocked for this app. You can allow them in your phone\u2019s settings.', error:'Reminders couldn\u2019t be turned on. Check your internet, then try again in Settings.'};
+function reminderForget(){ reminderPrefs = {on:false, time:'19:00'}; try{ localStorage.removeItem('cbh-reminder-prefs'); localStorage.removeItem('cbh-hw-remind'); }catch(e){} }
+/* should the question be on the screen now? Three times at most, 14 days apart */
+function hwRemindAsk(){
+  const user = acct && acct.profile && acct.profile.username; if(!user || reminderPrefs.on) return false;
+  const phone = isIOS() && !isStandalone();
+  if(!phone && (!pushSupported() || Notification.permission === 'denied')) return false;
+  let k = deviceGet('hw-remind', null); if(!k || k.user !== user) k = {user:user, asked:0, next:0};
+  if(k.asked >= 3 || Date.now() < k.next) return false;
+  deviceSet('hw-remind', {user:user, asked:k.asked + 1, next:Date.now() + 14 * 864e5});
+  return true;
+}
+function hwRemindHTML(){
+  const a = acctHw && acctHw.ask; if(!a) return '';
+  const bell = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a5.500 5.500 0 0 0-5.500 5.500c0 5-2 6.500-2 6.500h15s-2-1.500-2-6.500A5.500 5.500 0 0 0 12 3.500zM10 18.500a2.100 2.100 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(a !== 'ask') return '<section class="hw-ask" role="status"><span class="hw-ask-i">'+bell+'</span><p>'+escapeHtml(a)+'</p></section>';
+  return '<section class="hw-ask"><span class="hw-ask-i">'+bell+'</span><p><b>Want a reminder when homework is waiting?</b></p><div><button class="no" onclick="acctHw.ask=\'\';acctHwPaint()">Not now</button><button class="yes" onclick="hwRemindYes()">Yes</button></div></section>';
+}
+async function hwRemindYes(){
+  const h = acctHw;
+  if(isIOS() && !isStandalone()){ h.ask = ''; acctHwPaint(); openIosInstall(); return; }
+  const r = await hwRemindOn(); if(acctHw !== h) return;
+  h.ask = r === 'on' ? 'Reminders are on. If homework is waiting, you\u2019ll get one message a day at ' + reminderPrefs.time + '. You can change the time in Settings.' : HW_REMIND_SAY[r];
+  acctHwPaint();
+}
 async function toggleStudyReminders(){
+  if(acctSignedIn() && !reminderPrefs.on){
+    const r = await hwRemindOn(); if(r !== 'on') showMiniToast(HW_REMIND_SAY[r]);
+    render(); return;
+  }
   if(!reminderPrefs.on && typeof Notification !== 'undefined' && Notification.permission === 'default'){
     try{ await Notification.requestPermission(); }catch(e){}
   }
@@ -14122,12 +14171,12 @@ function setReminderTime(v){
 }
 function armReminderTimer(){
   clearInterval(_reminderTimer);
-  if(!reminderPrefs.on) return;
+  if(!reminderPrefs.on || acctSignedIn()) return;
   checkReminderDue();
   _reminderTimer = setInterval(checkReminderDue, 60000);
 }
 function checkReminderDue(){
-  if(!reminderPrefs.on) return;
+  if(!reminderPrefs.on || acctSignedIn()) return;
   const today = dayKey();
   if(deviceGet('reminder-shown', '') === today) return;       /* already nudged today */
   const act = deviceGet('activity', {});
@@ -18266,8 +18315,11 @@ function renderSettings(){
       '<div class="settings-row stacked"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div class="settings-row-left"><div class="settings-icon has-ri g-gold"><span class="ri">'+richTileSVG('g-gold','book')+'</span>'+iconHTML('book')+'</div><div>Daily word</div></div><div class="switch '+(wotdOn?'on':'')+'" onclick="toggleWotd()"><div class="knob"></div></div></div><div class="hint">A useful new word each day, with its meaning and examples.</div></div>' +
       '<div class="settings-row stacked"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div class="settings-row-left"><div class="settings-icon has-ri g-olive"><span class="ri">'+richTileSVG('g-olive','check')+'</span>'+iconHTML('check')+'</div><div>My progress on this device</div></div><button class="btn mini" onclick="clearTaskProgress()">Clear ticks</button></div><div class="hint">Tick boxes and quiz scores are kept in this browser, so each student keeps their own.</div></div>' +
       '<div class="settings-row stacked"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div class="settings-row-left"><div class="settings-icon has-ri g-crimson"><span class="ri">'+richTileSVG('g-crimson','chat')+'</span>'+iconHTML('chat')+'</div><div>Daily quote</div></div><div class="switch '+(qotdOn?'on':'')+'" onclick="toggleQotd()"><div class="knob"></div></div></div><div class="hint">A short, encouraging quote each day.</div></div>' +
-      '<div class="settings-row stacked"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div class="settings-row-left"><div class="settings-icon has-ri g-plum"><span class="ri">'+richTileSVG('g-plum','bell')+'</span>'+iconHTML('bell')+'</div><div>Study reminders</div></div><div class="switch '+(reminderPrefs.on?'on':'')+'" onclick="toggleStudyReminders()"><div class="knob"></div></div></div>' +
-        (reminderPrefs.on
+      '<div class="settings-row stacked"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div class="settings-row-left"><div class="settings-icon has-ri g-plum"><span class="ri">'+richTileSVG('g-plum','bell')+'</span>'+iconHTML('bell')+'</div><div>'+(acctSignedIn() ? 'Homework reminders' : 'Study reminders')+'</div></div><div class="switch '+(reminderPrefs.on?'on':'')+'" onclick="toggleStudyReminders()"><div class="knob"></div></div></div>' +
+        (acctSignedIn() ? (reminderPrefs.on
+          ? '<div class="hint">One message a day at <input type="time" class="rem-time" value="'+escapeAttr(reminderPrefs.time)+'" aria-label="Reminder time" onchange="setReminderTime(this.value)"/>, only when homework is waiting.</div>'
+          : '<div class="hint">Get a message when homework is waiting, at a time you choose.'+(isIOS() && !isStandalone() ? ' On iPhone, add the app to your Home Screen first (see below).' : '')+'</div>')
+        : reminderPrefs.on
           ? ('<div class="hint">We’ll nudge you at <input type="time" class="rem-time" value="'+escapeAttr(reminderPrefs.time)+'" onchange="setReminderTime(this.value)"/> on days you haven’t studied yet.'+(typeof Notification!=='undefined' && Notification.permission==='denied' ? ' Notifications are blocked in your browser, so you’ll see this as a reminder inside the app instead.' : '')+(isIOS() && !isStandalone() ? ' On iPhone, reminders reach you only after you install the app (see below).' : '')+'</div>')
           : '<div class="hint">Get a gentle nudge on days you haven’t studied yet, at a time you choose.</div>') +
       '</div>' +
@@ -24265,7 +24317,7 @@ function openIosInstall(){
   const share = '<svg viewBox="0 0 24 24" class="ins-i"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   host.innerHTML = '<div class="ws-back" onclick="if(event.target===this)this.parentNode.innerHTML=\'\'"><div class="ws-sheet ex-sheet"><span class="ws-grab"></span>' +
     '<div class="ws-top"><div class="ws-word-wrap"><div class="ex-kicker">Install the app</div><div class="ex-q-big">Add it to your Home Screen</div></div><button class="ws-x" onclick="document.getElementById(\'exHost\').innerHTML=\'\'">✕</button></div>' +
-    '<ol class="ins-steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button '+share+' at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the app from your Home Screen and turn on reminders in Settings.</li></ol></div></div>';
+    '<ol class="ins-steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button '+share+' at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the app from your Home Screen, sign in, and turn on reminders in Settings.</li></ol></div></div>';
 }
 function installCardHTML(){
   if(editMode || !canInstall() || deviceGet('install-hide', 0) > Date.now()) return '';
@@ -24288,17 +24340,26 @@ async function pushKey(){
   return pushKey._v;
 }
 function pushSupported(){ return 'serviceWorker' in navigator && 'PushManager' in window && typeof Notification !== 'undefined' && /^https:$/.test(location.protocol); }
-/* subscribe this device and store what the server needs to send a reminder at the right local time */
+async function pushSub(){
+  const pk = await pushKey(); if(!pk) return null;
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(pk)});
+  return sub.toJSON();
+}
+/* subscribe this device and store what the server needs to send a reminder at the right time.
+   Signed in: kept privately with the student's account. A visitor: the app's own storage, with no username */
 async function pushSync(){
   if(!pushSupported() || Notification.permission !== 'granted' || editMode) return false;
   try{
-    const pk = await pushKey(); if(!pk) return false;
-    const reg = await navigator.serviceWorker.ready;
-    let sub = await reg.pushManager.getSubscription();
-    if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(pk)});
-    const act = deviceGet('activity', {});
-    const last = Object.keys(act).sort().pop() || '';
-    await window.storage.set('push:'+deviceId(), JSON.stringify({sub:sub.toJSON(), on:!!reminderPrefs.on, time:reminderPrefs.time, tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''), last:last, streak:streakDays(), name:studentName(), user:(acct && acct.profile && acct.profile.username) || '', at:Date.now()}), true);
+    const sub = await pushSub(); if(!sub) return false;
+    if(acctSignedIn()){
+      await acctCall({action:'pushSave', token:acct.token, device:deviceId(), sub:sub, on:!!reminderPrefs.on, time:reminderPrefs.time});
+    }else{
+      const act = deviceGet('activity', {});
+      const last = Object.keys(act).sort().pop() || '';
+      await window.storage.set('push:'+deviceId(), JSON.stringify({sub:sub, on:!!reminderPrefs.on, time:reminderPrefs.time, tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''), last:last, streak:streakDays(), name:studentName(), user:'', at:Date.now()}), true);
+    }
     deviceSet('push-on', 1);
     return true;
   }catch(e){ return false; }
@@ -24373,6 +24434,7 @@ async function acctSignIn(){
   try{
     const d = await acctCall({action:'login', username:u.trim(), password:p});
     acct = {token:d.token, profile:d.profile, at:Date.now()}; acctSave();
+    acctPushStart();
     if(!studentName() && d.profile.name) setStudentName(d.profile.preferred ? d.profile.preferred : d.profile.name);
     deviceSet('acct-welcome', 1);
     acctSheet = null; acctBusy = false; acctDraftP = ''; acctDraftU = '';
@@ -24408,11 +24470,19 @@ async function acctRefresh(){
   if(acctSwapping){ setTimeout(function(){ if(selectedTab === 'account') render(); }, 700); return; }
   if(selectedTab === 'account' || selectedTab === 'homework' || membersOnlyOn()) render();
 }
+/* reminders that were already on follow the student who is signed in now, never someone who used this phone before */
+function acctPushStart(){
+  if(reminderPrefs.user && reminderPrefs.user !== acct.profile.username) reminderForget();
+  armReminderTimer();
+  if(reminderPrefs.on){ reminderPrefs.user = acct.profile.username; deviceSet('reminder-prefs', reminderPrefs); pushSync(); }
+}
 function acctSignOut(){
   if(!confirm('Sign out on this phone?')) return;
   const t = acct && acct.token;
   acct = null; acctSave(); mbxForget();
-  if(t) acctCall({action:'logout', token:t}).catch(function(){});
+  reminderForget(); armReminderTimer();
+  /* this phone stops getting this student's reminders, and only then the sign-in ends */
+  if(t) acctCall({action:'pushDrop', token:t, device:deviceId()}).catch(function(){}).then(function(){ return acctCall({action:'logout', token:t}); }).catch(function(){});
   render(); showMiniToast('Signed out');
 }
 function acctContinueFree(){ deviceSet('acct-welcome', 1); acctCloseSheet(); }
@@ -24430,6 +24500,7 @@ function acctBoot(){
   if(!state || !state.pages){ setTimeout(acctBoot, 400); return; }
   if(acct && acct.token && Date.now() - (acct.at || 0) > 5 * 60000) acctRefresh();
   else setTimeout(acctMsgPopMaybe, 1400);
+  if(acctSignedIn()) acctPushStart();
   mbxBoot();
   if(membersOnlyOn() && !acctSignedIn() && !deviceGet('acct-welcome', 0) && !editMode && !teacherView){
     acctSheet = {mode:'welcome'}; render();
@@ -28190,7 +28261,7 @@ function acctHwPaint(intro){
     const pc = sentRes.total ? Math.round(sentRes.correct / sentRes.total * 100) : 0, tone = acctScoreTone(pc);
     const say = pc >= 80 ? 'Excellent work!' : pc >= 65 ? 'Good job!' : 'Nice effort. Look at the answers below, then try again for practice.';
     h += '<section class="hw-result '+tone+'"><div class="hw-result-n"><b><span class="ma-count" data-to="'+sentRes.correct+'">'+sentRes.correct+'</span></b><span>of '+sentRes.total+'</span></div>' +
-      '<div class="hw-result-t"><b>'+say+'</b><span>Sent'+(d.late ? ' late' : '')+'. Your teacher can see this score.</span></div></section>';
+      '<div class="hw-result-t"><b>'+say+'</b><span>Sent'+(d.late ? ' late' : '')+'. Your teacher can see this score.</span></div></section>' + hwRemindHTML();
   }else if(acctHw.practice){
     h += acctHw.said || d.practiceOnly ? '<p class="hw-note">'+escapeHtml(acctHw.said || 'This homework closed on Sunday, so there\'s no score. You can still use it as practice.')+'</p>'
       : '<p class="hw-note">Practice: this doesn\'t change your score. Check your answers as often as you like.</p>';
@@ -28259,9 +28330,10 @@ async function acctHwSend(){
     if(d.hw && acct && acct.profile){ acct.profile.hw = d.hw; hwSentN++; acctSave(); }
     hwKeepClear(h.day, h.part);
     if(!d.already) logActivity('homework');
+    const askNow = acctHw === h && hwRemindAsk();
     /* the student closed the screen while it was sending: only bring the page behind it up to date */
     if(acctHw !== h){ if(!acctHw && (selectedTab === 'account' || selectedTab === 'homework' || (selectedTab === 'home' && !pageStack.length))) render(); return; }
-    h.data = d; h.answers = d.answers; h.busy = false; h.confirm = false;
+    h.data = d; h.answers = d.answers; h.busy = false; h.confirm = false; h.ask = askNow ? 'ask' : '';
     if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
     const el = document.getElementById('hwSheet'); if(el) el.scrollTop = 0;
     acctHwPaint(true);

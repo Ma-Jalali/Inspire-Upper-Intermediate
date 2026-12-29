@@ -60,7 +60,7 @@ export async function openApp({ profile = profileWith(), course = makeCourse(), 
       if (a === undefined && body.action === 'me') a = { profile };
       if (a === undefined && body.action === 'chat') return r.fulfill({ status: 404, json: {} });
       if (a === undefined && fn === 'push') a = { ok: true };
-      if (a === undefined && body.action === 'msgSeen') a = { ok: true };
+      if (a === undefined && ['msgSeen', 'pushSave', 'pushDrop', 'logout'].includes(body.action)) a = { ok: true };
       if (a === undefined) { problems.push('No answer for ' + fn + ' ' + JSON.stringify(body).slice(0, 200)); return r.fulfill({ status: 500, json: {} }); }
       if (a === 'offline') return r.abort('internetdisconnected');
       return r.fulfill({ status: a.status || 200, json: a.json || a });
