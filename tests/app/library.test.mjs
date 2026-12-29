@@ -125,3 +125,19 @@ test('the story can be read before Tuesday, but its questions wait for the homew
   assert.match(await text(page, '#app'), /This is the first line of the story/); await page.getByText('Questions').first().click();
   assert.match(await text(page, '.hw-lock'), /in Tuesday’s homework/); assert.match(await text(page, '.hw-lock'), /opens at 5 pm/i); await close();
 });
+
+test('a hidden short text is not seen anywhere, and never takes a done tick away', async () => {
+  const c = makeCourse(), r = c.pages.find((p) => p.id === 'u8').children[2];
+  r.children = [{ ...pg('u8st', 'Short text: The Secret One', [reading('u8t', 'The Secret One')]), hidden: true }];
+  const { page, close } = await openApp({ profile: profileWith(), course: c });
+  const look = () => page.evaluate((id) => { openFromSearch(id); return document.getElementById('app').innerText; }, r.id);
+  assert.doesNotMatch(await look(), /Secret|Opens soon|Inside this page/);
+  await page.evaluate(() => { switchTab('search'); searchQuery = 'Secret'; render(); }); await page.waitForTimeout(150);
+  assert.doesNotMatch(await page.locator('#app').innerText(), /Short text/);
+  const done = () => page.evaluate((id) => { const p = findPage(state.pages, id); quizIdsIn(p.blocks).forEach((q) => { quizScores[q] = [{ c: 1, t: 1 }]; }); return partDone(p); }, r.id);
+  assert.equal(await done(), true);
+  /* the teacher shows it: students see the row, and the tick stays */
+  await page.evaluate(() => { findPage(state.pages, 'u8st').hidden = false; }); assert.match(await look(), /Short text: The Secret One/); assert.equal(await done(), true);
+  await page.evaluate(() => { findPage(state.pages, 'u8st').hidden = true; setTeacherView(true); }); assert.match(await look(), /Short text: The Secret One/);
+  await close();
+});

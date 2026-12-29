@@ -10676,6 +10676,10 @@ function hiddenInPath(id){
   for(let i=0;i<path.length;i++){ const p = findPage(state.pages, path[i]); if(p && p.hidden) return true; }
   return false;
 }
+/* Thursday's short texts: a hidden one isn't listed for students at all (other hidden pages show a lock and "Opens soon"),
+   and none of them counts towards the page's done tick: they are homework, not a part of the unit */
+function isShortText(p){ return /^Short text/i.test((p && p.title) || ''); }
+function listedKids(p){ return (p.children || []).filter(function(c){ return !(isShortText(c) && isLockedForViewer(c.id)); }); }
 function isLockedForViewer(id){ return !teacherView && !editMode && hiddenInPath(id); }
 function toggleHidden(id){
   const p = findPage(state.pages, id);
@@ -14296,7 +14300,7 @@ function quizIdsIn(blocks, out){
 }
 function partDone(p){
   const q = quizIdsIn(p.blocks);
-  (p.children||[]).forEach(function(c){ quizIdsIn(c.blocks, q); });
+  (p.children||[]).forEach(function(c){ if(!isShortText(c)) quizIdsIn(c.blocks, q); });
   if(q.length) return q.every(function(id){ return quizScores[id] && quizScores[id].length; });
   return !!visitedPages[p.id] && ((p.blocks||[]).length > 0);
 }
@@ -17708,7 +17712,7 @@ function partPagerHTML(page){
 function partRow(c, i){
   const cls = pageColorClass(c, i);
   const locked = isLockedForViewer(c.id), hid = !locked && hiddenInPath(c.id);
-  const n = (c.blocks||[]).length + (c.children||[]).length;
+  const n = (c.blocks||[]).length + listedKids(c).length;
   const sub = locked ? 'Opens soon' : (n ? (n + (n===1 ? ' section' : ' sections')) : 'Coming soon');
   const go = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   return '<div class="part-row '+cls+(locked?' is-locked':'')+'" role="button" tabindex="0" style="--d:'+(i*0.05).toFixed(2)+'s" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+c.id+'\')')+'" onkeydown="if(event.key===\'Enter\')this.click()">' +
@@ -17861,12 +17865,12 @@ function renderPageDetail(){
   }
   html += renderRootParts(page.blocks);
   if(editMode) html += renderAddBlockControl('ROOT');
-  if(page.children && page.children.length){
+  if(listedKids(page).length){
     html += ((!editMode && typeof page.childLabel === 'string') ? (page.childLabel ? '<div class="section-label">'+escapeHtml(page.childLabel)+'</div>' : '') : '<div class="section-label">'+(unitParts(page.title) ? 'In this unit' : 'Inside this page')+'</div>') + (unitParts(page.title) ? unitPartsStripHTML(page) : '') + '<div class="card-list child-list">' +
-      page.children.map(function(c,i){ return partRow(c,i); }).join('') + '</div>';
+      listedKids(page).map(function(c,i){ return partRow(c,i); }).join('') + '</div>';
   }
   if(!editMode){
-    if(!(page.blocks||[]).length && !(page.children||[]).length){
+    if(!(page.blocks||[]).length && !listedKids(page).length){
       html += '<div class="page-empty"><span class="pe-art" aria-hidden="true"><i></i><i></i><i></i></span>' +
         '<b>Materials are on the way</b><span>Your teacher is preparing this page. Check back soon.</span></div>';
     }
