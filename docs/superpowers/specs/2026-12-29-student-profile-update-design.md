@@ -1,6 +1,6 @@
 # Student profile update: design
 
-**Status:** waiting for the teacher's approval. Nothing is built yet.
+**Status:** step 1 approved by the teacher on 29 December 2026. Steps 2 and 3 still need their own designs.
 **Marks:** *(agreed)* = the teacher asked for it or said yes to it. *(my call)* = proposed here, please check.
 
 ## Why
