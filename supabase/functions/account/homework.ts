@@ -1,0 +1,278 @@
+// The homework rules: which questions each part has, when it is open, and how it counts.
+// Only plain functions, with no database and no network, so the tests can run them (tests/unit).
+// deno-lint-ignore-file no-explicit-any
+
+export type Item = { qid: string; quiz: string; instr: string; explain: string; pts: number; pub: any; key: any; unit?: number };
+export type PartN = 1 | 2 | 3;
+export type PartKind = "vocab" | "reading" | "grammar1" | "grammar2" | "review" | "text";
+export type PartRow = { day: string; part: PartN; unit: number; kind: PartKind; items: any; answers: any[] | null;
+  correct: number | null; total: number | null; late: boolean | null; seconds: number | null; submitted_at: string | null };
+export type Built = { kind: PartKind; title: string; unit: number; lesson: string | null; reading: any; items: Item[] };
+export type PartState = "soon" | "open" | "started" | "done" | "over";
+export type Mistake = { item: Item; unit: number; kind: string; day: string };
+export type Now = { day: string; min: number };
+
+/* ---------------- dates (plain yyyy-mm-dd strings) ---------------- */
+export const ISO = /^\d{4}-\d{2}-\d{2}$/;
+export const isIso = (s: unknown): s is string => typeof s === "string" && ISO.test(s) && !isNaN(Date.parse(s + "T00:00:00Z"));
+export const toDate = (s: string) => new Date(s + "T00:00:00Z");
+export const iso = (d: Date) => d.toISOString().slice(0, 10);
+export function addDays(s: string, n: number) { const d = toDate(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); }
+export const mondayOf = (s: string) => addDays(s, -((toDate(s).getUTCDay() + 6) % 7));
+export const before = (a: { day: string; min: number }, b: { day: string; min: number }) => a.day < b.day || (a.day === b.day && a.min < b.min);
+
+/* ---------------- reading the course pages ---------------- */
+export const unitPage = (tree: any, n: number) => (tree.pages || []).find((p: any) => new RegExp("^Unit " + n + "\\b").test(p.title || ""));
+export const childPage = (p: any, re: RegExp) => (p?.children || []).find((c: any) => re.test(c.title || ""));
+export function quizzesIn(blocks: any[], out: any[] = []) {
+  for (const b of blocks || []) {
+    if (b?.type === "quiz" && Array.isArray(b.questions)) out.push(b);
+    if (Array.isArray(b?.blocks)) quizzesIn(b.blocks, out);
+  }
+  return out;
+}
+export function quizzesInPage(p: any, out: any[] = []) {
+  if (!p) return out;
+  quizzesIn(p.blocks || [], out);
+  for (const c of p.children || []) quizzesInPage(c, out);
+  return out;
+}
+/** Grammar pages have one top-level heading per grammar point; the practice under each belongs to it. */
+export function grammarPart(p: any, part: number) {
+  const parts: any[][] = [];
+  let cur: any[] | null = null;
+  for (const b of p?.blocks || []) {
+    if (b?.type === "heading" && (!b.level || b.level <= 2)) { cur = []; parts.push(cur); continue; }
+    if (cur) quizzesIn([b], cur); else { if (!parts.length) parts.push(cur = []); quizzesIn([b], cur!); }
+  }
+  const full = parts.filter((x) => x.length);
+  /* a unit with three grammar points (Units 1 and 3): Thursday covers the second and third */
+  if (full.length >= 2) return part === 1 ? full[0] : full.slice(1).flat();
+  const all = quizzesInPage(p); const half = Math.ceil(all.length / 2);
+  return part === 1 ? all.slice(0, half) : all.slice(half);
+}
+
+/* a small seeded random generator, so a student's homework is the same every time they open it */
+export function seedOf(s: string) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return h >>> 0; }
+export function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+export function shuffled<T>(a: T[], r: () => number) { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+
+export const BRACKETS = /\[([^\]]*)\]/g;
+/** One question from the teacher's quiz -> what the phone sees (pub) and the answer key (key). */
+export function makeItem(q: any, quiz: any, r: () => number) {
+  const base = { qid: q.qid, quiz: quiz.id, instr: q.instr || "", explain: q.explain || "" };
+  if (q.kind === "mc") {
+    const opts: string[] = Array.isArray(q.options) ? q.options : [];
+    if (opts.length < 2 || !Array.isArray(q.correct) || q.correct.length !== 1) return null;
+    const perm = shuffled(opts.map((_, i) => i), r);
+    return { ...base, pts: 1, pub: { k: "mc", prompt: q.prompt || "", options: perm.map((i) => opts[i]) }, key: { correct: perm.indexOf(q.correct[0]) } };
+  }
+  if (q.kind === "gap") {
+    const acc: string[][] = [], show: string[] = [];
+    const prompt = String(q.prompt || "").replace(BRACKETS, (_m, inner) => {
+      const raw = String(inner).split(",").map((x) => x.trim()).filter(Boolean);
+      acc.push(raw.map((x) => x.toLowerCase())); show.push(raw[0] || ""); return "[[_]]";
+    });
+    if (!acc.length) return null;
+    return { ...base, pts: acc.length, pub: { k: "gap", prompt }, key: { acc, show } };
+  }
+  if (q.kind === "dd") {
+    const dds: string[][] = [], correct: number[] = [], show: string[] = [];
+    const prompt = String(q.prompt || "").replace(BRACKETS, (_m, inner) => {
+      const opts: string[] = []; let c = -1;
+      String(inner).split(",").forEach((x) => { x = x.trim(); if (!x) return; if (x[0] === "*") { c = opts.length; x = x.slice(1).trim(); } if (x) opts.push(x); });
+      if (c < 0) c = 0;
+      const perm = shuffled(opts.map((_, i) => i), r);
+      dds.push(perm.map((i) => opts[i])); correct.push(perm.indexOf(c)); show.push(opts[c] || "");
+      return "[[_]]";
+    });
+    if (!dds.length) return null;
+    return { ...base, pts: dds.length, pub: { k: "dd", prompt, dds }, key: { correct, show } };
+  }
+  if (q.kind === "match") {
+    const items: string[] = Array.isArray(q.items) ? q.items : [], opts: string[] = Array.isArray(q.options) ? q.options : [];
+    if (!items.length || opts.length < 2) return null;
+    const perm = shuffled(items.map((_, i) => i), r);
+    return { ...base, pts: items.length, pub: { k: "match", prompt: q.prompt || "", options: opts, style: q.labelStyle || "alpha", items: perm.map((i) => items[i]) },
+      key: { answers: perm.map((i) => Number((q.answers || [])[i])) } };
+  }
+  return null;
+}
+
+/* ---------------- marking ---------------- */
+export function hwResults(items: any[], answers: any[]) {
+  let correct = 0, total = 0;
+  const res = items.map((it, i) => {
+    const a = answers[i], k = it.key; let ok: boolean[] = [], right: any;
+    if (it.pub.k === "mc") { ok = [Number(a) === k.correct]; right = k.correct; }
+    else if (it.pub.k === "gap") { ok = k.acc.map((acc: string[], j: number) => acc.includes(String((a || [])[j] ?? "").trim().toLowerCase().replace(/\s+/g, " "))); right = k.show; }
+    else if (it.pub.k === "dd") { ok = k.correct.map((c: number, j: number) => Number((a || [])[j]) === c); right = k.correct; }
+    else if (it.pub.k === "match") { ok = k.answers.map((c: number, j: number) => Number((a || [])[j]) === c); right = k.answers; }
+    correct += ok.filter(Boolean).length; total += ok.length;
+    return { ok, right, explain: it.explain || "" };
+  });
+  return { correct, total, res };
+}
+export function hwAllAnswered(items: any[], answers: any) {
+  if (!Array.isArray(answers) || answers.length !== items.length) return false;
+  return items.every((it, i) => {
+    const a = answers[i], k = it.pub.k;
+    if (k === "mc") return Number.isInteger(a) && a >= 0 && a < it.pub.options.length;
+    const n = k === "gap" ? it.key.acc.length : k === "dd" ? it.key.correct.length : it.key.answers.length;
+    if (!Array.isArray(a) || a.length !== n) return false;
+    return a.every((x: any) => k === "gap" ? String(x ?? "").trim() !== "" : Number.isInteger(x) && x >= 0);
+  });
+}
+
+/* ---------------- choosing questions ---------------- */
+export const HW_KIND_BY_DAY: Record<number, PartKind> = { 1: "vocab", 2: "reading", 3: "grammar1", 4: "grammar2" };
+export const HW_TITLE: Record<string, string> = { vocab: "Vocabulary", reading: "Reading", grammar1: "Grammar 1", grammar2: "Grammar 2" };
+export const HW_OPEN_MIN = 17 * 60;               // 5 pm, when class starts
+export const HW_TARGET = 10, HW_MAX = 16;         // points in part 1 (a gap, a dropdown or a match line is one point)
+const REVIEW_TARGET = 8;
+const REVIEW_WAIT = 3, REVIEW_DAYS = 70;          // days before a mistake is asked again, and how long it is kept
+
+export const packList = (items: any): Item[] => Array.isArray(items) ? items : (items?.list || []);
+const points = (items: Item[]) => items.reduce((n, i) => n + i.pts, 0);
+
+/** Questions from these quizzes, new ones first and mixed by type, until there are `target` points. */
+export function takeQuestions(quizzes: any[], used: Set<string>, r: () => number, target: number, max: number, skip: Set<string> = new Set()): Item[] {
+  const pool: any[] = [];
+  for (const qz of quizzes) for (const q of qz.questions || []) if (!skip.has(q.qid)) pool.push({ q, qz });
+  /* a mix of question types: take the shuffled questions one type at a time, in turn */
+  const mix = (list: any[]) => {
+    const byKind: Record<string, any[]> = {}; for (const x of list) (byKind[x.q.kind] ??= []).push(x);
+    const lanes = shuffled(Object.values(byKind), r), out: any[] = [];
+    for (let i = 0; lanes.some((l) => i < l.length); i++) for (const l of lanes) if (i < l.length) out.push(l[i]);
+    return out;
+  };
+  const fresh = mix(shuffled(pool.filter((x) => !used.has(x.q.qid)), r)), seen = mix(shuffled(pool.filter((x) => used.has(x.q.qid)), r));
+  const items: Item[] = []; let pts = 0;
+  for (const x of fresh.concat(seen)) {
+    if (pts >= target) break;
+    const it = makeItem(x.q, x.qz, r); if (!it) continue;
+    if (pts + it.pts > max && pts > 0) continue;
+    items.push(it); pts += it.pts;
+  }
+  return items;
+}
+
+/** The student's mistakes, oldest first. The newest answer to a question decides if it still is one. */
+export function mistakesFrom(rows: { day: string; unit: number; kind: string; items: any; answers: any[] }[]): Mistake[] {
+  const last = new Map<string, Mistake & { ok: boolean }>();
+  for (const r of rows.slice().sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : 0)) {
+    const list = packList(r.items), res = hwResults(list, r.answers || []).res;
+    list.forEach((item, i) => last.set(item.qid, { item, unit: item.unit ?? r.unit, kind: r.kind, day: r.day, ok: res[i].ok.every(Boolean) }));
+  }
+  return [...last.values()].filter((m) => !m.ok).sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : 0)
+    .map(({ item, unit, kind, day }) => ({ item, unit, kind, day }));
+}
+/** Units whose latest Friday exam was under 65, the lowest first. */
+export function lowUnits(scores: any[]): number[] {
+  const latest = new Map<number, { date: string; exam: number }>();
+  for (const s of Array.isArray(scores) ? scores : []) {
+    const u = Number(s?.unit), exam = s?.exam;
+    if (!(u >= 1 && u <= 10) || !isIso(s?.date) || typeof exam !== "number") continue;
+    const old = latest.get(u); if (!old || s.date >= old.date) latest.set(u, { date: s.date, exam });
+  }
+  return [...latest].filter(([, s]) => s.exam < 65).sort((a, b) => a[1].exam - b[1].exam).map(([u]) => u);
+}
+/** A review set: the student's mistakes, then units with a low exam, then the units before this one. */
+export function pickReview(a: { mistakes: Mistake[]; lowUnits: number[]; tree: any; unit: number; day: string;
+  skip: Set<string>; used: Set<string>; seed: string; target: number }): Item[] {
+  const r = rng(seedOf(a.seed)), max = a.target + 4, out: Item[] = [], skip = new Set(a.skip);
+  const oldest = addDays(a.day, -REVIEW_DAYS), newest = addDays(a.day, -REVIEW_WAIT);
+  for (const m of a.mistakes.slice().sort((x, y) => x.day < y.day ? -1 : x.day > y.day ? 1 : 0)) {
+    const ready = m.day <= newest && m.day >= oldest && m.kind !== "reading" && m.kind !== "text";
+    if (ready && !skip.has(m.item.qid) && points(out) < a.target && (!out.length || points(out) + m.item.pts <= max)) out.push({ ...m.item, unit: m.unit });
+    if (m.day > newest || out.some((i) => i.qid === m.item.qid)) skip.add(m.item.qid);
+  }
+  const before = Array.from({ length: 9 }, (_, i) => ((a.unit - 2 - i + 20) % 10) + 1);
+  for (const u of a.lowUnits.concat(before)) {
+    if (points(out) >= a.target) break;
+    const up = unitPage(a.tree, u); if (!up) continue;
+    const quizzes = [...quizzesInPage(childPage(up, /Vocabulary/i)), ...quizzesInPage(childPage(up, /Grammar/i))];
+    for (const it of takeQuestions(quizzes, a.used, r, a.target - points(out), max - points(out), skip)) { out.push({ ...it, unit: u }); skip.add(it.qid); }
+  }
+  return out;
+}
+
+const readingOf = (rb: any, page: string) => {
+  const textTab = (rb.blocks || []).find((b: any) => /reading/i.test(b.title || "")) || (rb.blocks || [])[0];
+  return { title: rb.title || "Reading", block: textTab?.id || null, page };
+};
+/** One part of one homework day, or null when the course has no questions for it.
+ *  `taken`: questions in this student's other saved parts, which a review must not repeat. */
+export function buildPart(a: { tree: any; username: string; day: string; part: PartN; unit: number; round: number;
+  used: Set<string>; mistakes: Mistake[]; scores: any[]; taken?: Set<string> }): Built | null {
+  const topic = HW_KIND_BY_DAY[toDate(a.day).getUTCDay()], up = unitPage(a.tree, a.unit);
+  if (!topic || !up) return null;
+  const seed = a.username + "|" + a.day + "|" + a.part, r = rng(seedOf(seed));
+  const done = (kind: PartKind, title: string, items: Item[], lesson: string | null = null, reading: any = null): Built | null =>
+    items.length ? { kind, title, unit: a.unit, lesson, reading, items } : null;
+  const review = (title: string) => {
+    const skip = new Set(a.taken);
+    for (const n of (a.part === 2 ? [1] : [1, 2]) as PartN[]) for (const it of buildPart({ ...a, part: n })?.items || []) skip.add(it.qid);
+    return done("review", title, pickReview({ mistakes: a.mistakes, lowUnits: lowUnits(a.scores), tree: a.tree, unit: a.unit, day: a.day,
+      skip, used: a.used, seed, target: REVIEW_TARGET }));
+  };
+  if (a.part === 2) return review("Fix my mistakes");
+
+  const rp = childPage(up, /Reading/i), readings = (rp?.blocks || []).filter((b: any) => b?.type === "reading");
+  const questions = (rb: any) => quizzesIn(rb.blocks || []).flatMap((qz: any) => qz.questions.map((q: any) => makeItem(q, qz, r)).filter(Boolean)) as Item[];
+  const half = (which: number, second: boolean) => {
+    const rb = readings[(a.round + which) % readings.length]; if (!rb) return null;
+    const all = questions(rb), cut = Math.ceil(all.length / 2);
+    return done("reading", rb.title || "Reading", second ? all.slice(cut) : all.slice(0, cut), rp.id, readingOf(rb, rp.id));
+  };
+  if (topic === "reading") return half(0, a.part === 3);
+  if (a.part === 3) {
+    if (topic !== "grammar2") return half(1, topic === "grammar1");
+    const page = (rp?.children || []).find((c: any) => /^Short text/i.test(c.title || "") && !c.hidden);
+    const rb = (page?.blocks || []).find((b: any) => b?.type === "reading");
+    return (rb && done("text", rb.title || "Short text", questions(rb), page.id, readingOf(rb, page.id))) || review("A little more review");
+  }
+  const lesson = childPage(up, topic === "vocab" ? /Vocabulary/i : /Grammar/i);
+  const quizzes = topic === "vocab" ? quizzesInPage(lesson) : grammarPart(lesson, topic === "grammar1" ? 1 : 2);
+  return done(topic, HW_TITLE[topic], takeQuestions(quizzes, a.used, r, HW_TARGET, HW_MAX), lesson?.id || null);
+}
+
+/* ---------------- when a part is open ---------------- */
+/** Homework counts until the Sunday of its week. */
+export const lastDay = (day: string) => addDays(mondayOf(day), 6);
+export function partState(day: string, row: PartRow | undefined, now: Now): PartState {
+  if (row?.submitted_at) return "done";
+  if (before(now, { day, min: HW_OPEN_MIN })) return "soon";
+  if (now.day > lastDay(day)) return "over";
+  return row ? "started" : "open";
+}
+export function dayState(parts: { s: PartState }[]): PartState {
+  const has = (s: PartState) => parts.some((p) => p.s === s), all = (s: PartState) => parts.every((p) => p.s === s);
+  if (all("done")) return "done";
+  if (has("over")) return "over";
+  if (all("soon")) return "soon";
+  return all("open") ? "open" : "started";
+}
+
+/* ---------------- how it counts ---------------- */
+/** The day's score: part 1's first try. A reading day's questions are in parts 1 and 3, so it covers both. */
+export function dayScore(kind: string, rows: PartRow[]): { correct: number; total: number; soFar: boolean } | null {
+  const get = (n: PartN) => rows.find((r) => r.part === n && r.submitted_at);
+  const one = get(1), three = kind === "reading" ? get(3) : undefined;
+  if (!one) return null;
+  return { correct: (one.correct || 0) + (three?.correct || 0), total: (one.total || 0) + (three?.total || 0), soFar: kind === "reading" && !three };
+}
+/** For the badges, which count days: a day is done when its three parts are sent. Old homework is a whole day. */
+export function totals(oldRows: any[], partRows: PartRow[]): { done: number; onTime: number; perfect: number } {
+  const out = { done: oldRows.length, onTime: oldRows.filter((r) => !r.late).length, perfect: oldRows.filter((r) => r.total && r.correct === r.total).length };
+  const days = new Map<string, PartRow[]>();
+  for (const r of partRows) if (r.submitted_at) days.set(r.day, [...(days.get(r.day) || []), r]);
+  for (const rows of days.values()) {
+    if (rows.length < 3) continue;
+    out.done++;
+    if (rows.every((r) => !r.late)) out.onTime++;
+    const s = dayScore(rows.find((r) => r.part === 1)?.kind || "", rows);
+    if (s && s.total && s.correct === s.total) out.perfect++;
+  }
+  return out;
+}

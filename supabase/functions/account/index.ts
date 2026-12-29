@@ -21,6 +21,8 @@
 // All data lives in private tables (acct_students, acct_sessions, acct_config) that the
 // app's public key cannot read. Passwords are kept as PBKDF2 hashes; the phone only ever
 // holds a random session token. Setup: see ACCOUNTS-SETUP.md in the repository root.
+import { addDays, before, childPage, grammarPart, HW_KIND_BY_DAY, HW_MAX, HW_OPEN_MIN, HW_TARGET, HW_TITLE, hwAllAnswered, hwResults, iso, isIso, makeItem,
+  mondayOf, quizzesIn, quizzesInPage, rng, seedOf, takeQuestions, toDate, unitPage } from "./homework.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -50,7 +52,7 @@ async function sha256(s: string) {
 }
 async function pbkdf2(password: string, salt: Uint8Array, iter: number) {
   const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
-  return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: iter }, key, 256));
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations: iter }, key, 256));
 }
 async function hashPassword(password: string) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
@@ -73,11 +75,6 @@ function sameText(a: string, b: string) {
 }
 
 /* ---------------- dates (plain yyyy-mm-dd strings, no time zones inside) ---------------- */
-const ISO = /^\d{4}-\d{2}-\d{2}$/;
-const isIso = (s: unknown): s is string => typeof s === "string" && ISO.test(s) && !isNaN(Date.parse(s + "T00:00:00Z"));
-const toDate = (s: string) => new Date(s + "T00:00:00Z");
-const iso = (d: Date) => d.toISOString().slice(0, 10);
-function addDays(s: string, n: number) { const d = toDate(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); }
 function addMonths(s: string, n: number) {
   const d = toDate(s); const day = d.getUTCDate();
   d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n);
@@ -92,7 +89,7 @@ function todayIn(tz: string) {
 function validTz(tz: string) {
   try { new Intl.DateTimeFormat("en-CA", { timeZone: tz }); return true; } catch { return false; }
 }
-const mondayOf = (s: string) => addDays(s, -((toDate(s).getUTCDay() + 6) % 7));
+
 
 /* ---------------- class settings ---------------- */
 type ClassCfg = { hoursPerDay: number; classDays: number[]; daysOff: string[]; holidayNames: Record<string, string>; tz: string; weekUnits?: Record<string, number>; weekNotes?: Record<string, string> };
@@ -254,10 +251,6 @@ async function listIdeas(after: unknown) {
    Each student gets their own mix of questions (shuffled for them, and new ones when they
    repeat a unit). The answer key stays here; the phone only ever sees the questions. Only the
    first try counts. It opens when class starts (5 pm) and is on time until the next class starts. */
-const HW_KIND_BY_DAY: Record<number, string> = { 1: "vocab", 2: "reading", 3: "grammar1", 4: "grammar2" };
-const HW_TITLE: Record<string, string> = { vocab: "Vocabulary", reading: "Reading", grammar1: "Grammar 1", grammar2: "Grammar 2" };
-const HW_OPEN_MIN = 17 * 60;        // 5 pm, when class starts
-const HW_TARGET = 10, HW_MAX = 16;  // points in one homework (a gap, a dropdown or a match line is one point)
 const HW_LATE_DAYS = 7;             // late homework is still accepted for a week
 const HW_FROM = "2026-12-07";        // the first homework day (nothing before it is owed); demo logins can try it any time
 
@@ -270,83 +263,6 @@ async function pageTree() {
   treeCache = { at: Date.now(), tree: v || { pages: [] } };
   return treeCache.tree;
 }
-const unitPage = (tree: any, n: number) => (tree.pages || []).find((p: any) => new RegExp("^Unit " + n + "\\b").test(p.title || ""));
-const childPage = (p: any, re: RegExp) => (p?.children || []).find((c: any) => re.test(c.title || ""));
-function quizzesIn(blocks: any[], out: any[] = []) {
-  for (const b of blocks || []) {
-    if (b?.type === "quiz" && Array.isArray(b.questions)) out.push(b);
-    if (Array.isArray(b?.blocks)) quizzesIn(b.blocks, out);
-  }
-  return out;
-}
-function quizzesInPage(p: any, out: any[] = []) {
-  if (!p) return out;
-  quizzesIn(p.blocks || [], out);
-  for (const c of p.children || []) quizzesInPage(c, out);
-  return out;
-}
-/** Grammar pages have one top-level heading per grammar point; the practice under each belongs to it. */
-function grammarPart(p: any, part: number) {
-  const parts: any[][] = [];
-  let cur: any[] | null = null;
-  for (const b of p?.blocks || []) {
-    if (b?.type === "heading" && (!b.level || b.level <= 2)) { cur = []; parts.push(cur); continue; }
-    if (cur) quizzesIn([b], cur); else { if (!parts.length) parts.push(cur = []); quizzesIn([b], cur); }
-  }
-  const full = parts.filter((x) => x.length);
-  /* a unit with three grammar points (Units 1 and 3): Thursday covers the second and third */
-  if (full.length >= 2) return part === 1 ? full[0] : full.slice(1).flat();
-  const all = quizzesInPage(p); const half = Math.ceil(all.length / 2);
-  return part === 1 ? all.slice(0, half) : all.slice(half);
-}
-
-/* a small seeded random generator, so a student's homework is the same every time they open it */
-function seedOf(s: string) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return h >>> 0; }
-function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-function shuffled<T>(a: T[], r: () => number) { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
-
-const BRACKETS = /\[([^\]]*)\]/g;
-/** One question from the teacher's quiz -> what the phone sees (pub) and the answer key (key). */
-function makeItem(q: any, quiz: any, r: () => number) {
-  const base = { qid: q.qid, quiz: quiz.id, instr: q.instr || "", explain: q.explain || "" };
-  if (q.kind === "mc") {
-    const opts: string[] = Array.isArray(q.options) ? q.options : [];
-    if (opts.length < 2 || !Array.isArray(q.correct) || q.correct.length !== 1) return null;
-    const perm = shuffled(opts.map((_, i) => i), r);
-    return { ...base, pts: 1, pub: { k: "mc", prompt: q.prompt || "", options: perm.map((i) => opts[i]) }, key: { correct: perm.indexOf(q.correct[0]) } };
-  }
-  if (q.kind === "gap") {
-    const acc: string[][] = [], show: string[] = [];
-    const prompt = String(q.prompt || "").replace(BRACKETS, (_m, inner) => {
-      const raw = String(inner).split(",").map((x) => x.trim()).filter(Boolean);
-      acc.push(raw.map((x) => x.toLowerCase())); show.push(raw[0] || ""); return "[[_]]";
-    });
-    if (!acc.length) return null;
-    return { ...base, pts: acc.length, pub: { k: "gap", prompt }, key: { acc, show } };
-  }
-  if (q.kind === "dd") {
-    const dds: string[][] = [], correct: number[] = [], show: string[] = [];
-    const prompt = String(q.prompt || "").replace(BRACKETS, (_m, inner) => {
-      const opts: string[] = []; let c = -1;
-      String(inner).split(",").forEach((x) => { x = x.trim(); if (!x) return; if (x[0] === "*") { c = opts.length; x = x.slice(1).trim(); } if (x) opts.push(x); });
-      if (c < 0) c = 0;
-      const perm = shuffled(opts.map((_, i) => i), r);
-      dds.push(perm.map((i) => opts[i])); correct.push(perm.indexOf(c)); show.push(opts[c] || "");
-      return "[[_]]";
-    });
-    if (!dds.length) return null;
-    return { ...base, pts: dds.length, pub: { k: "dd", prompt, dds }, key: { correct, show } };
-  }
-  if (q.kind === "match") {
-    const items: string[] = Array.isArray(q.items) ? q.items : [], opts: string[] = Array.isArray(q.options) ? q.options : [];
-    if (!items.length || opts.length < 2) return null;
-    const perm = shuffled(items.map((_, i) => i), r);
-    return { ...base, pts: items.length, pub: { k: "match", prompt: q.prompt || "", options: opts, style: q.labelStyle || "alpha", items: perm.map((i) => items[i]) },
-      key: { answers: perm.map((i) => Number((q.answers || [])[i])) } };
-  }
-  return null;
-}
-
 /** The class's unit this week: set by the teacher in the register ("This week"), otherwise worked out
  *  from the last Friday test (one unit a week, 1 to 10 and round again; weeks with no class don't count). */
 let unitCache: { at: number; date: string; unit: number } | null = null;
@@ -398,23 +314,7 @@ async function buildHomework(st: Student, cfg: ClassCfg, day: string) {
     let quizzes: any[] = [];
     if (kind === "vocab") { const vp = childPage(up, /Vocabulary/i); lesson = vp?.id || null; quizzes = quizzesInPage(vp); }
     else { const gp = childPage(up, /Grammar/i); lesson = gp?.id || null; quizzes = grammarPart(gp, kind === "grammar1" ? 1 : 2); }
-    const pool: any[] = [];
-    for (const qz of quizzes) for (const q of qz.questions || []) pool.push({ q, qz });
-    /* a mix of question types: take the shuffled questions one type at a time, in turn */
-    const mix = (list: any[]) => {
-      const byKind: Record<string, any[]> = {}; for (const x of list) (byKind[x.q.kind] ??= []).push(x);
-      const lanes = shuffled(Object.values(byKind), r), out: any[] = [];
-      for (let i = 0; lanes.some((l) => i < l.length); i++) for (const l of lanes) if (i < l.length) out.push(l[i]);
-      return out;
-    };
-    const fresh = mix(shuffled(pool.filter((x) => !used.has(x.q.qid)), r)), seen = mix(shuffled(pool.filter((x) => used.has(x.q.qid)), r));
-    let pts = 0;
-    for (const x of fresh.concat(seen)) {
-      if (pts >= HW_TARGET) break;
-      const it = makeItem(x.q, x.qz, r); if (!it) continue;
-      if (pts + it.pts > HW_MAX && pts > 0) continue;
-      items.push(it); pts += it.pts;
-    }
+    items = takeQuestions(quizzes, used, r, HW_TARGET, HW_MAX);
   }
   if (!items.length) return null;
   return { kind, unit, lesson, reading, items };
@@ -426,7 +326,6 @@ function nowIn(tz: string) {
   const p: Record<string, string> = {}; for (const x of f.formatToParts(new Date())) p[x.type] = x.value;
   return { day: `${p.year}-${p.month}-${p.day}`, min: (Number(p.hour) % 24) * 60 + Number(p.minute) };
 }
-const before = (a: { day: string; min: number }, b: { day: string; min: number }) => a.day < b.day || (a.day === b.day && a.min < b.min);
 function nextClassDay(cfg: ClassCfg, d: string) {
   const off = new Set(cfg.daysOff);
   for (let i = 1; i < 30; i++) { const x = addDays(d, i); if (cfg.classDays.includes(toDate(x).getUTCDay()) && !off.has(x)) return x; }
@@ -483,29 +382,6 @@ async function homeworkSummary(st: Student, cfg: ClassCfg) {
 }
 
 const hwPublic = (items: any[]) => items.map((it) => ({ ...it.pub, pts: it.pts, instr: it.instr }));
-function hwResults(items: any[], answers: any[]) {
-  let correct = 0, total = 0;
-  const res = items.map((it, i) => {
-    const a = answers[i], k = it.key; let ok: boolean[] = [], right: any;
-    if (it.pub.k === "mc") { ok = [Number(a) === k.correct]; right = k.correct; }
-    else if (it.pub.k === "gap") { ok = k.acc.map((acc: string[], j: number) => acc.includes(String((a || [])[j] ?? "").trim().toLowerCase().replace(/\s+/g, " "))); right = k.show; }
-    else if (it.pub.k === "dd") { ok = k.correct.map((c: number, j: number) => Number((a || [])[j]) === c); right = k.correct; }
-    else if (it.pub.k === "match") { ok = k.answers.map((c: number, j: number) => Number((a || [])[j]) === c); right = k.answers; }
-    correct += ok.filter(Boolean).length; total += ok.length;
-    return { ok, right, explain: it.explain || "" };
-  });
-  return { correct, total, res };
-}
-function hwAllAnswered(items: any[], answers: any) {
-  if (!Array.isArray(answers) || answers.length !== items.length) return false;
-  return items.every((it, i) => {
-    const a = answers[i], k = it.pub.k;
-    if (k === "mc") return Number.isInteger(a) && a >= 0 && a < it.pub.options.length;
-    const n = k === "gap" ? it.key.acc.length : k === "dd" ? it.key.correct.length : it.key.answers.length;
-    if (!Array.isArray(a) || a.length !== n) return false;
-    return a.every((x: any) => k === "gap" ? String(x ?? "").trim() !== "" : Number.isInteger(x) && x >= 0);
-  });
-}
 async function hwOpen(st: Student, day: unknown) {
   if (!isIso(day)) return { error: "Bad day", status: 400 };
   const cfg = await classCfg(); const now = nowIn(cfg.tz);
