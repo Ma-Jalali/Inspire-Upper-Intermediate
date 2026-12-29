@@ -1,7 +1,7 @@
 /* Inspire service worker: makes the hub installable, keeps a copy for when the
    connection drops, and shows push reminders. Course content and progress always
    come from the network first, so students see the newest version when online. */
-const CACHE = 'inspire-v194';
+const CACHE = 'inspire-v195';
 const SHELL = ['./', './index.html', './art/profile-art.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const CDN = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.plyr.io'];
 
@@ -20,8 +20,8 @@ function networkFirst(req, fallbackUrl){
     const fromCache = function(){
       return caches.match(req).then(function(r){ return r || (fallbackUrl ? caches.match(fallbackUrl) : null); });
     };
-    /* a very slow network falls back to the saved copy after 6 seconds */
-    const timer = setTimeout(function(){ fromCache().then(function(r){ if(r && !settled){ settled = true; resolve(r); } }); }, 6000);
+    /* a very slow network opens the saved copy after 2 seconds; the new one is kept for next time */
+    const timer = setTimeout(function(){ fromCache().then(function(r){ if(r && !settled){ settled = true; resolve(r); } }); }, 2000);
     /* ask the server whether the page changed instead of using the browser's own short-term copy */
     fetch(req.mode === 'navigate' ? new Request(req.url, {cache:'no-cache', credentials:'same-origin'}) : new Request(req, {cache:'no-cache'})).then(function(res){
       clearTimeout(timer);

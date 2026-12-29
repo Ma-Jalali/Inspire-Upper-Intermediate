@@ -160,9 +160,9 @@
   body::after{
     content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity:.028;mix-blend-mode:multiply;
+    opacity:.028;
   }
-  html[data-theme="dark"] body::after{opacity:.05;mix-blend-mode:screen;}
+  html[data-theme="dark"] body::after{opacity:.05;}
   .serif{font-family:var(--font-head);font-weight:800;letter-spacing:-0.02em;}
   button,input{font-family:inherit;}
   button:focus-visible,input:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px;}
@@ -245,7 +245,7 @@
   }
   @keyframes heroShine{ from{left:-45%;} to{left:130%;} }
   /* reading progress bar */
-  #readProgress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:120;border-radius:0 3px 3px 0;
+  #readProgress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:120;border-radius:0 3px 3px 0;
     background:linear-gradient(90deg,var(--crimson),#00C9D6 70%,var(--spark));
     box-shadow:0 1px 8px rgba(20,28,48,0.18);transition:opacity .3s;opacity:0;}
   /* scroll-to-top */
@@ -3959,10 +3959,12 @@
      ============================================================ */
   /* ---- a barely-there grain over the whole app, the way real glass and
          printed paper are never perfectly flat ---- */
-  html #app::after{content:'';position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.30;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.16'/></svg>");
-    background-size:160px 160px;}
-  html[data-theme="dark"] #app::after{mix-blend-mode:screen;opacity:.16;}
+  /* the same look as blending the grain with the page (multiply, or screen in dark), worked out in the picture
+     itself: blending made the phone redraw the whole screen for every frame of a scroll */
+  html #app::after{content:'';position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.30;background-size:160px 160px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch' result='t'/><feColorMatrix type='saturate' values='0'/><feColorMatrix color-interpolation-filters='sRGB' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 0 1' result='g'/><feComposite in='g' in2='t' operator='in'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.16'/></svg>");}
+  html[data-theme="dark"] #app::after{opacity:.16;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch' result='t'/><feColorMatrix type='saturate' values='0'/><feColorMatrix color-interpolation-filters='sRGB' type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0' result='g'/><feComposite in='g' in2='t' operator='in'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.16'/></svg>");}
   @media print{ html #app::after{display:none;} }
 
   /* ---- hero: the book stands on a reflection, the greeting sits in glass ---- */
@@ -7481,15 +7483,18 @@
   /* the sheen: one feathered glint that crosses the whole card, then rests */
   html:not([data-theme="dark"]) #app .hero-layers .hero-shine{top:0;right:0;bottom:0;left:0;width:auto;height:auto;transform:none;border-radius:inherit;
     mix-blend-mode:normal;opacity:1;z-index:2;
-    background:linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0.10) 45%, rgba(255,255,255,0.30) 49.5%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0.30) 50.5%, rgba(255,255,255,0.10) 55%, rgba(255,255,255,0) 60%, rgba(255,255,255,0) 100%) no-repeat;
-    background-size:320% 100%;background-position:125% 0;animation:heroGlint 11s cubic-bezier(.45,.05,.25,1) 1.4s infinite;}
-  @keyframes heroGlint{0%{background-position:125% 0;}26%,100%{background-position:-25% 0;}}
+    background:none;animation:none;overflow:hidden;}
+  /* the glint is a wide strip that is moved across, not a background that is moved: the phone can slide a strip
+     without drawing the banner again, so Home stays calm between glints */
+  html:not([data-theme="dark"]) #app .hero-layers .hero-shine::after{content:'';position:absolute;left:0;top:0;width:320%;height:100%;transform:translateX(-85.9375%);
+    background:linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0.10) 45%, rgba(255,255,255,0.30) 49.5%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0.30) 50.5%, rgba(255,255,255,0.10) 55%, rgba(255,255,255,0) 60%, rgba(255,255,255,0) 100%);animation:heroGlint 11s cubic-bezier(.45,.05,.25,1) 1.4s infinite;}
+  @keyframes heroGlint{0%{transform:translateX(-85.9375%);}26%,100%{transform:translateX(17.1875%);}}
   /* one fine rim on top and a neutral shadow, so no warm haze sits under a cool banner */
   html:not([data-theme="dark"]) #app .hero-card.hero-card{box-shadow:0 0 0 .5px rgba(17,22,38,0.06), 0 22px 40px -26px rgba(20,32,70,0.50), 0 10px 22px -16px rgba(17,22,38,0.22), inset 0 1px 0 rgba(255,255,255,0.34);}
   html:not([data-theme="dark"]) #app .hero-card::before{display:none;}
   html:not([data-theme="dark"]) #app .hero-waves{opacity:.75;}
   html:not([data-theme="dark"]) #app .hero-eyebrow{color:rgba(255,255,255,0.78);opacity:1;}
-  @media (prefers-reduced-motion: reduce){ html:not([data-theme="dark"]) #app .hero-layers .hero-shine{animation:none;background-position:125% 0;} }
+  @media (prefers-reduced-motion: reduce){ html:not([data-theme="dark"]) #app .hero-layers .hero-shine::after{animation:none;} }
   /* ================= v113: unit colours from Gold B1, with its gentle light (light) ================= */
   /* the same twelve colour names, in Gold B1's softer tones. They apply only where a colour stands
      for a unit: its home card, its own page, its next and previous cards, its dots and segments. */
@@ -8648,7 +8653,7 @@
   /* the stage the panels slide across */
   .ma-stage{position:relative;touch-action:pan-y pinch-zoom;}
   .ma-stage.swapping{overflow:clip;overflow-clip-margin:24px;margin:0 -16px;padding:0 16px;}
-  .ma-panel{will-change:auto;}
+  .ma-panel{will-change:auto;} .ma-stage.swapping > .ma-panel{contain:layout;}
   .ma-panel.leaving{position:absolute;top:0;left:16px;right:16px;pointer-events:none;}
   .ma-stage:not(.swapping) .ma-panel.leaving{left:0;right:0;}
   /* cards */
@@ -10689,9 +10694,15 @@ function setTeacherView(v){
 }
 /* a page is closed to students when it, or any page above it, is hidden */
 function hiddenInPath(id){
-  const path = pathToRoot(id);
-  for(let i=0;i<path.length;i++){ const p = findPage(state.pages, path[i]); if(p && p.hidden) return true; }
-  return false;
+  const walk = function(pages, hidden){
+    for(const p of pages){
+      const h = hidden || !!p.hidden;
+      if(p.id === id) return h ? 1 : 0;
+      if(p.children && p.children.length){ const f = walk(p.children, h); if(f >= 0) return f; }
+    }
+    return -1;
+  };
+  return walk(state.pages, false) === 1;
 }
 /* Thursday's short texts: a hidden one isn't listed for students at all (other hidden pages show a lock and "Opens soon"),
    and none of them counts towards the page's done tick: they are homework, not a part of the unit */
@@ -11445,30 +11456,28 @@ function greetingText(){
     requestAnimationFrame(function(){
       ticking = false;
       const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
+      /* read first, write after: mixing them makes the phone lay the page out several times for one frame */
+      const max = doc.scrollHeight - window.innerHeight, vh = window.innerHeight, arts = [];
+      if(!bnNoMotion && doc.getAttribute('data-theme') !== 'dark') document.querySelectorAll('.practice-grid .pt-art').forEach(function(a){
+        const r = a.getBoundingClientRect(); if(r.height && r.bottom > -40 && r.top < vh + 40) arts.push([a, r]);
+      });
+      updateMiniHeadVisibility();
       const bar = document.getElementById('readProgress');
       if(bar){
         if(max > 120){
-          bar.style.width = Math.min(100, (window.scrollY / max) * 100) + '%';
+          bar.style.transform = 'scaleX(' + Math.min(1, window.scrollY / max).toFixed(4) + ')';
           bar.style.opacity = '1';
         }else{
           bar.style.opacity = '0';
         }
       }
-      updateMiniHeadVisibility();
       const bn = document.querySelector('.page-banner');
       if(bn && !bnNoMotion){
         const y = Math.min(window.scrollY, 260);
         bn.style.setProperty('--par', (y * 0.14).toFixed(1) + 'px');
         bn.style.setProperty('--parf', (y * 0.32).toFixed(1) + 'px');
       }
-      if(!bnNoMotion && document.documentElement.getAttribute('data-theme') !== 'dark'){
-        const vh = window.innerHeight;
-        document.querySelectorAll('.practice-grid .pt-art').forEach(function(a){
-          const r = a.getBoundingClientRect();
-          if(r.height && r.bottom > -40 && r.top < vh + 40) a.style.setProperty('--tp', Math.max(-1, Math.min(1, (r.top + r.height/2 - vh/2) / (vh/2))).toFixed(3));
-        });
-      }
+      arts.forEach(function(x){ const r = x[1]; x[0].style.setProperty('--tp', Math.max(-1, Math.min(1, (r.top + r.height/2 - vh/2) / (vh/2))).toFixed(3)); });
       const btn = document.getElementById('toTopBtn');
       if(btn){
         if(window.scrollY > 420) btn.classList.add('show');
@@ -12563,11 +12572,84 @@ function navigate(dir, fn){
   const root = document.documentElement;
   root.setAttribute('data-nav', dir);
   try{
+    restMove(1200);
     const t = navigate.vt = document.startViewTransition(function(){ _vtNav = dir; run(); });
-    const done = function(){ if(root.getAttribute('data-nav')===dir) root.removeAttribute('data-nav'); };
+    navigate.on = t;
+    t.ready.then(function(){ restScan(); restBelow(); }, function(){});
+    const done = function(){ if(navigate.on !== t) return; navigate.on = null; root.removeAttribute('data-nav'); restMove(0); };
     t.finished.then(done, done);
   }catch(e){ root.removeAttribute('data-nav'); run(); }
 }
+/* while a page slides the phone shows a picture of it, which can't be tapped. A tap in that half second used to
+   be lost; now the slide finishes at once and the tap goes to what is under the finger */
+document.addEventListener('click', function(e){
+  const t = navigate.on; if(!t || e.target !== document.documentElement || !e.isTrusted) return;
+  const x = e.clientX, y = e.clientY;
+  try{ t.skipTransition(); }catch(err){ return; }
+  const go = function(){ requestAnimationFrame(function(){ const el = document.elementFromPoint(x, y), b = el && el.closest('button,a,summary,[onclick],[role="button"],[role="tab"]'); if(b) b.click(); }); };
+  t.finished.then(go, go);
+}, true);
+
+/* ---------- small background movements ----------
+   Sparkles, floating shapes and the city never stop, and each one makes the phone redraw. They keep moving, but they
+   rest while a page slides, while the student scrolls past drawings, under an open page and when they are off the
+   screen, so the phone gives its power to what the student is looking at. They carry on from where they stopped */
+const rest = {list:[], io:null, seen:new WeakMap(), until:0, timer:0, scroll:false, scan:0};
+function restHost(a){ const t = a.effect.target; return t.ownerSVGElement || t; }
+function restScan(){
+  if(!document.getAnimations || !('IntersectionObserver' in window) || !motionOK()) return;
+  const app = document.getElementById('app'), was = new Map(rest.list.map(function(x){ return [x.a, x]; }));
+  if(!rest.io) rest.io = new IntersectionObserver(function(es){ es.forEach(function(e){ rest.seen.set(e.target, e.isIntersecting); }); restApply(); }, {rootMargin:'80px'});
+  rest.list = document.getAnimations().filter(function(a){
+    const t = a.effect && a.effect.target;
+    return t && a.animationName && a.animationName !== 'xpEq' && app.contains(t) && a.effect.getComputedTiming().iterations === Infinity && (was.has(a) || a.playState === 'running');
+  }).map(function(a){
+    const old = was.get(a); if(old) return old;
+    const h = restHost(a), drawn = !!a.effect.target.ownerSVGElement || a.effect.getKeyframes().some(function(k){ return 'backgroundPositionX' in k || 'boxShadow' in k; });
+    return {a:a, h:h, drawn:drawn, off:false};
+  });
+  const hosts = new Set(rest.list.map(function(x){ return x.h; }));
+  rest.io.disconnect(); hosts.forEach(function(h){ rest.io.observe(h); });
+  restApply();
+}
+/* entrance effects of cards further down than the screen would play where nobody can see them */
+function restBelow(){
+  const low = window.innerHeight + 40;
+  document.getAnimations().map(function(a){
+    const t = a.effect && a.effect.target;
+    return t && a.animationName && !a.effect.pseudoElement && a.timeline === document.timeline && a.playState === 'running' && a.effect.getComputedTiming().iterations !== Infinity && t.getBoundingClientRect().top > low ? a : null;
+  }).forEach(function(a){ if(a) try{ a.finish(); }catch(e){} });
+}
+function restApply(){
+  const c = document.documentElement.classList, still = Date.now() < rest.until || c.contains('mbx-open') || c.contains('hw-open') || c.contains('av-open');
+  rest.list.forEach(function(x){
+    const off = still || (rest.scroll && x.drawn) || rest.seen.get(x.h) === false;
+    if(off === x.off) return;
+    x.off = off;
+    try{ if(off) x.a.pause(); else if(x.a.playState === 'paused') x.a.play(); }catch(e){}
+  });
+}
+/* the page is moving for up to `ms`; 0 means it has stopped */
+function restMove(ms){
+  clearTimeout(rest.timer); rest.until = ms ? Date.now() + ms : 0; restApply();
+  if(ms) rest.timer = setTimeout(function(){ restMove(0); }, ms + 20);
+  else { restScan(); const w = rest.wait || []; rest.wait = null; w.forEach(function(f){ try{ f(); }catch(e){} }); }
+}
+/* run something heavy once nothing is sliding */
+function whenStill(fn){
+  const calm = function(){ if(window.requestIdleCallback) requestIdleCallback(fn, {timeout:600}); else setTimeout(fn, 60); };
+  if(navigate.on || rest.until) (rest.wait = rest.wait || []).push(calm); else calm();
+}
+/* a redraw without a slide */
+function restSoon(){ if(navigate.on || rest.until) return; clearTimeout(rest.scan); rest.scan = setTimeout(function(){ if(!navigate.on && !rest.until) restScan(); }, 160); }
+(function(){
+  let t = 0;
+  window.addEventListener('scroll', function(){
+    if(!rest.scroll){ rest.scroll = true; restApply(); }
+    clearTimeout(t); t = setTimeout(function(){ rest.scroll = false; restApply(); }, 140);
+  }, {passive:true});
+  if(window.MutationObserver) new MutationObserver(restApply).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+})();
 function switchTab(tab){
   if(tab===selectedTab && !pageStack.length){ window.scrollTo({top:0, behavior: motionOK() ? 'smooth' : 'auto'}); return; }
   const main = TAB_ORDER.indexOf(selectedTab) >= 0 && TAB_ORDER.indexOf(tab) >= 0 && !pageStack.length;
@@ -16877,6 +16959,7 @@ function render(){
     if(inp) inp.focus();
   }
   initClipPlayers();
+  restSoon();
 }
 const _posterJpegCache = {};
 function _applyPoster(v, uri){
@@ -16892,19 +16975,23 @@ function rasterizePoster(v){
   const portrait = v.getAttribute('data-orient')==='portrait';
   const key = (portrait?'P|':'L|')+label+'|'+((typeof currentPage==='function' && currentPage()) ? currentPage().id : '')+'|'+(document.documentElement.getAttribute('data-theme')||'');
   if(_posterJpegCache[key]){ _applyPoster(v, _posterJpegCache[key]); return; }
-  const img = new Image();
-  img.onload = function(){
-    try{
-      const w = portrait?1440:2560, h = portrait?2560:1440;
-      const cv = document.createElement('canvas');
-      cv.width = w; cv.height = h;
-      cv.getContext('2d').drawImage(img, 0, 0, w, h);
-      const jpg = cv.toDataURL('image/jpeg', 0.86);
-      _posterJpegCache[key] = jpg;
-      _applyPoster(v, jpg);
-    }catch(e){}
-  };
-  img.src = clipPosterURI(label, portrait);
+  /* drawn once the screen has stopped moving, and only as big as this screen can show */
+  const src = clipPosterURI(label, portrait);
+  whenStill(function(){
+    if(!v.isConnected) return;
+    const img = new Image();
+    img.onload = function(){
+      try{
+        const need = (v.clientWidth || 640) * Math.min(3, window.devicePixelRatio || 1), full = portrait ? 1440 : 2560;
+        const w = Math.min(full, Math.max(720, Math.ceil(need / 80) * 80)), h = Math.round(portrait ? w*16/9 : w*9/16);
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        cv.toBlob(function(jpg){ if(jpg) _applyPoster(v, _posterJpegCache[key] = URL.createObjectURL(jpg)); }, 'image/jpeg', 0.9);
+      }catch(e){}
+    };
+    img.src = src;
+  });
 }
 function initClipPlayers(){
   document.querySelectorAll('video.js-player').forEach(function(v){
@@ -17319,6 +17406,9 @@ function fitHeroTitle(){
   const el = document.querySelector('.hero-title');
   if(!el) return;
   const MAX = 34, MIN = 17;
+  /* measuring makes the phone lay out the whole page, so the same title on the same screen is measured once */
+  const key = sizeKey() + '|' + el.textContent;
+  if(fitHeroTitle.key === key){ el.style.fontSize = fitHeroTitle.size; return; }
   el.style.fontSize = MAX + 'px';
   const avail = el.clientWidth, need = el.scrollWidth;
   if(avail > 0 && need > avail){
@@ -17327,12 +17417,17 @@ function fitHeroTitle(){
     /* letter-spacing doesn't scale perfectly, so nudge down until it truly fits */
     while(fs > MIN && el.scrollWidth > el.clientWidth){ fs -= 0.5; el.style.fontSize = fs + 'px'; }
   }
+  if(avail > 0){ fitHeroTitle.key = key; fitHeroTitle.size = el.style.fontSize; }
 }
+let _fontsN = 0;
+let _winW = window.innerWidth;   /* asking for it makes the phone lay the page out, so it is kept */
+window.addEventListener('resize', function(){ _winW = window.innerWidth; });
+function sizeKey(){ const d = document.documentElement; return _winW + '|' + (d.dataset.textsize || '') + '|' + (d.dataset.headfont || '') + '|' + (d.dataset.theme || '') + '|' + (document.fonts ? document.fonts.status : '') + _fontsN; }
 window.addEventListener('resize', function(){ fitHeroTitle(); });
 if(document.fonts){
   if(document.fonts.ready) document.fonts.ready.then(function(){ fitHeroTitle(); });
   /* web fonts arrive after the first paint and are wider than the fallback, so refit when they land */
-  if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function(){ fitHeroTitle(); });
+  if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function(){ _fontsN++; fitHeroTitle(); });
 }
 window.addEventListener('load', function(){ setTimeout(fitHeroTitle, 60); });
 /* light appearance: flowing contour ribbons for the hero, drawn as a family of offset curves */
@@ -17910,7 +18005,9 @@ function placeTabIndicator(){
   /* the bar is rebuilt on every render, so the lens remembers where it last sat
      and glides from there: it stretches like a drop of liquid on the way and
      settles with a small overshoot, and the icon it lands on gives a little bounce */
-  const x = on.offsetLeft, w = on.offsetWidth;
+  const seen = placeTabIndicator.seen = placeTabIndicator.seen || {}, key = sizeKey() + '|' + selectedTab;
+  if(!seen[key] || !seen[key][1]) seen[key] = [on.offsetLeft, on.offsetWidth];
+  const x = seen[key][0], w = seen[key][1];
   ind.style.transition = 'none';
   ind.style.width = w + 'px';
   ind.style.transform = 'translateX(' + x + 'px)';
@@ -24748,6 +24845,8 @@ function acctShow(t, sub, fromSwipe){
   if(sub && !oldSub) acctSubY = y;
   if(!stage || selectedTab !== 'account'){ render(); return; }
   if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
+  /* read every size before changing anything, so the phone lays the page out once */
+  const tabs = document.querySelector('.ma-tabs'), pin = tabs ? tabs.getBoundingClientRect().top : 0, h0 = stage.offsetHeight;
   acctPaintTabs();
   const dir = t === old ? (sub ? 1 : -1) : acctTabIndex(t) > acctTabIndex(old) ? 1 : -1;
   const oldPanel = stage.querySelector('.ma-panel');
@@ -24756,8 +24855,6 @@ function acctShow(t, sub, fromSwipe){
   fresh.setAttribute('aria-labelledby', 'maTab-' + t);
   fresh.innerHTML = acctPanelHTML(acct.profile);
   /* keep the tabs where they are if the page is scrolled past them */
-  const tabs = document.querySelector('.ma-tabs');
-  const pin = tabs ? tabs.getBoundingClientRect().top : 0;
   /* a full page starts at its top; going back returns to the place the student left */
   const settle = function(){
     if(t !== old || sub === oldSub || !tabs) return;
@@ -24767,8 +24864,7 @@ function acctShow(t, sub, fromSwipe){
   if(!motionOK() || !stage.animate){
     stage.replaceChildren(fresh); settle(); acctPlay(fresh, true); return;
   }
-  acctSwapping = true; stage.classList.add('swapping');
-  const h0 = stage.offsetHeight;
+  acctSwapping = true; stage.classList.add('swapping'); restMove(700);
   if(oldPanel){ oldPanel.removeAttribute('id'); oldPanel.classList.add('leaving'); }
   stage.appendChild(fresh);
   const h1 = fresh.offsetHeight;
@@ -24779,23 +24875,23 @@ function acctShow(t, sub, fromSwipe){
   }
   maAnim(stage, [{height:h0 + 'px'}, {height:h1 + 'px'}], {duration:520, fill:'none'});
   settle();
-  const sw = fromSwipe && typeof fromSwipe === 'object' ? fromSwipe : null;
+  const sw = fromSwipe && typeof fromSwipe === 'object' ? fromSwipe : null; let arrive = null;
   if(sw){
     /* carry on from where the finger let go: the old page keeps moving out, the new one glides in */
     const op = oldPanel ? Number(oldPanel.style.opacity || 1) : 1;
     if(oldPanel){ oldPanel.style.transform = ''; oldPanel.style.opacity = ''; }
     if(oldPanel) maAnim(oldPanel, [{opacity:op, transform:'translate3d('+sw.dx+'px,0,0)'}, {opacity:0, transform:'translate3d('+(-dir * sw.w * .6)+'px,0,0)'}],
       {duration:300, easing:'cubic-bezier(.3,.7,.4,1)'});
-    maAnim(fresh, [{opacity:0, transform:'translate3d('+(dir * sw.w * .35)+'px,0,0)'}, {opacity:1, transform:'translate3d(0,0,0)'}], {duration:460, delay:40, easing:'cubic-bezier(.22,1,.36,1)'});
+    arrive = maAnim(fresh, [{opacity:0, transform:'translate3d('+(dir * sw.w * .35)+'px,0,0)'}, {opacity:1, transform:'translate3d(0,0,0)'}], {duration:460, delay:40, easing:'cubic-bezier(.22,1,.36,1)'});
   } else {
     if(oldPanel) maAnim(oldPanel, [{opacity:1, transform:'translate3d(0,0,0)'}, {opacity:0, transform:'translate3d('+(-dir * 14)+'%,0,0) scale(.97)'}],
       {duration:200, easing:'cubic-bezier(.4,0,1,1)'});
-    maAnim(fresh, [{opacity:0, transform:'translate3d('+(dir * 22)+'%,0,0)'}, {opacity:1, transform:'translate3d(0,0,0)'}], {duration:560, delay:90});
+    arrive = maAnim(fresh, [{opacity:0, transform:'translate3d('+(dir * 22)+'%,0,0)'}, {opacity:1, transform:'translate3d(0,0,0)'}], {duration:560, delay:90});
   }
   acctPlay(fresh, false, !!sw);
   setTimeout(function(){
     if(oldPanel && oldPanel.parentNode) oldPanel.remove();
-    fresh.getAnimations && fresh.getAnimations().forEach(function(a){ if(a.effect && a.effect.target === fresh) a.cancel(); });
+    if(arrive) arrive.cancel();
     acctSwapping = false; stage.classList.remove('swapping');
   }, 680);
 }
@@ -25321,7 +25417,8 @@ function mrRepaint(){
 let _maSeenIO = null, _maSeenWait = null;
 const MA_UNITS = '.ma-chart-wrap, .ma-wkbars, .ma-fri-row, .ma-cal, .ma-wbar, .ma-round > summary, .ma-card';
 function acctUnitOf(el){ return (el.closest && el.closest(MA_UNITS)) || el; }
-function acctInView(el){ const r = el.getBoundingClientRect(); return r.top < window.innerHeight * .9 && r.bottom > 0; }
+let _maBox = null;   /* while a panel starts: each card's place, read once */
+function acctInView(el){ let r = _maBox && _maBox.get(el); if(!r){ r = el.getBoundingClientRect(); if(_maBox) _maBox.set(el, r); } return r.top < window.innerHeight * .9 && r.bottom > 0; }
 function acctWhenSeen(unit, fn){
   if(!('IntersectionObserver' in window) || acctInView(unit)){ fn(); return; }
   if(!_maSeenIO){
@@ -25341,6 +25438,10 @@ function acctWhenSeen(unit, fn){
 function acctPlay(root, intro, swiped){
   if(!root || !motionOK()) return;
   if(_maSeenIO){ _maSeenIO.disconnect(); _maSeenWait.clear(); }   /* the old page's waiting motion is gone */
+  _maBox = new Map(); root.querySelectorAll(MA_UNITS).forEach(function(el){ _maBox.set(el, el.getBoundingClientRect()); });
+  try{ acctPlayAll(root, intro, swiped); }finally{ _maBox = null; }
+}
+function acctPlayAll(root, intro, swiped){
   acctPlayNow(root, intro, swiped);
   if(!root.getAnimations || !('IntersectionObserver' in window)) return;
   /* cards further down fade up gently when they arrive on screen */
