@@ -142,7 +142,7 @@ test('a day with no score goes only to the new register script', () => {
 test('old homework in the register is a full day', () => {
   const old = [{ username: 'made-up', day: '2026-12-14', kind: 'vocab', unit: 7, correct: 8, total: 10, seconds: 300, late: false, submitted_at: 'z', items: [{ pts: 10 }] }];
   assert.deepEqual(reg([], undefined, old), [{ username: 'made-up', day: '2026-12-14', kind: 'vocab', unit: 7, correct: 8, total: 10, seconds: 300, late: false, at: 'z', points: 10 }]);
-  assert.deepEqual([reg([], 2, old)[0].partsDone, reg([], 2, old)[0].partsSet], [3, 3]);
+  const o = reg([], 2, old)[0]; assert.deepEqual([o.partsDone, o.partsSet, o.old], [3, 3, true]);
 });
 test('marking an unanswered practice copy never throws', () => {
   const p = buildPart({ tree, username: 'x', day: MON, part: 1, unit: 2, round: 0, used: new Set(), mistakes: [], scores: [] });

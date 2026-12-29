@@ -385,7 +385,7 @@ export function waitingQids(rows: PartRow[], now: Now): Set<string> {
 export function registerDays(oldRows: any[], partRows: any[], v?: unknown) {
   const pts = (rows: any[]) => rows.reduce((n, r) => n + packList(r.items).reduce((m, it) => m + (it.pts || 1), 0), 0);
   const out: any[] = oldRows.map((r) => ({ username: r.username, day: r.day, kind: r.kind, unit: r.unit, correct: r.correct, total: r.total, seconds: r.seconds, late: r.late,
-    at: r.submitted_at, points: pts([r]), ...(v === 2 ? { partsDone: 3, partsSet: 3, soFar: false } : {}) }));
+    at: r.submitted_at, points: pts([r]), ...(v === 2 ? { partsDone: 3, partsSet: 3, soFar: false, old: true } : {}) }));
   const days = new Map<string, any[]>();
   for (const r of partRows) if (r.submitted_at) { const k = r.username + "|" + r.day; days.set(k, [...(days.get(k) || []), r]); }
   for (const rows of days.values()) {
