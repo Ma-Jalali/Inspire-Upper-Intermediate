@@ -10289,6 +10289,12 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .hm-note{margin:16px 3px 14px;} .hm-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
   html #app .hm-foot button{min-height:44px;border:0;cursor:pointer;font:700 14.5px/1 var(--font-head);} html #app .hm-foot .hm-more{background:none;color:var(--ink-soft);padding:0 6px;} html #app .hm-foot .hm-ok{margin-left:auto;border-radius:999px;padding:0 22px;background:#1F74C4;color:#fff;}
 
+  /* doing homework: the same blue as Today, and easy to tap */
+  html #hwSheet .hw-x{width:44px;height:44px;} html #hwSheet .hw-send{min-height:48px;font-size:16px;line-height:1.2;background:#1F74C4;box-shadow:none;} html[data-theme="dark"] #hwSheet .hw-send{background:#2C82D4;}
+  html #hwSheet .hw-send.ghost{background:var(--surface);} html #hwSheet .hw-gap,html #hwSheet .hw-dd{font-size:16px;min-height:44px;}
+  html #hwSheet .hw-foot .hw-send:last-child:not(:first-child){flex:1 1 auto;} html #hwSheet .hw-lesson{min-height:44px;}
+  html #hwSheet .hw-inline .hw-ctl{margin-top:4px;margin-bottom:4px;} html #hwSheet .hw-fix{font-size:14px;} html #hwSheet .hw-match-opts span{padding-left:1.7em;} html #hwSheet .hw-match-opts b{display:inline-block;width:1.7em;margin:0 0 0 -1.7em;}
+
   /* the homework page */
   .hwp .hwp-h{margin:4px 2px 16px;} .hwp .hwp-h h1{margin:0;font:800 30px/1.1 var(--font-display);letter-spacing:-.025em;color:var(--ink);} .hwp .hwp-h p{margin:5px 0 0;font:500 15px/1.4 var(--font-head);color:var(--ink-soft);}
   html #app .hwp .hwd{padding:0;overflow:hidden;} .hwd summary,.hwd .hwd-s{display:flex;align-items:center;gap:13px;min-height:62px;padding:9px 16px;box-sizing:border-box;list-style:none;} .hwd summary{cursor:pointer;} .hwd summary::-webkit-details-marker{display:none;}
@@ -24356,7 +24362,7 @@ function openMembersOnly(what){
 async function acctCall(body){
   const res = await fetch(ACCT_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify(body)});
   let data = {}; try{ data = await res.json(); }catch(e){}
-  if(!res.ok){ const e = new Error(data.error || 'Could not reach the app. Check your internet.'); e.status = res.status; throw e; }
+  if(!res.ok){ const e = new Error(data.error || 'Could not reach the app. Check your internet.'); e.status = res.status; e.closed = !!data.closed; throw e; }
   return data;
 }
 function acctSave(){ deviceSet('acct', acct); }
@@ -24378,11 +24384,15 @@ async function acctSignIn(){
     acctBusy = false; acctErr = e.status === 401 ? 'That email and password don\u2019t match. Check with your teacher.' : (e.message || 'Could not sign in.'); acctDraftP = ''; render();
   }
 }
+let hwSentN = 0;
 async function acctRefresh(){
   if(!acct || !acct.token || acctRefresh._busy) return;
   acctRefresh._busy = true;
+  const sentN = hwSentN;
   try{
     const d = await acctCall({action:'me', token:acct.token});
+    /* homework was sent while this was loading: the newer homework stays */
+    if(sentN !== hwSentN && d.profile) d.profile.hw = acct.profile.hw;
     const same = JSON.stringify(d.profile) === JSON.stringify(acct.profile);
     const hwChanged = JSON.stringify(d.profile && d.profile.hw) !== JSON.stringify(acct.profile && acct.profile.hw);
     acct.profile = d.profile; acct.at = Date.now(); acctSave();
@@ -28052,16 +28062,41 @@ function acctHwFindBlock(id){
   (function walk(pages){ (pages || []).forEach(function(pg){ if(hit) return; const b = findBlockNode(pg.blocks || [], id); if(b){ hit = b; return; } walk(pg.children); }); })(state && state.pages);
   return hit;
 }
+/* answers stay on this phone until the part is sent: {user, parts:{'2027-01-11|1':{sig, answers}}}.
+   `sig` is the questions themselves, so old answers never land on different questions */
+function hwSig(items){ return (items || []).map(function(it){ return [it.prompt || ''].concat(it.items || []).join('|'); }).join('\n'); }
+function hwKeepAll(){
+  const k = deviceGet('hw-keep', null), user = acct && acct.profile && acct.profile.username, today = (acct && acct.profile && acct.profile.today) || dayKey();
+  const out = {user:user, parts:{}};
+  if(k && k.user === user && k.parts) Object.keys(k.parts).forEach(function(id){ const d = id.split('|')[0]; if(hwAddDays(d, (7 - hwDow(d)) % 7) >= today) out.parts[id] = k.parts[id]; });
+  return out;
+}
+function hwKeep(day, part, answers){
+  if(!acctHw || !acctHw.data) return;
+  const k = hwKeepAll(); k.parts[day + '|' + (part || 0)] = {sig:hwSig(acctHw.data.items), answers:answers}; deviceSet('hw-keep', k);
+}
+function hwKept(day, part, items){
+  const e = hwKeepAll().parts[day + '|' + (part || 0)]; if(!e || e.sig !== hwSig(items) || !Array.isArray(e.answers) || e.answers.length !== items.length) return null;
+  return items.every(function(it, i){ const b = acctHwBlank(it), a = e.answers[i]; return Array.isArray(b) ? Array.isArray(a) && a.length === b.length : typeof a === 'number'; }) ? e.answers : null;
+}
+function hwKeepClear(day, part){ const k = hwKeepAll(); delete k.parts[day + '|' + (part || 0)]; deviceSet('hw-keep', k); }
+function hwKeepNow(){ if(acctHw && acctHw.data && !acctHw.practice && !acctHw.data.result) hwKeep(acctHw.day, acctHw.part, acctHw.answers); }
+function hwNetSay(e, say){ return e.status === 401 ? 'Please sign in again.' : e.status ? e.message : say + ' Check your internet and try again.'; }
+
 async function acctHwOpen(day, part){
-  acctHw = {day:day, part:part || 0, data:null, answers:[], busy:true, err:'', practice:false, confirm:false};
-  acctHwMount(); acctHwPaint();
+  const h = acctHw = {day:day, part:part || 0, data:null, answers:[], busy:true, err:'', practice:false, confirm:false};
+  const el = acctHwMount(); el.scrollTop = 0; acctHwPaint();
   try{
     const d = await acctCall(Object.assign({action:'hw', token:acct.token, day:day}, part ? {part:part} : {}));
-    acctHw.data = d; acctHw.busy = false;
-    acctHw.answers = d.result ? d.answers : d.items.map(acctHwBlank);
+    if(acctHw !== h) return;
+    h.data = d; h.busy = false;
+    /* a part that closed on Sunday, never sent: only for practice, with no score */
+    if(d.practiceOnly && !d.answers) h.practice = true;
+    h.answers = d.answers ? d.answers : (!h.practice && hwKept(day, part, d.items)) || d.items.map(acctHwBlank);
     acctHwPaint(true);
   }catch(e){
-    acctHw.busy = false; acctHw.err = e.status === 401 ? 'Please sign in again.' : (e.message || 'Could not open your homework.'); acctHwPaint();
+    if(acctHw !== h) return;
+    h.busy = false; h.err = hwNetSay(e, 'Could not open your homework.'); acctHwPaint();
   }
 }
 function acctHwBlank(it){
@@ -28134,19 +28169,22 @@ function acctHwItemHTML(it, i, res){
       (res ? '<span class="hw-mark" aria-label="'+(allOk ? 'Right' : 'Not quite')+'">'+(allOk ? '✓' : '•')+'</span>' : '')+'</div>' + body +
     (res && res.explain && !allOk ? '<p class="hw-explain">'+fmtInline(res.explain)+'</p>' : '') + '</article>';
 }
+function hwPartCount(day){ const e = hwEntry(acct && acct.profile, day); return (e && e.parts && e.parts.length) || 3; }
+/* the next part of the same day that is still open */
+function hwNextAfter(){ const e = acctHw && hwEntry(acct && acct.profile, acctHw.day); return e ? hwNextPart(e) : null; }
 function acctHwPaint(intro){
   const el = document.getElementById('hwSheet'); if(!el || !acctHw) return;
   const d = acctHw.data, scroll = el.scrollTop;
   let h = '<div class="hw-top"><button class="hw-x" onclick="acctHwClose()" aria-label="Close">✕</button>';
   if(!d){
-    h += '</div><div class="hwk-body">' + (acctHw.err ? '<p class="hw-err">'+escapeHtml(acctHw.err)+'</p>' : '<div class="hw-loading"><span></span><span></span><span></span></div>') + '</div>';
+    h += '</div><div class="hwk-body">' + (acctHw.err ? '<p class="hw-err">'+escapeHtml(acctHw.err)+'</p>' + (acctHw.jfy ? '' : '<button class="hw-send" onclick="acctHwOpen(\''+acctHw.day+'\','+acctHw.part+')">Try again</button>') : '<div class="hw-loading"><span></span><span></span><span></span></div>') + '</div>';
     el.innerHTML = h; return;
   }
   const dayName = HW_DAY_NAMES[new Date(d.day + 'T00:00:00').getDay()];
   const n = d.items.length, done = acctHwAnswered(), sentRes = d.result && !acctHw.practice ? d.result : null;
   const practiceRes = acctHw.practice && acctHw.checked ? acctHw.checked : null;
   h += acctHw.jfy ? '<div class="hw-top-t"><b>Just for you</b><span>Questions you found hard in your homework</span></div></div>'
-    : '<div class="hw-top-t"><b>'+escapeHtml(dayName)+' homework</b><span>'+escapeHtml(d.title)+' · Unit '+escapeHtml(String(d.unit))+'</span></div></div>';
+    : '<div class="hw-top-t"><b>'+escapeHtml(dayName)+' homework</b><span>'+(d.part ? 'Part '+d.part+' of '+hwPartCount(d.day)+' · '+escapeHtml(hwPartTitle(d))+' · 5 min' : escapeHtml(d.title)+' · Unit '+escapeHtml(String(d.unit)))+'</span></div></div>';
   h += '<div class="hwk-body">';
   if(sentRes){
     const pc = sentRes.total ? Math.round(sentRes.correct / sentRes.total * 100) : 0, tone = acctScoreTone(pc);
@@ -28154,20 +28192,21 @@ function acctHwPaint(intro){
     h += '<section class="hw-result '+tone+'"><div class="hw-result-n"><b><span class="ma-count" data-to="'+sentRes.correct+'">'+sentRes.correct+'</span></b><span>of '+sentRes.total+'</span></div>' +
       '<div class="hw-result-t"><b>'+say+'</b><span>Sent'+(d.late ? ' late' : '')+'. Your teacher can see this score.</span></div></section>';
   }else if(acctHw.practice){
-    h += '<p class="hw-note">Practice: this doesn\'t change your score. Check your answers as often as you like.</p>';
+    h += acctHw.said || d.practiceOnly ? '<p class="hw-note">'+escapeHtml(acctHw.said || 'This homework closed on Sunday, so there\'s no score. You can still use it as practice.')+'</p>'
+      : '<p class="hw-note">Practice: this doesn\'t change your score. Check your answers as often as you like.</p>';
   }else{
-    h += '<p class="hw-note">Answer every question, then send. You\'ll see your score and the right answers after you send. <b>Only your first try counts.</b></p>';
+    h += '<p class="hw-note">Answer every question, then send. You\'ll see your score and the right answers after you send. <b>Only your first try counts.</b> Your answers stay here if you close this.</p>';
   }
   if(d.reading && d.reading.block){
     const rb = acctHwFindBlock(d.reading.block);
-    h += '<details class="hw-read"'+(sentRes ? '' : ' open')+'><summary><span>📖 Read first: '+escapeHtml(d.reading.title || 'the text')+'</span><i aria-hidden="true"></i></summary>' +
+    h += '<details class="hw-read"'+(sentRes || acctHw.readShut ? '' : ' open')+' ontoggle="if(acctHw)acctHw.readShut=!this.open"><summary><span>'+(d.part === 3 && d.kind === 'reading' ? 'Read: ' : 'Read first: ')+escapeHtml(d.reading.title || 'the text')+'</span><i aria-hidden="true"></i></summary>' +
       '<div class="hw-read-b">' + (rb && rb.blocks ? renderBlocks(rb.blocks, 'hwread') : '<p class="ma-fine">Open the lesson to read the text.</p>') + '</div></details>';
   }
   h += d.items.map(function(it, i){ return acctHwItemHTML(it, i, sentRes ? sentRes.res[i] : practiceRes ? practiceRes[i] : null); }).join('');
   if(d.lesson) h += '<button class="hw-lesson" onclick="acctHwLesson()">Need help? Open the lesson for this homework</button>';
   h += '</div><div class="hw-foot">';
   if(sentRes){
-    h += '<button class="hw-send ghost" onclick="acctHwPractice()">Practise again</button><button class="hw-send" onclick="acctHwClose()">Done</button>';
+    h += '<button class="hw-send ghost" onclick="acctHwPractice()">Practise again</button>' + hwAfterBtn(d);
   }else if(acctHw.practice){
     h += '<button class="hw-send ghost" onclick="acctHwPractice()">Start again</button><button class="hw-send" onclick="acctHwCheck()">Check my answers</button>';
   }else if(acctHw.confirm){
@@ -28187,7 +28226,13 @@ function acctHwPaint(intro){
     el.querySelectorAll('.ma-count').forEach(function(c){ acctCountUp(c, 200); });
   }
 }
+function hwAfterBtn(d){
+  const next = d.part ? hwNextAfter() : null;
+  if(next) return '<button class="hw-send" onclick="acctHwOpen(\''+acctHw.day+'\','+next.n+')">Next: '+escapeHtml(hwPartTitle(next))+'</button>';
+  return '<button class="hw-send" onclick="acctHwClose()">'+(d.part && acct.profile.today === d.day ? 'Done for today' : 'Done')+'</button>';
+}
 function acctHwProgress(){
+  hwKeepNow();
   const n = acctHw.data.items.length, done = acctHwAnswered();
   const a = document.getElementById('hwDone'), b = document.getElementById('hwBar'), s = document.getElementById('hwSendBtn');
   if(a) a.textContent = done; if(b) b.style.width = (n ? done / n * 100 : 0) + '%'; if(s) s.disabled = done < n;
@@ -28207,19 +28252,36 @@ function acctHwConfirm(on){
   acctHw.confirm = on; acctHw.err = ''; acctHwPaint();
 }
 async function acctHwSend(){
-  if(!acctHw || acctHw.busy) return;
-  acctHw.busy = true; acctHwPaint();
+  if(!acctHw || acctHw.busy || !acctHw.data || acctHw.data.result) return;
+  const h = acctHw; h.busy = true; h.err = ''; acctHwPaint();
   try{
-    const d = await acctCall(Object.assign({action:'hwSubmit', token:acct.token, day:acctHw.day, answers:acctHw.answers}, acctHw.part ? {part:acctHw.part} : {}));
-    if(d.hw && acct && acct.profile){ acct.profile.hw = d.hw; acctSave(); }
-    acctHw.data = d; acctHw.answers = d.answers; acctHw.busy = false; acctHw.confirm = false;
+    const d = await acctCall(Object.assign({action:'hwSubmit', token:acct.token, day:h.day, answers:h.answers}, h.part ? {part:h.part} : {}));
+    if(d.hw && acct && acct.profile){ acct.profile.hw = d.hw; hwSentN++; acctSave(); }
+    hwKeepClear(h.day, h.part);
+    if(!d.already) logActivity('homework');
+    /* the student closed the screen while it was sending: only bring the page behind it up to date */
+    if(acctHw !== h){ if(!acctHw && (selectedTab === 'account' || selectedTab === 'homework' || (selectedTab === 'home' && !pageStack.length))) render(); return; }
+    h.data = d; h.answers = d.answers; h.busy = false; h.confirm = false;
     if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
     const el = document.getElementById('hwSheet'); if(el) el.scrollTop = 0;
     acctHwPaint(true);
     if(d.result && d.result.total && d.result.correct / d.result.total >= .8 && typeof fireConfetti === 'function') setTimeout(fireConfetti, 500);
   }catch(e){
-    acctHw.busy = false; acctHw.err = e.status === 401 ? 'Please sign in again.' : (e.message || 'Could not send. Check your internet and try again.'); acctHwPaint();
+    if(acctHw !== h) return;
+    h.busy = false;
+    if(e.closed) return acctHwClosed(h, e.message);
+    h.err = hwNetSay(e, 'Could not send.'); acctHwPaint();
   }
+}
+/* Sunday passed while the part was open: the answers stay on the screen and can be checked as practice */
+async function acctHwClosed(h, say){
+  h.busy = true; h.confirm = false;
+  try{ const d = await acctCall(Object.assign({action:'hw', token:acct.token, day:h.day}, h.part ? {part:h.part} : {})); if(d.result) h.data = d; }catch(e){}
+  if(acctHw !== h) return;
+  h.busy = false; h.said = say; h.practice = !!h.data.result; h.err = h.practice ? '' : say;
+  if(!h.practice) h.confirm = true;
+  const el = document.getElementById('hwSheet'); if(el) el.scrollTop = 0;
+  acctHwPaint(); acctRefresh();
 }
 /* practice: a fresh copy of the same questions, checked on the phone with the answers already shown */
 function acctHwPractice(){
