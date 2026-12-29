@@ -1,0 +1,803 @@
+[
+ {
+  "unit": 1,
+  "title": "Three Names",
+  "text": [
+   "At home, my name is Nguyen Thi Minh Anh. My grandmother chose it because it means \"bright and clever\". On my first day of work in Melbourne, my manager looked at the list, went red and asked, \"Do you have a shorter name?\" So I became Annie.",
+   "For two years, Annie answered the phone, made coffee and laughed at jokes she didn't always understand. She was polite and a little quiet. Minh Anh was different. She sang in the kitchen and argued with her brothers about football.",
+   "Then a new colleague called Siobhan arrived. On her first morning, she wrote her name on the whiteboard and said, \"It sounds like Shi-vawn. Please try. I'll help you.\" Everyone practised, and nobody was angry. It took about five minutes.",
+   "That night, I thought about those five minutes. The next day, I wrote my name on the whiteboard too. My manager practised it all morning. \"I'm sorry,\" he said. \"I should have asked you two years ago.\"",
+   "My friends from the café still call me Annie, and I like it. But now it is a nickname, not a hiding place."
+  ],
+  "questions": [
+   {
+    "qid": "st1-q1",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why did the writer become “Annie” at work?",
+    "options": [
+     "Her grandmother chose the name.",
+     "Her manager asked for a shorter name.",
+     "She had always wanted an English name."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "Paragraph 1: her manager asked, “Do you have a shorter name?”"
+   },
+   {
+    "qid": "st1-q2",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "How was Annie different from Minh Anh?",
+    "options": [
+     "She was quieter.",
+     "She was funnier.",
+     "She was better at football."
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "Paragraph 2: Annie was “polite and a little quiet”. Minh Anh sang and argued."
+   },
+   {
+    "qid": "st1-q3",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What did Siobhan do on her first morning?",
+    "options": [
+     "She chose a new name.",
+     "She complained to the manager.",
+     "She taught everyone how to say her name."
+    ],
+    "correct": [
+     2
+    ],
+    "explain": "Paragraph 3: she wrote it on the whiteboard and helped people say it."
+   },
+   {
+    "qid": "st1-q4",
+    "instr": "",
+    "kind": "gap",
+    "prompt": "Siobhan wrote her name on the [whiteboard].",
+    "explain": "Paragraph 3."
+   },
+   {
+    "qid": "st1-q5",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "How does the writer feel about “Annie” now?",
+    "options": [
+     "She hates it.",
+     "She likes it as a nickname.",
+     "She uses it only with her family."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "The last paragraph: she likes it, but now it is only a nickname."
+   }
+  ]
+ },
+ {
+  "unit": 2,
+  "title": "The Street That Learned to Share",
+  "text": [
+   "Since March, the people of Cooper Street have been growing vegetables on the grass outside their houses. It started with one woman, Rosa, and one box of tomatoes.",
+   "Rosa had lost her job, and she couldn't sleep. Her doctor told her to spend an hour a day outside. She didn't have a garden, so she planted tomatoes next to the footpath. She put up a small sign: \"Please water me. Please take one.\"",
+   "At first, people only looked. Then a boy from number 12 brought a bottle of water. A retired bus driver built a second box. By winter, there were nineteen boxes, and neighbours who had never spoken were swapping recipes.",
+   "The street hasn't solved every problem. Someone stole a lemon tree in June, and two families still argue about parking. But when an older man on the corner broke his leg, eleven people took turns cooking his dinner.",
+   "Rosa has found a new job now, and she has been sleeping well for months. \"I thought I was helping the street,\" she says. \"I've finally understood that the street was helping me.\""
+  ],
+  "questions": [
+   {
+    "qid": "st2-q1",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why did Rosa start to grow tomatoes?",
+    "options": [
+     "She wanted to sell them.",
+     "Her doctor told her to spend time outside.",
+     "A neighbour gave her a box."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "Paragraph 2: “Her doctor told her to spend an hour a day outside.”"
+   },
+   {
+    "qid": "st2-q2",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What did Rosa's sign ask people to do?",
+    "options": [
+     "Water the plants and take a tomato.",
+     "Stay away from the plants.",
+     "Pay for the tomatoes."
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "Paragraph 2: “Please water me. Please take one.”"
+   },
+   {
+    "qid": "st2-q3",
+    "instr": "",
+    "kind": "gap",
+    "prompt": "By winter, there were [nineteen, 19] boxes in the street.",
+    "explain": "Paragraph 3."
+   },
+   {
+    "qid": "st2-q4",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What happened when an older man broke his leg?",
+    "options": [
+     "He had to move house.",
+     "Rosa looked after his garden.",
+     "His neighbours cooked for him."
+    ],
+    "correct": [
+     2
+    ],
+    "explain": "Paragraph 4: eleven people took turns cooking his dinner."
+   },
+   {
+    "qid": "st2-q5",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What is the main idea of Rosa's last words?",
+    "options": [
+     "Helping others helped her too.",
+     "She did all the work alone.",
+     "The street doesn't need her now."
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "She thought she was helping the street, but the street was helping her."
+   }
+  ]
+ },
+ {
+  "unit": 3,
+  "title": "The Empty Chair",
+  "text": [
+   "Last year, Dan moved to Perth for work. He knew nobody. He had been eating dinner in front of his computer for three weeks when he saw a notice in the library: \"Tuesday dinner. Bring one dish and one story.\"",
+   "He almost didn't go. He had burnt his rice, and he was sure that everyone else would already be friends. While he was standing outside the door, a woman came up behind him with a large pot. \"First time?\" she asked. \"Mine too. Let's go in together.\"",
+   "Inside, there were twelve people and thirteen chairs. \"We always put out one chair too many,\" said the host, an old man called Bill. \"It's for the next person.\"",
+   "Dan told a story about the day he had locked himself out of his house in his pyjamas. People laughed until they cried. Nobody said much about the rice, but nobody finished it either.",
+   "He has gone almost every Tuesday since then. Last month, Bill was ill, so Dan got the room ready. He counted the guests, put out the plates and added one more chair."
+  ],
+  "questions": [
+   {
+    "qid": "st3-q1",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "How was Dan's life in Perth at first?",
+    "options": [
+     "Busy with friends",
+     "Lonely",
+     "Full of parties"
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "Paragraph 1: “He knew nobody” and ate in front of his computer."
+   },
+   {
+    "qid": "st3-q2",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why did Dan almost not go in?",
+    "options": [
+     "He thought the others would already be friends.",
+     "He had forgotten to bring a dish.",
+     "The door was locked."
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "Paragraph 2: he was sure everyone else would already be friends."
+   },
+   {
+    "qid": "st3-q3",
+    "instr": "",
+    "kind": "gap",
+    "prompt": "There is always one extra [chair] for the next person.",
+    "explain": "Paragraph 3."
+   },
+   {
+    "qid": "st3-q4",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What do we learn about Dan's rice?",
+    "options": [
+     "Everyone loved it.",
+     "It wasn't very good.",
+     "He left it at home."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "He had burnt it, and nobody finished it."
+   },
+   {
+    "qid": "st3-q5",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why did Dan add one more chair at the end?",
+    "options": [
+     "Bill was coming late.",
+     "He had counted wrong.",
+     "He wanted a new person to feel welcome."
+    ],
+    "correct": [
+     2
+    ],
+    "explain": "The extra chair is “for the next person”, and now Dan does the same."
+   }
+  ]
+ },
+ {
+  "unit": 4,
+  "title": "The Robot on Level Three",
+  "text": [
+   "By the time Teresa finishes her shift tonight, the robot will have washed four kilometres of hospital floor. Teresa calls it Kevin.",
+   "When the hospital bought Kevin, the cleaners were worried. \"They're going to replace us,\" said one. Teresa wasn't sure. She had been cleaning Level Three for sixteen years, and she knew that floors were only part of the job.",
+   "In the first week, Kevin got stuck behind a curtain, followed a visitor into a lift and washed the same corner nine times. Teresa learned how to fix him. Soon she was teaching the cleaners on other floors.",
+   "Now Kevin does the long corridors, and Teresa has more time for the rooms. She notices things that a machine can't: a patient who hasn't touched her lunch, or a man who needs his glasses. She tells the nurses.",
+   "Next month, Teresa will be starting a new role. She will be training staff in three hospitals and earning more. On her last night, her colleagues are going to have a small party. Kevin will be there too. Somebody has already bought him a hat."
+  ],
+  "questions": [
+   {
+    "qid": "st4-q1",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What were the cleaners worried about?",
+    "options": [
+     "Losing their jobs",
+     "Working at night",
+     "Cleaning more floors"
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "Paragraph 2: “They're going to replace us.”"
+   },
+   {
+    "qid": "st4-q2",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What happened in Kevin's first week?",
+    "options": [
+     "He worked perfectly.",
+     "He made several mistakes.",
+     "He hurt a visitor."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "Paragraph 3: he got stuck, went into a lift and washed one corner nine times."
+   },
+   {
+    "qid": "st4-q3",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What can Teresa do that Kevin can't?",
+    "options": [
+     "Wash long corridors",
+     "Work without a break",
+     "Notice what patients need"
+    ],
+    "correct": [
+     2
+    ],
+    "explain": "Paragraph 4: she notices things that a machine can't."
+   },
+   {
+    "qid": "st4-q4",
+    "instr": "",
+    "kind": "gap",
+    "prompt": "Next month, Teresa will be [training] staff in three hospitals.",
+    "explain": "Paragraph 5."
+   },
+   {
+    "qid": "st4-q5",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What is the best summary of the story?",
+    "options": [
+     "The robot took Teresa's job.",
+     "The robot led to a better job for Teresa.",
+     "Teresa stopped working because of the robot."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "She learned to fix it, taught others, and now has a better-paid role."
+   }
+  ]
+ },
+ {
+  "unit": 5,
+  "title": "The Ten-Minute Rule",
+  "text": [
+   "If you ask Omar how he learned to play the guitar at fifty-three, he will show you a kitchen timer.",
+   "For thirty years, Omar had told himself the same thing: \"If I had more time, I would learn.\" Then his daughter gave him an old guitar and the timer. \"Ten minutes a day,\" she said. \"If you hate it, stop when it rings.\"",
+   "The first month was terrible. His fingers hurt, and the dog left the room. But ten minutes was too short to be a good excuse. He practised before breakfast, and on bad days he only played one song, slowly.",
+   "After six months, something had changed, and it wasn't only the music. Omar began to use the timer for other things: ten minutes of English, ten minutes of walking, ten minutes of cleaning the garage. \"I used to wait until I felt ready,\" he says. \"Now I start, and the feeling comes later.\"",
+   "Last Saturday, he played at his daughter's birthday. He made two mistakes, and nobody noticed. If she hadn't given him that timer, he would still be waiting for more time. The dog, he adds, now stays in the room."
+  ],
+  "questions": [
+   {
+    "qid": "st5-q1",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why hadn't Omar learned the guitar before?",
+    "options": [
+     "He didn't like music.",
+     "He thought he didn't have time.",
+     "Guitars were too expensive."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "Paragraph 2: “If I had more time, I would learn.”"
+   },
+   {
+    "qid": "st5-q2",
+    "instr": "",
+    "kind": "gap",
+    "prompt": "His daughter told him to practise for [ten, 10] minutes a day.",
+    "explain": "Paragraph 2."
+   },
+   {
+    "qid": "st5-q3",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What did Omar do on bad days?",
+    "options": [
+     "He didn't play.",
+     "He played for an hour.",
+     "He played one song slowly."
+    ],
+    "correct": [
+     2
+    ],
+    "explain": "Paragraph 3: “on bad days he only played one song, slowly.”"
+   },
+   {
+    "qid": "st5-q4",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What has Omar learned?",
+    "options": [
+     "You should start before you feel ready.",
+     "You need a good teacher.",
+     "You should wait for the right moment."
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "Paragraph 4: “Now I start, and the feeling comes later.”"
+   },
+   {
+    "qid": "st5-q5",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What does the last sentence tell us?",
+    "options": [
+     "The dog is ill.",
+     "Omar plays better now.",
+     "The dog can't hear."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "At first the dog left the room. Now it stays, so the music is better."
+   }
+  ]
+ },
+ {
+  "unit": 6,
+  "title": "The Forty-Dollar Dress",
+  "text": [
+   "Priya's cousin spent six thousand dollars on her wedding dress. It was made in Italy, it was worn once, and it has been kept in a box ever since.",
+   "Priya wanted something different. She and Tom were saving for a flat, and their budget for the whole wedding was five thousand dollars. One afternoon, she found a silk dress in a charity shop. It cost forty dollars. It was too long, and there was a small coffee stain near the bottom.",
+   "She had the dress shortened by a neighbour, and the stain disappeared with the extra cloth. When she put her hand in the hidden pocket, she found a note. \"I was married in this in 1974,\" it said. \"It has been lucky. Please pass it on.\"",
+   "The wedding was held in a park. The food was cooked by both families, and the photos were taken by a friend. It rained for ten minutes, and everybody danced anyway.",
+   "A year later, Priya had the dress cleaned and took it back to the same shop. A new note had been added to the old one: \"Married in this in 2025. Still lucky.\""
+  ],
+  "questions": [
+   {
+    "qid": "st6-q1",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What has happened to the cousin's dress?",
+    "options": [
+     "It was sold.",
+     "It has been kept in a box.",
+     "It was given to Priya."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "Paragraph 1: it was worn once and “has been kept in a box ever since”."
+   },
+   {
+    "qid": "st6-q2",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why was Priya careful with money?",
+    "options": [
+     "She was saving for a flat.",
+     "She had lost her job.",
+     "She was in debt."
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "Paragraph 2: “She and Tom were saving for a flat.”"
+   },
+   {
+    "qid": "st6-q3",
+    "instr": "",
+    "kind": "gap",
+    "prompt": "The dress from the charity shop cost [forty, 40] dollars.",
+    "explain": "Paragraph 2."
+   },
+   {
+    "qid": "st6-q4",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Who shortened the dress?",
+    "options": [
+     "Priya",
+     "Her cousin",
+     "A neighbour"
+    ],
+    "correct": [
+     2
+    ],
+    "explain": "Paragraph 3: “She had the dress shortened by a neighbour.” She didn't do it herself."
+   },
+   {
+    "qid": "st6-q5",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why did Priya take the dress back to the shop?",
+    "options": [
+     "It didn't fit her.",
+     "She wanted another person to wear it.",
+     "She needed the money."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "The first note asked her to pass it on, and she added a new one."
+   }
+  ]
+ },
+ {
+  "unit": 7,
+  "title": "The Phone in the Drawer",
+  "text": [
+   "Every evening at half past seven, the Costa family puts four phones in a kitchen drawer. The drawer stays closed until half past eight.",
+   "It was Lena's idea. She is a nurse, and she had noticed something strange. She remembered checking messages at dinner, but she couldn't remember what her children had said. \"We looked like a family,\" she says, \"but we felt like four strangers in a waiting room.\"",
+   "The first night was awful. Her son kept looking at the drawer. Her husband pretended to need the weather report. After twenty minutes, they gave up trying to talk and started playing cards.",
+   "By the second week, the kitchen sounded different. The children began telling stories about school. Her husband stopped answering work emails at night, and nothing terrible happened. His boss didn't even notice.",
+   "They don't always manage it. Lena sometimes works late, and on football nights the rule is forgotten. But she doesn't regret trying. \"It's only an hour,\" she says. \"I used to think I needed a holiday to relax. In fact, I needed a drawer.\""
+  ],
+  "questions": [
+   {
+    "qid": "st7-q1",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "How long do the phones stay in the drawer?",
+    "options": [
+     "Half an hour",
+     "One hour",
+     "All night"
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "From half past seven until half past eight."
+   },
+   {
+    "qid": "st7-q2",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why did Lena start the rule?",
+    "options": [
+     "The phones were too expensive.",
+     "Her children asked her to.",
+     "She wasn't really listening to her family."
+    ],
+    "correct": [
+     2
+    ],
+    "explain": "Paragraph 2: she couldn't remember what her children had said."
+   },
+   {
+    "qid": "st7-q3",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What did the family do on the first night?",
+    "options": [
+     "They played cards.",
+     "They watched football.",
+     "They went to bed early."
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "Paragraph 3: they “started playing cards”."
+   },
+   {
+    "qid": "st7-q4",
+    "instr": "",
+    "kind": "gap",
+    "prompt": "Her husband stopped [answering] work emails at night.",
+    "explain": "Paragraph 4. We use stop + -ing when a habit ends."
+   },
+   {
+    "qid": "st7-q5",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What does Lena mean by “I needed a drawer”?",
+    "options": [
+     "She needed more space in the kitchen.",
+     "A small change helped her to relax.",
+     "She wants to buy a new phone."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "She thought she needed a holiday, but one hour without phones was enough."
+   }
+  ]
+ },
+ {
+  "unit": 8,
+  "title": "The Slowest Swimmer",
+  "text": [
+   "At six in the morning, the pool must be cold, but Grandad Joe never says so. He is eighty-one, and he swims ten lengths every day. He is always the slowest person in the water.",
+   "His doctor gave him the idea after a heart operation. \"You shouldn't lift heavy things,\" she said, \"but you should keep moving.\" Joe couldn't swim. He had to take lessons with a group of six-year-olds, who gave him a lot of advice.",
+   "Three years later, everyone at the pool knows him. One morning in May, he didn't come. The lifeguard looked at the clock. \"He can't be on holiday,\" she said. \"He would have told us.\" A swimmer who lived near him went to his house and knocked. Joe had fallen in the bathroom and couldn't reach his phone.",
+   "He was back in the water eight weeks later. The doctors said that he might have been on the floor for days.",
+   "People often tell Joe that swimming saved his heart. \"It did,\" he says. \"But you don't have to swim fast. You just have to be somewhere people will miss you.\""
+  ],
+  "questions": [
+   {
+    "qid": "st8-q1",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why did Joe start to exercise?",
+    "options": [
+     "He wanted to win a race.",
+     "His doctor told him to keep moving.",
+     "His grandchildren asked him to."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "Paragraph 2: the doctor said, “you should keep moving.”"
+   },
+   {
+    "qid": "st8-q2",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Who was in Joe's swimming class?",
+    "options": [
+     "Young children",
+     "Other older people",
+     "Doctors and nurses"
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "Paragraph 2: “a group of six-year-olds”."
+   },
+   {
+    "qid": "st8-q3",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why was the lifeguard sure that Joe wasn't on holiday?",
+    "options": [
+     "He never takes holidays.",
+     "He had left his bag at the pool.",
+     "He would have told them."
+    ],
+    "correct": [
+     2
+    ],
+    "explain": "Paragraph 3: “He would have told us.”"
+   },
+   {
+    "qid": "st8-q4",
+    "instr": "",
+    "kind": "gap",
+    "prompt": "Joe had fallen in the [bathroom] and couldn't reach his phone.",
+    "explain": "Paragraph 3."
+   },
+   {
+    "qid": "st8-q5",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What does Joe think is most important?",
+    "options": [
+     "Swimming fast",
+     "Being part of a group that knows you",
+     "Living near a pool"
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "The last sentence: be “somewhere people will miss you”."
+   }
+  ]
+ },
+ {
+  "unit": 9,
+  "title": "Grandma's Secret Ingredient",
+  "text": [
+   "When Mei opened her small restaurant, she promised her customers that every dish came from her grandmother's kitchen. There was only one problem. The dumplings tasted wrong.",
+   "She called her grandmother in Chengdu. Grandma told her to add more ginger. Mei added more ginger. The next day, Grandma advised her to use older vinegar. The dumplings were good, but they were not Grandma's.",
+   "\"Are you hiding something?\" Mei asked. Grandma denied it. Then she laughed and admitted that she had never measured anything in her life.",
+   "In the end, Mei invited her to visit. For three days, Grandma stood in the restaurant kitchen, and Mei wrote down everything. On the last day, she saw it. Before folding each dumpling, Grandma stopped, looked at the person who was going to eat it, and made it bigger or smaller, softer or hotter.",
+   "\"You asked me for a recipe,\" Grandma explained. \"You didn't ask me who I was cooking for.\"",
+   "Now Mei's cooks can see the dining room from the kitchen. A customer once asked what the secret ingredient was. Mei replied that it was free, but that you had to look up to find it."
+  ],
+  "questions": [
+   {
+    "qid": "st9-q1",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What was the problem with Mei's dumplings?",
+    "options": [
+     "They were too expensive.",
+     "They didn't taste like her grandmother's.",
+     "Customers sent them back."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "Paragraph 1: “The dumplings tasted wrong.”"
+   },
+   {
+    "qid": "st9-q2",
+    "instr": "",
+    "kind": "gap",
+    "prompt": "Grandma told Mei to add more [ginger].",
+    "explain": "Paragraph 2."
+   },
+   {
+    "qid": "st9-q3",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What did Grandma admit?",
+    "options": [
+     "She never measured anything.",
+     "She had hidden an ingredient.",
+     "She didn't like the restaurant."
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "Paragraph 3: she “admitted that she had never measured anything in her life”."
+   },
+   {
+    "qid": "st9-q4",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What did Grandma do before folding each dumpling?",
+    "options": [
+     "She tasted it.",
+     "She checked the recipe.",
+     "She looked at the person who would eat it."
+    ],
+    "correct": [
+     2
+    ],
+    "explain": "Paragraph 4: she looked at the person and changed the dumpling for them."
+   },
+   {
+    "qid": "st9-q5",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What is the “secret ingredient”?",
+    "options": [
+     "Old vinegar",
+     "Thinking about each customer",
+     "A special kind of flour"
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "It is free, and you have to look up (at the person) to find it."
+   }
+  ]
+ },
+ {
+  "unit": 10,
+  "title": "The Bus Shelter Library",
+  "text": [
+   "The bus shelter on Mill Road, which had no roof for two years, is now the most popular place in the town.",
+   "It began with a complaint. Aisha, who is a student, waited there every morning in the rain. She wrote to the council, which answered that there was no money. She wrote to the local newspaper, which printed her letter on page nineteen.",
+   "One reader noticed it. Frank, a builder who had once slept in that shelter when he was homeless, arrived on Saturday with some wood. \"I know that bench,\" he said. By Sunday evening, there was a roof. By Monday, someone had left a book on the seat with a note that said, \"Take me with you.\"",
+   "Today there are two shelves of books, a box of umbrellas that anyone can borrow, and a list of phone numbers for people who need a bed, a meal or a lawyer. The council, which had said no, now pays for the light.",
+   "Aisha has finished her studies, and she no longer takes that bus. But she still goes there on Fridays, when she fills the empty spaces on the shelves."
+  ],
+  "questions": [
+   {
+    "qid": "st10-q1",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What was wrong with the bus shelter?",
+    "options": [
+     "It had no roof.",
+     "It had no seat.",
+     "It was too far away."
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "Paragraph 1: it “had no roof for two years”."
+   },
+   {
+    "qid": "st10-q2",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What did the council say at first?",
+    "options": [
+     "It would help next year.",
+     "The shelter was not important.",
+     "There was no money."
+    ],
+    "correct": [
+     2
+    ],
+    "explain": "Paragraph 2: it “answered that there was no money”."
+   },
+   {
+    "qid": "st10-q3",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "Why was the shelter special to Frank?",
+    "options": [
+     "He had built it.",
+     "He had slept there when he was homeless.",
+     "He took the bus every day."
+    ],
+    "correct": [
+     1
+    ],
+    "explain": "Paragraph 3: he “had once slept in that shelter when he was homeless”."
+   },
+   {
+    "qid": "st10-q4",
+    "instr": "",
+    "kind": "gap",
+    "prompt": "Anyone can borrow one of the [umbrellas].",
+    "explain": "Paragraph 4."
+   },
+   {
+    "qid": "st10-q5",
+    "instr": "",
+    "kind": "mc",
+    "prompt": "What does Aisha do on Fridays?",
+    "options": [
+     "She puts more books on the shelves.",
+     "She takes the bus to college.",
+     "She writes to the newspaper."
+    ],
+    "correct": [
+     0
+    ],
+    "explain": "The last paragraph: “she fills the empty spaces on the shelves.”"
+   }
+  ]
+ }
+]

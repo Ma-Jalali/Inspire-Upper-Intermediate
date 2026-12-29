@@ -8187,8 +8187,8 @@
   html #app .ins-t{flex:1;min-width:0;display:flex;flex-direction:column;}
   html #app .ins-t b{font-family:var(--font-display);font-weight:800;font-size:15.5px;color:var(--ink);}
   html #app .ins-t small{font-size:12px;color:var(--ink-soft);line-height:1.4;}
-  html #app .ins-go{border:none;cursor:pointer;font:inherit;font-family:var(--font-head);font-weight:800;font-size:13px;color:#fff;padding:8px 14px;border-radius:999px;background:var(--g-crimson);}
-  html #app .ins-x{border:none;background:none;color:var(--ink-soft);cursor:pointer;padding:4px;font-size:13px;}
+  html #app .ins-go{border:none;cursor:pointer;font:inherit;font-family:var(--font-head);font-weight:800;font-size:13.5px;color:#fff;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--g-crimson);}
+  html #app .ins-x{border:none;background:none;color:var(--ink-soft);cursor:pointer;width:44px;height:44px;margin:0 -10px 0 -8px;padding:0;font-size:14px;flex:none;}
   .ins-steps{margin:6px 0 10px;padding-left:22px;line-height:1.7;font-size:15px;color:var(--ink);}
   .ins-steps li{margin:6px 0;}
   .ins-i{width:18px;height:18px;vertical-align:-3px;color:#3D90F0;}
@@ -8456,17 +8456,17 @@
   /* scores use calmer colours than attendance: green for 80+, a calm sky blue for 65-79 and a warm,
      sunny gold under 65. Red reads as danger and makes students anxious about a single test. */
   /* fresh emerald, a clear modern blue and a soft sunshine yellow (dark text on it, so it reads well) */
-  #maPanel[aria-labelledby="maTab-scores"]{--good:#12B886;--good-a:#5BE0B0;--ok:#2E8FE0;--ok-a:#86C8F7;--low:#E58A12;--low-a:#FFC062;--low-ink:#fff;}
-  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"]{--good:#0CA678;--good-a:#2FCB98;--ok:#1E73C2;--ok-a:#4FA6EC;--low:#F5A53B;--low-a:#FFC062;--low-ink:#fff;}
-  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.good b{color:#38D9A9;} html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.ok b{color:#8CCBF8;}
-  #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.low b{color:#D97A0B;}
-  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"] .ma-wbar.low b{color:#F5A53B;}
+  #maPanel.sc-tone{--good:#12B886;--good-a:#5BE0B0;--ok:#2E8FE0;--ok-a:#86C8F7;--low:#E58A12;--low-a:#FFC062;--low-ink:#fff;}
+  html[data-theme="dark"] #maPanel.sc-tone{--good:#0CA678;--good-a:#2FCB98;--ok:#1E73C2;--ok-a:#4FA6EC;--low:#F5A53B;--low-a:#FFC062;--low-ink:#fff;}
+  html[data-theme="dark"] #maPanel.sc-tone .ma-wbar.good b{color:#38D9A9;} html[data-theme="dark"] #maPanel.sc-tone .ma-wbar.ok b{color:#8CCBF8;}
+  #maPanel.sc-tone .ma-wbar.low b{color:#D97A0B;}
+  html[data-theme="dark"] #maPanel.sc-tone .ma-wbar.low b{color:#F5A53B;}
   .ma-key.k-great{background:#12B886;} .ma-key.k-good{background:#2E8FE0;} .ma-key.k-grow{background:#E58A12;}
   html[data-theme="dark"] .ma-key.k-great{background:#38D9A9;} html[data-theme="dark"] .ma-key.k-good{background:#5EB2F2;} html[data-theme="dark"] .ma-key.k-grow{background:#F5A53B;}
   .ma-key.k-great,.ma-key.k-good,.ma-key.k-grow{border-radius:50%;}
   /* the score chart: a calm violet for the exam and teal for writing, never red */
-  #maPanel[aria-labelledby="maTab-scores"]{--c-exam:#AE3EC9;--c-wr:#15AABF;}
-  html[data-theme="dark"] #maPanel[aria-labelledby="maTab-scores"]{--c-exam:#DA77F2;--c-wr:#3BC9DB;}
+  #maPanel.sc-tone{--c-exam:#AE3EC9;--c-wr:#15AABF;}
+  html[data-theme="dark"] #maPanel.sc-tone{--c-exam:#DA77F2;--c-wr:#3BC9DB;}
   /* the student card */
   .ma-card-id{--av-glow:#E0453C;position:relative;overflow:hidden;isolation:isolate;margin:6px 0 14px;padding:22px 20px 18px;border-radius:30px;color:#fff;
     background:
@@ -10223,6 +10223,127 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   @media (hover:hover){ .mbx-li:hover{background:color-mix(in srgb, var(--fill) 60%, transparent);} .mbx-li.on:hover{background:var(--fill);} .mbx-back:hover,.mbx-starts button:hover,.mbx-opt:hover{background:var(--fill);} .mbx-clip:hover{background:color-mix(in srgb, var(--ink) 7%, transparent);}
     .mbx-page .mbx-sheet{left:max(10px,calc(50% - 380px));right:auto;bottom:74px;width:292px;padding:8px;border-radius:24px;box-shadow:0 0 0 1px var(--hr),0 24px 50px -18px rgba(10,16,34,.4);} .mbx-sheet h3,.mbx-page .mbx-no{display:none;} .mbx-veil{background:none;} .mbx-opt{min-height:58px;} .mbx-opt > i{width:42px;height:42px;border-radius:14px;} .mbx-opt + .mbx-opt::before{left:65px;} }
   @media (prefers-reduced-motion: reduce){ .mbx-page *,.mbx-send::after{transition:none !important;animation:none !important;} }
+
+  /* ===== v193: the profile as the student's home base =====
+     Today, Progress, Reports, Library, Me. One blue for "do this", one filled button per screen. */
+  html #app .ma-root,html #app .hwp{--hw:#1F74C4;--hwt:#1A67B0;--hw2:#DCEBFA;}
+  html[data-theme="dark"] #app .ma-root,html[data-theme="dark"] #app .hwp{--hw:#2C82D4;--hwt:#8CC6FA;--hw2:#24405F;}
+  /* the student card, smaller, so that tonight's homework is on the first screen */
+  html #app .ma-root .ma-card-id{padding:14px 16px 8px;margin:4px 0 12px;}
+  html #app .ma-root .ma-card-id .acct-av.xl{width:58px;height:58px;font-size:26px;} html #app .ma-root .ma-card-id .acct-av.xl.av-emoji{font-size:58px;}
+  html #app .ma-root .ma-av-edit{width:22px;height:22px;} html #app .ma-root .ma-av-edit svg{width:11px;height:11px;}
+  html #app .ma-root .ma-id-top{gap:13px;} html #app .ma-root .ma-card-id .ma-name{font-size:23px;margin:0 0 3px;}
+  html #app .ma-root .ma-card-id .ma-chip{font-size:12px;padding:3px 9px;}
+  html #app .ma-root .ma-stats{position:relative;margin-top:11px;padding-top:4px;} html #app .ma-root button.ma-stat{min-height:44px;justify-content:center;}
+  html #app .ma-root .ma-stat b{font-size:21px;} html #app .ma-root .ma-stat b small{font-size:13px;}
+  html #app .idsky{position:absolute;right:-4px;top:33px;width:158px;color:color-mix(in srgb, var(--av-glow) 78%, #123);opacity:.2;pointer-events:none;stroke:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);}
+  html[data-theme="dark"] #app .idsky{color:color-mix(in srgb, var(--av-glow) 45%, #fff);opacity:.17;}
+  html #app .ma-root .ma-tabs{margin:12px 0;} html #app .ma-root .ma-tabs .ma-tl{position:relative;} html #app .ma-root .ma-tabs .ma-tab-dot{position:absolute;right:-5px;top:-5px;margin:0;} html #app .ma-root .ma-tabs button{min-height:44px;}
+
+  /* tonight's homework: the harbour, then the three parts */
+  html #app .ma-root .hwc{padding:0;overflow:hidden;margin-bottom:0;}
+  .sea{position:relative;height:186px;overflow:hidden;background:linear-gradient(#17356B,#C98BA0 70%,#0F2C58);} .sea.by-day{background:linear-gradient(#1C69BC,#D5EEFA 62%,#15619F);}
+  .dusk{display:block;width:100%;height:100%;stroke:none;}
+  .sea-t{position:absolute;left:18px;right:56px;top:15px;} .sea-t h2{margin:0;font:800 22px/1.15 var(--font-display);letter-spacing:-.02em;color:#fff;text-wrap:balance;}
+  .sea-t p{margin:3px 0 0;font:600 14.5px/1.3 var(--font-head);color:#EAF2FD;} .by-day .sea-t p{color:#fff;}
+  .hwb{padding:6px 18px 13px;}
+  html #app .pt{display:flex;align-items:center;gap:13px;width:100%;min-height:58px;padding:8px 0;margin:0;border:0;background:none;text-align:left;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent;}
+  html #app button.pt{cursor:pointer;} html #app .pt + .pt{border-top:1px solid var(--line);}
+  .pt .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 var(--font-head);background:var(--hw2);color:var(--hwt);}
+  .pt.ok .n{background:#FFD978;color:#5B3B00;} .pt.nx .n{background:var(--hw);color:#fff;} .pt .n svg{width:17px;height:17px;stroke:none;}
+  .pt .pt-t{flex:1;min-width:0;} .pt .pt-t b{display:block;font:700 16px/1.25 var(--font-head);color:var(--ink);text-wrap:pretty;} .pt .pt-t small{display:block;margin-top:1px;font:500 13.5px/1.3 var(--font-head);color:var(--ink-soft);}
+  .pt .sc{flex:none;font:800 16px/1 var(--font-head);color:var(--ink);} html #app .pt svg.cv{flex:none;width:18px;height:18px;color:var(--ink-soft);stroke:none;}
+  .pt.so .n,.pt.ov .n{background:var(--line);color:var(--ink-soft);}
+  .pt.xt .n{background:color-mix(in srgb, #F5B93E 24%, var(--surface));} .pt.xt .n svg{width:19px;height:19px;color:#A86A00;} html[data-theme="dark"] .pt.xt .n svg{color:#FFD27A;}
+  html #app .go{flex:none;border:0;border-radius:999px;background:var(--hw);color:#fff;font:800 16px/1 var(--font-head);min-height:44px;padding:0 26px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--ma-spring, ease);}
+  html #app .go:active,html #app button.pt:active .n{transform:scale(.95);} html #app .go:focus-visible,html #app .pt:focus-visible,html #app .wk button:focus-visible,html #app .td-h button:focus-visible,html #app .more:focus-visible{outline:2px solid var(--hw);outline-offset:2px;}
+  .cnt{margin:4px 0 0;padding-top:11px;border-top:1px solid var(--line);font:500 13.5px/1.4 var(--font-head);color:var(--ink-soft);}
+  html[data-textsize="large"] .sea{height:158px;}
+  @media (max-width:370px){ html #app .sea-t h2{font-size:20.5px;} html #app .idsky{width:132px;} }
+  @media (max-height:700px){ .sea,html[data-textsize="large"] .sea{height:134px;} .hwc .pt.ok .pt-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .sea-t{top:12px;} html #app .sea-t h2{font-size:20.5px;} html #app .hwc .pt.ok{min-height:44px;padding:5px 0;} .hwc .pt.ok .pt-t small{display:none;} .hwc .pt.ok .n{width:28px;height:28px;} html #app .hwc .pt.ok .pt-t{padding-left:2px;} }
+
+  /* from Mark: the postcards */
+  html #app .frm{margin:18px 3px 20px;display:flex;flex-direction:column;gap:14px;} html #app .frm .mbx-row{margin:0 -3px;}
+  html #app .frm-more{align-self:center;margin:-6px 0 -8px;min-height:44px;padding:0 14px;border:0;background:none;font:700 14px/1 var(--font-head);color:var(--hwt);cursor:pointer;}
+  html #app .ma-root .hwc + .wkc{margin-top:14px;}
+
+  /* this week */
+  html #app .ma-root .wkc{padding:12px 14px 15px;margin-bottom:0;}
+  .td-h{display:flex;align-items:center;justify-content:space-between;padding:0 4px;} .td-h h2{margin:0;font:800 18px/1.2 var(--font-head);color:var(--ink);}
+  html #app .td-h button{border:0;background:none;min-height:44px;font:700 14px/1 var(--font-head);color:var(--hwt);padding:0 4px;margin-right:-4px;cursor:pointer;}
+  .wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:2px;}
+  html #app .wk button{background:none;border:0;border-radius:18px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0 9px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s;}
+  .wk b{font:700 14px/1 var(--font-head);} .wk small{font:600 12px/1 var(--font-head);color:var(--ink-soft);white-space:nowrap;} .wk svg,.hwd-r svg{display:block;width:46px;height:46px;stroke:none;}
+  html #app .wk .today{background:var(--hw2);} .wk .today small,.wk .today b{color:var(--hwt);} html:not([data-theme="dark"]) .wk .today small{color:#175A9A;}
+  .rg circle{fill:none;stroke-width:5.4;stroke:var(--hw2);} .wk .today .rg circle{stroke:color-mix(in srgb, var(--hw) 22%, var(--hw2));} .rg circle.on,.wk .today .rg circle.on{stroke:var(--hw);} .rg .tk{stroke:var(--hwt);fill:none;}
+  .wk .dim{opacity:.5;}
+  .wk-say{margin:10px 4px 0;font:500 13.5px/1.4 var(--font-head);color:var(--ink-soft);} .wk-say:empty{display:none;}
+
+  /* Progress */
+  html #app .more{display:flex;align-items:center;justify-content:space-between;width:100%;padding:17px 18px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;} html #app .more b{font:700 16px/1.2 var(--font-head);color:var(--ink);} html #app .more svg{width:18px;height:18px;color:var(--ink-soft);stroke:none;}
+  .prg .ma-legend{display:none;} html #app .prg .goal-change{min-height:44px;margin:-12px 0;}
+  html #app .prg .goal-opt{min-height:44px;}
+  html #app .sub-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;margin:-4px 0 6px -4px;border:0;background:none;font:700 15px/1 var(--font-head);color:var(--hwt);cursor:pointer;} html #app .sub-back svg{width:18px;height:18px;stroke:none;}
+
+  /* a note on Home: the same postcard */
+  html #app .hm-note{margin:16px 3px 14px;} .hm-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+  html #app .hm-foot button{min-height:44px;border:0;cursor:pointer;font:700 14.5px/1 var(--font-head);} html #app .hm-foot .hm-more{background:none;color:var(--ink-soft);padding:0 6px;} html #app .hm-foot .hm-ok{margin-left:auto;border-radius:999px;padding:0 22px;background:#1F74C4;color:#fff;}
+
+  /* doing homework: the same blue as Today, and easy to tap */
+  html #hwSheet .hw-x{width:44px;height:44px;} html #hwSheet .hw-send{min-height:48px;font-size:16px;line-height:1.2;background:#1F74C4;box-shadow:none;} html[data-theme="dark"] #hwSheet .hw-send{background:#2C82D4;}
+  html #hwSheet .hw-send.ghost{background:var(--surface);} html #hwSheet .hw-gap,html #hwSheet .hw-dd{font-size:16px;min-height:44px;}
+  html #hwSheet .hw-foot .hw-send:last-child:not(:first-child){flex:1 1 auto;} html #hwSheet .hw-lesson{min-height:44px;}
+  html #hwSheet .hw-inline .hw-ctl{margin-top:4px;margin-bottom:4px;} html #hwSheet .hw-fix{font-size:14px;} html #hwSheet .hw-match-opts span{padding-left:1.7em;} html #hwSheet .hw-match-opts b{display:inline-block;width:1.7em;margin:0 0 0 -1.7em;}
+
+  .hw-ask{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:14px 16px;margin:0 0 14px;border-radius:20px;background:color-mix(in srgb, #1F74C4 10%, var(--surface));}
+  .hw-ask-i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1F74C4;color:#fff;} .hw-ask-i svg{width:22px;height:22px;} .hw-ask p{flex:1;min-width:180px;margin:0;font:500 15px/1.4 var(--font-head);color:var(--ink);} .hw-ask p b{font-weight:700;}
+  .hw-ask > div{display:flex;gap:8px;margin-left:auto;} html .hw-ask button{min-height:44px;padding:0 20px;border:0;border-radius:999px;font:700 15px/1 var(--font-head);cursor:pointer;} html .hw-ask .no{background:none;color:var(--ink-soft);} html .hw-ask .yes{background:#1F74C4;color:#fff;}
+
+  /* the Library: shelves of real things, not a wall of icons */
+  .lb2{display:flex;flex-direction:column;gap:22px;} .lb2 h2,.lbl h2{margin:0;font:800 19px/1.2 var(--font-head);letter-spacing:-.01em;color:var(--ink);}
+  .feat{display:flex;gap:18px;align-items:center;padding:4px 2px 0;} .ft{min-width:0;flex:1;} .ft p{margin:6px 0 0;font:italic 500 17px/1.42 'Source Serif 4',Georgia,serif;color:var(--ink);text-wrap:pretty;} html #app .ft .go{margin-top:14px;}
+  html #app .bk{position:relative;flex:none;width:112px;aspect-ratio:120/164;padding:0;border:0;border-radius:4px 9px 9px 4px;overflow:hidden;background:var(--bb);text-align:left;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 1px rgba(20,25,45,.25),0 10px 16px -7px rgba(20,25,45,.45);transition:transform .35s var(--ma-spring, ease);}
+  html #app .bk:active,html #app .pd:active .pd-a,html #app .rc:active .rc-a{transform:translateY(-3px);} html #app .bk > svg{position:absolute;inset:0;width:100%;height:100%;stroke:none;}
+  .bk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(255,255,255,.28) 3.5%,rgba(0,0,0,.14) 6.5%,transparent 9%,transparent 94%,rgba(255,255,255,.2));}
+  .bk b{position:absolute;left:14px;right:7px;top:10px;font:800 14.5px/1.1 var(--font-display);letter-spacing:-.015em;color:var(--bc);text-wrap:balance;overflow-wrap:break-word;} .bk.lg b{right:4px;font-size:12.5px;line-height:1.08;text-wrap:wrap;} html #app .gr .bk b{font-size:17px;left:18px;right:9px;top:13px;} html #app .gr .bk.lg b{font-size:15.5px;}
+  html #app .bk.big{width:142px;} .bk.big b{font-size:18.5px;top:13px;left:17px;} .bk.big.lg b{font-size:16px;}
+  .lb2 .ok,.lbl .ok{position:absolute;right:7px;bottom:7px;z-index:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFD978;color:#5B3B00;box-shadow:0 1px 3px rgba(0,0,0,.35);} html #app .ok svg{width:15px;height:15px;stroke:none;}
+  /* the title keeps its size against the cover, whatever the cover's width (older phones use the sizes above) */
+  @supports (width:1cqw){ html #app .bk{container-type:inline-size;} html #app .bk b,html #app .gr .bk b{font-size:12.4cqw;left:12cqw;right:5cqw;top:8.5cqw;} html #app .bk.lg b,html #app .gr .bk.lg b{font-size:10.8cqw;right:3cqw;} }
+  .sh{min-width:0;} .sh-h{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:-6px 2px 2px;} html #app .sh-h button{min-height:44px;border:0;background:none;padding:0 4px;margin-right:-4px;font:700 14px/1 var(--font-head);color:var(--hwt);cursor:pointer;}
+  .row{display:flex;gap:13px;margin:0 -16px;padding:2px 18px 0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:18px;scrollbar-width:none;} .row::-webkit-scrollbar{display:none;}
+  .bks{align-items:flex-end;gap:11px;padding-top:8px;margin-top:-6px;} .ledge{display:block;height:13px;margin:0 -16px;background:linear-gradient(#D9A06B,#B97A48 45%,#96592F);box-shadow:0 9px 13px -6px rgba(60,35,15,.4);position:relative;z-index:1;} html[data-theme="dark"] .ledge{background:linear-gradient(#8E6240,#6E4629 45%,#4E2F1A);}
+  html #app .pd,html #app .rc{flex:none;width:132px;align-self:flex-start;border:0;background:none;padding:0;text-align:left;color:var(--ink);cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;}
+  .pd-a{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:1;background:var(--hw2);transition:transform .35s var(--ma-spring, ease);} html #app .pd-a > svg{width:100%;height:100%;display:block;stroke:none;}
+  .pd-a .pl{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:#fff;color:#141824;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.25);} html #app .pd-a .pl svg{width:20px;height:20px;stroke:none;} .pd-a .ok{right:auto;left:8px;bottom:8px;}
+  .pd b{display:block;margin-top:9px;font:700 14.5px/1.27 var(--font-head);text-wrap:pretty;overflow-wrap:break-word;}
+  html #app .rc{width:150px;} .rc-a{position:relative;display:block;aspect-ratio:3/2;transition:transform .35s var(--ma-spring, ease);} html #app .rc-a > svg{width:100%;display:block;stroke:none;filter:drop-shadow(0 6px 7px rgba(20,25,45,.25));} .rc b{display:block;margin-top:8px;font:700 14.5px/1.25 var(--font-head);} .rc small{display:block;margin-top:1px;font:500 13px/1.3 var(--font-head);color:var(--ink-soft);}
+  .rc .dsc{transform-origin:98px 50px;}
+  .pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;} html #app .pr .qa{border:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  html #app .pr .qa-ico{width:66px;height:66px;border-radius:21px;} html #app .pr .qa > span:last-child{font:700 15px/1.1 var(--font-head);color:var(--ink);}
+  /* one list */
+  .lbl h2{margin:2px 2px 12px;font:800 26px/1.1 var(--font-display);letter-spacing:-.02em;} .lbl h3{margin:22px 2px 11px;font:700 15px/1.3 var(--font-head);color:var(--ink-soft);} .lbl h2 + section h3{margin-top:0;}
+  .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;} html #app .gr .bk,html #app .gr .pd,html #app .gr .rc{width:100%;}
+  @media (min-width:560px){ .lbl.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;} .lbl.duo > h2{grid-column:1/-1;margin-bottom:-8px;} .lbl.duo h3{margin-top:0;} .gr2{grid-template-columns:repeat(4,minmax(0,1fr));} .pr{grid-template-columns:repeat(6,minmax(0,1fr));} }
+  html #app .ma-root .lrs{padding:4px 16px;} html #app .lr{display:flex;align-items:center;gap:13px;width:100%;min-height:60px;padding:8px 0;border:0;background:none;text-align:left;color:var(--ink);cursor:pointer;} html #app .lr + .lr{border-top:1px solid var(--line);}
+  .lr-t{flex:1;min-width:0;} .lr-t b{display:block;font:700 16px/1.25 var(--font-head);} .lr-t small{display:block;margin-top:1px;font:500 13.5px/1.3 var(--font-head);color:var(--ink-soft);} html #app .lr svg.cv{flex:none;width:18px;height:18px;color:var(--ink-soft);stroke:none;}
+  .lr-n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 16px/1 var(--font-head);background:var(--hw2);color:var(--hwt);} .lr .ok{position:static;box-shadow:none;}
+  html #app .lr .qa{display:block;flex:none;width:40px;height:40px;padding:0;background:none;box-shadow:none;border:0;} html #app .lr .qa-ico{width:40px;height:40px;border-radius:12px;}
+  html #app .bk:focus-visible,html #app .pd:focus-visible,html #app .rc:focus-visible,html #app .lr:focus-visible,html #app .sh-h button:focus-visible{outline:2px solid var(--hw);outline-offset:2px;}
+
+  /* the two score boxes share the card on narrow phones instead of pushing past its edge */
+  .ma-root .ma-tiles{grid-template-columns:repeat(2,minmax(0,1fr));} .ma-root .ma-tile{min-width:0;}
+  @media (max-width:420px){ html #app .ma-root .ma-tile{gap:9px;padding:12px 10px;} html #app .ma-root .ma-tile-v{font-size:27px;} html #app .ma-root .ma-tile-v small{font-size:11.5px;margin-left:1px;} }
+  @media (max-width:370px){ .ma-root .ma-tiles{grid-template-columns:1fr;} }
+  /* the homework page */
+  .hwp .hwp-h{margin:4px 2px 16px;} .hwp .hwp-h h1{margin:0;font:800 30px/1.1 var(--font-display);letter-spacing:-.025em;color:var(--ink);} .hwp .hwp-h p{margin:5px 0 0;font:500 15px/1.4 var(--font-head);color:var(--ink-soft);}
+  html #app .hwp .hwd{padding:0;overflow:hidden;} .hwd summary,.hwd .hwd-s{display:flex;align-items:center;gap:13px;min-height:62px;padding:9px 16px;box-sizing:border-box;list-style:none;} .hwd summary{cursor:pointer;} .hwd summary::-webkit-details-marker{display:none;}
+  .hwd-r{flex:none;} .hwd-r svg{width:42px;height:42px;} .hwd-t{flex:1;min-width:0;} .hwd-t b{display:block;font:800 17px/1.25 var(--font-head);color:var(--ink);} .hwd-t small{display:block;margin-top:1px;font:500 13.5px/1.35 var(--font-head);color:var(--ink-soft);}
+  html #app .hwd summary > svg{flex:none;width:18px;height:18px;color:var(--ink-soft);stroke:none;transition:transform .35s var(--ma-spring, ease);} html #app .hwd[open] summary > svg{transform:rotate(90deg);}
+  .hwd-b{padding:0 16px 12px;} .hwd-b > .pt:first-child{border-top:1px solid var(--line);} .hwd .cnt{padding-bottom:2px;}
+  html #app .hwp .jfy-card{min-height:62px;box-sizing:border-box;} html #app .hwp .jfy-card .go{padding:0 20px;font-size:15px;}
+  html #app .hwp .hw-how summary{min-height:44px;}
+  .hwp-sec{margin:20px 4px 9px;font:800 18px/1.2 var(--font-head);color:var(--ink);}
 </style>
 </head>
 <body>
@@ -10316,6 +10437,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   <button class="fmt-done" onmousedown="event.preventDefault()" onclick="hideFormatBar()">Done</button>
 </div>
 
+<script src="art/profile-art.js"></script>
 <script>
 /* ============================================================
    SUPABASE-BACKED STORAGE — drop-in replacement for window.storage
@@ -10554,6 +10676,10 @@ function hiddenInPath(id){
   for(let i=0;i<path.length;i++){ const p = findPage(state.pages, path[i]); if(p && p.hidden) return true; }
   return false;
 }
+/* Thursday's short texts: a hidden one isn't listed for students at all (other hidden pages show a lock and "Opens soon"),
+   and none of them counts towards the page's done tick: they are homework, not a part of the unit */
+function isShortText(p){ return /^Short text/i.test((p && p.title) || ''); }
+function listedKids(p){ return (p.children || []).filter(function(c){ return !(isShortText(c) && isLockedForViewer(c.id)); }); }
 function isLockedForViewer(id){ return !teacherView && !editMode && hiddenInPath(id); }
 function toggleHidden(id){
   const p = findPage(state.pages, id);
@@ -12431,7 +12557,7 @@ function switchTab(tab){
   const dir = main ? 'tab' : (TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(selectedTab) ? 'push' : 'pop');
   navigate(dir, function(){ selectedTab=tab; pageStack=[]; addMenuOpenFor=null; render(); }); }
 function openPage(id){ navigate('push', function(){ pageStack.push(id); addMenuOpenFor=null; noteRecentPage(id); render(); }); }
-function goBack(){ if(blogIsOpen()){ blogBack(); return; } if(readingIsOpen()){ closeReading(); return; } navigate('pop', function(){ pageStack.pop(); addMenuOpenFor=null; render(); }); }
+function goBack(){ if(blogIsOpen()){ blogBack(); return; } if(readingIsOpen()){ closeReading(); return; } if(libFrom && pageStack.length < 2){ libReturn(); return; } navigate('pop', function(){ pageStack.pop(); addMenuOpenFor=null; render(); }); }
 function goHome(){ navigate('pop', function(){ pageStack=[]; render(); }); }
 function goToStackIndex(j){ navigate('pop', function(){ pageStack = pageStack.slice(0,j+1); render(); }); }
 function pathToRoot(id){
@@ -14021,7 +14147,52 @@ function soundsBannerHTML(){
 /* ================= v98: study reminders (local notifications) ================= */
 let reminderPrefs = Object.assign({on:false, time:'19:00'}, deviceGet('reminder-prefs', null) || {});
 let _reminderTimer = null;
+/* v193: a signed-in student gets homework reminders instead: one message a day at most, only when a part is waiting.
+   The server decides what to say; the phone keeps only on/off and the time */
+function hwRemindTime(){
+  const k = deviceGet('reminder-prefs', null);
+  return k && k.time && (k.on || k.time !== '19:00') ? k.time : '12:30';
+}
+async function hwRemindOn(){
+  const time = hwRemindTime();
+  if(!pushSupported()) return 'no';
+  if(Notification.permission === 'default'){ try{ await Notification.requestPermission(); }catch(e){} }
+  if(Notification.permission !== 'granted') return 'blocked';
+  reminderPrefs = {on:true, time:time, user:acct.profile.username}; deviceSet('reminder-prefs', reminderPrefs);
+  if(await pushSync()) return 'on';
+  reminderPrefs.on = false; deviceSet('reminder-prefs', reminderPrefs);
+  return 'error';
+}
+const HW_REMIND_SAY = {no:'Reminders don\u2019t work in this browser.', blocked:'Notifications are blocked for this app. You can allow them in your phone\u2019s settings.', error:'Reminders couldn\u2019t be turned on. Check your internet, then try again in Settings.'};
+function reminderForget(){ reminderPrefs = {on:false, time:'19:00'}; try{ localStorage.removeItem('cbh-reminder-prefs'); localStorage.removeItem('cbh-hw-remind'); }catch(e){} }
+/* should the question be on the screen now? Three times at most, 14 days apart */
+function hwRemindAsk(){
+  const user = acct && acct.profile && acct.profile.username; if(!user || reminderPrefs.on) return false;
+  const phone = isIOS() && !isStandalone();
+  if(!phone && (!pushSupported() || Notification.permission === 'denied')) return false;
+  let k = deviceGet('hw-remind', null); if(!k || k.user !== user) k = {user:user, asked:0, next:0};
+  if(k.asked >= 3 || Date.now() < k.next) return false;
+  deviceSet('hw-remind', {user:user, asked:k.asked + 1, next:Date.now() + 14 * 864e5});
+  return true;
+}
+function hwRemindHTML(){
+  const a = acctHw && acctHw.ask; if(!a) return '';
+  const bell = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a5.500 5.500 0 0 0-5.500 5.500c0 5-2 6.500-2 6.500h15s-2-1.500-2-6.500A5.500 5.500 0 0 0 12 3.500zM10 18.500a2.100 2.100 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(a !== 'ask') return '<section class="hw-ask" role="status"><span class="hw-ask-i">'+bell+'</span><p>'+escapeHtml(a)+'</p></section>';
+  return '<section class="hw-ask"><span class="hw-ask-i">'+bell+'</span><p><b>Want a reminder when homework is waiting?</b></p><div><button class="no" onclick="acctHw.ask=\'\';acctHwPaint()">Not now</button><button class="yes" onclick="hwRemindYes()">Yes</button></div></section>';
+}
+async function hwRemindYes(){
+  const h = acctHw;
+  if(isIOS() && !isStandalone()){ h.ask = ''; acctHwPaint(); openIosInstall(); return; }
+  const r = await hwRemindOn(); if(acctHw !== h) return;
+  h.ask = r === 'on' ? 'Reminders are on. If homework is waiting, you\u2019ll get one message a day at ' + reminderPrefs.time + '. You can change the time in Settings.' : HW_REMIND_SAY[r];
+  acctHwPaint();
+}
 async function toggleStudyReminders(){
+  if(acctSignedIn() && !reminderPrefs.on){
+    const r = await hwRemindOn(); if(r !== 'on') showMiniToast(HW_REMIND_SAY[r]);
+    render(); return;
+  }
   if(!reminderPrefs.on && typeof Notification !== 'undefined' && Notification.permission === 'default'){
     try{ await Notification.requestPermission(); }catch(e){}
   }
@@ -14040,12 +14211,12 @@ function setReminderTime(v){
 }
 function armReminderTimer(){
   clearInterval(_reminderTimer);
-  if(!reminderPrefs.on) return;
+  if(!reminderPrefs.on || acctSignedIn()) return;
   checkReminderDue();
   _reminderTimer = setInterval(checkReminderDue, 60000);
 }
 function checkReminderDue(){
-  if(!reminderPrefs.on) return;
+  if(!reminderPrefs.on || acctSignedIn()) return;
   const today = dayKey();
   if(deviceGet('reminder-shown', '') === today) return;       /* already nudged today */
   const act = deviceGet('activity', {});
@@ -14129,7 +14300,7 @@ function quizIdsIn(blocks, out){
 }
 function partDone(p){
   const q = quizIdsIn(p.blocks);
-  (p.children||[]).forEach(function(c){ quizIdsIn(c.blocks, q); });
+  (p.children||[]).forEach(function(c){ if(!isShortText(c)) quizIdsIn(c.blocks, q); });
   if(q.length) return q.every(function(id){ return quizScores[id] && quizScores[id].length; });
   return !!visitedPages[p.id] && ((p.blocks||[]).length > 0);
 }
@@ -16208,6 +16379,8 @@ function openDeepLink(){
   if(openDuelFromHash()) return true;
   /* a phone notification about a new message opens it: ./#messages */
   if(location.hash === '#messages'){ history.replaceState(null, '', location.href.split('#')[0]); mbxPoll(true).then(function(ok){ if(ok) mbxOpen(); }); return true; }
+  /* a homework reminder opens Today: ./#today */
+  if(location.hash === '#today'){ history.replaceState(null, '', location.href.split('#')[0]); acctGo('today'); return true; }
   const m = (location.hash||'').match(/^#b=([^:]+):(.+)$/);
   if(!m) return false;
   const pageId = m[1], blockId = m[2];
@@ -16618,6 +16791,8 @@ function savePinSet(){
 let _lastViewKey = null;
 function render(){
   const app = document.getElementById('app');
+  /* back on a main page: whatever was opened from the Library is finished */
+  if(libFrom && !pageStack.length && !readingIsOpen() && ['home','dictionary','cards','settings','search','account','homework'].indexOf(selectedTab) >= 0) libFrom = null;
   const viewKey = selectedTab + '|' + pageStack.join('>') + (readingIsOpen() ? '|rd:' + readingOpen.block : '') + (blogIsOpen() ? '|cb:' + blogOpen.mode + ':' + (blogOpen.post||'') : '');
   const sameView = (viewKey === _lastViewKey);
   _lastViewKey = viewKey;
@@ -16640,6 +16815,7 @@ function render(){
   else if(selectedTab==='mission') body = renderMission();
   else if(selectedTab==='duel') body = renderDuel();
   else if(selectedTab==='account') body = renderAccount();
+  else if(selectedTab==='homework') body = renderHomeworkPage();
   else body = renderSettings();
   app.classList.toggle('editing', !!editMode);
   app.innerHTML =
@@ -17491,13 +17667,13 @@ function renderHomeGrid(){
       '</div>' +
       '<div class="hero-tagline" contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(state.tagline)+'</div>' +
     '</div>' +
+    installCardHTML() +   /* right under the banner, only while the app isn't on the home screen */
     homeChatHTML() + acctBirthdayHTML() + announcementHTML() +
     liveJoinCardHTML() + starHTML() + homeMsgHTML() + homeHwHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
     '<div class="section-label">Practice</div>' +
     quickGridHTML(pod) +
     (generals.length ? ('<div class="section-label">Course</div>' + courseRowHTML(generals)) : '') +
     (units.length ? ('<div class="section-label">Units<span class="sl-count">'+units.length+'</span></div><div class="unit-grid">' + units.map(function(p,i){ return unitCard(p,i); }).join('') + '</div>') : '') +
-    installCardHTML() +
     (editMode ? '<button class="btn primary full" onclick="openNewPageModal(null)">+ New page</button>' : '');
 }
 /* a numbered page inside a unit ("1. Vocabulary") reads as a part of that unit */
@@ -17536,7 +17712,7 @@ function partPagerHTML(page){
 function partRow(c, i){
   const cls = pageColorClass(c, i);
   const locked = isLockedForViewer(c.id), hid = !locked && hiddenInPath(c.id);
-  const n = (c.blocks||[]).length + (c.children||[]).length;
+  const n = (c.blocks||[]).length + listedKids(c).length;
   const sub = locked ? 'Opens soon' : (n ? (n + (n===1 ? ' section' : ' sections')) : 'Coming soon');
   const go = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   return '<div class="part-row '+cls+(locked?' is-locked':'')+'" role="button" tabindex="0" style="--d:'+(i*0.05).toFixed(2)+'s" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+c.id+'\')')+'" onkeydown="if(event.key===\'Enter\')this.click()">' +
@@ -17602,6 +17778,7 @@ function goToCrumb(k){
   navigate('pop', function(){ pageStack = path.slice(0, k+1); addMenuOpenFor=null; render(); });
 }
 function backLabelFor(page){
+  if(libFrom && pageStack.length < 2) return 'Library';
   const path = pathToRoot(page.id);
   if(path.length < 2) return 'Home';
   const parent = findPage(state.pages, path[path.length-2]);
@@ -17688,12 +17865,12 @@ function renderPageDetail(){
   }
   html += renderRootParts(page.blocks);
   if(editMode) html += renderAddBlockControl('ROOT');
-  if(page.children && page.children.length){
+  if(listedKids(page).length){
     html += ((!editMode && typeof page.childLabel === 'string') ? (page.childLabel ? '<div class="section-label">'+escapeHtml(page.childLabel)+'</div>' : '') : '<div class="section-label">'+(unitParts(page.title) ? 'In this unit' : 'Inside this page')+'</div>') + (unitParts(page.title) ? unitPartsStripHTML(page) : '') + '<div class="card-list child-list">' +
-      page.children.map(function(c,i){ return partRow(c,i); }).join('') + '</div>';
+      listedKids(page).map(function(c,i){ return partRow(c,i); }).join('') + '</div>';
   }
   if(!editMode){
-    if(!(page.blocks||[]).length && !(page.children||[]).length){
+    if(!(page.blocks||[]).length && !listedKids(page).length){
       html += '<div class="page-empty"><span class="pe-art" aria-hidden="true"><i></i><i></i><i></i></span>' +
         '<b>Materials are on the way</b><span>Your teacher is preparing this page. Check back soon.</span></div>';
     }
@@ -18181,8 +18358,11 @@ function renderSettings(){
       '<div class="settings-row stacked"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div class="settings-row-left"><div class="settings-icon has-ri g-gold"><span class="ri">'+richTileSVG('g-gold','book')+'</span>'+iconHTML('book')+'</div><div>Daily word</div></div><div class="switch '+(wotdOn?'on':'')+'" onclick="toggleWotd()"><div class="knob"></div></div></div><div class="hint">A useful new word each day, with its meaning and examples.</div></div>' +
       '<div class="settings-row stacked"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div class="settings-row-left"><div class="settings-icon has-ri g-olive"><span class="ri">'+richTileSVG('g-olive','check')+'</span>'+iconHTML('check')+'</div><div>My progress on this device</div></div><button class="btn mini" onclick="clearTaskProgress()">Clear ticks</button></div><div class="hint">Tick boxes and quiz scores are kept in this browser, so each student keeps their own.</div></div>' +
       '<div class="settings-row stacked"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div class="settings-row-left"><div class="settings-icon has-ri g-crimson"><span class="ri">'+richTileSVG('g-crimson','chat')+'</span>'+iconHTML('chat')+'</div><div>Daily quote</div></div><div class="switch '+(qotdOn?'on':'')+'" onclick="toggleQotd()"><div class="knob"></div></div></div><div class="hint">A short, encouraging quote each day.</div></div>' +
-      '<div class="settings-row stacked"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div class="settings-row-left"><div class="settings-icon has-ri g-plum"><span class="ri">'+richTileSVG('g-plum','bell')+'</span>'+iconHTML('bell')+'</div><div>Study reminders</div></div><div class="switch '+(reminderPrefs.on?'on':'')+'" onclick="toggleStudyReminders()"><div class="knob"></div></div></div>' +
-        (reminderPrefs.on
+      '<div class="settings-row stacked"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div class="settings-row-left"><div class="settings-icon has-ri g-plum"><span class="ri">'+richTileSVG('g-plum','bell')+'</span>'+iconHTML('bell')+'</div><div>'+(acctSignedIn() ? 'Homework reminders' : 'Study reminders')+'</div></div><div class="switch '+(reminderPrefs.on?'on':'')+'" onclick="toggleStudyReminders()"><div class="knob"></div></div></div>' +
+        (acctSignedIn() ? (reminderPrefs.on
+          ? '<div class="hint">One message a day at <input type="time" class="rem-time" value="'+escapeAttr(reminderPrefs.time)+'" aria-label="Reminder time" onchange="setReminderTime(this.value)"/>, only when homework is waiting.</div>'
+          : '<div class="hint">Get a message when homework is waiting, at a time you choose.'+(isIOS() && !isStandalone() ? ' On iPhone, add the app to your Home Screen first (see below).' : '')+'</div>')
+        : reminderPrefs.on
           ? ('<div class="hint">We’ll nudge you at <input type="time" class="rem-time" value="'+escapeAttr(reminderPrefs.time)+'" onchange="setReminderTime(this.value)"/> on days you haven’t studied yet.'+(typeof Notification!=='undefined' && Notification.permission==='denied' ? ' Notifications are blocked in your browser, so you’ll see this as a reminder inside the app instead.' : '')+(isIOS() && !isStandalone() ? ' On iPhone, reminders reach you only after you install the app (see below).' : '')+'</div>')
           : '<div class="hint">Get a gentle nudge on days you haven’t studied yet, at a time you choose.</div>') +
       '</div>' +
@@ -22010,7 +22190,7 @@ function xcolBannerHTML(){
 /* ---------- screens ---------- */
 function renderXcol(){
   if(!xcol){
-    xcolLoad();
+    if(!xcolErr) xcolLoad();  /* after an error, wait for "Try again" (it used to load and redraw for ever) */
     return '<button class="search-back" onclick="xcolHome()">← Back</button>' +
       (xcolErr ? '<div class="xc-empty"><b>Could not load the lessons</b><span>Check your internet connection and try again.</span><button class="chip-btn" onclick="xcolLoad(true);render()">Try again</button></div>'
                : '<div class="xc-loading"><span></span><span></span><span></span></div>');
@@ -22791,15 +22971,18 @@ function readingEditHTML(b){
 }
 function openReading(id){
   const page = currentPage(); if(!page) return;
-  const b = findBlockNode(page.blocks || [], id); if(!b) return;
-  const vis = readingVisibleTabs(b);
+  const b = findBlockNode(page.blocks || [], id); if(b) readingStart(page, b);
+}
+function readingStart(page, b, before){
+  const id = b.id, vis = readingVisibleTabs(b);
   const p = readingSeen(); if(!p[id]){ try{ logActivity('read'); }catch(e){} } p[id] = 1; deviceSet('reading-seen', p);
-  navigate('push', function(){ readingOpen = {page: page.id, block: id, depth: pageStack.length}; readingTab = vis.length ? vis[0].i : 0; render(); });
+  navigate('push', function(){ if(before) before(); readingOpen = {page: page.id, block: id, depth: pageStack.length}; readingTab = vis.length ? vis[0].i : 0; render(); });
 }
 function closeReading(){
   const id = readingOpen && readingOpen.block;
   xcolStopAudio();
   rdHideSelToolbar(); rdCloseNote(); rdCloseList();
+  if(libFrom && libFrom.kind === 'read' && pageStack.length < 2){ libReturn(); return; }
   _navScrollTo = id ? '[data-rd="'+id+'"]' : null;
   navigate('pop', function(){ readingOpen = null; render(); });
 }
@@ -22810,7 +22993,7 @@ function renderReadingScreen(page, b){
   const info = childPartInfo(page), unit = info && info.unitNum ? 'Unit ' + info.unitNum + ' · ' : '';
   const au = readingDriveId(b.audio), w = readingWords(b);
   let h = '<div class="rd-progress" aria-hidden="true"><i id="rdProg"></i></div>' +
-    '<button class="search-back" onclick="closeReading()">← ' + escapeHtml(info && info.name ? info.name : page.title) + '</button>' +
+    '<button class="search-back" onclick="closeReading()">← ' + escapeHtml(libFrom && libFrom.kind === 'read' ? 'Library' : info && info.name ? info.name : page.title) + '</button>' +
     '<div class="xc-hero rd-hero" style="background:'+GRAD_VAR[readingHue(b)]+'">' +
       '<span class="xc-hero-art" aria-hidden="true">'+readingGlyph()+'</span>' +
       '<div class="xc-hero-kicker">'+escapeHtml(unit + (info && info.name ? info.name : 'Reading'))+'</div>' +
@@ -24180,7 +24363,7 @@ function openIosInstall(){
   const share = '<svg viewBox="0 0 24 24" class="ins-i"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   host.innerHTML = '<div class="ws-back" onclick="if(event.target===this)this.parentNode.innerHTML=\'\'"><div class="ws-sheet ex-sheet"><span class="ws-grab"></span>' +
     '<div class="ws-top"><div class="ws-word-wrap"><div class="ex-kicker">Install the app</div><div class="ex-q-big">Add it to your Home Screen</div></div><button class="ws-x" onclick="document.getElementById(\'exHost\').innerHTML=\'\'">✕</button></div>' +
-    '<ol class="ins-steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button '+share+' at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the app from your Home Screen and turn on reminders in Settings.</li></ol></div></div>';
+    '<ol class="ins-steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button '+share+' at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open the app from your Home Screen, sign in, and turn on reminders in Settings.</li></ol></div></div>';
 }
 function installCardHTML(){
   if(editMode || !canInstall() || deviceGet('install-hide', 0) > Date.now()) return '';
@@ -24203,17 +24386,32 @@ async function pushKey(){
   return pushKey._v;
 }
 function pushSupported(){ return 'serviceWorker' in navigator && 'PushManager' in window && typeof Notification !== 'undefined' && /^https:$/.test(location.protocol); }
-/* subscribe this device and store what the server needs to send a reminder at the right local time */
+async function pushSub(){
+  const pk = await pushKey(); if(!pk) return null;
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(pk)});
+  return sub.toJSON();
+}
+/* the student who used this phone is gone: throw this phone's address away, which works without internet too.
+   The server forgets an address that no longer answers, and a new sign-in makes a new one */
+function pushOff(){
+  if(!pushSupported() || Notification.permission !== 'granted') return;
+  navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription(); }).then(function(s){ return s && s.unsubscribe(); }).catch(function(){});
+}
+/* subscribe this device and store what the server needs to send a reminder at the right time.
+   Signed in: kept privately with the student's account. A visitor: the app's own storage, with no username */
 async function pushSync(){
   if(!pushSupported() || Notification.permission !== 'granted' || editMode) return false;
   try{
-    const pk = await pushKey(); if(!pk) return false;
-    const reg = await navigator.serviceWorker.ready;
-    let sub = await reg.pushManager.getSubscription();
-    if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(pk)});
-    const act = deviceGet('activity', {});
-    const last = Object.keys(act).sort().pop() || '';
-    await window.storage.set('push:'+deviceId(), JSON.stringify({sub:sub.toJSON(), on:!!reminderPrefs.on, time:reminderPrefs.time, tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''), last:last, streak:streakDays(), name:studentName(), user:(acct && acct.profile && acct.profile.username) || '', at:Date.now()}), true);
+    const sub = await pushSub(); if(!sub) return false;
+    if(acctSignedIn()){
+      await acctCall({action:'pushSave', token:acct.token, device:deviceId(), sub:sub, on:!!reminderPrefs.on, time:reminderPrefs.time});
+    }else{
+      const act = deviceGet('activity', {});
+      const last = Object.keys(act).sort().pop() || '';
+      await window.storage.set('push:'+deviceId(), JSON.stringify({sub:sub, on:!!reminderPrefs.on, time:reminderPrefs.time, tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''), last:last, streak:streakDays(), name:studentName(), user:'', at:Date.now()}), true);
+    }
     deviceSet('push-on', 1);
     return true;
   }catch(e){ return false; }
@@ -24277,7 +24475,7 @@ function openMembersOnly(what){
 async function acctCall(body){
   const res = await fetch(ACCT_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify(body)});
   let data = {}; try{ data = await res.json(); }catch(e){}
-  if(!res.ok){ const e = new Error(data.error || 'Could not reach the app. Check your internet.'); e.status = res.status; throw e; }
+  if(!res.ok){ const e = new Error(data.error || 'Could not reach the app. Check your internet.'); e.status = res.status; e.closed = !!data.closed; throw e; }
   return data;
 }
 function acctSave(){ deviceSet('acct', acct); }
@@ -24288,6 +24486,7 @@ async function acctSignIn(){
   try{
     const d = await acctCall({action:'login', username:u.trim(), password:p});
     acct = {token:d.token, profile:d.profile, at:Date.now()}; acctSave();
+    acctPushStart();
     if(!studentName() && d.profile.name) setStudentName(d.profile.preferred ? d.profile.preferred : d.profile.name);
     deviceSet('acct-welcome', 1);
     acctSheet = null; acctBusy = false; acctDraftP = ''; acctDraftU = '';
@@ -24299,11 +24498,15 @@ async function acctSignIn(){
     acctBusy = false; acctErr = e.status === 401 ? 'That email and password don\u2019t match. Check with your teacher.' : (e.message || 'Could not sign in.'); acctDraftP = ''; render();
   }
 }
+let hwSentN = 0;
 async function acctRefresh(){
   if(!acct || !acct.token || acctRefresh._busy) return;
   acctRefresh._busy = true;
+  const sentN = hwSentN;
   try{
     const d = await acctCall({action:'me', token:acct.token});
+    /* homework was sent while this was loading: the newer homework stays */
+    if(sentN !== hwSentN && d.profile) d.profile.hw = acct.profile.hw;
     const same = JSON.stringify(d.profile) === JSON.stringify(acct.profile);
     const hwChanged = JSON.stringify(d.profile && d.profile.hw) !== JSON.stringify(acct.profile && acct.profile.hw);
     acct.profile = d.profile; acct.at = Date.now(); acctSave();
@@ -24313,22 +24516,32 @@ async function acctRefresh(){
     /* nothing changed: leave the screen alone instead of redrawing it */
     if(same) return;
   }catch(e){
-    if(e.status === 401){ acct = null; acctSave(); mbxForget(); showMiniToast('Please sign in again.'); }
+    if(e.status === 401){ acct = null; acctSave(); mbxForget(); pushOff(); showMiniToast('Please sign in again.'); }
   }
   acctRefresh._busy = false;
   if(acctSwapping){ setTimeout(function(){ if(selectedTab === 'account') render(); }, 700); return; }
-  if(selectedTab === 'account' || membersOnlyOn()) render();
+  if(selectedTab === 'account' || selectedTab === 'homework' || membersOnlyOn()) render();
+}
+/* reminders that were already on follow the student who is signed in now, never someone who used this phone before */
+function acctPushStart(){
+  if(reminderPrefs.user && reminderPrefs.user !== acct.profile.username) reminderForget();
+  armReminderTimer();
+  if(reminderPrefs.on){ reminderPrefs.user = acct.profile.username; deviceSet('reminder-prefs', reminderPrefs); }
+  pushSync();   /* also with reminders off: this phone now belongs to this student, not to the one before */
 }
 function acctSignOut(){
   if(!confirm('Sign out on this phone?')) return;
   const t = acct && acct.token;
   acct = null; acctSave(); mbxForget();
-  if(t) acctCall({action:'logout', token:t}).catch(function(){});
+  reminderForget(); armReminderTimer(); pushOff();
+  /* this phone stops getting this student's reminders, and only then the sign-in ends */
+  if(t) acctCall({action:'pushDrop', token:t, device:deviceId()}).catch(function(){}).then(function(){ return acctCall({action:'logout', token:t}); }).catch(function(){});
   render(); showMiniToast('Signed out');
 }
 function acctContinueFree(){ deviceSet('acct-welcome', 1); acctCloseSheet(); }
-function openAccount(){
+function openAccount(tab, sub){
   acctSheet = null; acctAnimNext = selectedTab !== 'account';
+  acctTab = tab || 'today'; acctSetSub(sub || '');
   navigate('push', function(){ selectedTab = 'account'; pageStack = []; render(); });
   /* fetch fresh numbers once the screen has finished sliding in, so nothing redraws mid-glide */
   const vt = navigate.vt;
@@ -24340,6 +24553,7 @@ function acctBoot(){
   if(!state || !state.pages){ setTimeout(acctBoot, 400); return; }
   if(acct && acct.token && Date.now() - (acct.at || 0) > 5 * 60000) acctRefresh();
   else setTimeout(acctMsgPopMaybe, 1400);
+  if(acctSignedIn()) acctPushStart();
   mbxBoot();
   if(membersOnlyOn() && !acctSignedIn() && !deviceGet('acct-welcome', 0) && !editMode && !teacherView){
     acctSheet = {mode:'welcome'}; render();
@@ -24461,28 +24675,51 @@ function acctPillHTML(){
    A student card on top (picture, name, three numbers), then three tabs. Changing tab
    never redraws the screen: the thumb glides across, the old panel slips out, the new
    one glides in from the side it lives on, and the box between them changes height. */
-let acctTab = deviceGet('acct-tab', 'att');
-const ACCT_TABS = [['att','Attendance'],['scores','Scores'],['rep','Reports'],['hw','Homework'],['me','Me']];
-if(!ACCT_TABS.some(function(t){ return t[0] === acctTab; })) acctTab = 'att';
+/* v193: the profile always opens on Today. `acctSub` is a full page inside a tab ("Attendance" and "Scores"
+   inside Progress, one list inside the Library); the phone's own back button closes it. */
+let acctTab = 'today', acctSub = '', acctSubHist = false, acctSubY = 0;
+const ACCT_TABS = [['today','Today'],['prog','Progress'],['rep','Reports'],['lib','Library'],['me','Me']];
+function acctSetSub(sub){
+  if(sub && !acctSubHist){ try{ history.scrollRestoration = 'manual'; history.pushState({acctSub:1}, ''); acctSubHist = true; }catch(e){} }
+  else if(!sub && acctSubHist){ acctSubHist = false; try{ history.back(); }catch(e){} }
+  acctSub = sub || '';
+}
+window.addEventListener('popstate', function back(e){
+  if(!acctSub || !acctSubHist || (e.state && e.state.acctSub)) return;
+  if(acctSwapping){ setTimeout(function(){ back({}); }, 200); return; }
+  acctSubHist = false;
+  if(selectedTab === 'account' && !pageStack.length) acctShow(acctTab, ''); else acctSub = '';
+});
+function acctPanelCls(){ return 'ma-panel' + (acctTab === 'prog' && acctSub !== 'att' ? ' sc-tone' : ''); }
 let acctAnimNext = false, acctSwapping = false;
 function acctSetTab(t, fromSwipe){
-  if(t === acctTab || acctSwapping) return;
-  const old = acctTab, stage = document.getElementById('maStage');
-  acctTab = t; deviceSet('acct-tab', t);
+  if((t === acctTab && !acctSub) || acctSwapping) return;
+  acctShow(t, '', fromSwipe);
+}
+function acctShow(t, sub, fromSwipe){
+  const old = acctTab, oldSub = acctSub, stage = document.getElementById('maStage'), y = window.scrollY;
+  acctTab = t; acctSetSub(sub);
+  if(sub && !oldSub) acctSubY = y;
   if(!stage || selectedTab !== 'account'){ render(); return; }
   if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
   acctPaintTabs();
-  const dir = acctTabIndex(t) > acctTabIndex(old) ? 1 : -1;
+  const dir = t === old ? (sub ? 1 : -1) : acctTabIndex(t) > acctTabIndex(old) ? 1 : -1;
   const oldPanel = stage.querySelector('.ma-panel');
   const fresh = document.createElement('div');
-  fresh.className = 'ma-panel'; fresh.setAttribute('role', 'tabpanel'); fresh.id = 'maPanel';
+  fresh.className = acctPanelCls(); fresh.setAttribute('role', 'tabpanel'); fresh.id = 'maPanel';
   fresh.setAttribute('aria-labelledby', 'maTab-' + t);
   fresh.innerHTML = acctPanelHTML(acct.profile);
   /* keep the tabs where they are if the page is scrolled past them */
   const tabs = document.querySelector('.ma-tabs');
   const pin = tabs ? tabs.getBoundingClientRect().top : 0;
+  /* a full page starts at its top; going back returns to the place the student left */
+  const settle = function(){
+    if(t !== old || sub === oldSub || !tabs) return;
+    const top = Math.max(0, stage.getBoundingClientRect().top + window.scrollY - tabs.offsetHeight - 24);
+    if(sub){ if(window.scrollY > top) window.scrollTo(0, top); } else window.scrollTo(0, Math.min(acctSubY, document.documentElement.scrollHeight));
+  };
   if(!motionOK() || !stage.animate){
-    stage.replaceChildren(fresh); acctPlay(fresh, true); return;
+    stage.replaceChildren(fresh); settle(); acctPlay(fresh, true); return;
   }
   acctSwapping = true; stage.classList.add('swapping');
   const h0 = stage.offsetHeight;
@@ -24495,6 +24732,7 @@ function acctSetTab(t, fromSwipe){
     if(window.scrollY > top) window.scrollTo({top: Math.max(0, top), behavior:'smooth'});
   }
   maAnim(stage, [{height:h0 + 'px'}, {height:h1 + 'px'}], {duration:520, fill:'none'});
+  settle();
   const sw = fromSwipe && typeof fromSwipe === 'object' ? fromSwipe : null;
   if(sw){
     /* carry on from where the finger let go: the old page keeps moving out, the new one glides in */
@@ -24519,7 +24757,7 @@ function acctTabIndex(t){ for(let i = 0; i < ACCT_TABS.length; i++) if(ACCT_TABS
 /* v188: each tab is as wide as its word needs ("Attendance" and "Homework" are long, "Me" is short), so the
    words no longer crowd each other on a phone. The highlight takes the place and width of the tab it is on;
    p (-1 to 1) is how far a swipe has carried it towards the tab before or after. */
-const ACCT_TAB_W = {att:1.32, scores:.92, rep:1.04, hw:1.26, me:.62};
+const ACCT_TAB_W = {today:.92, prog:1.2, rep:1.16, lib:1, me:.6};
 function acctTabGeom(i, p){
   const w = ACCT_TABS.map(function(t){ return ACCT_TAB_W[t[0]] || 1; }), sum = w.reduce(function(a, b){ return a + b; }, 0);
   const at = function(k){ let l = 0; for(let j = 0; j < k; j++) l += w[j]; return [l / sum, w[k] / sum]; };
@@ -24537,11 +24775,18 @@ function acctThumbAt(bar, p){
   const g = acctTabGeom(acctTabIndex(acctTab), p || 0);
   bar.style.setProperty('--tl', g[0].toFixed(4)); bar.style.setProperty('--tw', g[1].toFixed(4));
 }
-/* open a tab from somewhere else on the page and bring it into view; sel is a part inside it to go to */
-function acctJump(t, sel){
-  const go = function(){ if(sel) return acctScrollTo(sel); const bar = document.querySelector('.ma-root .ma-tabs'); if(bar) acctScrollToEl(bar, 10); };
+function acctGo(place, sel){
+  /* one way to every part of the profile, from inside it or from anywhere in the app. Attendance and Scores
+     are full pages inside Progress, homework has a page of its own */
+  if(place === 'hw') return openHomeworkPage(sel);
+  const sub = place === 'att' || place === 'scores' ? place : '';
+  let t = sub ? 'prog' : place; if(!ACCT_TABS.some(function(x){ return x[0] === t; })) t = 'today';
+  const there = selectedTab === 'account' && !pageStack.length && document.querySelector('.ma-root');
+  if(!there){ openAccount(t, sub); if(sel) setTimeout(function(){ acctScrollTo(sel); }, motionOK() ? 700 : 40); return; }
   if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
-  if(acctTab !== t && !acctSwapping){ acctSetTab(t); setTimeout(go, motionOK() ? 720 : 30); } else go();
+  const back = t === acctTab && acctSub && !sub && !sel;
+  const go = function(){ if(sel) return acctScrollTo(sel); if(back) return; const bar = document.querySelector('.ma-root .ma-tabs'); if(bar) acctScrollToEl(bar, 10); };
+  if((acctTab !== t || acctSub !== sub) && !acctSwapping){ acctShow(t, sub); setTimeout(go, motionOK() ? 720 : 0); } else go();
 }
 function acctScrollToEl(el, gap){
   const top = el.getBoundingClientRect().top + window.scrollY - gap;
@@ -24590,7 +24835,7 @@ function acctSwipeStart(e){
   if(acctSwapping || e.touches.length !== 1) return;
   const t = e.touches[0];
   if(t.clientX < 24 || t.clientX > window.innerWidth - 24) return;   /* leave the phone's own edge swipes alone */
-  if(e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"], .me-jump')) return;
+  if(e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"], .me-jump, .row')) return;
   _maSw = {x:t.clientX, y:t.clientY, lock:null, dx:0, vx:0, lx:t.clientX, lt:Date.now()};
 }
 function acctSwipeMove(e){
@@ -24764,6 +25009,8 @@ function acctCourseWeek(p){
 /* a number that counts up when the panel plays */
 function acctCount(v, suffix){ return '<span class="ma-count" data-to="'+v+'">'+escapeHtml(String(v))+'</span>' + (suffix || ''); }
 
+/* the harbour bridge behind the name, in the colour of the student's picture */
+const ACCT_SKY = '<svg class="idsky" viewBox="0 0 200 70" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M8 56C40 8 100 8 132 56" stroke-width="2.600"/><path d="M18 56c30-34 74-34 104 0" stroke-width="1.400"/><path d="M-10 56h220" stroke-width="2.400"/><path d="M30 37.0V56" stroke-width=".9"/><path d="M42 28.7V56" stroke-width=".9"/><path d="M54 22.9V56" stroke-width=".9"/><path d="M66 20.2V56" stroke-width=".9"/><path d="M78 20.7V56" stroke-width=".9"/><path d="M90 24.5V56" stroke-width=".9"/><path d="M102 31.2V56" stroke-width=".9"/><path d="M112 38.5V56" stroke-width=".9"/></g><path d="M4 36h6v22H4zM130 36h6v22h-6zM146 58c1-12 8-20 17-23 1 10-3 18-8 23zM158 58c2-9 9-16 17-18 0 8-3 14-8 18zM172 58c1-7 7-11 14-12 0 5-3 9-7 12z" fill="currentColor"/></svg>';
 function renderAccount(){
   let h = '<button class="search-back" onclick="switchTab(\'home\')">← Back</button>';
   if(!acctSignedIn()){
@@ -24777,21 +25024,21 @@ function renderAccount(){
   const pct = att && att.percent !== null ? Math.round(att.percent) : null;
   const wk = acctCourseWeek(p);
   /* v188: each number is a button that opens the tab it comes from */
-  const stat = function(v, label, tone, tab, sel){ return '<button type="button" class="ma-stat'+(tone ? ' '+tone : '')+'" onclick="acctJump(\''+tab+'\''+(sel ? ',\''+sel+'\'' : '')+')"><b>'+v+'</b><span>'+label+'<i aria-hidden="true"></i></span></button>'; };
+  const stat = function(v, label, tone, tab, sel){ return '<button type="button" class="ma-stat'+(tone ? ' '+tone : '')+'" onclick="acctGo(\''+tab+'\''+(sel ? ',\''+sel+'\'' : '')+')"><b>'+v+'</b><span>'+label+'<i aria-hidden="true"></i></span></button>'; };
   const col = AV_COLOURS[avParse(acctAvatarValue()).c] || AV_COLOURS[0];
   h += '<div class="ma-root'+(acctAnimNext ? ' ma-intro' : '')+'">' +
     '<header class="ma-card-id" style="--av-glow:'+col[1]+'">' +
-      '<span class="ma-id-glow" aria-hidden="true"></span><span class="ma-id-sheen" aria-hidden="true"></span>' +
+      ACCT_SKY + '<span class="ma-id-glow" aria-hidden="true"></span><span class="ma-id-sheen" aria-hidden="true"></span>' +
       '<div class="ma-id-top">' +
         '<button class="ma-av-btn" onclick="acctOpenAvatar()" aria-label="Change your picture">'+acctAvatarHTML('xl')+
           '<span class="ma-av-edit" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span></button>' +
-        '<div class="ma-who"><span class="ma-hi">Hi, '+escapeHtml(acctCallName(p) || 'there')+'</span><h1 class="ma-name">'+escapeHtml(p.name || 'My account')+'</h1>' + badge + '</div>' +
+        '<div class="ma-who"><h1 class="ma-name">'+escapeHtml(p.name || 'My account')+'</h1>' + badge + '</div>' +
         '<button class="ma-det-btn" onclick="acctOpenDetails()" aria-label="My details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>' +
       '</div>' +
       '<div class="ma-stats">' +
         stat(pct !== null ? acctCount(pct, '<small>%</small>') : '–', 'Attendance', acctTone(pct), 'att') +
         stat(last && typeof last.exam === 'number' ? acctCount(Math.round(last.exam)) : '–', 'Last exam', last && last.exam >= 80 ? 'good' : '', 'scores') +
-        stat(wk ? acctCount(wk) : '–', 'Course week', '', 'me', '.jr-card') +
+        stat(wk ? acctCount(wk) : '–', 'Course week', '', 'prog', '.jr-card') +
       '</div>' +
     '</header>';
   if(acctBirthdayToday()) h += acctBdayCardHTML(acctCallName(p));
@@ -24799,20 +25046,23 @@ function renderAccount(){
 
   h += '<div class="ma-tabs" role="tablist" aria-label="My account" style="--i:'+acctTabIndex(acctTab)+';--n:'+ACCT_TABS.length+';'+acctTabVars(acctTabIndex(acctTab), 0)+'" onkeydown="acctTabKey(event)"><span class="ma-thumb" aria-hidden="true"></span>' + ACCT_TABS.map(function(t){
     const on = acctTab === t[0];
-    const dot = t[0] === 'hw' && acctHwWaiting(p) ? '<i class="ma-tab-dot" aria-label="(homework to do)"></i>'
+    const dot = t[0] === 'today' && acctHwWaiting(p) ? '<i class="ma-tab-dot" aria-label="(homework to do)"></i>'
       : t[0] === 'me' && acctMsgUnread(p).length ? '<i class="ma-tab-dot" aria-label="(new message)"></i>'
       : t[0] === 'rep' && mrUnseen(p) ? '<i class="ma-tab-dot" aria-label="(new report)"></i>' : '';
-    return '<button role="tab" id="maTab-'+t[0]+'" data-t="'+t[0]+'" aria-controls="maPanel" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')">'+t[1]+dot+'</button>';
+    return '<button role="tab" id="maTab-'+t[0]+'" data-t="'+t[0]+'" aria-controls="maPanel" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" class="'+(on?'on':'')+'" onclick="acctSetTab(\''+t[0]+'\')"><span class="ma-tl">'+t[1]+dot+'</span></button>';
   }).join('') + '</div>';
   h += '<div class="ma-stage" id="maStage" ontouchstart="acctSwipeStart(event)" ontouchmove="acctSwipeMove(event)" ontouchend="acctSwipeEnd()" ontouchcancel="acctSwipeEnd()">' +
-    '<div class="ma-panel" id="maPanel" role="tabpanel" aria-labelledby="maTab-'+acctTab+'">' + acctPanelHTML(p) + '</div></div></div>';
+    '<div class="'+acctPanelCls()+'" id="maPanel" role="tabpanel" aria-labelledby="maTab-'+acctTab+'">' + acctPanelHTML(p) + '</div></div></div>';
   if(acctAnimNext){
     acctAnimNext = false;
     setTimeout(function(){ const r = document.querySelector('.ma-root'); if(r){ acctPlay(r, true); r.classList.remove('ma-intro'); } }, 0);
   }
   return h;
 }
-function acctPanelHTML(p){ return acctTab === 'scores' ? acctScoresPanel(p) : acctTab === 'rep' ? acctReportsPanel(p) : acctTab === 'hw' ? acctHwPanel(p) : acctTab === 'me' ? acctMePanel(p) : acctAttPanel(p); }
+function acctPanelHTML(p){
+  if(acctTab === 'prog') return acctSub === 'att' ? acctSubHead('Progress') + acctAttPanel(p) : acctSub === 'scores' ? acctSubHead('Progress') + acctScoresPanel(p) : acctProgressPanel(p);
+  return acctTab === 'rep' ? acctReportsPanel(p) : acctTab === 'lib' ? acctLibraryPanel(p) : acctTab === 'me' ? acctMePanel(p) : acctTodayPanel(p);
+}
 
 /* ---------- v189: monthly reports ----------
    The teacher writes a report for each student every month on the class dashboard and chooses when to
@@ -25061,7 +25311,7 @@ function acctPlay(root, intro, swiped){
 function acctPlayNow(root, intro, swiped){
   const base = intro ? 260 : 90;
   /* on arrival the screen slides in already drawn, like iOS; only a new panel's cards ease up */
-  if(!intro && !swiped) root.querySelectorAll(':scope > *').forEach(function(el, i){
+  if(!intro && !swiped) root.querySelectorAll(':scope > .td > *, :scope > .prg > *, :scope > .lb2 > *, :scope > *:not(.td, .prg, .lb2)').forEach(function(el, i){
     maAnim(el, [{opacity:0, transform:'translate3d(0,10px,0)'}, {opacity:1, transform:'none'}], {duration:560, delay:base + Math.min(i, 6) * 45, fill:'backwards'});
   });
   root.querySelectorAll('.ma-count').forEach(function(el){ acctCountUp(el, base + 120); });
@@ -25141,13 +25391,11 @@ function acctCountUp(el, delay){
   }, performance.now() - seenAt > 200 ? 80 : delay); });
 }
 
-function acctAttPanel(p){
+function acctAttRingHTML(p){
   const att = p.attendance;
-  if(!att) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">🗓️</span>Your attendance will show here once your teacher adds your start date.</div>';
-  if(att.percent === null) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">🗓️</span>No class days to count yet. Check again after your first class.</div>';
   const pct = Math.round(att.percent), tone = acctTone(pct) || 'good';
   const R = 52, C = 2 * Math.PI * R;
-  let h = '<section class="ma-card ma-att '+tone+'">' +
+  return '<section class="ma-card ma-att '+tone+'">' +
     '<div class="ma-ring" role="img" aria-label="Attendance '+Math.round(pct)+' percent">' +
       '<svg viewBox="0 0 128 128"><defs><linearGradient id="maRingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--tone-a)"/><stop offset="1" stop-color="var(--tone)"/></linearGradient></defs>' +
       '<circle class="ma-ring-track" cx="64" cy="64" r="'+R+'"/>' +
@@ -25159,6 +25407,12 @@ function acctAttPanel(p){
       acctStreakHTML(p.days || []) +
       '<p class="ma-goal"><i style="left:'+Math.min(100, pct)+'%"></i><span>Aim for 90% or more</span></p></div>' +
   '</section>';
+}
+function acctAttPanel(p){
+  const att = p.attendance;
+  if(!att) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">🗓️</span>Your attendance will show here once your teacher adds your start date.</div>';
+  if(att.percent === null) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">🗓️</span>No class days to count yet. Check again after your first class.</div>';
+  let h = acctAttRingHTML(p);
 
   /* the calendar: one square per class day, Monday to Friday */
   const days = p.days || [];
@@ -25326,9 +25580,11 @@ function acctPickWeek(i){
   svg.querySelectorAll('.ma-dot').forEach(function(d){ if(Math.abs(Number(d.getAttribute('cx')) - cx) < 1) d.classList.add('pick'); });
 }
 
-function acctScoresPanel(p){
+/* the scores page in pieces, so Progress can show the main ones */
+function acctScoresParts(p){
+  const o = {};
   const sc = acctScoreList(p), ev = acctScoreEvents(p);
-  if(!ev.length) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">📝</span>No scores yet. Your Friday exam score shows here, and your writing score once your teacher has marked it.</div>';
+  if(!ev.length) return {empty:'<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">📝</span>No scores yet. Your Friday exam score shows here, and your writing score once your teacher has marked it.</div>'};
   let last = null;
   for(let i = ev.length - 1; i >= 0 && !last; i--) if(typeof ev[i].exam === 'number' || typeof ev[i].writing === 'number') last = ev[i];
   const R = 26, gauge = function(name, x, k){
@@ -25353,11 +25609,12 @@ function acctScoresPanel(p){
       ? '<div class="ma-note"><span aria-hidden="true">🏫</span><div><b>Whole-school test</b>'+escapeHtml(acctDate(newest.date, false))+' was the college\'s whole-school test, so there was no Friday test that week. The college keeps these results, so there is no score here.</div></div>'
       : '<div class="ma-note"><span aria-hidden="true">💙</span><div><b>You missed the Friday test</b>You were away on '+escapeHtml(acctDate(newest.date, false))+', so there is no score for '+escapeHtml(newest.label)+'. It isn\'t counted in your average. Ask your teacher if you\'d like to see the test.</div></div>';
   }
+  o.note = h; h = '';
   if(last){
     h += '<section class="ma-card ma-latest"><div class="ma-h"><h2>'+escapeHtml(last.label)+'</h2>'+(last.date ? '<small>'+escapeHtml(acctDate(last.date, false))+'</small>' : '')+'<span class="ma-tag">Latest</span></div>' +
       '<div class="ma-tiles">' + gauge('Exam', last, 'exam') + gauge('Writing', last, 'writing') + '</div></section>';
   }
-  h += acctFridaysHTML(ev);
+  o.latest = h; o.fridays = acctFridaysHTML(ev); h = '';
   if(sc.length > 1){
     const up = (lastOf('exam') !== null && firstOf('exam') !== null) ? Math.round(lastOf('exam') - firstOf('exam')) : null;
     h += '<section class="ma-card ma-trend"><div class="ma-h"><h2>Week by week</h2>' +
@@ -25372,6 +25629,7 @@ function acctScoresPanel(p){
       (best ? '<p class="ma-best"><span aria-hidden="true">🏆</span><span>Your best exam: <b>'+acctNum(best.exam)+'</b> in '+escapeHtml(best.label)+'.</span></p>' : '') +
     '</section>';
   }
+  o.trend = h; h = '';
   /* second time through the book: the same unit's exam, then and now */
   const firsts = {}, reps = [];
   ev.forEach(function(x){
@@ -25431,18 +25689,15 @@ function acctScoresPanel(p){
     if(multi && cur !== null) h += '</div></details>';
     h += '</section>';
   }
-  h += '<p class="ma-fine center">Scores are out of 100. Missed Fridays and school tests don\'t count in your averages. A score looks wrong? Tell your teacher.</p>';
-  return h;
+  o.rest = h;
+  o.fine = '<p class="ma-fine center">Scores are out of 100. Missed Fridays and school tests don\'t count in your averages. A score looks wrong? Tell your teacher.</p>';
+  return o;
 }
+function acctScoresPanel(p){ const o = acctScoresParts(p); return o.empty || o.note + o.latest + o.fridays + o.trend + o.rest + o.fine; }
 
 function acctMePanel(p){
-  /* v188: "Me" is the longest tab, so a row of shortcuts sits on top; each one scrolls to its card */
-  const parts = [['.mn-card', 'Notes', acctMsgsHTML(p)], ['.jr-card', 'My weeks', acctJourneyHTML(p)], ['.goal-card', 'My goal', acctGoalHTML(p)],
-    ['.ach-card', 'Achievements', acctBadgesHTML(p)], ['#maIdea', 'Ideas', acctIdeasHTML(p)]].filter(function(x){ return x[2]; });
-  const unread = acctMsgUnread(p).length;
-  const jump = parts.length < 3 ? '' : '<nav class="me-jump" aria-label="Go to">' + parts.map(function(x){
-    return '<button type="button" onclick="acctScrollTo(\''+x[0]+'\')">'+x[1]+(x[0] === '.mn-card' && unread ? '<i class="ma-tab-dot" aria-label="(new)"></i>' : '')+'</button>'; }).join('') + '</nav>';
-  return jump + parts.map(function(x){ return x[2]; }).join('') +
+  /* v193: weeks, goal and achievements moved to Progress; Me keeps the notes, writing to Mark, ideas and details */
+  return acctMsgsHTML(p) + '<div class="mbx-slot">' + mbxRowHTML() + '</div>' + acctIdeasHTML(p) +
     '<button class="dt-link" onclick="acctOpenDetails()"><span class="ma-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="11" r="2.3"/><path d="M5.8 16.2c.7-1.6 1.8-2.4 3.2-2.4s2.5.8 3.2 2.4M14.5 10h3.5M14.5 13.5h2.5"/></svg></span><span>My details and sign out</span><i aria-hidden="true"></i></button>';
 }
 
@@ -27438,11 +27693,9 @@ function homeMsgHTML(){
   if(editMode || teacherView || !acctSignedIn()) return '';
   const un = acctMsgUnread(acct.profile); if(!un.length) return '';
   const m = un[0];
-  return '<section class="msg-card" id="homeMsg" data-id="'+m.id+'">' +
-    '<div class="msg-head">'+acctMsgFace()+'<span class="msg-who"><b>'+ACCT_TEACHER+'</b><span>'+(m.all ? 'To the class' : 'To you')+' · '+escapeHtml(acctMsgWhen(m.at))+'</span></span></div>' +
-    '<p class="msg-text">'+annLinkify(m.t)+'</p>' +
-    '<div class="msg-foot">'+(un.length > 1 ? '<button class="msg-more" onclick="acctMsgAll()">'+(un.length - 1)+' more message'+(un.length > 2 ? 's' : '')+'</button>' : '<span></span>') +
-      '<button class="msg-ok" onclick="acctMsgGotIt('+m.id+')">Got it</button></div></section>';
+  return '<section class="hm-note" id="homeMsg" data-id="'+m.id+'">' + acctNoteCardHTML(m, '-.7deg') +
+    '<div class="hm-foot">'+(un.length > 1 ? '<button class="hm-more" onclick="acctMsgAll()">'+(un.length - 1)+' more note'+(un.length > 2 ? 's' : '')+'</button>' : '') +
+      '<button class="hm-ok" onclick="acctMsgGotIt('+m.id+')">Got it</button></div></section>';
 }
 /* tell the app (and so the register) that these have been read */
 function acctMsgSeen(ids){
@@ -27459,7 +27712,7 @@ function acctMsgGotIt(id){
   const a = el && maAnim(el, [{opacity:1, transform:'none', maxHeight:el.offsetHeight + 'px'}, {opacity:0, transform:'scale(.96)', maxHeight:'0px', marginTop:'0px', marginBottom:'0px', paddingTop:'0px', paddingBottom:'0px'}], {duration:380, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
   if(a) a.onfinish = done; else done();
 }
-function acctMsgAll(){ acctTab = 'me'; deviceSet('acct-tab', 'me'); openAccount(); }
+function acctMsgAll(){ acctGo('me', '.mn-card'); }
 
 /* ---------- My goal, my journey, achievements, "I'll be away", Just for you ---------- */
 const GOALS = {
@@ -27599,7 +27852,7 @@ function acctPracticeHTML(p){
   const pr = p.practice; if(!pr || !(p.hw && p.hw.ever && p.hw.ever.done)) return '';
   if(!pr.count) return '<section class="ma-card jfy-card done"><span class="jfy-ico" aria-hidden="true">✨</span><div><b>Just for you</b><span>No mistakes to practise. Great work!</span></div></section>';
   return '<section class="ma-card jfy-card" role="button" tabindex="0" onclick="acctPracticeOpen()"><span class="jfy-ico" aria-hidden="true">🎯</span><div><b>Just for you</b>' +
-    '<span>'+Math.min(pr.count, 12)+' question'+(pr.count === 1 ? '' : 's')+' from your homework mistakes. Try them again.</span></div><button class="hwh-btn" onclick="event.stopPropagation();acctPracticeOpen()">Practise</button></section>';
+    '<span>'+Math.min(pr.count, 12)+' question'+(pr.count === 1 ? '' : 's')+' from your homework mistakes. Try them again.</span></div><button class="go" onclick="event.stopPropagation();acctPracticeOpen()">Practise</button></section>';
 }
 async function acctPracticeOpen(){
   acctHw = {day:'practice', data:null, answers:[], busy:true, err:'', practice:true, confirm:false, jfy:true};
@@ -27635,11 +27888,6 @@ function homeWeekHTML(){
 }
 
 /* ---------- Home: today's homework, the first thing a student sees ---------- */
-function homeHwFocus(hw){
-  const all = (hw.week || []).concat(hw.lastWeek || []);
-  const pick = function(st){ return all.filter(function(e){ return st.indexOf(e.s) >= 0; }).sort(function(a, b){ return a.d < b.d ? 1 : -1; })[0]; };
-  return pick(['started','open']) || pick(['late']) || null;
-}
 function homeHwHTML(){
   if(editMode || teacherView) return '';
   const art = '<span class="qa-ico" aria-hidden="true">' + qaArtSVG('hw') + '</span>';
@@ -27649,7 +27897,7 @@ function homeHwHTML(){
   };
   if(!acctSignedIn()) return row('Sign in to see your homework', '<button class="hwh-btn soft" onclick="event.stopPropagation();openAccount()">Sign in</button>', '', 'openAccount()');
   const hw = acct.profile.hw; if(!hw) return '';
-  const toTab = "acctTab='hw';deviceSet('acct-tab','hw');openAccount()";
+  const toTab = "acctGo('today')";
   if(hw.startsOn){
     const on = new Date(hw.startsOn + 'T00:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
     return row('Starts on ' + escapeHtml(on), '', 'calm', toTab);
@@ -27657,19 +27905,18 @@ function homeHwHTML(){
   const week = (hw.week || []).filter(function(e){ return e.s !== 'out'; });
   const dots = week.length ? '<span class="hwh-dots">' + week.map(function(e){
     const n = HW_DAY_NAMES[new Date(e.d + 'T00:00:00').getDay()].slice(0, 3);
-    return '<i class="d-'+e.s+'" title="'+escapeAttr(n + ': ' + (e.s === 'done' ? 'done' : e.s === 'off' || e.s === 'leave' ? 'no homework' : e.s === 'soon' ? 'not open yet' : e.s === 'missed' ? 'not done' : 'to do'))+'"><b>'+n.charAt(0)+'</b></i>';
+    return '<i class="d-'+e.s+(e.doneParts && e.s !== 'done' ? ' d-some' : '')+'" title="'+escapeAttr(n + ': ' + (e.s === 'done' ? 'done' : e.s === 'off' || e.s === 'leave' ? 'no homework' : e.s === 'soon' ? 'not open yet' : e.s === 'missed' || e.s === 'over' ? 'closed' : 'to do'))+'"><b>'+n.charAt(0)+'</b></i>';
   }).join('') + '</span>' : '';
-  const f = homeHwFocus(hw);
-  if(f){
-    const day = HW_DAY_NAMES[new Date(f.d + 'T00:00:00').getDay()];
-    const sub = f.s === 'late' ? escapeHtml(day) + ' · late, you can still do it'
-      : escapeHtml(day) + ' · ' + escapeHtml(f.title);
-    return row(sub, '<button class="hwh-btn'+(f.s === 'late' ? ' soft' : '')+'" onclick="event.stopPropagation();acctHwOpen(\''+f.d+'\')">'+(f.s === 'started' ? 'Continue' : f.s === 'late' ? 'Do it' : 'Start')+'</button>', f.s === 'late' ? '' : 'due', toTab, dots);
+  const m = todayMain(acct.profile), e = m.day;
+  if(m.k === 'tonight' || m.k === 'catchup'){
+    const sent = (e.parts || []).filter(function(q){ return q.s === 'done'; }).length, day = m.k === 'tonight' ? '' : hwDayName(e.d) + ': ';
+    const sub = !e.parts ? hwDayName(e.d) + (e.s === 'late' ? ' · late, you can still do it' : ' · ' + e.title)
+      : day + (sent ? sent + ' of ' + e.parts.length + ' parts done' : hwMinLeft(e) + ' minutes, ' + e.parts.length + ' short parts');
+    return row(escapeHtml(sub), '<button class="hwh-btn" onclick="event.stopPropagation();acctHwOpen(\''+e.d+'\''+(m.next ? ','+m.next.n : '')+')">'+((m.next || e).s === 'started' ? 'Continue' : 'Start')+'</button>', 'due', toTab, dots);
   }
-  const today = (hw.week || []).filter(function(e){ return e.d === acct.profile.today; })[0];
-  const sub = today && today.s === 'soon' ? 'Today’s homework opens at 5 pm'
-    : today && today.s === 'done' ? 'Today’s homework is done. Well done!'
-    : week.some(function(e){ return e.s === 'done'; }) ? 'All done for now. Well done!' : 'No homework today';
+  const sub = m.k === 'soon' ? 'Today’s homework opens at 5 pm'
+    : e && e.s === 'done' ? 'Today’s homework is done. Well done!'
+    : week.length && week.every(function(x){ return x.s === 'done' || x.s === 'off' || x.s === 'leave'; }) && week.some(function(x){ return x.s === 'done'; }) ? 'All done for this week. Well done!' : 'No homework today';
   return row(sub, '', 'calm', toTab, dots);
 }
 /* ---------- homework: done inside the app, built from the unit pages, marked on the server ----------
@@ -27682,56 +27929,374 @@ function acctHwWaiting(p){
   const hw = p && p.hw; if(!hw) return false;
   return (hw.week || []).concat(hw.lastWeek || []).some(function(e){ return e.s === 'open' || e.s === 'started' || e.s === 'late'; });
 }
-function acctHwWhen(d){ const x = new Date(d + 'T00:00:00'); return x.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}); }
-function acctHwRow(e, today){
-  const name = HW_DAY_NAMES[new Date(e.d + 'T00:00:00').getDay()];
-  let right = '', cls = 's-' + e.s, sub = escapeHtml(e.title || '');
-  if(e.s === 'done'){
-    const pc = e.total ? Math.round(e.correct / e.total * 100) : 0;
-    right = '<span class="hw-score '+acctScoreTone(pc)+'"><b>'+e.correct+'</b>/'+e.total+'</span>';
-    sub += e.late ? ' · sent late' : ' · done';
-  }
-  else if(e.s === 'open' || e.s === 'started') { right = '<button class="hw-go" onclick="acctHwOpen(\''+e.d+'\')">'+(e.s === 'started' ? 'Continue' : 'Start')+'</button>'; sub += ' · do it before class on ' + escapeHtml(acctHwWhen(e.due)); }
-  else if(e.s === 'late') { right = '<button class="hw-go soft" onclick="acctHwOpen(\''+e.d+'\')">Do it now</button>'; sub += ' · late, but you can still do it'; }
-  else if(e.s === 'soon') { right = '<span class="hw-tag">'+(e.d === today ? 'Opens at 5 pm' : 'Opens ' + escapeHtml(acctHwWhen(e.d).split(' ')[0]) + ' 5 pm')+'</span>'; }
-  else if(e.s === 'missed') { right = '<span class="hw-tag">Not done</span>'; }
-  else if(e.s === 'off') { right = '<span class="hw-tag">No class</span>'; sub = 'No homework'; }
-  else if(e.s === 'leave') { right = '<span class="hw-tag">On leave</span>'; sub = 'No homework'; }
-  else return '';
-  sub = sub.replace(/^ · /, '');
-  return '<div class="hwk-row '+cls+'"><span class="hw-day"><small>'+name.slice(0,3)+'</small>'+Number(e.d.slice(8))+'</span>' +
-    '<span class="hw-t"><b>'+escapeHtml(name)+'</b><span>'+sub+'</span></span>'+right+'</div>';
+/* ---------- v193: Today ----------
+   Three cards at most: what to do now, anything from Mark, and the week. The first card is worked out
+   by todayMain, which only reads the profile, so it can be checked on its own. */
+const HW_TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const HW_CV = '<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function hwIsOpen(e){ return e.s === 'open' || e.s === 'started' || e.s === 'late'; }
+function hwNextPart(e){ return (e.parts || []).filter(function(q){ return q.s === 'open' || q.s === 'started'; })[0] || null; }
+function hwMinLeft(e){ return (e.parts || []).reduce(function(n, q){ return n + (q.s === 'done' || q.s === 'over' ? 0 : q.min || 5); }, 0); }
+function hwEntry(p, day){ const hw = (p && p.hw) || {}; return (hw.week || []).concat(hw.lastWeek || [], hw.lastParts || []).filter(function(e){ return e.d === day; })[0] || null; }
+function hwDow(d){ return new Date(d + 'T00:00:00').getDay(); }
+function hwDayName(d){ return HW_DAY_NAMES[hwDow(d)]; }
+function hwAddDays(d, n){ const x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+function hwLongDay(d){ return new Date(d + 'T00:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}).replace(',', ''); }
+/* a day without class: its name when it has one */
+function hwDayOff(p, d){
+  const e = hwEntry(p, d); if(e && e.s === 'off') return {n:e.n || ''};
+  const a = (p.days || []).filter(function(x){ return x.d === d; })[0]; if(a && a.s === 'off') return {n:a.n || ''};
+  const b = (p.daysOffSoon || []).filter(function(x){ return x.d === d; })[0]; return b ? {n:b.n || ''} : null;
 }
-function acctHwPanel(p){
-  const hw = p.hw;
-  if(!hw) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">📝</span>Your homework will show here soon.</div>';
-  const week = (hw.week || []).filter(function(e){ return e.s !== 'out'; });
-  let h = '';
-  if(hw.startsOn){
-    const on = new Date(hw.startsOn + 'T00:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
-    h += '<section class="ma-card hw-soon"><span class="hw-soon-ico" aria-hidden="true">📝</span><div><b>Homework starts on '+escapeHtml(on)+'</b>' +
-      '<span>After class each day (Monday to Thursday), your homework appears here. It takes about 10 minutes.</span></div></section>';
+function todayMain(p, extra){
+  const x = extra || {}, hw = (p && p.hw) || {}, week = hw.week || [], today = p && p.today;
+  const wrong = !!(p && p.practice && p.practice.count);
+  const it = week.filter(function(e){ return e.d === today; })[0] || null;
+  if(it && hwIsOpen(it)) return {k:'tonight', day:it, next:hwNextPart(it), optional:null};
+  const back = week.concat(hw.lastWeek || []).filter(function(e){ return e.d < today && hwIsOpen(e); }).sort(function(a, b){ return a.d < b.d ? 1 : -1; })[0];
+  if(back) return {k:'catchup', day:back, next:hwNextPart(back), optional:null};
+  if(it && it.s === 'soon') return {k:'soon', day:it, next:null, optional:wrong ? 'practice' : x.cardsDue ? 'cards' : x.unitPage ? 'unit' : null};
+  return {k:'done', day:it, next:null, optional:x.cardsDue ? 'cards' : wrong ? 'practice' : x.unitPage ? 'unit' : null};
+}
+/* the next evening with homework: Monday to Thursday, not a day off, before the course ends */
+function hwNextOpen(p){
+  for(let i = 1, d = p.today; i < 29; i++){
+    d = hwAddDays(p.today, i); const w = hwDow(d);
+    if(p.end && d > p.end) return null;
+    if(w >= 1 && w <= 4 && (p.classDays || [1,2,3,4,5]).indexOf(w) >= 0 && !hwDayOff(p, d)) return {d:d, in:i};
   }
-  if((hw.lastWeek || []).length){
-    h += '<section class="ma-card hwk-card"><div class="ma-h"><h2>Still to do</h2><small>from last week</small></div><div class="hw-list">' +
-      hw.lastWeek.map(function(e){ return acctHwRow(e, p.today); }).join('') + '</div></section>';
+  return null;
+}
+function hwNextOpenSay(p){
+  const n = hwNextOpen(p); if(!n) return '';
+  return 'New homework opens ' + (n.in === 1 ? 'tomorrow' : 'on ' + (n.in < 7 ? hwDayName(n.d) : hwLongDay(n.d))) + ' at 5 pm.';
+}
+/* the page of the unit the class is on, when the student may open it */
+function hwUnitPage(p){
+  const n = p && p.hw && p.hw.unit; if(!n) return null;
+  return unitPages().filter(function(u){ return new RegExp('^Unit ' + n + '\\b').test(u.title) && !u.hidden && !isLockedForViewer(u.id); })[0] || null;
+}
+function hwPartSub(e, q, week){
+  if(q.kind !== 'reading') return (q.min || 5) + ' min';
+  const dow = hwDow(e.d), mon = (week || []).filter(function(x){ return hwDow(x.d) === 1; })[0];
+  const second = q.n === 3 && (dow === 2 || (dow === 3 && !(mon && /^(off|leave|out)$/.test(mon.s))));
+  return (second ? 'Second half' : 'First half') + ', ' + (q.min || 5) + ' min';
+}
+function hwPartTitle(q){ return q.kind === 'reading' || q.kind === 'text' ? 'Read “' + q.title + '”' : q.title; }
+/* the parts of one day. The next one has the button; the others open with a tap on the row */
+function hwPartsHTML(e, week){
+  if(!e.parts){
+    return '<div class="pt nx"><span class="n">1</span><span class="pt-t"><b>'+escapeHtml(e.title || 'Homework')+'</b><small>About 10 min</small></span>' +
+      '<button class="go" onclick="acctHwOpen(\''+e.d+'\')">'+(e.s === 'started' ? 'Continue' : 'Start')+'</button></div>';
   }
-  if(week.length || !hw.startsOn) h += '<section class="ma-card hwk-card"><div class="ma-h"><h2>This week</h2><small>Unit '+escapeHtml(String(hw.unit || ''))+'</small></div>' +
-    (week.length ? '<div class="hw-list">' + week.map(function(e){ return acctHwRow(e, p.today); }).join('') + '</div>' : '<p class="ma-fine">No homework this week.</p>') + '</section>';
+  const next = hwNextPart(e);
+  return e.parts.map(function(q){
+    const t = '<b>'+escapeHtml(hwPartTitle(q))+'</b>', go = 'onclick="acctHwOpen(\''+e.d+'\','+q.n+')"';
+    const row = function(tag, cls, n, small, end){ return '<'+tag+(tag === 'button' ? ' ' + go : '')+' class="pt '+cls+'"><span class="n">'+n+'</span><span class="pt-t">'+t+'<small>'+small+'</small></span>'+(end || '')+'</'+tag+'>'; };
+    if(q.s === 'done') return row('button', 'ok', HW_TICK, q.late ? 'Sent, a little late' : 'Sent', q.total ? '<span class="sc">'+(q.kind === 'review' ? q.correct + ' of ' + q.total : Math.round(q.correct / q.total * 100) + '%')+'</span>' : '');
+    if(q.s === 'over') return row('button', 'ov', q.n, 'Closed. Open it for practice', HW_CV);
+    if(q.s === 'soon') return row('div', 'so', q.n, hwPartSub(e, q, week));
+    if(q === next) return row('div', 'nx', q.n, hwPartSub(e, q, week), '<button class="go" '+go+'>'+(q.s === 'started' ? 'Continue' : 'Start')+'</button>');
+    return row('button', '', q.n, hwPartSub(e, q, week));
+  }).join('');
+}
+function hwCountsSay(p, e){
+  if(!e.parts) return e.s === 'late' ? 'It’s late, but you can still do it.' : 'Do it before class on ' + escapeHtml(acctHwWhen(e.due)) + '.';
+  const until = p.today >= (e.closes || '') ? 'Counts until tonight, 11:59 pm.' : 'Counts until Sunday.';
+  const next = hwAddDays(p.today, 1);
+  return e.due > p.today ? 'Best before class ' + (e.due === next ? 'tomorrow' : 'on ' + hwDayName(e.due)) + '. ' + until : until;
+}
+function seaHTML(title, sub, lit, day){
+  return '<div class="sea'+(day ? ' by-day' : '')+'">' + (window.ProfileArt ? ProfileArt.dusk(Math.max(0, Math.min(3, lit)), 164, day) : '') + '<div class="sea-t"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(sub)+'</p></div></div>';
+}
+const TD_EXTRA_I = {
+  practice:'<path d="M5 12a7 7 0 1 1 2.2 5.100M5 12V7.500M5 12h4.300" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>',
+  cards:'<rect x="4" y="7.500" width="11" height="13" rx="2.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M8.500 4.500h8a3 3 0 0 1 3 3v9" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/>',
+  unit:'<path d="M12 6.500C9.500 4.800 7 4.800 4 5.800V18c3-1 5.500-1 8 .7 2.500-1.700 5-1.700 8-.7V5.800c-3-1-5.500-1-8 .7zM12 6.500v12.200" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+};
+function tdExtraHTML(p, k, first){
+  if(!k) return '';
+  const n = k === 'cards' ? cardsDue().length : 0, u = k === 'unit' ? hwUnitPage(p) : null; if(k === 'unit' && !u) return '';
+  const it = k === 'practice' ? ['Fix my mistakes', 'A 5-minute warm-up', 'acctPracticeOpen()'] : k === 'cards' ? ['Word cards', n + (n === 1 ? ' card is' : ' cards are') + ' ready to review', 'switchTab(\'cards\')'] : [u.title.replace(/\s*[—–-]\s*/, ': '), 'Look through this week’s unit', 'openFromSearch(\''+u.id+'\')'];
+  const ico = '<span class="n"><svg viewBox="0 0 24 24" aria-hidden="true">'+TD_EXTRA_I[k]+'</svg></span>';
+  if(first) return '<div class="pt xt">'+ico+'<span class="pt-t"><b>'+escapeHtml(it[0])+'</b><small>'+escapeHtml(it[1])+'</small></span><button class="go" onclick="'+it[2]+'">Start</button></div>';
+  return '<button class="pt xt" onclick="'+it[2]+'">'+ico+'<span class="pt-t"><b>'+escapeHtml(it[0])+'</b><small>'+escapeHtml(k === 'practice' ? 'Extra practice, if you want more' : it[1])+'</small></span>'+HW_CV+'</button>';
+}
+function tdMainHTML(p){
+  const hw = p.hw || {}, m = todayMain(p, {cardsDue:cardsDue().length, unitPage:(hwUnitPage(p) || {}).id}), e = m.day;
+  const hour = new Date().getHours(), light = hour >= 6 && hour < 17, sent = e && e.parts ? e.parts.filter(function(q){ return q.s === 'done'; }).length : 0;
+  let sea, body, foot = '';
+  if(m.k === 'tonight' || m.k === 'catchup'){
+    const left = hwMinLeft(e), n = (e.parts || []).length;
+    sea = seaHTML(m.k === 'tonight' ? 'Tonight’s homework' : hwDayName(e.d) + '’s homework', !e.parts ? 'About 10 minutes' : sent ? left + ' minutes left' : left + ' minutes, in ' + n + ' short part' + (n === 1 ? '' : 's'), sent, m.k !== 'tonight' && light);
+    body = hwPartsHTML(e, hw.week); foot = hwCountsSay(p, e);
+  }else if(m.k === 'soon'){
+    sea = seaHTML('Homework opens at 5 pm', (hwMinLeft(e) || 15) + ' minutes, after class starts', 0, true);
+    body = tdExtraHTML(p, m.optional, true);
+  }else{
+    const ended = p.access && p.access.state === 'ended', dow = p.today ? hwDow(p.today) : 0, off = p.today && hwDayOff(p, p.today);
+    const wk = (hw.week || []).filter(function(x){ return x.s !== 'off' && x.s !== 'leave' && x.s !== 'out'; }), allDone = wk.length && wk.every(function(x){ return x.s === 'done'; });
+    const after = hw.startsOn && hw.startsOn > p.today ? 'It starts on ' + hwLongDay(hw.startsOn) + '.' : '';
+    const done = e && e.s === 'done';
+    const t = done ? 'You’re done for today' : ended || after || off || (e && e.s === 'leave') ? 'No homework ' + (after ? 'yet' : 'today') : allDone ? 'You’re done for this week' : 'No homework today';
+    const s = done ? (e.parts ? (e.parts.length === 1 ? 'It’s sent.' : 'All ' + e.parts.length + ' parts are sent.') + ' Good work!' : 'It’s sent. Good work!')
+      : ended ? 'Your course has finished. You can still practise.' : after ? after
+      : off ? (/day|holiday/i.test(off.n) ? 'It’s ' + off.n + '. Enjoy your day off.' : 'It’s a day off. Enjoy it!')
+      : e && e.s === 'leave' ? 'You’re on leave. See you soon.'
+      : allDone ? 'Everything is sent. Good work!' : !p.hw ? 'It will show here soon.' : dow === 5 ? 'Friday is test day.' : dow === 0 || dow === 6 ? 'Enjoy your weekend.' : 'You can still practise.';
+    sea = seaHTML(t, s, done ? 3 : 0, light);
+    body = (done && e.parts ? hwPartsHTML(e, hw.week) : '') + tdExtraHTML(p, m.optional, false);
+    foot = ended || after ? '' : escapeHtml(hwNextOpenSay(p));
+  }
+  return '<section class="ma-card hwc" aria-label="Homework">' + sea + (body || foot ? '<div class="hwb">' + body + (foot ? '<p class="cnt"'+(body ? '' : ' style="border:0;padding-top:6px"')+'>'+foot+'</p>' : '') + '</div>' : '') + '</section>';
+}
+/* anything new from Mark: postcards and unread chat, two at most. With nothing new, his last note stays for a week */
+function tdFromHTML(p){
+  const un = acctMsgUnread(p), chat = mbxNewAll() > 0, room = chat ? 1 : 2;
+  let list = un.slice(0, room);
+  if(!un.length && !chat) list = acctMsgList(p).filter(function(m){ return Date.now() - new Date(m.at).getTime() < 7 * 864e5; }).slice(0, 1);
+  if(!list.length && !chat) return '';
+  const more = un.length - list.length;
+  if(list.some(function(m){ return !m.seen; })) tdSeenSoon(list.filter(function(m){ return !m.seen; }).map(function(m){ return m.id; }));
+  return '<div class="frm" aria-label="From '+ACCT_TEACHER+'">' + (chat ? mbxRowHTML() : '') + list.map(function(m, i){ return acctNoteCardHTML(m, i ? '.5deg' : '-.7deg'); }).join('') +
+    (more > 0 ? '<button class="frm-more" onclick="acctGo(\'me\',\'.mn-card\')">'+more+' more note'+(more === 1 ? '' : 's')+'</button>' : '') + '</div>';
+}
+/* a note that was on the screen for a moment has been read, unless it is waiting in its envelope */
+function tdSeenSoon(ids){
+  clearTimeout(tdSeenSoon.t);
+  tdSeenSoon.t = setTimeout(function(){ if(selectedTab === 'account' && acctTab === 'today' && !document.querySelector('.mnp-scrim') && !document.hidden) acctMsgSeen(ids); }, 2600);
+}
+function tdFromPaint(){
+  const td = document.querySelector('#maPanel .td'); if(!td || !acctSignedIn()) return;
+  const h = tdFromHTML(acct.profile), old = td.querySelector('.frm');
+  if(old && h){ if(old._h !== h){ old.outerHTML = h; const f = td.querySelector('.frm'); if(f) f._h = h; } }
+  else if(old) old.remove();
+  else if(h){ const c = td.querySelector('.hwc'); c.insertAdjacentHTML('afterend', h); td.querySelector('.frm')._h = h; maAnim(td.querySelector('.frm'), [{opacity:0, transform:'translateY(-8px)'}, {opacity:1, transform:'none'}], {duration:520, fill:'none'}); }
+}
+function hwRing(n, total){
+  const C = 2 * Math.PI * 18, k = total === 1 ? 1 : 3, s = k === 1 ? C : C / 3 - 7; let h = '<svg class="rg" viewBox="0 0 44 44" aria-hidden="true">';
+  for(let i = 0; i < k; i++) h += '<circle class="'+(i < n ? 'on' : '')+'" cx="22" cy="22" r="18" stroke-linecap="round" stroke-dasharray="'+s.toFixed(1)+' '+(C - s).toFixed(1)+'" transform="rotate('+(-90 + i * 120 + (k === 1 ? 0 : 11))+' 22 22)"/>';
+  return h + (n >= k ? '<path class="tk" d="M15.500 22.500l4.500 4.500 8.500-9.500" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>' : '') + '</svg>';
+}
+function hwDayRing(e){ return e.parts ? hwRing(e.parts.filter(function(q){ return q.s === 'done'; }).length, 3) : hwRing(e.s === 'done' ? 1 : 0, 1); }
+const HW_TEST = '<svg viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-6 22 22)"><rect x="11" y="6" width="22" height="31" rx="3.500" fill="#fff" stroke="#C9D5E6"/><path d="M15 13h14M15 18h10" stroke="#9FB2CC" stroke-width="2" stroke-linecap="round"/><path d="M16 27l4 4 8-9" fill="none" stroke="#1F74C4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+function hwBeach(){ return window.ProfileArt ? ProfileArt.beach : '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="14" fill="#FFD24D"/></svg>'; }
+function hwOffSay(p, d, test){
+  const o = hwDayOff(p, d), n = (o && o.n) || '', named = /day|holiday/i.test(n);
+  return hwDayName(d) + (d < p.today ? ' was ' : ' is ') + (named ? n : 'a day off') + ', so there’s no ' + (test ? 'test.' : 'homework for it.');
+}
+function tdWeekHTML(p){
+  const week = (p.hw && p.hw.week) || []; if(!week.length || week.every(function(e){ return e.s === 'out'; })) return '';
+  const mon = hwAddDays(week[0].d, 1 - hwDow(week[0].d)), fri = hwAddDays(mon, 4), cells = [], offs = [];
+  for(let i = 0; i < 5; i++){
+    const d = hwAddDays(mon, i), e = week.filter(function(x){ return x.d === d; })[0], now = d === p.today, off = hwDayOff(p, d);
+    let art, say, cls = now ? 'today' : '';
+    if(off || (e && e.s === 'off')){ art = hwBeach(); say = 'Holiday'; cls += ' hol'; offs.push(d); }
+    else if(d === fri){ art = HW_TEST; say = 'Test'; }
+    else if(!e || e.s === 'out'){ art = hwRing(0, 3); say = '–'; cls += ' dim'; }
+    else if(e.s === 'leave'){ art = hwRing(0, 3); say = 'Leave'; cls += ' dim'; }
+    else {
+      const n = e.parts ? e.parts.filter(function(q){ return q.s === 'done'; }).length : 0;
+      art = hwDayRing(e); say = e.s === 'done' ? 'Done' : e.s === 'soon' ? '5 pm' : e.s === 'missed' || (e.s === 'over' && !n) ? 'Closed' : now ? 'Today' : n ? n + ' of ' + e.parts.length : 'To do';
+    }
+    const plain = off || d === fri || !e || e.s === 'out' || e.s === 'leave' || e.s === 'off';
+    cells.push('<button class="'+cls.trim()+'" onclick="'+(plain ? 'tdWeekSay(\''+d+'\')' : 'acctGo(\'hw\',\''+d+'\')')+'"'+(now ? ' aria-current="date"' : '')+'><b>'+hwDayName(d).slice(0, 3)+'</b>'+art+'<small>'+say+'</small></button>');
+  }
+  return '<section class="ma-card wkc"><div class="td-h"><h2>This week</h2><button onclick="acctGo(\'hw\')">All homework</button></div><div class="wk">'+cells.join('')+'</div><p class="wk-say" id="wkSay" aria-live="polite">'+escapeHtml(tdWeekLine(p, week, offs, fri))+'</p></section>';
+}
+/* one line under the week: an earlier day still open first, then why a day has no homework */
+function tdWeekLine(p, week, offs, fri){
+  const m = todayMain(p), back = week.filter(function(e){ return e.parts && e.d < p.today && hwIsOpen(e) && !(m.day && m.day.d === e.d); }).pop();
+  if(back){ const n = back.parts.filter(function(q){ return q.s !== 'done'; }).length; return hwDayName(back.d) + ': ' + n + ' part' + (n === 1 ? '' : 's') + ' left. It counts until Sunday.'; }
+  if(offs.length > 3) return 'No classes this week.';
+  if(offs.length > 1) return offs.map(hwDayName).join(offs.length === 2 ? ' and ' : ', ').replace(/, (\w+)$/, ' and $1') + ' are days off, so there’s no homework for them.';
+  return offs.length ? hwOffSay(p, offs[0], offs[0] === fri) : '';
+}
+function tdWeekSay(d){
+  const el = document.getElementById('wkSay'), p = acct && acct.profile; if(!el || !p) return;
+  const e = hwEntry(p, d), fri = hwDow(d) === 5, u = p.hw && p.hw.unit;
+  el.textContent = hwDayOff(p, d) ? hwOffSay(p, d, fri) : fri ? 'On Friday there’s a test' + (u ? ' about Unit ' + u : '') + ', and no homework.' : e && e.s === 'leave' ? 'You’re on leave on ' + hwDayName(d) + ', so there’s no homework.' : 'There’s no homework for ' + hwDayName(d) + '.';
+  maAnim(el, [{opacity:0}, {opacity:1}], {duration:300, fill:'none'});
+}
+function acctTodayPanel(p){ return '<div class="td">' + tdMainHTML(p) + tdFromHTML(p) + tdWeekHTML(p) + '</div>'; }
+
+/* ---------- Progress: the most useful parts of attendance and scores on one page; the full pages are one tap away ---------- */
+function acctMoreRow(t, place){ return '<button class="ma-card more" onclick="acctGo(\''+place+'\')"><b>'+t+'</b>'+HW_CV+'</button>'; }
+function acctProgressPanel(p){
+  const s = acctScoresParts(p);
+  return '<div class="prg">' + acctJourneyHTML(p) + (s.empty || (s.note + s.latest + s.fridays + s.trend + acctMoreRow('See every week', 'scores'))) + acctGoalHTML(p) +
+    (p.attendance && p.attendance.percent !== null ? acctAttRingHTML(p) : '') + acctMoreRow('See every class day', 'att') + acctBadgesHTML(p) + '</div>';
+}
+function acctSubHead(t, place){ return '<button class="sub-back" onclick="acctGo(\''+(place || 'prog')+'\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'+t+'</button>'; }
+/* ---------- Library: everything to study, by skill ----------
+   Worked out from the course pages each time, so a new story, podcast or song appears by itself. Empty and hidden
+   pages never show. `libFrom` remembers that something was opened from here, so Back returns here. */
+let libFrom = null;
+function libOK(p){ return p && !p.hidden && !isLockedForViewer(p.id); }
+function libUnits(){
+  const now = Number(((acct && acct.profile && acct.profile.hw) || {}).unit) || 0;
+  const list = unitPages().filter(libOK).map(function(u){ const t = unitParts(u.title); return {page:u, n:t ? Number(t.num) : 99, name:t && t.name || u.title}; });
+  /* this week's unit, then the ones before it (newest first), then the ones still to come */
+  const rank = function(n){ return n === now ? 0 : n < now ? now - n : 100 + n; };
+  return list.sort(function(a, b){ return rank(a.n) - rank(b.n); });
+}
+function libKids(u, re){ return (u.children || []).filter(function(c){ return re.test(c.title || '') && libOK(c); }); }
+function libFull(p){ return (p.blocks || []).length > 0 || (p.children || []).some(function(c){ return libOK(c) && libFull(c); }); }
+function libBlocks(blocks, out){ (blocks || []).forEach(function(b){ if(!b) return; if(b.type === 'reading') out.push(b); else if(b.blocks) libBlocks(b.blocks, out); }); return out; }
+function libReadings(p){ let l = libBlocks(p.blocks, []).map(function(b){ return {page:p, block:b}; }); (p.children || []).forEach(function(c){ if(libOK(c)) l = l.concat(libReadings(c)); }); return l; }
+function libHasAudio(b){ return b && (b.type === 'audio' || (b.blocks || []).some(libHasAudio)); }
+function libFirstAudio(b){ if(b.type === 'audio') return b; for(const x of b.blocks || []){ const a = libFirstAudio(x); if(a) return a; } return null; }
+function libTracks(p){ return (p.blocks || []).filter(libHasAudio).map(function(b){ return {page:p, block:b, play:libFirstAudio(b), title:String(b.title || '').trim() || p.title}; }); }
+function libGroups(){
+  const units = libUnits(), seen = readingSeen(), heard = deviceGet('lib-heard', {}), g = {listen:[], read:[], grammar:[], words:[], speak:[], fun:[]};
+  const track = function(t, unit, song){ return {title:t.title.replace(/^\d+[\s.):-]+(?=\S)/, ''), unit:unit, song:song, id:t.block.id, open:'libPlay(\''+t.page.id+'\',\''+t.block.id+'\',\''+t.play.id+'\')', done:!!heard[t.block.id]}; };
+  const pod = podcastPage();
+  if(libOK(pod)) [pod].concat((pod.children || []).filter(libOK)).forEach(function(c){ libTracks(c).forEach(function(t){ g.listen.push(track(t, c.title, false)); }); });
+  units.forEach(function(u){
+    libKids(u.page, /song/i).forEach(function(c){ libTracks(c).forEach(function(t){ g.listen.push(track(t, u.name, true)); }); });
+    libKids(u.page, /reading/i).forEach(function(c){ libReadings(c).forEach(function(r){ g.read.push({title:r.block.title || 'A story', unit:u.name, n:u.n, id:r.block.id, open:'libRead(\''+r.page.id+'\',\''+r.block.id+'\')', done:!!seen[r.block.id]}); }); });
+    [['grammar', /grammar/i], ['words', /vocab/i]].forEach(function(x){ libKids(u.page, x[1]).filter(libFull).forEach(function(c){ g[x[0]].push({title:c.title.replace(/^\d+\.\s*/, ''), unit:u.name, n:u.n, id:c.id, open:'libPage(\''+c.id+'\')', done:partDone(c)}); }); });
+  });
+  g.speak = [{title:'Speaking', unit:'', open:'libHub(openExams)', done:false}, {title:'Sounds', unit:'', open:'libHub(openSounds)', done:false}];
+  g.fun = [{title:'Word practice', unit:'', open:'startFlashcards()', done:false}, {title:'Word games', unit:'', open:'libHub(openGames)', done:false}, {title:'Pairs', unit:'', open:'libHub(openXcol)', done:false}];
+  return [['listen','Podcasts'],['read','Stories'],['grammar','Grammar'],['words','Words'],['speak','Speaking'],['fun','Fun']].map(function(x){ return {k:x[0], title:x[1], items:g[x[0]]}; });
+}
+function libItems(k){ return libGroups().filter(function(g){ return g.k === k; })[0].items; }
+
+/* opening something, and coming back */
+function libMark(kind){ libFrom = {kind:kind, sub:acctSub, y:window.scrollY}; }
+function libHub(f){ const was = selectedTab, sub = acctSub, y = window.scrollY; f(); if(acctSheet) return; libFrom = {kind:'hub', sub:sub, y:y, was:was}; }
+function libPage(id){ if(memberLocked(id)) return openMembersOnly('This page'); libMark('page'); acctLeaveSub(); navigate('push', function(){ selectedTab = 'home'; pageStack = [id]; noteRecentPage(id); render(); }); }
+function libRead(pageId, id){
+  const page = findPage(state.pages, pageId), b = page && findBlockNode(page.blocks || [], id); if(!b) return;
+  if(memberLocked(pageId)) return openMembersOnly('This page');
+  libMark('read'); acctLeaveSub(); readingStart(page, b, function(){ selectedTab = 'home'; pageStack = [pageId]; });
+}
+function libPlay(pageId, id, play){
+  const page = findPage(state.pages, pageId); if(!page) return;
+  if(memberLocked(pageId)) return openMembersOnly('This page');
+  const heard = deviceGet('lib-heard', {}); heard[id] = 1; deviceSet('lib-heard', heard);
+  libMark('page'); acctLeaveSub();
+  openAncestorToggles(page.blocks, play);
+  navigate('push', function(){ selectedTab = 'home'; pageStack = [pageId]; render(); });
+  setTimeout(function(){ const el = document.querySelector('[data-bid="'+id+'"]'); if(el){ el.scrollIntoView({block:'center'}); el.classList.add('blk-flash'); setTimeout(function(){ el.classList.remove('blk-flash'); }, 2100); } }, motionOK() ? 420 : 60);
+}
+/* a list left open behind a page: drop its place in the phone's history without drawing anything */
+function acctLeaveSub(){ acctSetSub(''); }
+function libReturn(){
+  const f = libFrom; libFrom = null; readingOpen = null; acctAnimNext = false;
+  acctTab = 'lib'; acctSetSub(f.sub);
+  navigate('pop', function(){ selectedTab = 'account'; pageStack = []; render(); });
+  const y = function(){ window.scrollTo(0, f.y); }; if(document.startViewTransition && motionOK() && navigate.vt && navigate.vt.updateCallbackDone) navigate.vt.updateCallbackDone.then(y, y); else y();
+}
+/* the round Back button of a practice page goes Home, or back here when it was opened from here */
+document.addEventListener('click', function(e){
+  if(!libFrom || libFrom.kind !== 'hub' || pageStack.length) return;
+  const b = e.target.closest && e.target.closest('#app .search-back'); if(!b || !/switchTab\('(home|cards)'\)|xcolHome\(\)/.test(b.getAttribute('onclick') || '')) return;
+  e.preventDefault(); e.stopPropagation(); try{ window.speechSynthesis.cancel(); }catch(x){} if(selectedTab === 'xcol') xcolStopAudio(); libReturn();
+}, true);
+function libOpen(k){ acctShow('lib', k); }
+
+/* drawing */
+function libCover(it, big){
+  const c = window.ProfileArt ? ProfileArt.coverSVG(it.title) : {svg:'', ink:'#fff', bg:'#27325C'}, long = it.title.length > 23;
+  return '<button class="bk'+(big ? ' big' : '')+(long ? ' lg' : '')+'" style="--bc:'+c.ink+';--bb:'+c.bg+'" onclick="'+it.open+'">'+c.svg+'<b>'+escapeHtml(it.title)+'</b>'+libTick(it)+'</button>';
+}
+function libTick(it){ return it.done ? '<i class="ok" role="img" aria-label="Finished">'+HW_TICK+'</i>' : ''; }
+const LIB_PLAY = '<i class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.500 5.800v12.400l10-6.200z" fill="currentColor"/></svg></i>';
+function libPod(it){ return '<button class="pd" onclick="'+it.open+'"><span class="pd-a">'+(window.ProfileArt ? ProfileArt.podSVG(it.title) : '')+LIB_PLAY+libTick(it)+'</span><b>'+escapeHtml(it.title)+'</b></button>'; }
+function libSong(it){ return '<button class="rc" onclick="'+it.open+'"><span class="rc-a">'+(window.ProfileArt ? ProfileArt.songSVG(it.title) : '')+libTick(it)+'</span><b>'+escapeHtml(it.title)+'</b><small>'+escapeHtml(it.unit)+'</small></button>'; }
+function libShelf(t, k, h){ return '<section class="sh"><div class="sh-h"><h2>'+t+'</h2>'+(k ? '<button onclick="libOpen(\''+k+'\')" aria-label="See all: '+t+'">See all</button>' : '')+'</div>'+h+'</section>'; }
+/* the story in this week's homework, or the first story of the unit */
+function libWeekStory(p, read){
+  let t = ''; ((p.hw && p.hw.week) || []).forEach(function(e){ (e.parts || []).forEach(function(q){ if(!t && q.kind === 'reading') t = q.title; }); });
+  return read.filter(function(x){ return x.title === t; })[0] || read[0] || null;
+}
+function acctLibraryPanel(p){
+  if(!state || !state.pages) return '<div class="lb2"></div>';
+  if(acctSub) return acctSubHead('Library', 'lib') + libListHTML(acctSub);
+  const read = libItems('read'), listen = libItems('listen'), pods = listen.filter(function(x){ return !x.song; }), songs = listen.filter(function(x){ return x.song; }), f = libWeekStory(p, read);
+  let h = '<div class="lb2">';
+  if(f){
+    const hook = window.ProfileArt ? ProfileArt.coverSVG(f.title).hook : '';
+    h += '<section class="feat">'+libCover(f, true)+'<div class="ft"><h2>This week’s story</h2>'+(hook ? '<p>'+escapeHtml(hook)+'</p>' : '')+'<button class="go" onclick="'+f.open+'">'+(f.done ? 'Read again' : 'Read')+'</button></div></section>';
+  }
+  const rest = read.filter(function(x){ return x !== f; });
+  if(rest.length) h += libShelf('Stories', 'read', '<div class="row bks">'+rest.slice(0, 7).map(function(x){ return libCover(x); }).join('')+'</div><i class="ledge" aria-hidden="true"></i>');
+  if(pods.length) h += libShelf('Podcasts', 'listen', '<div class="row pds">'+pods.slice().sort(function(a, b){ return a.done - b.done; }).slice(0, 7).map(libPod).join('')+'</div>');
+  if(songs.length) h += libShelf('Songs', 'songs', '<div class="row rcs">'+songs.map(libSong).join('')+'</div>');
+  const tile = function(cls, art, t, go){ return '<button class="qa '+cls+'" onclick="'+go+'"><span class="qa-ico">'+qaArtSVG(art)+'</span><span>'+t+'</span></button>'; };
+  h += libShelf('Practise', '', '<div class="pr">' + (libItems('grammar').length ? tile('qa-green', 'gram', 'Grammar', 'libOpen(\'grammar\')') : '') + tile('qa-red', 'cards', 'Words', 'libOpen(\'words\')') +
+    tile('qa-purple', 'exam', 'Speaking', 'libHub(openExams)') + tile('qa-blue', 'snd', 'Sounds', 'libHub(openSounds)') + tile('qa-teal', 'xcol', 'Pairs', 'libHub(openXcol)') + tile('qa-amber', 'mist', 'Mistakes', 'libHub(openReview)') + '</div>');
+  return h + '</div>';
+}
+function libListHTML(k){
+  const by = function(items, draw){
+    const names = []; items.forEach(function(x){ if(names.indexOf(x.unit) < 0) names.push(x.unit); });
+    return names.map(function(n){ return '<section><h3>'+escapeHtml(n)+'</h3>' + draw(items.filter(function(x){ return x.unit === n; })) + '</section>'; }).join('');
+  };
+  const row = function(ico, t, sub, go, it){ return '<button class="lr" onclick="'+go+'">'+ico+'<span class="lr-t"><b>'+escapeHtml(t)+'</b>'+(sub ? '<small>'+escapeHtml(sub)+'</small>' : '')+'</span>'+(it ? libTick(it) : '')+HW_CV+'</button>'; };
+  const num = function(x){ return '<span class="lr-n">'+escapeHtml(x.n === 99 ? '' : String(x.n))+'</span>'; };
+  const art = function(cls, svg){ return '<span class="qa '+cls+'"><span class="qa-ico">'+svg+'</span></span>'; };
+  let t = '', h = '';
+  if(k === 'read'){ t = 'Stories'; h = by(libItems('read'), function(l){ return '<div class="gr">'+l.map(function(x){ return libCover(x); }).join('')+'</div>'; }); }
+  else if(k === 'songs'){ t = 'Songs'; h = '<div class="gr gr2">'+libItems('listen').filter(function(x){ return x.song; }).map(libSong).join('')+'</div>'; }
+  else if(k === 'listen'){ t = 'Podcasts'; h = by(libItems('listen').filter(function(x){ return !x.song; }), function(l){ return '<div class="gr gr2">'+l.map(libPod).join('')+'</div>'; }); }
+  else if(k === 'grammar'){ t = 'Grammar'; h = '<div class="ma-card lrs">'+row(art('qa-green', qaArtSVG('gram')), 'Find a grammar lesson', 'Search every lesson', 'libHub(openGrammarHub)')+libItems('grammar').map(function(x){ return row(num(x), x.unit, '', x.open, x); }).join('')+'</div>'; }
+  else { t = 'Words'; h = '<div class="ma-card lrs">'+row(art('qa-red', qaArtSVG('cards')), 'Word practice', 'Cards with words from the book', 'startFlashcards()')+row(art('qa-purple', hubArtGlyph('games')), 'Word games', 'Match, spell and choose', 'libHub(openGames)')+libItems('words').map(function(x){ return row(num(x), x.unit, '', x.open, x); }).join('')+'</div>'; }
+  return '<div class="lbl'+(k === 'read' ? ' duo' : '')+'"><h2>'+t+'</h2>'+h+'</div>';
+}
+
+/* ---------- the homework page: this week day by day, practice, the month, and how it works ---------- */
+let hwPageDay = '', hwPageFrom = null;
+function openHomeworkPage(day){
+  if(selectedTab !== 'homework') hwPageFrom = {tab:selectedTab, stack:pageStack.slice()};
+  hwPageDay = day || '';
+  navigate('push', function(){ selectedTab = 'homework'; pageStack = []; render(); });
+  if(day) setTimeout(function(){ const el = document.querySelector('.hwd[data-d="'+day+'"]'); if(el && el.getBoundingClientRect().bottom > window.innerHeight - 90) acctScrollToEl(el, 20); }, motionOK() ? 420 : 30);
+}
+function closeHomeworkPage(){
+  const f = hwPageFrom || {tab:'home', stack:[]}; hwPageFrom = null;
+  navigate('pop', function(){ selectedTab = f.tab; pageStack = f.stack; render(); });
+}
+function hwDayCardHTML(p, e, open, week){
+  const name = hwDayName(e.d), head = function(art, sub, tag, end){ return '<'+tag+(tag === 'div' ? ' class="hwd-s"' : '')+'><span class="hwd-r">'+art+'</span><span class="hwd-t"><b>'+name+'</b><small>'+escapeHtml(sub)+'</small></span>'+(end || '')+'</'+tag+'>'; };
+  const card = function(inner){ return '<section class="ma-card hwd" data-d="'+e.d+'">'+inner+'</section>'; };
+  if(e.s === 'out') return '';
+  if(e.s === 'off'){ const o = hwDayOff(p, e.d); return card(head('<span class="rg">'+hwBeach()+'</span>', (o && o.n ? o.n + '. ' : '') + 'No homework', 'div')); }
+  if(e.s === 'leave') return card(head(hwRing(0, 3), 'You’re on leave. No homework', 'div'));
+  if(!e.parts){
+    const pc = e.s === 'done' && e.total ? e.correct + '/' + e.total : '';
+    if(hwIsOpen(e)) return '<details class="ma-card hwd" data-d="'+e.d+'"'+(open ? ' open' : '')+'>' + head(hwRing(0, 1), e.s === 'late' ? 'Late, but you can still do it' : e.title, 'summary', HW_CV) + '<div class="hwd-b">' + hwPartsHTML(e) + '<p class="cnt">'+hwCountsSay(p, e)+'</p></div></details>';
+    return card(head(hwRing(e.s === 'done' ? 1 : 0, 1), e.title + (e.s === 'done' ? (e.late ? ', sent late' : ', sent') : e.s === 'soon' ? ', opens at 5 pm' : ', closed'), 'div', pc ? '<span class="pt"  style="width:auto"><span class="sc">'+pc+'</span></span>' : ''));
+  }
+  const sent = e.parts.filter(function(q){ return q.s === 'done'; }).length, n = e.parts.length;
+  const sub = e.s === 'soon' ? 'Opens at 5 pm' : (sent === n ? 'All sent' : sent + ' of ' + n + ' parts sent') + (e.total ? ', ' + Math.round(e.correct / e.total * 100) + '%' + (e.soFar ? ' so far' : '') : '');
+  const foot = e.s === 'over' ? 'This homework closed on Sunday. You can still use it for practice.' : e.s === 'done' || e.s === 'soon' ? '' : hwCountsSay(p, e);
+  return '<details class="ma-card hwd" data-d="'+e.d+'"'+(open ? ' open' : '')+'>' + head(hwDayRing(e), sub, 'summary', HW_CV) + '<div class="hwd-b">' + hwPartsHTML(e, week) + (foot ? '<p class="cnt">'+foot+'</p>' : '') + '</div></details>';
+}
+function renderHomeworkPage(){
+  const back = '<button class="search-back" onclick="closeHomeworkPage()">← Back</button>';
+  if(!acctSignedIn()) return back + '<div class="hwp"></div>';
+  const p = acct.profile, hw = p.hw || {}, week = (hw.week || []).filter(function(e){ return e.s !== 'out'; }), m = todayMain(p);
+  const pick = hwPageDay || (m.day && m.day.d) || p.today, late = hw.lastWeek || [];
+  let h = '<div class="hwp ma-root"><header class="hwp-h"><h1>Homework</h1><p>' + (hw.startsOn ? 'It starts on ' + escapeHtml(hwLongDay(hw.startsOn)) + '.' : 'This week' + (hw.unit ? ', Unit ' + escapeHtml(String(hw.unit)) : '')) + '</p></header>';
+  if(late.length) h += '<h2 class="hwp-sec">Still to do from last week</h2>' + late.map(function(e){ return hwDayCardHTML(p, e, pick === e.d || !week.some(hwIsOpen), week); }).join('') + (week.length ? '<h2 class="hwp-sec">This week</h2>' : '');
+  h += week.length ? week.map(function(e){ return hwDayCardHTML(p, e, pick === e.d, week); }).join('') : hw.startsOn ? '' : '<section class="ma-card"><p class="ma-fine" style="margin:0">No homework this week.</p></section>';
   h += acctPracticeHTML(p);
-  const m = hw.month || {done:0, set:0};
-  if(m.set){
-    const pc = Math.round(m.done / m.set * 100);
-    h += '<section class="ma-card hw-month"><div class="hw-month-t"><b><span class="ma-count" data-to="'+m.done+'">'+m.done+'</span> of '+m.set+'</b><span>homework done this month</span></div>' +
-      '<span class="hw-month-bar"><i class="ma-bar-fill" style="width:'+Math.max(3, pc)+'%"></i></span></section>';
-  }
-  h += '<details class="ma-card ma-how hw-how"><summary><span>How homework works</span><i aria-hidden="true"></i></summary><div class="ma-how-b">' +
-    '<ul class="hw-rules"><li><b>Monday</b> vocabulary, <b>Tuesday</b> reading, <b>Wednesday</b> and <b>Thursday</b> grammar. No homework on Friday.</li>' +
-    '<li>It opens at <b>5 pm</b> when class starts. Do it before the next class starts.</li>' +
-    '<li>Answer <b>every</b> question, then send it. You see your score and the right answers straight away.</li>' +
-    '<li>Only your <b>first try</b> counts. After that you can practise again as many times as you like.</li></ul></div></details>';
-  return h;
+  if((hw.lastParts || []).length) h += '<div class="hwp-last"><h2 class="hwp-sec">Last week</h2>' + hw.lastParts.map(function(e){ return hwDayCardHTML(p, e, pick === e.d, hw.lastParts); }).join('') + '</div>';
+  const mo = hw.month || {done:0, set:0};
+  if(mo.set) h += '<section class="ma-card hw-month"><div class="hw-month-t"><b><span class="ma-count" data-to="'+mo.done+'">'+mo.done+'</span> of '+mo.set+'</b><span>parts done this month</span></div>' +
+    '<span class="hw-month-bar"><i class="ma-bar-fill" style="width:'+Math.max(3, Math.round(mo.done / mo.set * 100))+'%"></i></span></section>';
+  h += '<details class="ma-card ma-how hw-how"><summary><span>How homework works</span><i aria-hidden="true"></i></summary><div class="ma-how-b"><ul class="hw-rules">' +
+    '<li><b>15 minutes</b> a night, Monday to Thursday, in three short parts. Do them in any order, together or one at a time.</li>' +
+    '<li>It opens at <b>5 pm</b>. Try to do it before the next class. It counts until <b>Sunday, 11:59 pm</b>.</li>' +
+    '<li>Answer every question, then send the part. You see the right answers straight away. Only your <b>first try</b> counts.</li>' +
+    '<li><b>Fix my mistakes</b> brings back questions you got wrong, so you remember them.</li>' +
+    '<li>No homework on Fridays, holidays or your approved leave.</li></ul></div></details>';
+  return back + h + '</div>';
 }
+function acctHwWhen(d){ const x = new Date(d + 'T00:00:00'); return x.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}); }
 
 /* ----- the homework screen ----- */
 function acctHwFindBlock(id){
@@ -27739,16 +28304,41 @@ function acctHwFindBlock(id){
   (function walk(pages){ (pages || []).forEach(function(pg){ if(hit) return; const b = findBlockNode(pg.blocks || [], id); if(b){ hit = b; return; } walk(pg.children); }); })(state && state.pages);
   return hit;
 }
-async function acctHwOpen(day){
-  acctHw = {day:day, data:null, answers:[], busy:true, err:'', practice:false, confirm:false};
-  acctHwMount(); acctHwPaint();
+/* answers stay on this phone until the part is sent: {user, parts:{'2027-01-11|1':{sig, answers}}}.
+   `sig` is the questions themselves, so old answers never land on different questions */
+function hwSig(items){ return (items || []).map(function(it){ return [it.prompt || ''].concat(it.items || []).join('|'); }).join('\n'); }
+function hwKeepAll(){
+  const k = deviceGet('hw-keep', null), user = acct && acct.profile && acct.profile.username, today = (acct && acct.profile && acct.profile.today) || dayKey();
+  const out = {user:user, parts:{}};
+  if(k && k.user === user && k.parts) Object.keys(k.parts).forEach(function(id){ const d = id.split('|')[0]; if(hwAddDays(d, (7 - hwDow(d)) % 7) >= today) out.parts[id] = k.parts[id]; });
+  return out;
+}
+function hwKeep(day, part, answers){
+  if(!acctHw || !acctHw.data) return;
+  const k = hwKeepAll(); k.parts[day + '|' + (part || 0)] = {sig:hwSig(acctHw.data.items), answers:answers}; deviceSet('hw-keep', k);
+}
+function hwKept(day, part, items){
+  const e = hwKeepAll().parts[day + '|' + (part || 0)]; if(!e || e.sig !== hwSig(items) || !Array.isArray(e.answers) || e.answers.length !== items.length) return null;
+  return items.every(function(it, i){ const b = acctHwBlank(it), a = e.answers[i]; return Array.isArray(b) ? Array.isArray(a) && a.length === b.length : typeof a === 'number'; }) ? e.answers : null;
+}
+function hwKeepClear(day, part){ const k = hwKeepAll(); delete k.parts[day + '|' + (part || 0)]; deviceSet('hw-keep', k); }
+function hwKeepNow(){ if(acctHw && acctHw.data && !acctHw.practice && !acctHw.data.result) hwKeep(acctHw.day, acctHw.part, acctHw.answers); }
+function hwNetSay(e, say){ return e.status === 401 ? 'Please sign in again.' : e.status ? e.message : say + ' Check your internet and try again.'; }
+
+async function acctHwOpen(day, part){
+  const h = acctHw = {day:day, part:part || 0, data:null, answers:[], busy:true, err:'', practice:false, confirm:false};
+  const el = acctHwMount(); el.scrollTop = 0; acctHwPaint();
   try{
-    const d = await acctCall({action:'hw', token:acct.token, day:day});
-    acctHw.data = d; acctHw.busy = false;
-    acctHw.answers = d.result ? d.answers : d.items.map(acctHwBlank);
+    const d = await acctCall(Object.assign({action:'hw', token:acct.token, day:day}, part ? {part:part} : {}));
+    if(acctHw !== h) return;
+    h.data = d; h.busy = false;
+    /* a part that closed on Sunday, never sent: only for practice, with no score */
+    if(d.practiceOnly && !d.answers) h.practice = true;
+    h.answers = d.answers ? d.answers : (!h.practice && hwKept(day, part, d.items)) || d.items.map(acctHwBlank);
     acctHwPaint(true);
   }catch(e){
-    acctHw.busy = false; acctHw.err = e.status === 401 ? 'Please sign in again.' : (e.message || 'Could not open your homework.'); acctHwPaint();
+    if(acctHw !== h) return;
+    h.busy = false; h.err = hwNetSay(e, 'Could not open your homework.'); acctHwPaint();
   }
 }
 function acctHwBlank(it){
@@ -27771,7 +28361,7 @@ function acctHwClose(){
   document.documentElement.classList.remove('hw-open');
   if(!el) return;
   const a = maAnim(el, [{opacity:1, transform:'none'}, {opacity:0, transform:'translate3d(0,24px,0)'}], {duration:260, easing:'ease-in', fill:'forwards'});
-  const done = function(){ el.remove(); if(selectedTab === 'account' || (selectedTab === 'home' && !pageStack.length)) render(); };
+  const done = function(){ el.remove(); if(selectedTab === 'account' || selectedTab === 'homework' || (selectedTab === 'home' && !pageStack.length)) render(); };
   if(a) a.onfinish = done; else done();
 }
 function acctHwAnswered(){
@@ -27821,40 +28411,44 @@ function acctHwItemHTML(it, i, res){
       (res ? '<span class="hw-mark" aria-label="'+(allOk ? 'Right' : 'Not quite')+'">'+(allOk ? '✓' : '•')+'</span>' : '')+'</div>' + body +
     (res && res.explain && !allOk ? '<p class="hw-explain">'+fmtInline(res.explain)+'</p>' : '') + '</article>';
 }
+function hwPartCount(day){ const e = hwEntry(acct && acct.profile, day); return (e && e.parts && e.parts.length) || 3; }
+/* the next part of the same day that is still open */
+function hwNextAfter(){ const e = acctHw && hwEntry(acct && acct.profile, acctHw.day); return e ? hwNextPart(e) : null; }
 function acctHwPaint(intro){
   const el = document.getElementById('hwSheet'); if(!el || !acctHw) return;
   const d = acctHw.data, scroll = el.scrollTop;
   let h = '<div class="hw-top"><button class="hw-x" onclick="acctHwClose()" aria-label="Close">✕</button>';
   if(!d){
-    h += '</div><div class="hwk-body">' + (acctHw.err ? '<p class="hw-err">'+escapeHtml(acctHw.err)+'</p>' : '<div class="hw-loading"><span></span><span></span><span></span></div>') + '</div>';
+    h += '</div><div class="hwk-body">' + (acctHw.err ? '<p class="hw-err">'+escapeHtml(acctHw.err)+'</p>' + (acctHw.jfy ? '' : '<button class="hw-send" onclick="acctHwOpen(\''+acctHw.day+'\','+acctHw.part+')">Try again</button>') : '<div class="hw-loading"><span></span><span></span><span></span></div>') + '</div>';
     el.innerHTML = h; return;
   }
   const dayName = HW_DAY_NAMES[new Date(d.day + 'T00:00:00').getDay()];
   const n = d.items.length, done = acctHwAnswered(), sentRes = d.result && !acctHw.practice ? d.result : null;
   const practiceRes = acctHw.practice && acctHw.checked ? acctHw.checked : null;
   h += acctHw.jfy ? '<div class="hw-top-t"><b>Just for you</b><span>Questions you found hard in your homework</span></div></div>'
-    : '<div class="hw-top-t"><b>'+escapeHtml(dayName)+' homework</b><span>'+escapeHtml(d.title)+' · Unit '+escapeHtml(String(d.unit))+'</span></div></div>';
+    : '<div class="hw-top-t"><b>'+escapeHtml(dayName)+' homework</b><span>'+(d.part ? 'Part '+d.part+' of '+hwPartCount(d.day)+' · '+escapeHtml(hwPartTitle(d))+' · 5 min' : escapeHtml(d.title)+' · Unit '+escapeHtml(String(d.unit)))+'</span></div></div>';
   h += '<div class="hwk-body">';
   if(sentRes){
     const pc = sentRes.total ? Math.round(sentRes.correct / sentRes.total * 100) : 0, tone = acctScoreTone(pc);
     const say = pc >= 80 ? 'Excellent work!' : pc >= 65 ? 'Good job!' : 'Nice effort. Look at the answers below, then try again for practice.';
     h += '<section class="hw-result '+tone+'"><div class="hw-result-n"><b><span class="ma-count" data-to="'+sentRes.correct+'">'+sentRes.correct+'</span></b><span>of '+sentRes.total+'</span></div>' +
-      '<div class="hw-result-t"><b>'+say+'</b><span>Sent'+(d.late ? ' late' : '')+'. Your teacher can see this score.</span></div></section>';
+      '<div class="hw-result-t"><b>'+say+'</b><span>Sent'+(d.late ? ' late' : '')+'. Your teacher can see this score.</span></div></section>' + hwRemindHTML();
   }else if(acctHw.practice){
-    h += '<p class="hw-note">Practice: this doesn\'t change your score. Check your answers as often as you like.</p>';
+    h += acctHw.said || d.practiceOnly ? '<p class="hw-note">'+escapeHtml(acctHw.said || 'This homework closed on Sunday, so there\'s no score. You can still use it as practice.')+'</p>'
+      : '<p class="hw-note">Practice: this doesn\'t change your score. Check your answers as often as you like.</p>';
   }else{
-    h += '<p class="hw-note">Answer every question, then send. You\'ll see your score and the right answers after you send. <b>Only your first try counts.</b></p>';
+    h += '<p class="hw-note">Answer every question, then send. You\'ll see your score and the right answers after you send. <b>Only your first try counts.</b> Your answers stay here if you close this.</p>';
   }
   if(d.reading && d.reading.block){
     const rb = acctHwFindBlock(d.reading.block);
-    h += '<details class="hw-read"'+(sentRes ? '' : ' open')+'><summary><span>📖 Read first: '+escapeHtml(d.reading.title || 'the text')+'</span><i aria-hidden="true"></i></summary>' +
+    h += '<details class="hw-read"'+(sentRes || acctHw.readShut ? '' : ' open')+' ontoggle="if(acctHw)acctHw.readShut=!this.open"><summary><span>'+(d.part === 3 && d.kind === 'reading' ? 'Read: ' : 'Read first: ')+escapeHtml(d.reading.title || 'the text')+'</span><i aria-hidden="true"></i></summary>' +
       '<div class="hw-read-b">' + (rb && rb.blocks ? renderBlocks(rb.blocks, 'hwread') : '<p class="ma-fine">Open the lesson to read the text.</p>') + '</div></details>';
   }
   h += d.items.map(function(it, i){ return acctHwItemHTML(it, i, sentRes ? sentRes.res[i] : practiceRes ? practiceRes[i] : null); }).join('');
   if(d.lesson) h += '<button class="hw-lesson" onclick="acctHwLesson()">Need help? Open the lesson for this homework</button>';
   h += '</div><div class="hw-foot">';
   if(sentRes){
-    h += '<button class="hw-send ghost" onclick="acctHwPractice()">Practise again</button><button class="hw-send" onclick="acctHwClose()">Done</button>';
+    h += '<button class="hw-send ghost" onclick="acctHwPractice()">Practise again</button>' + hwAfterBtn(d);
   }else if(acctHw.practice){
     h += '<button class="hw-send ghost" onclick="acctHwPractice()">Start again</button><button class="hw-send" onclick="acctHwCheck()">Check my answers</button>';
   }else if(acctHw.confirm){
@@ -27874,7 +28468,13 @@ function acctHwPaint(intro){
     el.querySelectorAll('.ma-count').forEach(function(c){ acctCountUp(c, 200); });
   }
 }
+function hwAfterBtn(d){
+  const next = d.part ? hwNextAfter() : null;
+  if(next) return '<button class="hw-send" onclick="acctHwOpen(\''+acctHw.day+'\','+next.n+')">Next: '+escapeHtml(hwPartTitle(next))+'</button>';
+  return '<button class="hw-send" onclick="acctHwClose()">'+(d.part && acct.profile.today === d.day ? 'Done for today' : 'Done')+'</button>';
+}
 function acctHwProgress(){
+  hwKeepNow();
   const n = acctHw.data.items.length, done = acctHwAnswered();
   const a = document.getElementById('hwDone'), b = document.getElementById('hwBar'), s = document.getElementById('hwSendBtn');
   if(a) a.textContent = done; if(b) b.style.width = (n ? done / n * 100 : 0) + '%'; if(s) s.disabled = done < n;
@@ -27894,19 +28494,37 @@ function acctHwConfirm(on){
   acctHw.confirm = on; acctHw.err = ''; acctHwPaint();
 }
 async function acctHwSend(){
-  if(!acctHw || acctHw.busy) return;
-  acctHw.busy = true; acctHwPaint();
+  if(!acctHw || acctHw.busy || !acctHw.data || acctHw.data.result) return;
+  const h = acctHw; h.busy = true; h.err = ''; acctHwPaint();
   try{
-    const d = await acctCall({action:'hwSubmit', token:acct.token, day:acctHw.day, answers:acctHw.answers});
-    if(d.hw && acct && acct.profile){ acct.profile.hw = d.hw; acctSave(); }
-    acctHw.data = d; acctHw.answers = d.answers; acctHw.busy = false; acctHw.confirm = false;
+    const d = await acctCall(Object.assign({action:'hwSubmit', token:acct.token, day:h.day, answers:h.answers}, h.part ? {part:h.part} : {}));
+    if(d.hw && acct && acct.profile){ acct.profile.hw = d.hw; hwSentN++; acctSave(); }
+    hwKeepClear(h.day, h.part);
+    if(!d.already) logActivity('homework');
+    const askNow = acctHw === h && hwRemindAsk();
+    /* the student closed the screen while it was sending: only bring the page behind it up to date */
+    if(acctHw !== h){ if(!acctHw && (selectedTab === 'account' || selectedTab === 'homework' || (selectedTab === 'home' && !pageStack.length))) render(); return; }
+    h.data = d; h.answers = d.answers; h.busy = false; h.confirm = false; h.ask = askNow ? 'ask' : '';
     if(typeof hapticTap === 'function') try{ hapticTap(); }catch(e){}
     const el = document.getElementById('hwSheet'); if(el) el.scrollTop = 0;
     acctHwPaint(true);
     if(d.result && d.result.total && d.result.correct / d.result.total >= .8 && typeof fireConfetti === 'function') setTimeout(fireConfetti, 500);
   }catch(e){
-    acctHw.busy = false; acctHw.err = e.status === 401 ? 'Please sign in again.' : (e.message || 'Could not send. Check your internet and try again.'); acctHwPaint();
+    if(acctHw !== h) return;
+    h.busy = false;
+    if(e.closed) return acctHwClosed(h, e.message);
+    h.err = hwNetSay(e, 'Could not send.'); acctHwPaint();
   }
+}
+/* Sunday passed while the part was open: the answers stay on the screen and can be checked as practice */
+async function acctHwClosed(h, say){
+  h.busy = true; h.confirm = false;
+  try{ const d = await acctCall(Object.assign({action:'hw', token:acct.token, day:h.day}, h.part ? {part:h.part} : {})); if(d.result) h.data = d; }catch(e){}
+  if(acctHw !== h) return;
+  h.busy = false; h.said = say; h.practice = !!h.data.result; h.err = h.practice ? '' : say;
+  if(!h.practice) h.confirm = true;
+  const el = document.getElementById('hwSheet'); if(el) el.scrollTop = 0;
+  acctHwPaint(); acctRefresh();
 }
 /* practice: a fresh copy of the same questions, checked on the phone with the answers already shown */
 function acctHwPractice(){
@@ -27937,11 +28555,14 @@ function acctHwLockedQuiz(id){
   return (acct.profile.hw.locks || []).indexOf(id) >= 0;
 }
 function acctHwLockHTML(b){
-  return '<div class="b-quiz hw-lock"><span class="hw-lock-ico" aria-hidden="true">📝</span><div><b>'+escapeHtml(b.title || 'Quiz')+' is in your homework</b>' +
+  const d = ((acct.profile.hw || {}).opens || {})[b.id];   /* a story's questions before its homework opens */
+  if(d) return '<div class="b-quiz hw-lock"><span class="hw-lock-ico" aria-hidden="true">📝</span><div><b>This quiz is in '+hwDayName(d)+'’s homework</b>' +
+    '<span>It opens at 5 pm on '+hwDayName(d)+'. You can read the text now.</span><button onclick="acctHwFromLock()">See my homework</button></div></div>';
+  return '<div class="b-quiz hw-lock"><span class="hw-lock-ico" aria-hidden="true">📝</span><div><b>This quiz is in your homework</b>' +
     '<span>Do your homework first. After you send it, you can practise here as much as you like.</span>' +
     '<button onclick="acctHwFromLock()">Go to my homework</button></div></div>';
 }
-function acctHwFromLock(){ acctTab = 'hw'; deviceSet('acct-tab', 'hw'); openAccount(); }
+function acctHwFromLock(){ acctGo('hw'); }
 
 /* ---------- ideas for the app: a student writes what they'd like, the teacher reads it in the register ---------- */
 let acctIdeaDraft = '', acctIdeaBusy = false;
@@ -28371,6 +28992,8 @@ function mbxPaintHome(arrives){
       }
     }
   }
+  document.querySelectorAll('.mbx-slot').forEach(function(x){ const h = mbxRowHTML(); if(x._h !== h){ x._h = h; x.innerHTML = h; } });
+  if(selectedTab === 'account' && acctTab === 'today') tdFromPaint();
   const icon = document.querySelector('#app .tab-item[data-tab="home"] .tab-icon'); if(!icon) return;
   const n = mbxNewAll(), old = icon.querySelector('.mbx-tb');
   if(!n){ if(old) old.remove(); return; }

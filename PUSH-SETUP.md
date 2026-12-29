@@ -7,8 +7,11 @@ in-app reminder it had before.
 
 What students get once it's on:
 
-- A daily reminder at the time they choose in Settings, only on days they haven't
-  practised yet ("Your 6-day streak ends tonight 🔥").
+- **Signed-in students:** a homework reminder, one a day at most, at the time they choose
+  (12:30 pm if they don't change it), and only when homework is waiting. On Sunday there is
+  one last reminder. Nothing on Saturdays, days off, approved leave or after their course.
+- **Visitors:** a daily study reminder, only on days they haven't practised yet
+  ("Your 6-day streak ends tonight 🔥").
 - A notification when you add homework, post an announcement, start a live quiz
   or set a class challenge.
 
@@ -36,7 +39,10 @@ so leave it as it is unless it leaks.
 
 ## How it works
 
-- The app stores each device's push address in `app_storage` under `push:<device>`
+- Phones of signed-in students are in the private `acct_push` table. Just before sending, the
+  function asks the account function who has homework waiting and what to say. A reminder goes
+  out only in the hour after the chosen time, so it never arrives in the middle of class.
+- For visitors, the app stores the device's push address in `app_storage` under `push:<device>`
   together with the reminder time, time zone and the last day the student practised.
 - Every 15 minutes the function sends a reminder to students whose reminder time has
   passed today and who haven't practised yet, once per day (`pushsent:<device>`).

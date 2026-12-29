@@ -553,6 +553,20 @@ function copyIdeas(key, tz) {
 
 /** The Homework tab: students down the side, the last six weeks of homework days across the top
  *  (newest first). Filled in by the app; nothing to type here. Rebuilt on every sync. */
+/* one square of the Homework tab: its text, the note you see when you point at it, and its colour */
+function homeworkCell(h, tz) {
+  var KIND = { vocab: 'Vocabulary', reading: 'Reading', grammar1: 'Grammar 1', grammar2: 'Grammar 2' };
+  var pc = h.total ? Math.round(h.correct / h.total * 100) : null, parts = h.partsSet && !h.old;
+  var fast = h.seconds && h.points && h.seconds < h.points * 5;
+  var text = (fast ? '⚡ ' : '') + (pc === null ? '–' : pc + '%') + (h.soFar ? ' so far' : '') + (h.late ? ' late' : '') + (parts ? ' · ' + h.partsDone + '/' + h.partsSet : '');
+  var note = [(pc === null ? 'No score yet: the first part is not sent' : h.correct + ' of ' + h.total + ' right on the first try' + (h.soFar ? ' (first half of the reading)' : ''))];
+  if (parts) note.push(h.partsDone + ' of ' + h.partsSet + ' parts sent');
+  note.push('Unit ' + h.unit + ' ' + (KIND[h.kind] || ''));
+  note.push((parts ? 'Last sent ' : 'Sent ') + Utilities.formatDate(new Date(h.at), tz, 'EEE d MMM, h:mm a') + (h.late ? ' (late)' : ''));
+  if (h.seconds) note.push('Took ' + Math.max(1, Math.round(h.seconds / 60)) + ' min');
+  if (fast) note.push('⚡ Very fast for ' + h.points + ' questions');
+  return { text: text, note: note.join('\n'), colour: pc === null ? '#FFFFFF' : pc >= 80 ? '#E3F6EC' : pc >= 65 ? '#E8EDFF' : '#FFF4D6' };
+}
 function copyHomework(key, tz, students) {
   var today = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
   var d0 = new Date(today + 'T12:00:00Z'), dow = d0.getUTCDay();
@@ -563,7 +577,7 @@ function copyHomework(key, tz, students) {
     if (iso <= today) days.push({ iso: iso, label: Utilities.formatDate(dt, 'UTC', 'EEE d MMM') + '\n' + KIND[k + 1] });
   }
   if (!days.length) return 0;
-  var body = call({ action: 'homework', secret: key, after: days[days.length - 1].iso });
+  var body = call({ action: 'homework', v: 2, secret: key, after: days[days.length - 1].iso });
   var by = {};
   (body.homework || []).forEach(function (h) { by[h.username + '|' + h.day] = h; });
   var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('Homework');
@@ -572,21 +586,17 @@ function copyHomework(key, tz, students) {
   var month = today.slice(0, 7);
   var head = ['Student', 'Done this month'].concat(days.map(function (d) { return d.label; }));
   var vals = [head], notes = [head.map(function () { return ''; })], bgs = [head.map(function () { return '#EEEAFF'; })], fonts = [head.map(function () { return '#1B2438'; })];
-  notes[0][0] = 'Filled in by the app each time you sync. 90% = their first try. "late" = sent after the next class started. ' +
+  notes[0][0] = 'Filled in by the app each time you sync. 90% = their first try at the main part. 2/3 = two of the three parts are sent. ' +
+    '"so far" = half of the reading is still to do. "late" = something was sent after the next class started; it still counts. ' +
     '⚡ = finished very fast (check they really did it). Empty = not done yet. Hover over a score for details.';
   students.forEach(function (s) {
     var row = [s.name, 0], nrow = ['', ''], brow = ['#FFFFFF', '#FFFFFF'], frow = ['#1B2438', '#1B2438'];
     days.forEach(function (d) {
       var h = by[s.username + '|' + d.iso];
       if (!h) { row.push(''); nrow.push(''); brow.push('#FFFFFF'); frow.push('#1B2438'); return; }
-      var pc = h.total ? Math.round(h.correct / h.total * 100) : 0;
-      var fast = h.seconds && h.points && h.seconds < h.points * 5;
-      row.push((fast ? '⚡ ' : '') + pc + '%' + (h.late ? ' late' : ''));
-      var sent = Utilities.formatDate(new Date(h.at), tz, 'EEE d MMM, h:mm a'), mins = Math.max(1, Math.round((h.seconds || 0) / 60));
-      nrow.push(h.correct + ' of ' + h.total + ' right on the first try\nUnit ' + h.unit + ' ' + (KIND[['', 'vocab', 'reading', 'grammar1', 'grammar2'].indexOf(h.kind)] || '') +
-        '\nSent ' + sent + (h.late ? ' (late)' : '') + '\nTook ' + mins + ' min' + (fast ? '\n⚡ Very fast for ' + h.points + ' questions' : ''));
-      brow.push(pc >= 80 ? '#E3F6EC' : pc >= 65 ? '#E8EDFF' : '#FFF4D6'); frow.push(h.late ? '#7A7F8E' : '#1B2438');
-      if (d.iso.slice(0, 7) === month) row[1]++;
+      var c = homeworkCell(h, tz);
+      row.push(c.text); nrow.push(c.note); brow.push(c.colour); frow.push(h.late ? '#7A7F8E' : '#1B2438');
+      if (d.iso.slice(0, 7) === month && !(h.partsDone < h.partsSet)) row[1]++;   /* a day counts when every part is sent */
     });
     vals.push(row); notes.push(nrow); bgs.push(brow); fonts.push(frow);
   });
@@ -596,7 +606,7 @@ function copyHomework(key, tz, students) {
   sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setWrap(true).setHorizontalAlignment('center');
   sh.setFrozenRows(1); sh.setFrozenColumns(2);
   sh.setColumnWidth(1, 190); sh.setColumnWidth(2, 110);
-  for (var c = 3; c <= head.length; c++) sh.setColumnWidth(c, 92);
+  for (var c = 3; c <= head.length; c++) sh.setColumnWidth(c, 124);
   sh.setRowHeight(1, 46);
   return (body.homework || []).filter(function (h) { return h.day === today; }).length;
 }
