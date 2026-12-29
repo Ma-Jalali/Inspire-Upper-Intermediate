@@ -9500,8 +9500,8 @@
   html.hw-open,html.hw-open body{overflow:hidden;}
   .hw-sheet{position:fixed;inset:0;z-index:9000;background:var(--bg, var(--paper));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
     display:flex;flex-direction:column;color:var(--ink);}
-  .hw-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(var(--clear) + 12px) 16px 12px;
-    background:color-mix(in srgb, var(--bg, var(--paper)) 82%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);}
+  .hw-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(var(--top) + 8px) 16px 8px;
+    background:var(--bg, var(--paper));border-bottom:1px solid var(--line);}
   .hw-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;box-shadow:var(--shadow-xs);}
   .hw-top-t{display:flex;flex-direction:column;font:500 13px/1.3 var(--font-head);color:var(--ink-soft);}
   .hw-top-t b{font:800 17px/1.25 var(--font-head);color:var(--ink);}
@@ -9653,10 +9653,11 @@
   html.av-open,html.av-open body{overflow:hidden;}
   /* iOS 26 and later blur the top of an app opened from the home screen, about 100 points down, and an icon that is
      already installed can't turn that off. So a page that opens on top of another starts its buttons below it.
-     --sat is the notch or island; --clear is where it is safe to put something to read or tap */
-  :root{--sat:env(safe-area-inset-top, 0px);--clear:var(--sat);}
+     --sat is the notch or island; --clear is where it is safe to put something to read or tap.
+     --top is for pages that fill the screen: the blur is as good as gone 26 points under the clock, so they start there and leave no empty space */
+  :root{--sat:env(safe-area-inset-top, 0px);--clear:var(--sat);--top:var(--sat);}
   @media (orientation:portrait){
-    html.edge-blur{--clear:calc(var(--sat) + 46px);}
+    html.edge-blur{--clear:calc(var(--sat) + 46px);--top:calc(var(--sat) + 16px);}
     html.edge-blur .av-scrim .av-sheet,html.edge-blur .acct-scrim .acct-sheet{max-height:calc(100% - var(--clear));}
     html.edge-blur .modal-overlay .modal.modal-lg,html.edge-blur .flash-picker{max-height:calc(100vh - 2*var(--clear));}
   }
@@ -10067,10 +10068,10 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .mbx-row-in{overflow:hidden;}
 
   html.mbx-open{overflow:hidden;}
-  .mbx-page{--t:#0E8C7D;--t-ink:#0B7568;--mine:#0D7F72;--mine-ink:#FFFFFF;--mine-soft:#CDEDE7;--them:#FFFFFF;--pane:#FFFFFF;--back:#EEF2F8;--fill:#EEF1F6;--off:#C6CEDB;--hr:rgba(15,25,50,.085);--link:#1763B0;--warn:#8A5200;--warn-b:#FDF0DC;--veil:rgba(12,18,34,.34);--lift:0 1px 1.5px rgba(16,28,52,.10);
+  .mbx-page{--t:#0E8C7D;--t-ink:#0B7568;--mine:#0D7F72;--mine-ink:#FFFFFF;--mine-soft:#CDEDE7;--them:#FFFFFF;--pane:#FFFFFF;--bar:#E3F3F0;--back:#EEF2F8;--fill:#EEF1F6;--off:#C6CEDB;--hr:rgba(15,25,50,.085);--link:#1763B0;--warn:#8A5200;--warn-b:#FDF0DC;--veil:rgba(12,18,34,.34);--lift:0 1px 1.5px rgba(16,28,52,.10);
     --slow:cubic-bezier(.32,.72,0,1);
     position:fixed;left:0;right:0;top:0;height:100%;z-index:8500;overflow:hidden;contain:strict;background:var(--back);color:var(--ink);font-family:var(--font-head);letter-spacing:0;}
-  html[data-theme="dark"] .mbx-page{--t:#1DA896;--t-ink:#6FE0D0;--mine:#12695F;--mine-ink:#F4FFFC;--mine-soft:#B2DED6;--them:#1B2338;--pane:#121829;--back:#0A0F1D;--fill:#1D263C;--off:#3A4763;--hr:rgba(255,255,255,.085);--link:#8CC4F8;--warn:#FFC76E;--warn-b:#3A2C16;--veil:rgba(0,0,0,.5);--lift:none;}
+  html[data-theme="dark"] .mbx-page{--t:#1DA896;--t-ink:#6FE0D0;--mine:#12695F;--mine-ink:#F4FFFC;--mine-soft:#B2DED6;--them:#1B2338;--pane:#121829;--bar:#10282B;--back:#0A0F1D;--fill:#1D263C;--off:#3A4763;--hr:rgba(255,255,255,.085);--link:#8CC4F8;--warn:#FFC76E;--warn-b:#3A2C16;--veil:rgba(0,0,0,.5);--lift:none;}
   .mbx-page *{box-sizing:border-box;}
   .mbx-page button{font-family:inherit;color:inherit;letter-spacing:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
   .mbx-page svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
@@ -10082,7 +10083,9 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .mbx-page.go .mbx-chat{box-shadow:-18px 0 40px -20px rgba(10,14,30,.34);}
 
   /* the top line */
-  .mbx-top{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:calc(var(--clear) + 9px) 14px 9px 6px;background:var(--pane);box-shadow:0 1px 0 var(--hr);}
+  .mbx-top{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:calc(var(--top) + 8px) 14px 9px 6px;background:var(--bar);box-shadow:0 1px 0 var(--hr);}
+  /* the bar has its own colour, right up to the clock, so the space above the name is part of it */
+  html.mbx-still,html.mbx-still body{background:#E3F3F0;} html[data-theme="dark"].mbx-still,html[data-theme="dark"].mbx-still body{background:#10282B;}
   .mbx-back{flex:none;width:44px;height:44px;margin-right:-4px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;transition:background-color .3s ease;}
   .mbx-back:active{background:var(--fill);}
   .mbx-back svg{width:25px;height:25px;stroke-width:2.2;}
@@ -10099,7 +10102,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* the list */
   .mbx-rooms{z-index:1;}
   .mbx-rooms-in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 28px);}
-  .mbx-rooms > .mbx-back{margin:calc(var(--clear) + 8px) 0 0 6px;}
+  .mbx-rooms > .mbx-back{margin:calc(var(--top) + 8px) 0 0 6px;}
   .mbx-h1{margin:4px 4px 18px;font:700 34px/1.1 var(--font-display);letter-spacing:-.028em;}
   .mbx-lab{margin:26px 6px 9px;font:600 14.5px/1.3 var(--font-head);color:var(--ink-soft);}
   .mbx-set{background:var(--pane);border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--hr);}
@@ -10227,7 +10230,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .mbx-view{position:fixed;inset:0;z-index:8600;overflow:hidden;color:#fff;font-family:var(--font-head);touch-action:none;}
   .mbx-view-bg{position:absolute;inset:0;background:#070A12;}
   .mbx-view img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;cursor:zoom-in;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;}
-  .mbx-view-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(var(--clear) + 10px) 12px 10px;}
+  .mbx-view-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(var(--top) + 8px) 12px 10px;}
   .mbx-view-top button,.mbx-view-top a{min-width:46px;height:46px;border:0;border-radius:23px;display:inline-grid;place-items:center;background:rgba(40,46,62,.82);color:#fff;font:600 15.5px/1 var(--font-head);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;} .mbx-view-top a{padding:0 18px;}
   .mbx-view-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;} .mbx-view-top :focus-visible{outline:2.5px solid #fff;outline-offset:2px;}
 
@@ -10264,6 +10267,26 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .dusk{display:block;width:100%;height:100%;stroke:none;}
   .sea-t{position:absolute;left:18px;right:56px;top:15px;} .sea-t h2{margin:0;font:800 22px/1.15 var(--font-display);letter-spacing:-.02em;color:#fff;text-wrap:balance;}
   .sea-t p{margin:3px 0 0;font:600 14.5px/1.3 var(--font-head);color:#EAF2FD;} .by-day .sea-t p{color:#fff;}
+  /* ---------- small details on Homework and the profile (v196). Everything that moves is its own layer: only transform and opacity change ---------- */
+  .sea .boat,.sea .bob,.sea .was{position:absolute;inset:0;pointer-events:none;} .sea .bob{transform-origin:35% 78%;animation:seaBob 5.6s ease-in-out infinite;}
+  @keyframes seaBob{0%,100%{transform:translate3d(0,0,0) rotate(-.35deg);}50%{transform:translate3d(0,-2px,0) rotate(.35deg);}}
+  .sea .tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.75);opacity:.25;animation:seaTw 4.2s ease-in-out infinite;}
+  @keyframes seaTw{0%,100%{opacity:.2;transform:scale(.7);}50%{opacity:1;transform:scale(1.1);}}
+  .by-time{display:flex;align-items:center;gap:7px;margin:0 0 3px;font:700 14.5px/1.35 var(--font-head);color:var(--ink);} html #app .by-time svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--hwt);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+  .pt.nx .n{position:relative;} .pt.nx .n::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--hw);opacity:0;animation:ptHere 1.5s cubic-bezier(.22,1,.36,1) 1s 2;}
+  @keyframes ptHere{0%{opacity:.7;transform:scale(1);}100%{opacity:0;transform:scale(1.7);}}
+  html #app .jfy-ico.mist{background:linear-gradient(155deg,#FFBE90 0%,#FF8A45 48%,#E04F1C 100%);} html #app .jfy-ico.mist svg{width:36px;height:36px;stroke:none;}
+  html #app .idf{position:absolute;right:104px;top:74px;width:30px;height:15px;color:color-mix(in srgb, var(--av-glow) 78%, #123);opacity:.42;pointer-events:none;stroke:none;animation:idFerry 26s ease-in-out infinite alternate;} html[data-theme="dark"] #app .idf{color:color-mix(in srgb, var(--av-glow) 45%, #fff);opacity:.34;}
+  @keyframes idFerry{from{transform:translate3d(0,0,0);}to{transform:translate3d(74px,0,0);}}
+  .nxt{display:flex;align-items:center;gap:13px;} .nxt .ma-soon-d{width:50px;height:54px;font-size:20px;} .nxt-t{flex:1;min-width:0;} .nxt-t h2{margin:0;font:800 16.5px/1.25 var(--font-head);color:var(--ink);} .nxt-t p{margin:2px 0 0;font:500 14px/1.35 var(--font-head);color:var(--ink-soft);} html #app .nxt .go{padding:0 20px;font-size:15px;}
+  html #app .goal-card .goal-opt.k{display:flex;align-items:center;gap:12px;padding:9px 14px 9px 10px;transition:transform .3s var(--ma-spring, ease);} html #app .goal-card .goal-opt.k:active{transform:scale(.98);}
+  .goal-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--gi);color:#fff;} html #app .goal-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .goal-opt.k b{flex:1;font:inherit;} .goal-opt.k small{font:600 14px/1.2 var(--font-head);color:var(--ink-soft);}
+  .ma-root .ach-item .ach-medal{transition:transform .35s var(--ma-spring, ease);} .ma-root .ach-item:active .ach-medal{transform:scale(.92);}
+  .ma-root .ach-item.no{background:none;box-shadow:inset 0 0 0 1.5px var(--line);} .ma-root .ach-item.no b{color:var(--ink-soft);} .ma-root .ach-item.no small{font:600 12.5px/1.2 var(--font-head);}
+  html #app .ach-more{display:block;width:100%;min-height:44px;margin:10px 0 -6px;padding:0;border:0;background:none;font:700 15px/1.2 var(--font-head);color:var(--hwt, #175A9A);cursor:pointer;}
+  html #app .rp-none{width:168px;height:128px;stroke:none;}
+  @media (prefers-reduced-motion:reduce){ .sea .bob,.sea .tw,.pt.nx .n::after,html #app .idf{animation:none;} .sea .tw{opacity:.8;} }
   .hwb{padding:6px 18px 13px;}
   html #app .pt{display:flex;align-items:center;gap:13px;width:100%;min-height:58px;padding:8px 0;margin:0;border:0;background:none;text-align:left;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent;}
   html #app button.pt{cursor:pointer;} html #app .pt + .pt{border-top:1px solid var(--line);}
@@ -10281,7 +10304,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   @media (max-height:700px){ .sea,html[data-textsize="large"] .sea{height:134px;} .hwc .pt.ok .pt-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .sea-t{top:12px;} html #app .sea-t h2{font-size:20.5px;} html #app .hwc .pt.ok{min-height:44px;padding:5px 0;} .hwc .pt.ok .pt-t small{display:none;} .hwc .pt.ok .n{width:28px;height:28px;} html #app .hwc .pt.ok .pt-t{padding-left:2px;} }
 
   /* from Mark: the postcards */
-  html #app .frm{margin:18px 3px 20px;display:flex;flex-direction:column;gap:14px;} html #app .frm .mbx-row{margin:0 -3px;}
+  html #app .frm{margin:18px 3px 20px;display:flex;flex-direction:column;gap:14px;} html #app .frm .mbx-row{margin:0 -3px;width:calc(100% + 6px);}
   html #app .frm-more{align-self:center;margin:-6px 0 -8px;min-height:44px;padding:0 14px;border:0;background:none;font:700 14px/1 var(--font-head);color:var(--hwt);cursor:pointer;}
   html #app .ma-root .hwc + .wkc{margin-top:14px;}
 
@@ -25157,6 +25180,7 @@ function acctCount(v, suffix){ return '<span class="ma-count" data-to="'+v+'">'+
 
 /* the harbour bridge behind the name, in the colour of the student's picture */
 const ACCT_SKY = '<svg class="idsky" viewBox="0 0 200 70" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M8 56C40 8 100 8 132 56" stroke-width="2.600"/><path d="M18 56c30-34 74-34 104 0" stroke-width="1.400"/><path d="M-10 56h220" stroke-width="2.400"/><path d="M30 37.0V56" stroke-width=".9"/><path d="M42 28.7V56" stroke-width=".9"/><path d="M54 22.9V56" stroke-width=".9"/><path d="M66 20.2V56" stroke-width=".9"/><path d="M78 20.7V56" stroke-width=".9"/><path d="M90 24.5V56" stroke-width=".9"/><path d="M102 31.2V56" stroke-width=".9"/><path d="M112 38.5V56" stroke-width=".9"/></g><path d="M4 36h6v22H4zM130 36h6v22h-6zM146 58c1-12 8-20 17-23 1 10-3 18-8 23zM158 58c2-9 9-16 17-18 0 8-3 14-8 18zM172 58c1-7 7-11 14-12 0 5-3 9-7 12z" fill="currentColor"/></svg>';
+const ACCT_FERRY = '<svg class="idf" viewBox="0 0 44 22" aria-hidden="true"><path d="M1 13h42l-3.500 6.500H5zM6 8h32v4H6zM12 3.500h20V7H12zM20 0h4v3h-4z" fill="currentColor"/></svg>';
 function renderAccount(){
   let h = '<button class="search-back" onclick="acctBack()">← Back</button>';
   if(!acctSignedIn()){
@@ -25179,7 +25203,7 @@ function renderAccount(){
   const col = AV_COLOURS[avParse(acctAvatarValue()).c] || AV_COLOURS[0];
   h += '<div class="ma-root'+(acctAnimNext ? ' ma-intro' : '')+'">' +
     '<header class="ma-card-id" style="--av-glow:'+col[1]+'">' +
-      ACCT_SKY + '<span class="ma-id-glow" aria-hidden="true"></span><span class="ma-id-sheen" aria-hidden="true"></span>' +
+      ACCT_SKY + ACCT_FERRY + '<span class="ma-id-glow" aria-hidden="true"></span><span class="ma-id-sheen" aria-hidden="true"></span>' +
       '<div class="ma-id-top">' +
         '<button class="ma-av-btn" onclick="acctOpenAvatar()" aria-label="Change your picture">'+acctAvatarHTML('xl')+
           '<span class="ma-av-edit" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span></button>' +
@@ -25243,9 +25267,14 @@ function mrRing(v, size, cls){
 }
 function mrList(txt){ return String(txt || '').split(/\s*[,;\n]\s*|\s+and\s+/i).map(function(x){ return x.trim(); }).filter(Boolean); }
 
+const REP_NONE = '<svg class="rp-none" viewBox="0 0 168 128" aria-hidden="true"><ellipse cx="84" cy="116" rx="58" ry="7" fill="#1B2A4A" opacity=".08"/>' +
+  '<g transform="rotate(-7 60 66)"><rect x="34" y="18" width="66" height="90" rx="9" fill="#DCCBF3"/></g><g transform="rotate(4 88 62)"><rect x="50" y="10" width="74" height="98" rx="10" fill="#fff"/><rect x="50" y="10" width="74" height="98" rx="10" fill="none" stroke="#D9D3EA" stroke-width="1.500"/>' +
+  '<path d="M60 10h54a10 10 0 0 1 10 10v12H50V20a10 10 0 0 1 10-10z" fill="#F3D3E8"/><path d="M59 21h30" stroke="#A8437F" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="51" r="11" fill="none" stroke="#E9E4F4" stroke-width="5"/><path d="M70 40a11 11 0 1 1-10.500 7.700" fill="none" stroke="#23B382" stroke-width="5" stroke-linecap="round"/>' +
+  '<path d="M90 45h24M90 56h16" stroke="#D5CFE6" stroke-width="4" stroke-linecap="round"/><path d="M60 75h46M60 86h34M60 97h40" stroke="#E9E4F4" stroke-width="5" stroke-linecap="round"/><path d="M60 75h36" stroke="#8FA5F8" stroke-width="5" stroke-linecap="round"/><path d="M60 86h29" stroke="#E05AA6" stroke-width="5" stroke-linecap="round"/><path d="M60 97h22" stroke="#F2B632" stroke-width="5" stroke-linecap="round"/></g>' +
+  '<g transform="translate(106 74)"><circle cx="20" cy="20" r="19" fill="#F2B632"/><circle cx="20" cy="20" r="14" fill="none" stroke="#fff" stroke-width="1.500" opacity=".6"/><path d="M20 10.500l2.800 6 6.500.8-4.800 4.500 1.200 6.500L20 25.100l-5.700 3.200 1.200-6.500-4.800-4.500 6.500-.8z" fill="#fff"/></g></svg>';
 function acctReportsPanel(p){
   const reps = mrReports(p);
-  if(!reps.length) return '<div class="ma-card ma-empty"><span class="ma-empty-ico" aria-hidden="true">📄</span>No monthly reports yet. When your teacher shares your report for a month, it shows here with your scores, your skills and a note from your teacher.</div>';
+  if(!reps.length) return '<div class="ma-card ma-empty">'+REP_NONE+'No monthly reports yet. When your teacher shares your report for a month, it shows here with your scores, your skills and a note from your teacher.</div>';
   const last = reps[0], d = last.data, lv = (d.levels || []).filter(Boolean);
   const top = (d.skills || []).filter(function(_, k){ return d.levels[k] === 4; });
   let h = '<button type="button" class="ma-card mr-hero-card" onclick="mrOpen(\''+escapeAttr(last.month)+'\')" aria-label="Open your '+escapeAttr(d.label || mrMonthName(last.month))+' report">' +
@@ -25477,6 +25506,8 @@ function acctPlayNow(root, intro, swiped){
   root.querySelectorAll('.ma-ring-fill').forEach(function(el){
     maAnim(el, [{strokeDashoffset:Number(el.getAttribute('data-len') || 1)}, {strokeDashoffset:0}], {duration:1100, delay:base + 160, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
   });
+  root.querySelectorAll('.boat').forEach(function(el){ maAnim(el, [{transform:'translate3d(-34px,0,0)'}, {transform:'none'}], {duration:2200, delay:base, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}); });
+  root.querySelectorAll('.nxt .ma-soon-d').forEach(function(el){ maAnim(el, [{opacity:0, transform:'perspective(400px) rotateX(-70deg)'}, {opacity:1, transform:'perspective(400px) rotateX(10deg)', offset:.65}, {opacity:1, transform:'none'}], {duration:760, delay:base + 260, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}); });
   const LINE_MS = 1500, lineAt = base + 200;
   root.querySelectorAll('.ma-line').forEach(function(el){
     maAnim(el, [{strokeDashoffset:1}, {strokeDashoffset:0}], {duration:LINE_MS, delay:lineAt, easing:'cubic-bezier(.45,.05,.35,1)', fill:'backwards'});
@@ -25852,7 +25883,25 @@ function acctScoresParts(p){
   o.fine = '<p class="ma-fine center">Scores are out of 100. Missed Fridays and school tests don\'t count in your averages. A score looks wrong? Tell your teacher.</p>';
   return o;
 }
-function acctScoresPanel(p){ const o = acctScoresParts(p); return o.empty || o.note + o.latest + o.fridays + o.trend + o.rest + o.fine; }
+/* the next Friday with a test: not a day off or on leave, before the course ends. After 5 pm today's test is over. The unit is known for this week only */
+function nextTest(p){
+  if(!p.today || (p.access && p.access.state === 'ended') || (p.classDays || [5]).indexOf(5) < 0) return null;
+  for(let i = (5 - hwDow(p.today) + 7) % 7; i < 35; i += 7){
+    const d = hwAddDays(p.today, i), e = (p.days || []).filter(function(x){ return x.d === d; })[0];
+    if(p.end && d > p.end) return null;
+    if((i === 0 && new Date().getHours() >= 17) || hwDayOff(p, d) || (e && e.s === 'leave')) continue;
+    return {d:d, in:i, unit:i < 5 && p.hw && p.hw.unit ? p.hw.unit : null};
+  }
+  return null;
+}
+function nextTestHTML(p){
+  const n = nextTest(p); if(!n) return '';
+  const u = n.unit ? hwUnitPage(p) : null;
+  return '<section class="ma-card nxt"><span class="ma-soon-d" aria-hidden="true"><small>Fri</small>'+new Date(n.d + 'T00:00:00').getDate()+'</span><div class="nxt-t"><h2>Next Friday test</h2><p>'+
+    (n.in === 0 ? 'Today' : n.in === 1 ? 'Tomorrow' : 'In ' + n.in + ' days') + (n.unit ? ', on Unit ' + escapeHtml(String(n.unit)) : '') + (n.in === 0 ? '. Good luck!' : '') + '</p></div>' +
+    (u && n.in ? '<button class="go" onclick="openFromSearch(\''+u.id+'\')" aria-label="Revise Unit '+escapeAttr(String(n.unit))+'">Revise</button>' : '') + '</section>';
+}
+function acctScoresPanel(p){ const o = acctScoresParts(p), t = nextTestHTML(p); return o.empty ? t + o.empty : o.note + o.latest + t + o.fridays + o.trend + o.rest + o.fine; }
 
 function acctMePanel(p){
   /* "Me" is the longest tab, so a row of shortcuts sits on top; each one scrolls to its card */
@@ -27884,6 +27933,11 @@ const GOALS = {
   attend:   {name:'Attendance', unit:'%', vals:[90, 95, 100], say:function(v){ return 'Come to '+v+'% of my classes'; }},
   homework: {name:'Homework', unit:'%', vals:[80, 90, 100], say:function(v){ return v === 100 ? 'Do all my homework' : 'Do '+v+'% of my homework'; }}
 };
+const GOAL_IC = {
+  exam:['linear-gradient(155deg,#B38BF5,#7A45D6)', '<path d="M7 3.500h7.500L19 8v12.500H7zM14 3.500V8.500h5M10 13.500l2 2 3.500-4"/>'],
+  attend:['linear-gradient(155deg,#5BD9A6,#138A5E)', '<rect x="4" y="5.500" width="16" height="15" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4M9 15.500l2 2 4-4"/>'],
+  homework:['linear-gradient(155deg,#6FB4F5,#1F74C4)', '<path d="M12 6.500C9.500 4.800 7 4.800 4 5.800V18c3-1 5.500-1 8 .7 2.500-1.700 5-1.700 8-.7V5.800c-3-1-5.500-1-8 .7zM12 6.500v12.200"/>']
+};
 let acctGoalPick = null, acctGoalEditing = false;
 function acctGoalNow(p, k){
   if(k === 'exam'){
@@ -27909,7 +27963,8 @@ function acctGoalHTML(p){
   let h = '<section class="ma-card goal-card pick"><div class="ma-h"><h2>My goal</h2>'+(g ? '<button class="goal-change" onclick="acctGoalEditing=false;acctGoalPick=null;acctGoalRedraw()">Cancel</button>' : '')+'</div>';
   if(!acctGoalPick){
     h += '<p class="goal-q">'+(g ? 'Choose a new goal.' : 'Set yourself a goal. What would you like to work on?')+'</p><div class="goal-opts">' + Object.keys(GOALS).map(function(k){
-      return '<button class="goal-opt" onclick="acctGoalPick=\''+k+'\';acctGoalRedraw()">'+GOALS[k].name+'</button>';
+      const now = acctGoalNow(p, k);
+      return '<button class="goal-opt k" onclick="acctGoalPick=\''+k+'\';acctGoalRedraw()"><span class="goal-ic" style="--gi:'+GOAL_IC[k][0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+GOAL_IC[k][1]+'</svg></span><b>'+GOALS[k].name+'</b>'+(now ? '<small>Now '+now.v+GOALS[k].unit+'</small>' : '')+'</button>';
     }).join('') + '</div>';
   }else{
     const G = GOALS[acctGoalPick], now = acctGoalNow(p, acctGoalPick);
@@ -27947,27 +28002,41 @@ function acctBadges(p){
   const hw = (p.hw && p.hw.ever) || {done:0, onTime:0, perfect:0};
   const streak = acctStreak(p.days || []);
   return [
-    {art:'hw', t:'First homework', d:'You sent your first homework', ok:hw.done >= 1},
-    {art:'clock', t:'Always on time', d:'5 homework sent on time', ok:hw.onTime >= 5, prog:[hw.onTime, 5]},
-    {art:'perfect', t:'Perfect homework', d:'Every answer right in one homework', ok:hw.perfect >= 1},
-    {art:'books', t:'Homework hero', d:'20 homework done', ok:hw.done >= 20, prog:[hw.done, 20]},
-    {art:'week', t:'Full week', d:'A whole week without missing a class', ok:bestRun >= 1},
-    {art:'month', t:'Month of classes', d:'4 full weeks in a row', ok:bestRun >= 4, prog:[bestRun, 4]},
-    {art:'flame', t:'On a roll', d:'10 class days in a row', ok:streak >= 10, prog:[streak, 10]},
-    {art:'target', t:'Every Friday', d:'4 Friday tests and none missed', ok:fr.length >= 4 && !missed},
-    {art:'star', t:'Great exam', d:'80 or more in a Friday exam', ok:best >= 80},
-    {art:'trophy', t:'Top score', d:'90 or more in a Friday exam', ok:best >= 90},
-    {art:'chart', t:'Big step up', d:'10 points better than your first exam', ok:gain >= 10, prog:[Math.max(0, gain), 10]}
+    {art:'hw', t:'First homework', d:'You sent your first homework', w:'send your first homework', ok:hw.done >= 1},
+    {art:'clock', t:'Always on time', d:'5 homework sent on time', w:'send 5 homework on time', ok:hw.onTime >= 5, prog:[hw.onTime, 5]},
+    {art:'perfect', t:'Perfect homework', d:'Every answer right in one homework', w:'get every answer right in one homework', ok:hw.perfect >= 1},
+    {art:'books', t:'Homework hero', d:'20 homework done', w:'do 20 homework', ok:hw.done >= 20, prog:[hw.done, 20]},
+    {art:'week', t:'Full week', d:'A whole week without missing a class', w:'come to every class for one week', ok:bestRun >= 1},
+    {art:'month', t:'Month of classes', d:'4 full weeks in a row', w:'come to every class for 4 weeks in a row', ok:bestRun >= 4, prog:[bestRun, 4]},
+    {art:'flame', t:'On a roll', d:'10 class days in a row', w:'come to 10 class days in a row', ok:streak >= 10, prog:[streak, 10]},
+    {art:'target', t:'Every Friday', d:'4 Friday tests and none missed', w:'do 4 Friday tests and miss none', ok:fr.length >= 4 && !missed},
+    {art:'star', t:'Great exam', d:'80 or more in a Friday exam', w:'score 80 or more in a Friday exam', ok:best >= 80},
+    {art:'trophy', t:'Top score', d:'90 or more in a Friday exam', w:'score 90 or more in a Friday exam', ok:best >= 90},
+    {art:'chart', t:'Big step up', d:'10 points better than your first exam', w:'score 10 points more than in your first exam', ok:gain >= 10, prog:[Math.max(0, gain), 10]}
   ];
 }
 function acctBadgesHTML(p){
-  const all = acctBadges(p), got = all.filter(function(b){ return b.ok; });
+  const all = acctBadges(p), got = all.filter(function(b){ return b.ok; }), left = all.filter(function(b){ return !b.ok; });
   const next = all.filter(function(b){ return !b.ok && b.prog; }).sort(function(a, b){ return b.prog[0] / b.prog[1] - a.prog[0] / a.prog[1]; })[0] || all.filter(function(b){ return !b.ok; })[0];
   return '<section class="ma-card ach-card"><div class="ma-h"><h2>Achievements</h2><small>'+got.length+' of '+all.length+'</small></div>' +
-    (got.length ? '<div class="ach-grid">' + got.map(function(b, i){ return '<button class="ach-item" style="--i:'+i+'" title="'+escapeAttr(b.d)+'" onclick="showMiniToast(this.title)">'+achMedalSVG(b.art)+'<b>'+escapeHtml(b.t)+'</b></button>'; }).join('') + '</div>'
+    (got.length || achAll ? '<div class="ach-grid">' + got.map(function(b){ return '<button class="ach-item" title="'+escapeAttr(b.d)+'" onclick="achTap(this)">'+achMedalSVG(b.art)+'<b>'+escapeHtml(b.t)+'</b></button>'; }).join('') +
+      (achAll ? left.map(function(b){ return '<button class="ach-item no" title="'+escapeAttr('To win it: ' + (b.w || b.d))+'" onclick="achTap(this)">'+achMedalSVG(b.art, true)+'<b>'+escapeHtml(b.t)+'</b>'+(b.prog ? '<small>'+Math.min(b.prog[0], b.prog[1])+' of '+b.prog[1]+'</small>' : '')+'</button>'; }).join('') : '') + '</div>'
       : '<p class="ma-fine">Your first achievement is close. Do your homework or come to every class this week.</p>') +
     (next ? '<div class="ach-next">'+achMedalSVG(next.art, true)+'<div><small>Next to unlock</small><b>'+escapeHtml(next.t)+'</b><span>'+escapeHtml(next.d)+'</span>' +
-      (next.prog ? '<span class="ach-prog"><i class="ma-bar-fill" style="width:'+Math.max(6, Math.round(Math.min(next.prog[0], next.prog[1]) / next.prog[1] * 100))+'%"></i></span><span class="ach-pn">'+Math.min(next.prog[0], next.prog[1])+' of '+next.prog[1]+'</span>' : '') + '</div></div>' : '') + '</section>';
+      (next.prog ? '<span class="ach-prog"><i class="ma-bar-fill" style="width:'+Math.max(6, Math.round(Math.min(next.prog[0], next.prog[1]) / next.prog[1] * 100))+'%"></i></span><span class="ach-pn">'+Math.min(next.prog[0], next.prog[1])+' of '+next.prog[1]+'</span>' : '') + '</div></div>' : '') +
+    (left.length ? '<button class="ach-more" aria-expanded="'+achAll+'" onclick="achMore()">'+(achAll ? 'Show only mine' : 'See all ' + all.length)+'</button>' : '') + '</section>';
+}
+let achAll = false;
+function achTap(b){
+  maAnim(b.querySelector('.ach-medal'), [{transform:'perspective(300px) rotateY(0)'}, {transform:'perspective(300px) rotateY(360deg)'}], {duration:900, easing:'cubic-bezier(.3,.1,.2,1)', fill:'none'});
+  try{ hapticTap(); }catch(e){}
+  showMiniToast(b.title);
+}
+function achMore(){
+  const c = document.querySelector('.ach-card'); if(!c) return; achAll = !achAll;
+  const t = document.createElement('div'); t.innerHTML = acctBadgesHTML(acct.profile); const f = t.firstChild; c.replaceWith(f);
+  f.querySelectorAll('.ach-item.no').forEach(function(el, i){ maAnim(el, [{opacity:0, transform:'scale(.8)'}, {opacity:1, transform:'none'}], {duration:420, delay:i * 40, fill:'backwards'}); });
+  f.querySelector('.ach-more').focus({preventScroll:true});
 }
 
 /* "I'll be away": tell Mark ahead of time */
@@ -28015,7 +28084,7 @@ async function acctAwayRemove(id){
 function acctPracticeHTML(p){
   const pr = p.practice; if(!pr || !(p.hw && p.hw.ever && p.hw.ever.done)) return '';
   if(!pr.count) return '<section class="ma-card jfy-card done"><span class="jfy-ico" aria-hidden="true">✨</span><div><b>Just for you</b><span>No mistakes to practise. Great work!</span></div></section>';
-  return '<section class="ma-card jfy-card" role="button" tabindex="0" onclick="acctPracticeOpen()"><span class="jfy-ico" aria-hidden="true">🎯</span><div><b>Just for you</b>' +
+  return '<section class="ma-card jfy-card" role="button" tabindex="0" onclick="acctPracticeOpen()"><span class="jfy-ico mist" aria-hidden="true">'+qaArtSVG('mist')+'</span><div><b>Just for you</b>' +
     '<span>'+Math.min(pr.count, 12)+' question'+(pr.count === 1 ? '' : 's')+' from your homework mistakes. Try them again.</span></div><button class="go" onclick="event.stopPropagation();acctPracticeOpen()">Practise</button></section>';
 }
 async function acctPracticeOpen(){
@@ -28170,8 +28239,37 @@ function hwCountsSay(p, e){
   const next = hwAddDays(p.today, 1);
   return e.due > p.today ? 'Best before class ' + (e.due === next ? 'tomorrow' : 'on ' + hwDayName(e.due)) + '. ' + until : until;
 }
+/* the ferry is a layer of its own, so it can move without drawing the harbour again */
+function seaArtHTML(lit, day){
+  if(!ProfileArt.boat) return ProfileArt.dusk(lit, 164, day);
+  const stars = day ? '' : [[5, 47, 0], [66, 9, 1.4], [73, 24, 2.6], [96, 40, .7]].map(function(t){ return '<i class="tw" style="left:'+t[0]+'%;top:'+t[1]+'%;animation-delay:-'+t[2]+'s"></i>'; }).join('');
+  return ProfileArt.dusk(lit, 164, day, true) + stars + '<div class="boat"><div class="bob">' + ProfileArt.boat(lit, 164, day) + '</div></div>';
+}
+/* which parts of a day are sent; read before the homework opens and again when it closes */
+let seaFrom = null;
+function seaNow(d){ const e = acct && acct.profile && hwEntry(acct.profile, d); return {d:d, ok:((e && e.parts) || []).filter(function(q){ return q.s === 'done'; }).map(function(q){ return q.n; })}; }
+/* back on the page with one more part sent: the ferry sails to its new place, its new windows light up, and the tick lands */
+function seaSail(from){
+  const box = document.querySelector('.hwc .sea'), boat = box && box.querySelector('.boat'); if(!from || !boat) return false;
+  const day = todayMain(acct.profile).day, now = seaNow(from.d), a = Math.min(3, from.ok.length), b = Math.min(3, now.ok.length); if(!day || day.d !== from.d || b <= a) return false;
+  const k = Math.min(box.offsetWidth / 358, box.offsetHeight / 190), dx = (ProfileArt.boatX[b] - ProfileArt.boatX[a]) * k, go = {duration:2400, delay:260, easing:'cubic-bezier(.45,.05,.2,1)', fill:'backwards'};
+  if(!maAnim(boat, [{transform:'translate3d('+(-dx)+'px,0,0)'}, {transform:'none'}], go)) return false;
+  /* the ferry as it was lies on top and fades, so its new windows light up when it gets there */
+  const old = document.createElement('div'); old.className = 'was'; old.style.transform = 'translate3d('+dx+'px,0,0)'; old.innerHTML = ProfileArt.boat(a, 164, box.classList.contains('by-day')); boat.querySelector('.bob').append(old);
+  const o = maAnim(old, [{opacity:1}, {opacity:0}], {duration:900, delay:1900, easing:'ease-in-out', fill:'both'});
+  if(o) o.onfinish = function(){ old.remove(); }; else old.remove();
+  const rows = box.parentNode.querySelectorAll('.pt');
+  (day.parts || []).forEach(function(q, i){ if(q.s === 'done' && from.ok.indexOf(q.n) < 0 && rows[i]) maAnim(rows[i].querySelector('.n'), [{transform:'scale(.3)', opacity:0}, {transform:'scale(1.22)', opacity:1, offset:.6}, {transform:'none', opacity:1}], {duration:620, delay:420, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}); });
+  return true;
+}
+/* "Start now, finish by 7:25 pm": nothing when it would be after midnight */
+function hwFinishBy(min){
+  const a = new Date(), b = new Date(a.getTime() + min * 6e4); if(!min || a.getDate() !== b.getDate()) return '';
+  return 'Start now, finish by ' + (b.getHours() % 12 || 12) + ':' + String(b.getMinutes()).padStart(2, '0') + (b.getHours() < 12 ? ' am' : ' pm');
+}
+setInterval(function(){ const el = document.hidden ? null : document.querySelector('.by-time'); if(!el) return; const t = hwFinishBy(Number(el.dataset.min)), x = el.lastElementChild; if(!t) el.remove(); else if(x.textContent !== t) x.textContent = t; }, 20000);
 function seaHTML(title, sub, lit, day){
-  return '<div class="sea'+(day ? ' by-day' : '')+'">' + (window.ProfileArt ? ProfileArt.dusk(Math.max(0, Math.min(3, lit)), 164, day) : '') + '<div class="sea-t"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(sub)+'</p></div></div>';
+  return '<div class="sea'+(day ? ' by-day' : '')+'">' + (window.ProfileArt ? seaArtHTML(Math.max(0, Math.min(3, lit)), day) : '') + '<div class="sea-t"><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(sub)+'</p></div></div>';
 }
 const TD_EXTRA_I = {
   practice:'<path d="M5 12a7 7 0 1 1 2.2 5.100M5 12V7.500M5 12h4.300" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -28194,6 +28292,8 @@ function tdMainHTML(p){
     const left = hwMinLeft(e), n = (e.parts || []).length;
     sea = seaHTML(m.k === 'tonight' ? 'Tonight’s homework' : hwDayName(e.d) + '’s homework', !e.parts ? 'About 10 minutes' : sent ? left + ' minutes left' : left + ' minutes, in ' + n + ' short part' + (n === 1 ? '' : 's'), sent, m.k !== 'tonight' && light);
     body = hwPartsHTML(e, hw.week); foot = hwCountsSay(p, e);
+    const by = m.k === 'tonight' ? hwFinishBy(e.parts ? left : 10) : '';
+    if(by) foot = '<span class="by-time" data-min="'+(e.parts ? left : 10)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg><span>'+by+'</span></span>' + foot;
   }else if(m.k === 'soon'){
     sea = seaHTML('Homework opens at 5 pm', (hwMinLeft(e) || 15) + ' minutes, after class starts', 0, true);
     body = tdExtraHTML(p, m.optional, true);
@@ -28492,6 +28592,7 @@ function hwKeepNow(){ if(acctHw && acctHw.data && !acctHw.practice && !acctHw.da
 function hwNetSay(e, say){ return e.status === 401 ? 'Please sign in again.' : e.status ? e.message : say + ' Check your internet and try again.'; }
 
 async function acctHwOpen(day, part){
+  if(!document.getElementById('hwSheet')) seaFrom = seaNow(day);
   const h = acctHw = {day:day, part:part || 0, data:null, answers:[], busy:true, err:'', practice:false, confirm:false};
   const el = acctHwMount(); el.scrollTop = 0; acctHwPaint();
   try{
@@ -28527,7 +28628,7 @@ function acctHwClose(){
   document.documentElement.classList.remove('hw-open');
   if(!el) return;
   const a = maAnim(el, [{opacity:1, transform:'none'}, {opacity:0, transform:'translate3d(0,24px,0)'}], {duration:260, easing:'ease-in', fill:'forwards'});
-  const done = function(){ el.remove(); if(selectedTab === 'account' || (selectedTab === 'home' && !pageStack.length)) render(); };
+  const from = seaFrom, done = function(){ el.remove(); if(selectedTab === 'account' || (selectedTab === 'home' && !pageStack.length)) render(); if(selectedTab === 'account') seaSail(from); };
   if(a) a.onfinish = done; else done();
 }
 function acctHwAnswered(){
@@ -29209,11 +29310,12 @@ function mbxStill(){
 }
 function mbxHideHome(){
   const app = mbxEl('app'); if(!app || !mbx.open || !mbxFroze || mbxFroze.hid) return; mbxFroze.hid = 1;
+  document.documentElement.classList.toggle('mbx-still', mbx.view === 'chat');
   if(window.CSS && CSS.supports && CSS.supports('content-visibility', 'hidden')){ app.style.height = getComputedStyle(app).height; app.style.contentVisibility = 'hidden'; }
   else app.inert = true;
 }
 function mbxShowHome(){
-  const app = mbxEl('app'), f = mbxFroze; if(!app || !f) return;
+  const app = mbxEl('app'), f = mbxFroze; document.documentElement.classList.remove('mbx-still'); if(!app || !f) return;
   if(f.hid){ f.hid = 0; app.style.contentVisibility = ''; app.style.height = ''; app.inert = false; }
   if(Math.abs(window.scrollY - f.y) > 1) window.scrollTo(0, f.y);
 }
