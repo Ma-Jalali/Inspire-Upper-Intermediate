@@ -374,6 +374,18 @@ export function monthTotals(a: { st: any; cfg: any; now: Now; rows: PartRow[]; o
   }
   return { done, set };
 }
+/** Quizzes in the unit pages that are homework not sent yet. A story's quiz is locked before its part opens too
+ *  (`opens` says on which day), so nobody meets the answers first; vocabulary and grammar stay free for class. */
+export function homeworkLocks(week: { d: string; parts?: { n: PartN; kind: string; s: PartState }[] }[], itemsOf: (day: string, n: PartN) => { quiz?: string }[]) {
+  const now = new Set<string>(), opens: Record<string, string> = {};
+  for (const e of week) for (const p of e.parts || []) {
+    const soon = p.s === "soon" && (p.kind === "reading" || p.kind === "text");
+    if (p.kind === "review" || !(soon || p.s === "open" || p.s === "started")) continue;
+    for (const it of itemsOf(e.d, p.n)) if (it.quiz) { if (soon) opens[it.quiz] ??= e.d; else now.add(it.quiz); }
+  }
+  for (const q of now) delete opens[q];
+  return { locks: [...now, ...Object.keys(opens)], opens };
+}
 /** Questions in parts that are opened but not sent: practice must not show their answers. */
 export function waitingQids(rows: PartRow[], now: Now): Set<string> {
   return new Set(rows.filter((r) => partState(r.day, r, now) === "started").flatMap((r) => packList(r.items).map((it) => it.qid)));

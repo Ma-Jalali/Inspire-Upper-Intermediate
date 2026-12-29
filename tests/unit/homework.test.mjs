@@ -179,3 +179,12 @@ test('a day is on time only when every part was, and a perfect tuesday needs bot
   assert.deepEqual(totals([], [tue(1, 4, 4), tue(2, 8, 8), tue(3, 3, 4, true)]), { done: 1, onTime: 0, perfect: 0 });
   assert.deepEqual(totals([], [tue(1, 4, 4), tue(2, 0, 8), tue(3, 4, 4)]), { done: 1, onTime: 1, perfect: 1 });
 });
+test('a story\'s quiz is locked before its part opens too, so the first try is a first try', () => {
+  const it = (quiz) => ({ quiz }), P = (n, kind, s) => ({ n, kind, s });
+  const items = { '2027-01-11|1': [it('voc')], '2027-01-11|3': [it('storyA')], '2027-01-12|1': [it('storyB'), it('storyB')], '2027-01-12|2': [it('old')], '2027-01-13|1': [it('gram')], '2027-01-14|3': [it('short')] };
+  const week = [{ d: '2027-01-11', parts: [P(1, 'vocab', 'done'), P(3, 'reading', 'open')] }, { d: '2027-01-12', parts: [P(1, 'reading', 'soon'), P(2, 'review', 'soon')] },
+    { d: '2027-01-13', parts: [P(1, 'grammar1', 'soon')] }, { d: '2027-01-14', parts: [P(3, 'text', 'soon')] }, { d: '2027-01-15', s: 'off' }];
+  assert.deepEqual(H.homeworkLocks(week, (d, n) => items[d + '|' + n] || []), { locks: ['storyA', 'storyB', 'short'], opens: { storyB: '2027-01-12', short: '2027-01-14' } });
+  /* a quiz that is in an open part and in a later one is simply homework now */
+  assert.deepEqual(H.homeworkLocks([{ d: '2027-01-11', parts: [P(3, 'reading', 'started')] }, { d: '2027-01-13', parts: [P(3, 'reading', 'soon')] }], () => [it('same')]), { locks: ['same'], opens: {} });
+});

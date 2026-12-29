@@ -157,6 +157,16 @@ test('homework page: this week, older work, how it works; old links still come h
   await close();
 });
 
+test('last week\'s homework stays: what was sent, and practice for the rest', async () => {
+  const last = (d, parts) => ({ ...day(0, parts), d, due: '2027-01-05', closes: '2027-01-10' });
+  const profile = profileWith({ hw: hwWith({ lastParts: [last('2027-01-04', ['done', 'over', 'over']), last('2027-01-05', DONE)] }) });
+  const { page, close } = await openApp({ profile }); await page.evaluate(() => acctGo('hw'));
+  const box = page.locator('.hwp-last'); assert.match(await box.innerText(), /Last week/); await box.locator('summary').first().click();
+  assert.match(await box.innerText(), /1 of 3 parts sent/); assert.match(await box.innerText(), /All sent/); assert.match(await box.innerText(), /You can still use it for practice/);
+  assert.equal(await box.locator('button.pt.ov').count(), 2); assert.match(await page.locator('.hwd[open]').first().innerText(), /Tuesday/);
+  await close();
+});
+
 test('a phone notification opens Today', async () => {
   const { page, close } = await openApp({ hash: '#today' });
   await page.waitForFunction(() => selectedTab === 'account');

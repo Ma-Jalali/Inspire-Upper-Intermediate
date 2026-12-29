@@ -119,3 +119,9 @@ test('the Library fits at 360 with large text, and its rows scroll by themselves
     assert.deepEqual(await page.locator('#maPanel button').evaluateAll((b) => b.filter((x) => x.getBoundingClientRect().height < 43.5).map((x) => x.textContent)), []); }
   await close();
 });
+
+test('the story can be read before Tuesday, but its questions wait for the homework', async () => {
+  const { page, close } = await lib({ profile: profileWith({ hw: hwWith({ locks: ['u8s1q'], opens: { u8s1q: '2027-01-12' } }) }) }); await page.locator('.feat .go').click();
+  assert.match(await text(page, '#app'), /This is the first line of the story/); await page.getByText('Questions').first().click();
+  assert.match(await text(page, '.hw-lock'), /in Tuesday’s homework/); assert.match(await text(page, '.hw-lock'), /opens at 5 pm/i); await close();
+});

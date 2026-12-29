@@ -246,7 +246,7 @@ test('a new student always gets a review', () => {
 - [ ] **Step 2: Ask the teacher before touching anything live.** With their yes: apply the migration, deploy `account`, then `push`. No `hw-parts` row yet, so students see no change in homework. Check that the current live app still signs in and opens homework with the demo login.
 - [ ] **Step 3:** Save a dated copy of the course content the way earlier copies were made, then add the ten hidden `Short text` pages. Read them back and confirm nothing else changed.
 - [ ] **Step 4:** The teacher merges. Try all four tabs and three parts with the demo login on the live app. The teacher tries it, reads the texts and shows the ones they approve.
-- [ ] **Step 5:** The teacher chooses the start Monday (suggested: 11 January 2027, one week after class returns). Add the `hw-parts` row. The teacher pastes the register script.
+- [ ] **Step 5:** The teacher chooses the start Monday (suggested: 11 January 2027, one week after class returns). Add the `hw-parts` row **before 5 pm on that Monday** (better: the weekend before), so nobody has already sent the old homework that day. The teacher pastes the register script.
 - [ ] **Step 6:** On the first evening, check class totals and server errors. **To go back:** remove the `hw-parts` row; the old homework returns and sent parts stay saved.
 
 After two weeks, compare the real minutes for each part with 5 and adjust the sizes. After four weeks, report the measures in section 1.6 of the design.

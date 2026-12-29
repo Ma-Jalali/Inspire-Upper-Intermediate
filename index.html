@@ -24385,6 +24385,12 @@ async function pushSub(){
   if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(pk)});
   return sub.toJSON();
 }
+/* the student who used this phone is gone: throw this phone's address away, which works without internet too.
+   The server forgets an address that no longer answers, and a new sign-in makes a new one */
+function pushOff(){
+  if(!pushSupported() || Notification.permission !== 'granted') return;
+  navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription(); }).then(function(s){ return s && s.unsubscribe(); }).catch(function(){});
+}
 /* subscribe this device and store what the server needs to send a reminder at the right time.
    Signed in: kept privately with the student's account. A visitor: the app's own storage, with no username */
 async function pushSync(){
@@ -24502,7 +24508,7 @@ async function acctRefresh(){
     /* nothing changed: leave the screen alone instead of redrawing it */
     if(same) return;
   }catch(e){
-    if(e.status === 401){ acct = null; acctSave(); mbxForget(); showMiniToast('Please sign in again.'); }
+    if(e.status === 401){ acct = null; acctSave(); mbxForget(); pushOff(); showMiniToast('Please sign in again.'); }
   }
   acctRefresh._busy = false;
   if(acctSwapping){ setTimeout(function(){ if(selectedTab === 'account') render(); }, 700); return; }
@@ -24512,13 +24518,14 @@ async function acctRefresh(){
 function acctPushStart(){
   if(reminderPrefs.user && reminderPrefs.user !== acct.profile.username) reminderForget();
   armReminderTimer();
-  if(reminderPrefs.on){ reminderPrefs.user = acct.profile.username; deviceSet('reminder-prefs', reminderPrefs); pushSync(); }
+  if(reminderPrefs.on){ reminderPrefs.user = acct.profile.username; deviceSet('reminder-prefs', reminderPrefs); }
+  pushSync();   /* also with reminders off: this phone now belongs to this student, not to the one before */
 }
 function acctSignOut(){
   if(!confirm('Sign out on this phone?')) return;
   const t = acct && acct.token;
   acct = null; acctSave(); mbxForget();
-  reminderForget(); armReminderTimer();
+  reminderForget(); armReminderTimer(); pushOff();
   /* this phone stops getting this student's reminders, and only then the sign-in ends */
   if(t) acctCall({action:'pushDrop', token:t, device:deviceId()}).catch(function(){}).then(function(){ return acctCall({action:'logout', token:t}); }).catch(function(){});
   render(); showMiniToast('Signed out');
@@ -27922,7 +27929,7 @@ const HW_CV = '<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 function hwIsOpen(e){ return e.s === 'open' || e.s === 'started' || e.s === 'late'; }
 function hwNextPart(e){ return (e.parts || []).filter(function(q){ return q.s === 'open' || q.s === 'started'; })[0] || null; }
 function hwMinLeft(e){ return (e.parts || []).reduce(function(n, q){ return n + (q.s === 'done' || q.s === 'over' ? 0 : q.min || 5); }, 0); }
-function hwEntry(p, day){ const hw = (p && p.hw) || {}; return (hw.week || []).concat(hw.lastWeek || []).filter(function(e){ return e.d === day; })[0] || null; }
+function hwEntry(p, day){ const hw = (p && p.hw) || {}; return (hw.week || []).concat(hw.lastWeek || [], hw.lastParts || []).filter(function(e){ return e.d === day; })[0] || null; }
 function hwDow(d){ return new Date(d + 'T00:00:00').getDay(); }
 function hwDayName(d){ return HW_DAY_NAMES[hwDow(d)]; }
 function hwAddDays(d, n){ const x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
@@ -28269,6 +28276,7 @@ function renderHomeworkPage(){
   if(late.length) h += '<h2 class="hwp-sec">Still to do from last week</h2>' + late.map(function(e){ return hwDayCardHTML(p, e, pick === e.d || !week.some(hwIsOpen), week); }).join('') + (week.length ? '<h2 class="hwp-sec">This week</h2>' : '');
   h += week.length ? week.map(function(e){ return hwDayCardHTML(p, e, pick === e.d, week); }).join('') : hw.startsOn ? '' : '<section class="ma-card"><p class="ma-fine" style="margin:0">No homework this week.</p></section>';
   h += acctPracticeHTML(p);
+  if((hw.lastParts || []).length) h += '<div class="hwp-last"><h2 class="hwp-sec">Last week</h2>' + hw.lastParts.map(function(e){ return hwDayCardHTML(p, e, pick === e.d, hw.lastParts); }).join('') + '</div>';
   const mo = hw.month || {done:0, set:0};
   if(mo.set) h += '<section class="ma-card hw-month"><div class="hw-month-t"><b><span class="ma-count" data-to="'+mo.done+'">'+mo.done+'</span> of '+mo.set+'</b><span>parts done this month</span></div>' +
     '<span class="hw-month-bar"><i class="ma-bar-fill" style="width:'+Math.max(3, Math.round(mo.done / mo.set * 100))+'%"></i></span></section>';
@@ -28539,7 +28547,10 @@ function acctHwLockedQuiz(id){
   return (acct.profile.hw.locks || []).indexOf(id) >= 0;
 }
 function acctHwLockHTML(b){
-  return '<div class="b-quiz hw-lock"><span class="hw-lock-ico" aria-hidden="true">📝</span><div><b>'+escapeHtml(b.title || 'Quiz')+' is in your homework</b>' +
+  const d = ((acct.profile.hw || {}).opens || {})[b.id];   /* a story's questions before its homework opens */
+  if(d) return '<div class="b-quiz hw-lock"><span class="hw-lock-ico" aria-hidden="true">📝</span><div><b>This quiz is in '+hwDayName(d)+'’s homework</b>' +
+    '<span>It opens at 5 pm on '+hwDayName(d)+'. You can read the text now.</span><button onclick="acctHwFromLock()">See my homework</button></div></div>';
+  return '<div class="b-quiz hw-lock"><span class="hw-lock-ico" aria-hidden="true">📝</span><div><b>This quiz is in your homework</b>' +
     '<span>Do your homework first. After you send it, you can practise here as much as you like.</span>' +
     '<button onclick="acctHwFromLock()">Go to my homework</button></div></div>';
 }

@@ -91,3 +91,24 @@ test('signing out forgets this phone first; the next student is asked fresh', as
   assert.equal(await page.evaluate(() => reminderPrefs.on), false); assert.equal(await store(page, 'reminder-prefs'), null); assert.equal(await store(page, 'hw-remind'), null);
   await close();
 });
+
+/* a phone whose notifications were allowed by the student before */
+const allowed = (page) => page.evaluate(() => { window.__off = 0; Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: { ready: Promise.resolve({ pushManager: { getSubscription: async () => ({ unsubscribe: async () => { window.__off++; return true; } }) } }) } }); });
+test('signing out without internet still stops this student\'s messages on this phone', async () => {
+  const { page, close } = await start({ replies: { pushDrop: 'offline', logout: 'offline' } }, { permission: 'granted' }); await allowed(page); page.on('dialog', (d) => d.accept());
+  await page.evaluate(() => acctSignOut()); await page.waitForTimeout(150); assert.equal(await page.evaluate(() => window.__off), 1); await close();
+});
+test('a sign-in that has ended stops them too', async () => {
+  let ended = false; const profile = profileWith();
+  const app = await openApp({ profile, replies: { me: () => ended ? { status: 401, json: { error: 'x' } } : { profile } } }); const { page, close } = app;
+  await page.evaluate(() => { window.pushSupported = () => true; window.Notification = { permission: 'granted' }; }); await allowed(page);
+  ended = true; await page.evaluate(() => acctRefresh()); await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(() => acct), null); assert.equal(await page.evaluate(() => window.__off), 1); await close();
+});
+test('the next student\'s sign-in takes the phone over, with reminders off', async () => {
+  const ben = profileWith({ username: 'ben', name: 'Ben Ho' });
+  const app = await openApp({ profile: null, storage: { 'cbh-reminder-prefs': { on: true, time: '18:00', user: 'janey' } }, replies: { login: { token: 'b', profile: ben }, me: { profile: ben } } }); const { page, calls, close } = app;
+  await page.evaluate(() => { window.pushSupported = () => true; window.pushSub = async () => ({ endpoint: 'https://push.example.test/2', keys: { p256dh: 'k', auth: 'a' } }); window.Notification = { permission: 'granted' }; });
+  await page.evaluate(() => { openAccount(); acctDraftU = 'ben'; acctDraftP = 'pw'; }); await page.waitForTimeout(100); await page.evaluate(() => acctSignIn());
+  await page.waitForTimeout(300); const c = calls.filter((x) => x.action === 'pushSave'); assert.equal(c.length, 1); assert.equal(c[0].token, 'b'); assert.equal(c[0].on, false); await close();
+});

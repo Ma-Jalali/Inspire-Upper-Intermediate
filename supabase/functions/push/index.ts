@@ -10,7 +10,7 @@
 // Setup: see PUSH-SETUP.md in the repository root.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { isDue } from "./due.ts";
+import { getsMessage, isDue } from "./due.ts";
 
 const VAPID_SUBJECT = Deno.env.get("VAPID_SUBJECT") ?? "https://github.com/Ma-Jalali/Inspire-Upper-Intermediate";
 const TABLE = "app_storage";
@@ -192,7 +192,7 @@ async function messages() {
     if (!claimed || !claimed.length) continue;
     const msg = { title: m.to_user ? "Mark sent you a message" : "A message from Mark", body: String(m.text).slice(0, 170), tag: "msg-" + m.id, url: "./" };
     for (const p of all) {
-      if (m.to_user && p.user !== m.to_user) continue;
+      if (!getsMessage(p, m.to_user)) continue;
       if (await send(p, msg)) n++;
     }
   }

@@ -5,3 +5,6 @@ export function isDue(at: string, hhmm: string, sentDay: string | null, today: s
   const past = min(hhmm) - min(at);
   return sentDay !== today && past >= 0 && past < 60;
 }
+/** Who gets a message: everybody, or only the phones privately saved with that one student. The name in the app's
+ *  public storage isn't enough, because anybody could write it there. */
+export const getsMessage = (p: { priv?: { username: string } }, toUser: string | null) => !toUser || p.priv?.username === toUser;

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanSub, reminderFor, reminderText } from '../../supabase/functions/account/homework.ts';
-import { isDue } from '../../supabase/functions/push/due.ts';
+import { getsMessage, isDue } from '../../supabase/functions/push/due.ts';
 
 const p = (...s) => s.map((x) => ({ s: x }));
 const day = (d, ...s) => ({ d, parts: p(...s) });
@@ -50,4 +50,9 @@ test('only a real push address is saved', () => {
   const good = { endpoint: 'https://push.example.test/abc', keys: { p256dh: 'k', auth: 'a' }, expirationTime: null, extra: 'no' };
   assert.deepEqual(cleanSub(good), { endpoint: good.endpoint, keys: good.keys });
   for (const bad of [null, {}, { ...good, endpoint: 'http://push.example.test/' }, { ...good, endpoint: 'nope' }, { ...good, keys: { p256dh: 1 } }, { ...good, keys: { p256dh: 'x'.repeat(3000), auth: 'a' } }]) assert.equal(cleanSub(bad), null);
+});
+test('a message for one student goes only to phones that are privately theirs', () => {
+  const mine = { user: 'janey', priv: { username: 'janey' } }, other = { user: 'ben', priv: { username: 'ben' } }, claims = { user: 'janey', pub: { sub: {} } };
+  assert.deepEqual([mine, other, claims].map((x) => getsMessage(x, 'janey')), [true, false, false]);
+  assert.deepEqual([mine, other, claims].map((x) => getsMessage(x, null)), [true, true, true]);
 });

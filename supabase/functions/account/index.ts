@@ -26,7 +26,7 @@
 // holds a random session token. Setup: see ACCOUNTS-SETUP.md in the repository root.
 import { addDays, before, buildPart, childPage, cleanSub, dayEntry, dayOut, grammarPart, hasParts, HW_KIND_BY_DAY, HW_MAX, HW_OPEN_MIN, HW_TARGET, HW_TITLE, hwAllAnswered, hwPublic,
   hwResults, isDemo, iso, isIso, makeItem, mistakesFrom, mondayOf, monthTotals, nextClassDay, openPart, packList, quizzesIn, quizzesInPage, registerDays, reminderFor, reminderText, rng, seedOf,
-  sendPart, takeQuestions, toDate, totals, unitPage, waitingQids, type Built, type Db, type Mistake, type Now, type PartN, type PartRow } from "./homework.ts";
+  sendPart, takeQuestions, toDate, totals, unitPage, waitingQids, type Built, type Db, type Mistake, type Now, type PartN, type PartRow, homeworkLocks } from "./homework.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -394,7 +394,7 @@ async function partCtx(st: Student, cfg: ClassCfg, day: string, part: unknown) {
 }
 
 /** The homework part of "My account": this week's four days, and how much is done this month. */
-async function homeworkSummary(st: Student, cfg: ClassCfg, h?: History) {
+async function homeworkSummary(st: Student, cfg: ClassCfg, h?: History, weekOnly = false) {
   const now = nowIn(cfg.tz), monday = mondayOf(now.day);
   const monthStart = now.day.slice(0, 8) + "01";
   const from = monthStart < addDays(monday, -7) ? monthStart : addDays(monday, -7);
@@ -403,24 +403,21 @@ async function homeworkSummary(st: Student, cfg: ClassCfg, h?: History) {
   h ??= await history(st, cfg.tz);
   /* parts of this week that aren't opened yet: a review is always there, the others depend on the unit */
   const planned = new Map<string, Built | null>();
-  for (const i of [0, 1, 2, 3]) for (const n of [1, 3] as PartN[]) {
+  for (const i of weekOnly ? [0, 1, 2, 3] : [-7, -6, -5, -4, 0, 1, 2, 3]) for (const n of [1, 3] as PartN[]) {
     const d = addDays(monday, i);
     if (!hasParts(st, cfg, d) || dayOut(st, cfg, d) || h.parts.some((r) => r.day === d && r.part === n)) continue;
     planned.set(d + n, await makePart(st, cfg, d, n, now, h));
   }
-  const week = [0, 1, 2, 3].map((i) => { const d = addDays(monday, i);
-    return hasParts(st, cfg, d) ? dayEntry({ st, cfg, day: d, now, rows: h!.parts, built: (n) => n === 2 ? { kind: "review", title: "Fix my mistakes" } : planned.get(d + n) || null })
-      : hwDayState(st, cfg, d, byDay[d], now); });
+  const entry = (d: string) => dayEntry({ st, cfg, day: d, now, rows: h!.parts, built: (n) => n === 2 ? { kind: "review", title: "Fix my mistakes" } : planned.get(d + n) || null });
+  const week = [0, 1, 2, 3].map((i) => { const d = addDays(monday, i); return hasParts(st, cfg, d) ? entry(d) : hwDayState(st, cfg, d, byDay[d], now); });
+  /* last week in parts: closed, but it still shows what was sent and opens for practice */
+  const lastParts = weekOnly ? [] : [-7, -6, -5, -4].map((i) => addDays(monday, i)).filter((d) => hasParts(st, cfg, d) && !dayOut(st, cfg, d)).map(entry).filter((e) => e.parts);
   /* last week's homework that is still open (late, but can still be done) */
   const lastWeek = [-7, -6, -5, -4].map((i) => addDays(monday, i)).filter((d) => !hasParts(st, cfg, d)).map((d) => hwDayState(st, cfg, d, byDay[d], now)).filter((e) => e.s === "late");
   const month = monthTotals({ st, cfg, now, rows: h.parts, old: (d) => hwDayState(st, cfg, d, byDay[d], now).s });
   /* quizzes in the unit pages that are part of homework not done yet: the app asks students to do the homework first */
-  const locks = new Set<string>();
-  for (const e of week) for (const p of e.parts || []) {
-    if (p.kind === "review" || !["open", "started"].includes(p.s)) continue;
-    const row = h.parts.find((r) => r.day === e.d && r.part === p.n);
-    for (const it of row ? packList(row.items) : planned.get(e.d + p.n)?.items || []) if (it.quiz) locks.add(it.quiz);
-  }
+  const lk = homeworkLocks(week, (d, n) => { const row = h!.parts.find((r) => r.day === d && r.part === n); return row ? packList(row.items) : planned.get(d + n)?.items || []; });
+  const locks = new Set<string>(lk.locks);
   for (const e of week.concat(lastWeek)) {
     if (e.parts) continue;
     if (!["open", "started", "late"].includes(e.s)) continue;
@@ -435,7 +432,7 @@ async function homeworkSummary(st: Student, cfg: ClassCfg, h?: History) {
     sb.from("acct_hw_parts").select("day,part,kind,late,correct,total,submitted_at").eq("username", st.username).not("submitted_at", "is", null),
   ]);
   const ever = totals(oldSent ?? [], (partSent ?? []) as unknown as PartRow[]);
-  return { unit: await weekUnit(cfg as any, monday), week, lastWeek, month, ever, locks: [...locks],
+  return { unit: await weekUnit(cfg as any, monday), week, lastWeek, lastParts, month, ever, locks: [...locks], opens: lk.opens,
     startsOn: isDemo(st) || now.day >= startsOn ? null : startsOn };
 }
 
@@ -670,7 +667,7 @@ async function waitingFor(users: unknown) {
   for (const st of data ?? []) {
     try {
       const active = !(st.end_date && st.end_date < now.day);
-      const days = active ? (await homeworkSummary(st, cfg)).week.filter((e: any) => e.parts) : [];
+      const days = active ? (await homeworkSummary(st, cfg, undefined, true)).week.filter((e: any) => e.parts) : [];
       const r = reminderFor({ active, now, days, dayOff: isClassDay && cfg.daysOff.includes(now.day), leave: Array.isArray(st.leave_days) && st.leave_days.includes(now.day) });
       if (r) out[st.username] = { ...r, ...reminderText(r) };
     } catch (e) { console.error(e); }   /* one student's problem doesn't stop the others */
