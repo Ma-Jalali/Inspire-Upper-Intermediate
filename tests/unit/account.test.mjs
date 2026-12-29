@@ -113,7 +113,11 @@ test('a part the course has no questions for is not set', () => {
 });
 test('a day off has no parts to show', () => {
   const e = entry([], EVENING, { cfg: { ...cfg, daysOff: [MON] } });
-  assert.equal(e.s, 'off'); assert.equal(e.parts, undefined);
+  assert.equal(e.s, 'off'); assert.equal(e.parts, undefined); assert.equal(e.n, undefined);
+});
+test('a public holiday shows its name', () => {
+  const e = entry([], EVENING, { cfg: { ...cfg, daysOff: [MON], holidayNames: { [MON]: 'Australia Day' } } });
+  assert.equal(e.s, 'off'); assert.equal(e.n, 'Australia Day');
 });
 test('the month counts parts, and an old day is three of three', () => {
   const m = monthTotals({ st, cfg, now: at('2027-01-13', 1200), rows: [row(MON, 1, 'vocab'), row(MON, 2, 'review'), row('2027-01-13', 1, 'grammar1')],

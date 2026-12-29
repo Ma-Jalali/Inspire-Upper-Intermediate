@@ -384,7 +384,7 @@ async function makePart(st: Student, cfg: ClassCfg, day: string, part: PartN, no
   const monday = mondayOf(day), unit = await weekUnit(cfg as any, monday);
   const round = (Array.isArray(st.scores) ? st.scores : []).filter((s: any) => Number(s?.unit) === unit && isIso(s?.date) && s.date < monday).length;
   const sameDay = h.parts.filter((r) => r.day === day).flatMap((r) => packList(r.items).map((it) => it.qid));
-  return buildPart({ tree: await pageTree(), username: st.username, day, part, unit, round, scores: st.scores, mistakes: h.mistakes,
+  return buildPart({ tree: await pageTree(), username: st.username, day, part, unit, round, noMonday: dayOut(st, cfg, mondayOf(day)) !== null, scores: st.scores, mistakes: h.mistakes,
     used: new Set(h.used.filter((u) => u.day < day).flatMap((u) => u.qids)), taken: new Set([...waitingQids(h.parts, now), ...sameDay]) });
 }
 async function partCtx(st: Student, cfg: ClassCfg, day: string, part: unknown) {

@@ -3,6 +3,13 @@
 **Status:** step 1 approved by the teacher on 29 December 2026. Steps 2 and 3 still need their own designs.
 **Marks:** *(agreed)* = the teacher asked for it or said yes to it. *(my call)* = proposed here, please check.
 
+
+> **Changed after the first pictures (29 Dec 2026, teacher).** These lines win over the text below:
+> the bottom bar stays as it is, with no Profile button; the profile opens from the student's picture and the Homework row on Home.
+> The tabs are **Today, Progress, Reports, Library, Me**, and Reports stays exactly as it is.
+> Notes from the teacher keep the postcard and envelope design. Public holidays show in "This week" with their name, and
+> after a Monday without homework, Wednesday starts that week's story. The Library shows no numbers and no boxes of icons.
+
 ## Why
 
 Students open their profile far more than the units, but the profile mostly reports results. It rarely gives them

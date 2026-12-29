@@ -204,7 +204,7 @@ const readingOf = (rb: any, page: string) => {
 /** One part of one homework day, or null when the course has no questions for it.
  *  `taken`: questions in this student's other saved parts, which a review must not repeat. */
 export function buildPart(a: { tree: any; username: string; day: string; part: PartN; unit: number; round: number;
-  used: Set<string>; mistakes: Mistake[]; scores: any[]; taken?: Set<string> }): Built | null {
+  used: Set<string>; mistakes: Mistake[]; scores: any[]; taken?: Set<string>; noMonday?: boolean }): Built | null {
   const topic = HW_KIND_BY_DAY[toDate(a.day).getUTCDay()], up = unitPage(a.tree, a.unit);
   if (!topic || !up) return null;
   const seed = a.username + "|" + a.day + "|" + a.part, r = rng(seedOf(seed));
@@ -227,7 +227,7 @@ export function buildPart(a: { tree: any; username: string; day: string; part: P
   };
   if (topic === "reading") return half(0, a.part === 3);
   if (a.part === 3) {
-    if (topic !== "grammar2") return half(1, topic === "grammar1");
+    if (topic !== "grammar2") return half(1, topic === "grammar1" && !a.noMonday);   /* no homework on Monday: Wednesday starts the story */
     const page = (rp?.children || []).find((c: any) => /^Short text/i.test(c.title || "") && !c.hidden);
     const rb = (page?.blocks || []).find((b: any) => b?.type === "reading");
     return (rb && done("text", rb.title || "Short text", questions(rb), page.id, readingOf(rb, page.id))) || review("A little more review");
@@ -340,7 +340,7 @@ export async function sendPart(db: Db, c: Ctx, answers: unknown): Promise<any> {
 export function dayEntry(a: { st: any; cfg: any; day: string; now: Now; rows: PartRow[]; built: (n: PartN) => { kind: string; title: string } | null }) {
   const kind = HW_KIND_BY_DAY[toDate(a.day).getUTCDay()], e: any = { d: a.day, kind, title: HW_TITLE[kind] };
   const why = dayOut(a.st, a.cfg, a.day);
-  if (why) { e.s = why; return e; }
+  if (why) { e.s = why; if (why === "off" && a.cfg.holidayNames?.[a.day]) e.n = a.cfg.holidayNames[a.day]; return e; }
   e.due = nextClassDay(a.cfg, a.day); e.closes = lastDay(a.day); e.parts = [];
   for (const n of [1, 2, 3] as PartN[]) {
     const row = a.rows.find((r) => r.day === a.day && r.part === n), b = row ? { kind: row.kind, title: row.items?.title || HW_TITLE[row.kind] || "" } : a.built(n);

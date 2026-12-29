@@ -24,6 +24,10 @@ test('monday: vocabulary, then the other reading, first half', () => {
   assert.deepEqual(qids(p3), [1, 2, 3, 4, 5].map((i) => 'u2r2q-' + i));
   assert.deepEqual(p3.reading, { title: 'Story u2r2', block: 'u2r2-text', page: 'u2r' });
 });
+test('when monday had no homework, wednesday gives the first half of that reading', () => {
+  assert.deepEqual(qids(part(WED, 3, { noMonday: true })), qids(part(MON, 3)));
+  assert.notDeepEqual(qids(part(WED, 3)), qids(part(MON, 3)));
+});
 test('tuesday: one reading, first half then second half', () => {
   assert.deepEqual(qids(part(TUE, 1)), [1, 2, 3, 4].map((i) => 'u2r1q-' + i));
   assert.deepEqual(qids(part(TUE, 3)), [5, 6, 7, 8].map((i) => 'u2r1q-' + i));
