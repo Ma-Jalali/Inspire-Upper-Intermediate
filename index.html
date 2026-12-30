@@ -10414,6 +10414,96 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .gr .pd:active .pd-a,html #app .gr .rc:active .rc-a{transform:none;} .gr .pd-a > img,.gr .rc-a > img{transition:transform .35s var(--ma-spring, ease);} .gr .pd:active img,.gr .rc:active img{transform:translateY(-4px);}
   @media (min-width:560px){ .gr{grid-template-columns:repeat(4,minmax(0,1fr));} .pr{grid-template-columns:repeat(6,minmax(0,1fr));} .cell::before,.gr .pd-a::before{right:calc(-300% - 78px);} .gr .rc-a::before{right:calc(-412.8% - 78px);} .gr > :nth-child(4n+3)::before,.gr > :nth-child(4n+3) .pd-a::before,.gr > :nth-child(4n+3) .rc-a::before{content:none;} }
 
+  /* ---- home: the units, each one a small 3D scene ---- */
+  html #app .scn-grid{container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-auto-flow:dense;}
+  html #app .scn{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:11px 13px 14px;border-radius:26px;background:var(--sc);color:#fff;text-align:left;cursor:pointer;
+    box-shadow:0 1px 2px rgba(17,22,38,.12), 0 14px 24px -14px var(--sd);-webkit-tap-highlight-color:transparent;opacity:0;animation:unitIn .5s cubic-bezier(.2,.8,.3,1) var(--d,0s) forwards;
+    transition:transform .42s var(--v-spring), box-shadow .3s ease;}
+  html #app .scn.wide{grid-column:1/-1;min-height:226px;min-height:64cqw;}
+  html #app .scn:active{transform:scale(.975);transition:transform .12s ease;}
+  html #app .scn:focus-visible{outline:3px solid var(--sd);outline-offset:3px;}
+  html #app .scn > img{position:absolute;left:0;top:0;width:100%;aspect-ratio:3/4;object-fit:cover;z-index:-2;transition:transform .7s var(--v-spring);
+    -webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent);}
+  html #app .scn.wide > img{height:100%;aspect-ratio:auto;object-position:100% 50%;}
+  html #app .scn:active > img{transform:scale(1.045);}
+  html #app .scn::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top, var(--sd) 6%, transparent 38%), linear-gradient(to top, var(--sd) 4%, transparent 48%);}
+  html #app .scn.wide::before{background:radial-gradient(90% 105% at 0% 100%, var(--sd) 10%, transparent 60%), radial-gradient(90% 105% at 0% 100%, var(--sd) 8%, transparent 74%);}
+  html #app .scn::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1.5px 0 rgba(255,255,255,.42);}
+  html #app .scn-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:28px;margin-bottom:92%;}
+  html #app .scn.wide .scn-top{margin-bottom:12px;}
+  html #app .scn-no{padding:4px 11px 5px;border-radius:99px;background:#fff;color:var(--sd);font:700 14px/1.35 var(--font-head);white-space:nowrap;}
+  html #app .scn-tag{display:inline-flex;align-items:center;gap:4px;min-width:28px;height:28px;justify-content:center;padding:0 9px;border-radius:99px;background:var(--sd);color:#fff;font:600 13px/1 var(--font-head);}
+  html #app .scn-tag svg{width:14px;height:14px;flex:none;}
+  html #app .scn-tag.ok{padding:0;background:#fff;color:var(--sd);}
+  html #app .scn-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;container-type:inline-size;}
+  html #app .scn.wide .scn-txt{width:43%;}
+  html #app .scn-name{font:700 18px/1.16 var(--font-display);font-size:min(19px,15.4cqw);letter-spacing:-.018em;overflow-wrap:break-word;max-width:100%;}
+  html #app .scn.wide .scn-name{font-size:25px;font-size:min(27px,19cqw);line-height:1.08;letter-spacing:-.026em;}
+  html #app .scn-bar{display:flex;gap:4px;width:100%;margin:10px 0 6px;}
+  html #app .scn-bar i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.34);}
+  html #app .scn-bar i.on{background:#fff;}
+  html #app .scn-parts{font:500 14px/1.3 var(--font-head);}
+  html #app .scn-ic{position:absolute;z-index:-1;left:50%;top:44px;width:84px;height:84px;margin-left:-42px;display:grid;place-items:center;border-radius:28px;background:rgba(255,255,255,.24);}
+  html #app .scn-ic svg{width:46px;height:46px;}
+  html #app .scn.shut{filter:saturate(.4);}
+  html #app .scn .card-del{top:8px;right:8px;width:32px;height:32px;z-index:3;}
+  @media (hover:hover){ html #app .scn:hover > img{transform:scale(1.045);} }
+  @media (prefers-reduced-motion:reduce){ html #app .scn{animation:none;opacity:1;} html #app .scn,html #app .scn > img{transition:none;} }
+  /* ---- a unit and the pages in it ---- */
+  html #app .uhd-top .page-back{align-self:center;}
+  html #app .uhd-top{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;}
+  html #app .uhd-top .page-actions{margin:0;flex:none;}
+  html #app .uhd{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:372px;padding:13px 16px 16px;margin-bottom:14px;border-radius:28px;background:var(--sc);color:#fff;text-align:left;box-shadow:0 1px 2px rgba(17,22,38,.12), 0 16px 26px -16px var(--sd);}
+  html #app .uhd > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;z-index:-2;}
+  html #app .uhd.part > img{object-position:100% 50%;}
+  html #app .uhd::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,var(--sd) 10%,transparent 48%);}
+  html #app .uhd.part::before{background:linear-gradient(90deg,var(--sd) 10%,transparent 72%);}
+  html #app .uhd::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1.5px 0 rgba(255,255,255,.42);}
+  html #app .uhd.part{min-height:164px;}
+  html #app .uhd-txt{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;}
+  html #app .uhd.part .uhd-txt{width:56%;}
+  html #app .uhd-name{margin:0;font:700 26px/1.08 var(--font-display);font-size:min(29px,8.1cqw);letter-spacing:-.026em;color:#fff;text-align:left;max-width:100%;overflow-wrap:break-word;}
+  html #app .prt-list{display:grid;gap:11px;margin-bottom:14px;}
+  html #app .prt{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:116px;padding:14px 15px;border-radius:26px;background:var(--sc);color:#fff;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(17,22,38,.12), 0 14px 22px -15px var(--sd);-webkit-tap-highlight-color:transparent;
+    opacity:0;animation:unitIn .5s cubic-bezier(.2,.8,.3,1) var(--d,0s) forwards;transition:transform .42s var(--v-spring), box-shadow .3s ease;}
+  html #app .prt:active{transform:scale(.975);transition:transform .12s ease;}
+  html #app .prt:focus-visible,html #app .ptb button:focus-visible,html #app .und:focus-visible{outline:3px solid var(--sd,#2350DC);outline-offset:3px;}
+  html #app .prt > img{position:absolute;right:0;top:0;height:100%;width:80%;object-fit:cover;object-position:100% 50%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);transition:transform .7s var(--v-spring);}
+  html #app .prt:active > img{transform:scale(1.04);}
+  html #app .prt::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--sd) 12%,transparent 66%);}
+  html #app .prt::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1.5px 0 rgba(255,255,255,.4);}
+  html #app .prt-txt{display:flex;align-items:center;gap:12px;width:63%;min-width:0;}
+  html #app .prt-no{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--sd);font:700 17px/1 var(--font-head);}
+  html #app .prt-in{min-width:0;}
+  html #app .prt-name{display:block;font:700 21px/1.12 var(--font-display);font-size:min(22px,6.5cqw);letter-spacing:-.02em;overflow-wrap:break-word;}
+  html #app .prt-sub{display:flex;align-items:center;gap:5px;margin-top:5px;font:500 14px/1.3 var(--font-head);}
+  html #app .prt-sub svg{width:14px;height:14px;flex:none;}
+  html #app .prt-ok{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--sd);box-shadow:0 2px 6px rgba(17,22,38,.18);}
+  html #app .prt-ok svg{width:16px;height:16px;}
+  html #app .prt-go{position:absolute;right:11px;bottom:11px;padding:6px 13px 7px;border-radius:99px;background:#fff;color:var(--sd);font:700 14px/1.2 var(--font-head);box-shadow:0 2px 8px rgba(17,22,38,.2);}
+  html #app .prt.plain{min-height:92px;}
+  html #app .prt.plain .prt-txt{width:78%;}
+  html #app .prt-ic{position:absolute;right:16px;top:50%;width:54px;height:54px;margin-top:-27px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.24);}
+  html #app .prt-ic svg{width:28px;height:28px;}
+  html #app .prt.shut{filter:saturate(.4);}
+  html #app .prt .card-del{top:8px;right:8px;width:32px;height:32px;z-index:3;}
+  html #app .ptb{display:flex;gap:2px;margin:0 0 12px;padding:6px;border-radius:26px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(17,22,38,.08), 0 12px 22px -16px rgba(17,22,38,.35);overflow-x:auto;scrollbar-width:none;}
+  html #app .ptb::-webkit-scrollbar{display:none;}
+  html #app .ptb button{flex:1 0 auto;min-width:62px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 5px 8px;border:0;border-radius:20px;background:none;color:var(--ink-soft);font:500 13px/1.2 var(--font-head);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--v-spring);}
+  html #app .ptb button:active{transform:scale(.95);}
+  html #app .ptb button.on{background:var(--sd);color:#fff;font-weight:600;}
+  html #app .ptb i{position:relative;display:grid;place-items:center;width:44px;height:36px;border-radius:13px;background:var(--sc);color:#fff;}
+  html #app .ptb i img{width:100%;height:100%;border-radius:inherit;object-fit:cover;object-position:88% 50%;}
+  html #app .ptb i svg{width:20px;height:20px;}
+  html #app .ptb em{position:absolute;right:-5px;top:-5px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#0A7C5B;box-shadow:0 1px 4px rgba(17,22,38,.3);}
+  html #app .ptb em svg{width:11px;height:11px;}
+  html #app .und{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:2px 0 4px;padding:10px 15px;border:0;border-radius:20px;background:var(--card,#fff);color:var(--ink);font:600 15.5px/1.3 var(--font-head);text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(17,22,38,.08), 0 12px 22px -18px rgba(17,22,38,.35);}
+  html #app .und i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--hair-strong,#B9BECC);color:transparent;}
+  html #app .und i svg{width:14px;height:14px;}
+  html #app .und.on i{background:#0A7C5B;color:#fff;box-shadow:none;}
+  html #app .nxp{margin:26px 0 8px;}
+  html #app .nxp h2{margin:0 4px 10px;font:700 21px/1.2 var(--font-display);letter-spacing:-.02em;color:var(--ink);text-align:left;}
+  @media (prefers-reduced-motion:reduce){ html #app .prt{animation:none;opacity:1;} html #app .prt,html #app .prt > img,html #app .ptb button{transition:none;} }
   /* ---- songs: a bright player. The song's own picture lights the whole page, and everything sits on glass over it ---- */
   .sg,.sgc,.sg-up{--st:var(--sd);--sb:color-mix(in srgb,var(--sc) 14%,#fff);--gl:rgba(255,255,255,.74);--ln:rgba(110,125,155,.26);} html[data-theme="dark"] :is(.sg,.sgc,.sg-up){--st:color-mix(in srgb,var(--sc) 50%,#fff);--sb:color-mix(in srgb,var(--sc) 24%,transparent);--gl:rgba(24,28,44,.72);}
   .sg{position:relative;isolation:isolate;padding-bottom:30px;font:400 17px/1.5 var(--font-head);color:var(--ink);}
@@ -10453,7 +10543,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .sgc-m{position:absolute;z-index:-1;inset:0;overflow:hidden;} .sgc-m img{position:absolute;left:-20%;top:20%;width:140%;height:100%;object-fit:cover;transform:scaleY(-1);filter:blur(20px) saturate(1.8) brightness(1.4);} .sgc-m::after{content:'';position:absolute;inset:0;background:var(--gl);} .sgc-a{position:relative;display:block;flex:none;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,var(--s2),var(--sc));} .sgc-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
   .sgc-t{display:block;padding:13px 14px 16px;} .sgc b{display:block;font:800 18px/1.14 var(--font-display);letter-spacing:-.025em;overflow-wrap:break-word;} .sgc small{display:block;margin-top:4px;font:500 15px/1.3 var(--font-head);color:var(--ink);} .sgc-p{display:none;} .sgc .ok{position:absolute;right:9px;top:9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFD978;color:#5B3B00;} .sgc .ok svg{width:16px;height:16px;}
   /* the songs of a unit: no banner, the first song lights the page */
-  html #app:has(.sgp) .page-banner{visibility:hidden;height:1px;min-height:0;margin:0;padding:0;border:0;overflow:hidden;} .sgp{position:relative;isolation:isolate;} .sgp .sg-bg{top:-30px;height:640px;-webkit-mask:linear-gradient(transparent,#000 22%,#000 45%,transparent);mask:linear-gradient(transparent,#000 22%,#000 45%,transparent);} .sgp > h1{margin:20px 2px 0;font:800 clamp(44px,14vw,64px)/.95 var(--font-display);letter-spacing:-.055em;color:var(--ink);} .sgp > p{margin:10px 2px 20px;font:500 18px/1.4 var(--font-head);color:var(--ink);}
+  html #app:has(.sgp) :is(.page-banner,.uhd){visibility:hidden;height:1px;min-height:0;margin:0;padding:0;border:0;overflow:hidden;} .sgp{position:relative;isolation:isolate;} .sgp .sg-bg{top:-30px;height:640px;-webkit-mask:linear-gradient(transparent,#000 22%,#000 45%,transparent);mask:linear-gradient(transparent,#000 22%,#000 45%,transparent);} .sgp > h1{margin:20px 2px 0;font:800 clamp(44px,14vw,64px)/.95 var(--font-display);letter-spacing:-.055em;color:var(--ink);} .sgp > p{margin:10px 2px 20px;font:500 18px/1.4 var(--font-head);color:var(--ink);}
   .sgl{display:grid;gap:16px 14px;margin:18px 0 26px;grid-template-columns:repeat(2,minmax(0,1fr));} .sgl .sgc:first-child{grid-column:1/-1;border-radius:32px;} .sgl .sgc:first-child .sgc-t{padding:18px 92px 22px 20px;} .sgl .sgc:first-child b{font-size:30px;line-height:1.02;letter-spacing:-.04em;} .sgl .sgc:first-child small{margin-top:7px;font-size:17px;} .sgl .sgc:first-child .sgc-p{position:absolute;right:18px;bottom:20px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--sd);} .sgl .sgc-p svg{width:32px;height:32px;} .own .sgc-a > img{object-position:50% 40%;} .wall .sgl{margin:0;}
   .shf.sgs::before{top:calc(10px + 226px - 13px);} html #app .sgs .sgc{flex:none;width:236px;height:226px;border-radius:20px;scroll-snap-align:start;} .sgs .sgc b,.sgs .sgc small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;} .sgs .sgc small{-webkit-line-clamp:1;}
   .sg button:focus-visible,.sgc:focus-visible,.sg a:focus-visible{outline:3px solid var(--sd);outline-offset:3px;}
@@ -11594,7 +11684,7 @@ function greetingText(){
           bar.style.opacity = '0';
         }
       }
-      const bn = document.querySelector('.page-banner');
+      const bn = document.querySelector('.page-banner,.uhd');
       if(bn && !bnNoMotion){
         const y = Math.min(window.scrollY, 260);
         bn.style.setProperty('--par', (y * 0.14).toFixed(1) + 'px');
@@ -17444,34 +17534,24 @@ function pageCard(p, i, neutral){
     '<div class="card-sub">'+(locked ? 'Opens soon' : pageSubtitle(p))+'</div></div>' +
     '<div class="card-chevron">'+(locked ? iconHTML('lock') : '›')+'</div></div>';
 }
+/* one 3D scene for each unit of the book: [words in its name, picture, its colour, the deeper shade under the words, wide card] */
+const UNIT_SCENES = [
+  [/identity/i, 'identity', '#1FBFAE', '#057D74', 1], [/heal the world/i, 'heal', '#FFB52B', '#B95600'], [/sociali[sz]ing/i, 'social', '#3F77FF', '#2350DC'], [/working life/i, 'work', '#25B877', '#0A7C4D'],
+  [/personal development/i, 'grow', '#FF7A50', '#CB4116'], [/wedding/i, 'wedding', '#FF4F9C', '#D0217A', 1], [/work.?life balance/i, 'balance', '#2FAEF2', '#0B72B8'], [/fitness/i, 'sport', '#FA4B58', '#D0243B'],
+  [/food for thought/i, 'food', '#43BE56', '#277F3A'], [/social issues/i, 'voice', '#5566F2', '#414FDB']];
+function unitScene(name){ const s = UNIT_SCENES.find(function(x){ return x[0].test(name); }); return s ? {img:'art/units/'+s[1]+'.webp', c:s[2], d:s[3], wide:!!s[4]} : null; }
 function unitCard(p, i){
-  const cls = pageColorClass(p, i);
-  const parts = unitParts(p.title);
-  const hasCover = p.cover && p.cover.trim();
-  const done = isUnitDone(p.id);
-  const numeral = parts ? parts.num : '';
-  const name = parts ? (parts.name || ('Unit ' + parts.num)) : p.title;
-  const locked = isLockedForViewer(p.id), hid = !locked && hiddenInPath(p.id);
-  return '<div class="unit-card '+cls+(done?' is-done':'')+(locked?' is-locked':'')+'" style="--d:'+(i*0.045).toFixed(3)+'s" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+p.id+'\')')+'">' +
-    (locked ? '<span class="lock-pill">'+iconHTML('lock')+'Opens soon</span>' : '') +
-    (!locked && memberLocked(p.id) ? '<span class="acct-lock">'+iconHTML('lock')+'Students</span>' : '') +
-    (hid ? '<span class="hid-pill">'+iconHTML('lock')+'Hidden</span>' : '') +
-    (hasCover ? '<div class="unit-card-inner"><div class="unit-thumb" style="background-image:url(\''+escapeAttr(convertDriveImageUrl(p.cover))+'\')"></div></div>' : '') +
-    '<span class="unit-mesh" aria-hidden="true"></span>' +
-    (numeral && !hasCover ? '<span class="unit-ghost" aria-hidden="true">'+escapeHtml(numeral)+'</span>' : '') +
-    (!hasCover ? '<span class="unit-wm" aria-hidden="true">'+iconHTML(p.icon)+'</span>' : '') +
-    delOverlay(p) +
-    '<div class="unit-card-top">' +
-      (numeral ? '<span class="unit-numeral"><span class="un-label">Unit</span><span class="un-fig">'+escapeHtml(numeral)+'</span></span>'
-               : '<span class="unit-num">Page</span>') +
-      '<span class="unit-icon">'+iconHTML(p.icon)+'</span>' +
-    '</div>' +
-    '<div class="unit-rule"></div>' +
-    '<div class="unit-name">'+escapeHtml(name)+'</div>' +
-    '<span class="unit-sub">'+((p.children||[]).length ? (p.children.length + (p.children.length===1 ? ' part' : ' parts')) : ((p.blocks||[]).length ? (p.blocks.length + (p.blocks.length===1 ? ' section' : ' sections')) : 'Coming soon'))+'</span>' +
-    '<span class="unit-go" aria-hidden="true">\u203A</span>' +
-    (done ? '<span class="unit-done-tick" title="Marked as done">'+iconHTML('check')+'</span>' : '') +
-  '</div>';
+  const parts = unitParts(p.title), name = parts ? (parts.name || ('Unit ' + parts.num)) : p.title, locked = isLockedForViewer(p.id);
+  const cover = p.cover && p.cover.trim() ? convertDriveImageUrl(p.cover) : '', sc = unitScene(name), src = cover || (sc ? sc.img : '');
+  const kids = (p.children||[]).filter(function(c){ return !isLockedForViewer(c.id); }), all = isUnitDone(p.id), n = all ? kids.length : kids.filter(partDone).length, done = all || (n > 0 && n === kids.length);
+  const says = locked ? 'Opens soon' : done ? 'Finished' : n ? n+' of '+kids.length+' done' : kids.length ? kids.length+(kids.length === 1 ? ' part' : ' parts') : (p.blocks||[]).length ? 'Open' : 'Coming soon';
+  const tag = locked ? iconHTML('lock') : memberLocked(p.id) ? iconHTML('lock')+'Students' : hiddenInPath(p.id) ? iconHTML('lock')+'Hidden' : done ? HW_TICK : '';
+  const open = locked ? 'lockedTap()' : 'openPage(\''+p.id+'\')';
+  return '<div class="scn'+(sc && sc.wide ? ' wide' : '')+(locked ? ' shut' : '')+(done ? ' done' : '')+'" role="link" tabindex="0" style="--d:'+(i*0.045).toFixed(3)+'s;'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#4F86E8;--sd:#1D3F8F')+'" onclick="'+open+'" onkeydown="if(event.target===this&&event.key===\'Enter\')'+open+'">'+
+    (src ? '<img src="'+escapeAttr(src)+'" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="scn-ic" aria-hidden="true">'+iconHTML(p.icon)+'</span>')+
+    '<span class="scn-top"><span class="scn-no">'+(parts ? 'Unit '+escapeHtml(parts.num) : 'Page')+'</span>'+(tag ? '<span class="scn-tag'+(tag === HW_TICK ? ' ok' : '')+'">'+tag+'</span>' : '')+'</span>'+
+    '<span class="scn-txt"><b class="scn-name">'+escapeHtml(name)+'</b>'+(kids.length && !locked ? '<span class="scn-bar" aria-hidden="true">'+kids.map(function(c){ return '<i'+(all || partDone(c) ? ' class="on"' : '')+'></i>'; }).join('')+'</span>' : '')+'<span class="scn-parts">'+says+'</span></span>'+
+    delOverlay(p)+'</div>';
 }
 
 function renderHome(){
@@ -17908,7 +17988,7 @@ function renderHomeGrid(){
     '<div class="section-label">Practice</div>' +
     quickGridHTML(pod) +
     (generals.length ? ('<div class="section-label">Course</div>' + courseRowHTML(generals)) : '') +
-    (units.length ? ('<div class="section-label">Units<span class="sl-count">'+units.length+'</span></div><div class="unit-grid">' + units.map(function(p,i){ return unitCard(p,i); }).join('') + '</div>') : '') +
+    (units.length ? ('<div class="section-label">Units<span class="sl-count">'+units.length+'</span></div><div class="scn-grid">' + units.map(function(p,i){ return unitCard(p,i); }).join('') + '</div>') : '') +
     (editMode ? '<button class="btn primary full" onclick="openNewPageModal(null)">+ New page</button>' : '');
 }
 /* a numbered page inside a unit ("1. Vocabulary") reads as a part of that unit */
@@ -17921,45 +18001,63 @@ function childPartInfo(page){
   const up = parent ? unitParts(parent.title) : null;
   return {num:m[1], name:m[2].trim(), parent:parent, unitNum: up ? up.num : null};
 }
-function partPagerHTML(page){
-  const info = childPartInfo(page);
-  if(!info || !info.parent) return '';
-  const sibs = (info.parent.children || []).filter(function(c){ return !isLockedForViewer(c.id); });
-  const i = sibs.findIndex(function(c){ return c.id===page.id; });
-  if(i < 0) return '';
-  function card(c, idx, dir){
-    if(!c) return '<span class="up-card empty"></span>';
-    const m = String(c.title||'').match(/^\s*(\d+)\s*[.)]\s*(.+)$/);
-    return '<button class="up-card '+dir+' '+pageColorClass(c, idx)+'" onclick="openFromSearch(\''+c.id+'\')">' +
-      '<span class="up-mesh"></span>' +
-      '<span class="up-dir">'+(dir==='prev' ? '\u2190 Previous part' : 'Next part \u2192')+'</span>' +
-      '<span class="up-num">'+(m ? 'Part '+escapeHtml(m[1]) : '')+'</span>' +
-      '<span class="up-name">'+escapeHtml(m ? m[2].trim() : c.title)+'</span></button>';
-  }
-  const next = sibs[i+1];
-  const lastCard = next ? card(next, i+1, 'next') :
-    '<button class="up-card next '+pageColorClass(info.parent)+'" onclick="openFromSearch(\''+info.parent.id+'\')"><span class="up-mesh"></span>' +
-    '<span class="up-dir">Back to unit \u2192</span><span class="up-num">'+(info.unitNum ? 'Unit '+escapeHtml(info.unitNum) : '')+'</span>' +
-    '<span class="up-name">All parts</span></button>';
-  return '<nav class="unit-pager part-pager" aria-label="Parts of this unit">' + card(sibs[i-1], i-1, 'prev') + lastCard + '</nav>';
+/* ---- the way through a unit: its parts, the bar that jumps between them, and what comes next ----
+   Each kind of part has one picture and one colour in every unit: [words in its name, picture, colour, deeper shade, short name] */
+const PART_KINDS = [
+  [/vocab|word/i, 'vocab', '#1FBC8C', '#0A7C5B', ''], [/grammar/i, 'grammar', '#3F77FF', '#2350DC', ''], [/reading|stor(y|ies)/i, 'reading', '#FF8540', '#BF4A0A', 'Reading'],
+  [/song|music/i, 'songs', '#FF5AA2', '#D0217A', ''], [/writ|blog/i, 'writing', '#FFBC36', '#94600A', '']];
+function partKind(p){ const k = PART_KINDS.find(function(x){ return x[0].test(p.title || ''); }); return k ? {k:k[1], c:k[2], d:k[3], s:k[4], img:'art/units/p-'+k[1]+'.webp'} : null; }
+/* where a page sits: its unit, the part it belongs to, and the page itself */
+function unitPlace(page){
+  const path = pathToRoot(page.id), u = path.length ? findPage(state.pages, path[0]) : null;
+  if(!u || u.section !== 'units' || !unitParts(u.title)) return null;
+  return {u:u, part:path.length > 1 ? findPage(state.pages, path[1]) : null, up:path.length > 2 ? findPage(state.pages, path[path.length-2]) : null, kids:listedKids(u).filter(function(c){ return !isLockedForViewer(c.id); })};
 }
-/* child pages: liquid-glass rows in each page's own colour */
-function partRow(c, i){
-  const cls = pageColorClass(c, i);
-  const locked = isLockedForViewer(c.id), hid = !locked && hiddenInPath(c.id);
-  const n = (c.blocks||[]).length + listedKids(c).length;
-  const sub = locked ? 'Opens soon' : (n ? (n + (n===1 ? ' section' : ' sections')) : 'Coming soon');
-  const go = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return '<div class="part-row '+cls+(locked?' is-locked':'')+'" role="button" tabindex="0" style="--d:'+(i*0.05).toFixed(2)+'s" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+c.id+'\')')+'" onkeydown="if(event.key===\'Enter\')this.click()">' +
-    delOverlay(c) +
-    '<span class="pr-light" aria-hidden="true"></span>' +
-    '<span class="pr-mark" aria-hidden="true">'+iconHTML(c.icon)+'</span>' +
-    '<span class="pr-icon has-ri"><span class="ri">'+richTileSVG(cls, c.icon)+'</span>'+iconHTML(c.icon)+'</span>' +
-    '<span class="pr-body"><span class="pr-title">'+escapeHtml(c.title)+'</span>'+(!locked && !hid && !c.subtitle && n ? '<span class="pr-count">'+sub+'</span>' : '') +
-      ((locked||hid) ? '<span class="pr-meta"><span class="pr-pill">'+iconHTML('lock')+(locked ? 'Opens soon' : 'Hidden from students')+'</span></span>' : (c.subtitle ? '<span class="pr-meta"><span class="pr-pill pr-sub">'+escapeHtml(c.subtitle)+'</span></span>' : '')) + '</span>' +
-    '<span class="pr-go'+(!locked && partDone(c) ? ' done' : '')+'">'+(locked ? iconHTML('lock') : (partDone(c) ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : go))+'</span>' +
-  '</div>';
+function plural(n, one, many){ return n+' '+(n === 1 ? one : many || one+'s'); }
+function partSays(c){
+  if(c.subtitle) return c.subtitle;
+  const kids = listedKids(c), kind = partKind(c), k = kind && kind.k, st = (c.blocks||[]).filter(function(b){ return b.type === 'reading'; }).length, q = quizIdsIn(c.blocks).length;
+  if(k === 'songs' && isSongPage(c)){ const n = songsOf(c).length; if(n) return plural(n, 'song'); }
+  if(k === 'reading' && st) return plural(st, 'story', 'stories')+(kids.length ? ' and '+plural(kids.length, 'short text') : '');
+  if(kids.length) return plural(kids.length, k === 'vocab' ? 'word group' : 'page');
+  if(q) return 'Lesson and '+plural(q, 'quiz', 'quizzes');
+  return k === 'writing' ? 'Class writing' : (c.blocks||[]).length ? 'Open' : 'Coming soon';
 }
+function goPart(id){ if(isLockedForViewer(id)){ lockedTap(); return; } navigate('push', function(){ pageStack = pathToRoot(id); addMenuOpenFor = null; noteRecentPage(id); render(); }); }
+/* one picture card. o: tag (words on the white label), next (this is the one to do now), fn (what a tap does) */
+function partCard(c, i, o){
+  o = o || {}; const m = String(c.title||'').match(/^\s*(\d+)\s*[.)]\s*(.+)$/), un = unitParts(c.title), at = unitPlace(c), kind = un ? null : partKind(at && at.part || c), sc = un ? unitScene(un.name) : null;
+  const locked = isLockedForViewer(c.id), hid = !locked && hiddenInPath(c.id), own = un || (at && at.part === c), img = un ? (sc ? sc.img : '') : own && kind ? kind.img : '', col = sc || kind;
+  const done = !locked && (partDone(c) || (at && isUnitDone(at.u.id))), says = locked ? 'Opens soon' : hid ? 'Hidden from students' : un ? 'Unit '+un.num : partSays(c);
+  return '<div class="prt'+(img ? '' : ' plain')+(locked ? ' shut' : '')+(o.next ? ' now' : '')+'" role="button" tabindex="0" style="--d:'+(i*0.05).toFixed(2)+'s;'+(col ? '--sc:'+col.c+';--sd:'+col.d : '--sc:#4F86E8;--sd:#2A5BB8')+'" onclick="'+(locked ? 'lockedTap()' : (o.go || 'openPage')+'(\''+c.id+'\')')+'" onkeydown="if(event.target===this&&event.key===\'Enter\')this.click()">'+
+    (img ? '<img src="'+img+'" alt="" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="prt-ic" aria-hidden="true">'+iconHTML(c.icon)+'</span>')+
+    '<span class="prt-txt">'+(m && own ? '<span class="prt-no">'+escapeHtml(m[1])+'</span>' : '')+'<span class="prt-in"><b class="prt-name">'+escapeHtml(un ? un.name || c.title : m ? m[2].trim() : c.title)+'</b><span class="prt-sub">'+(locked || hid ? iconHTML('lock') : '')+escapeHtml(says)+'</span></span></span>'+
+    (done && !un ? '<span class="prt-ok" role="img" aria-label="Done">'+HW_TICK+'</span>' : o.next ? '<span class="prt-go">'+o.next+'</span>' : '')+delOverlay(c)+'</div>';
+}
+function unitPartsHTML(page){
+  const kids = listedKids(page), open = kids.filter(function(c){ return !isLockedForViewer(c.id); }), all = isUnitDone(page.id), now = all ? null : open.filter(function(c){ return !partDone(c); })[0], some = open.some(partDone);
+  return '<div class="prt-list">'+kids.map(function(c, i){ return partCard(c, i, {next:!editMode && c === now ? (some ? 'Next' : 'Start here') : ''}); }).join('')+'</div>';
+}
+/* the top of a unit and of every page in it */
+function unitHeadHTML(page, at){
+  const un = at.part ? null : unitParts(page.title), sc = un && unitScene(un.name), kind = at.part && partKind(at.part), col = sc || kind, cover = page.cover && page.cover.trim() ? convertDriveImageUrl(page.cover) : '';
+  const img = cover || (sc ? sc.img : kind ? kind.img : ''), info = childPartInfo(page), kids = at.kids, all = isUnitDone(at.u.id), n = all ? kids.length : kids.filter(partDone).length;
+  return '<div class="uhd'+(un ? '' : ' part')+'" style="'+(col ? '--sc:'+col.c+';--sd:'+col.d : '--sc:#4F86E8;--sd:#2A5BB8')+'">'+(img ? '<img src="'+escapeAttr(img)+'" alt="" decoding="async" draggable="false" onerror="this.remove()">' : '')+
+    '<span class="scn-no">'+(un ? 'Unit '+escapeHtml(un.num) : at.up ? escapeHtml(crumbLabel(at.up)) : 'Unit '+escapeHtml(unitParts(at.u.title).num)+(info ? ', part '+escapeHtml(info.num) : ''))+'</span>'+
+    '<div class="uhd-txt"><h1 class="uhd-name">'+escapeHtml(un ? un.name || page.title : info ? info.name : page.title)+'</h1>'+
+    (un && kids.length ? '<span class="scn-bar" aria-hidden="true">'+kids.map(function(c){ return '<i'+(all || partDone(c) ? ' class="on"' : '')+'></i>'; }).join('')+'</span><span class="scn-parts">'+(n === kids.length ? 'Finished' : n ? n+' of '+kids.length+' done' : plural(kids.length, 'part'))+'</span>' : '')+'</div></div>';
+}
+function unitTabsHTML(at){
+  if(!at.part || at.kids.length < 2) return '';
+  return '<nav class="ptb" aria-label="Parts of this unit">'+at.kids.map(function(c){ const k = partKind(c), on = c === at.part;
+    return '<button'+(on ? ' class="on" aria-current="page"' : '')+' style="'+(k ? '--sc:'+k.c+';--sd:'+k.d : '--sc:#4F86E8;--sd:#2A5BB8')+'" onclick="goPart(\''+c.id+'\')"><i aria-hidden="true">'+(k ? '<img src="'+k.img+'" alt="" draggable="false">' : iconHTML(c.icon))+(partDone(c) || isUnitDone(at.u.id) ? '<em>'+HW_TICK+'</em>' : '')+'</i><span>'+escapeHtml(k && k.s || crumbLabel(c))+'</span></button>'; }).join('')+'</nav>';
+}
+/* the next page of the same group, else the next part, else the next unit */
+function nextPage(page, at){
+  const after = function(list, x){ return list.slice(list.indexOf(x) + 1).filter(function(c){ return !isLockedForViewer(c.id); })[0]; };
+  return (at.up && after(listedKids(at.up), page)) || (at.part && after(listedKids(at.u), at.part)) || after(unitPages(), at.u) || null;
+}
+function nextPageHTML(page, at){ const n = at.part && nextPage(page, at); return n ? '<div class="nxp"><h2>'+(unitParts(n.title) ? 'Next unit' : 'Next')+'</h2>'+partCard(n, 0, {go:'goPart'})+'</div>' : ''; }
 function crumbLabel(p){
   const parts = unitParts(p.title);
   if(parts) return 'Unit ' + parts.num;
@@ -18045,7 +18143,8 @@ function renderPageDetail(){
   const bannerStyle = hasCover
     ? ' style="background-image:linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.6)), url(\''+escapeAttr(coverUrl)+'\');"'
     : '';
-  let html = '' +
+  const at = unitPlace(page), nice = at && !editMode, fav = '<button class="chip-btn fav-btn '+(isFav(page.id)?'on':'')+'" onclick="toggleFav(\''+page.id+'\')">'+(isFav(page.id) ? '\u2605 Saved' : '\u2606 Save')+'</button>';
+  let html = nice ? '<div class="detail-topline uhd-top"><button class="search-back page-back" onclick="goBack()">\u2190 '+escapeHtml(backLabelFor(page))+'</button>'+(isLockedForViewer(page.id) ? '' : '<span class="page-actions">'+fav+'</span>')+'</div>'+unitTabsHTML(at)+unitHeadHTML(page, at) : '' +
     '<div class="detail-topline"><button class="search-back page-back" onclick="goBack()">← '+escapeHtml(backLabelFor(page))+'</button></div>' +
     '<div class="page-banner '+(hasCover?'has-cover':cls+((isTopLevel && page.section==='units') ? ' u-hue' : ''))+'"'+bannerStyle+'>' +
       (hasCover ? '' : '<span class="banner-aur"></span>' + bannerVectorsSVG()) +
@@ -18066,20 +18165,19 @@ function renderPageDetail(){
       '</div>' +
     '</div>';
   if(isLockedForViewer(page.id)){
-    const bcL = renderBreadcrumb();
+    const bcL = nice ? '' : renderBreadcrumb();
     return html + (bcL ? '<div class="head-row"><div class="breadcrumb bc-below">'+bcL+'</div></div>' : '') +
       '<div class="page-empty locked-page"><span class="lp-lock" aria-hidden="true">'+iconHTML('lock')+'</span>' +
       '<b>Not open yet</b><span>Your teacher will open this part of the course soon. Check back later.</span>' +
       '<button class="chip-btn" onclick="goBack()">\u2039 Go back</button></div>';
   }
-  { const bc = renderBreadcrumb(); html += '<div class="head-row">' + (bc ? '<div class="breadcrumb bc-below">'+bc+'</div>' : ''); }
-  html += '<div class="page-actions">' +
+  if(!nice){ const bc = renderBreadcrumb(); html += '<div class="head-row">' + (bc ? '<div class="breadcrumb bc-below">'+bc+'</div>' : ''); }
+  if(!nice) html += '<div class="page-actions">' +
     (unitParts(page.title)
       ? '<button class="chip-btn done-btn '+(isUnitDone(page.id)?'on':'')+'" onclick="toggleUnitDone(\''+page.id+'\')">' +
         (isUnitDone(page.id) ? iconHTML('check')+' Unit done' : 'Mark unit as done') + '</button>'
       : '') +
-    '<button class="chip-btn fav-btn '+(isFav(page.id)?'on':'')+'" onclick="toggleFav(\''+page.id+'\')">' +
-      (isFav(page.id) ? '\u2605 Saved' : '\u2606 Save') + '</button>' +
+    fav +
     (editMode ? '' : pageStatsHTML(page)) +
   '</div></div>';
   if(hiddenInPath(page.id)){
@@ -18100,12 +18198,17 @@ function renderPageDetail(){
       '<button class="chip-btn danger" onclick="deletePage(\''+page.id+'\')">Delete</button>' +
     '</div>';
   }
-  const songs = !editMode && isSongPage(page) ? renderSongList(page) : '';
+  const songs = !editMode && isSongPage(page) ? renderSongList(page) : '', isUnit = nice && !at.part;
+  /* a unit shows its parts first; the teacher's notes about it come after them */
+  if(isUnit){
+    html += (listedKids(page).length ? '<div class="section-label">In this unit</div>'+unitPartsHTML(page) : '')+
+      '<button class="und'+(isUnitDone(page.id) ? ' on' : '')+'" aria-pressed="'+isUnitDone(page.id)+'" onclick="toggleUnitDone(\''+page.id+'\')"><i>'+HW_TICK+'</i>'+(isUnitDone(page.id) ? 'Unit finished' : 'Mark this unit as finished')+'</button>'+
+      ((page.blocks||[]).length ? '<div class="section-label">About this unit</div>' : '');
+  }
   html += songs || renderRootParts(page.blocks);
   if(editMode) html += renderAddBlockControl('ROOT');
-  if(listedKids(page).length){
-    html += ((!editMode && typeof page.childLabel === 'string') ? (page.childLabel ? '<div class="section-label">'+escapeHtml(page.childLabel)+'</div>' : '') : '<div class="section-label">'+(unitParts(page.title) ? 'In this unit' : 'Inside this page')+'</div>') + (unitParts(page.title) ? unitPartsStripHTML(page) : '') + '<div class="card-list child-list">' +
-      listedKids(page).map(function(c,i){ return partRow(c,i); }).join('') + '</div>';
+  if(listedKids(page).length && !isUnit){
+    html += ((!editMode && typeof page.childLabel === 'string') ? (page.childLabel ? '<div class="section-label">'+escapeHtml(page.childLabel)+'</div>' : '') : '<div class="section-label">'+(unitParts(page.title) ? 'In this unit' : 'Inside this page')+'</div>') + (unitParts(page.title) ? unitPartsStripHTML(page) : '') + (at ? unitPartsHTML(page) : '<div class="card-list child-list">' + listedKids(page).map(function(c,i){ return partRow(c,i); }).join('') + '</div>');
   }
   if(!editMode){
     if(!songs && !(page.blocks||[]).length && !listedKids(page).length){
@@ -18114,6 +18217,7 @@ function renderPageDetail(){
     }
     if((page.blocks||[]).length > 8) html += '<div class="to-top-wrap"><button class="to-top" onclick="window.scrollTo({top:0,behavior:\'smooth\'});var sc=document.querySelector(\'.app-scroll\');if(sc)sc.scrollTo({top:0,behavior:\'smooth\'});">\u2191 Back to top</button></div>';
   }
+  if(nice) html += nextPageHTML(page, at);
   return html;
 }
 /* the end of a unit page points onward: previous and next unit in their own colours */
@@ -18160,7 +18264,7 @@ function placeTabIndicator(){
 window.addEventListener('resize', function(){ placeTabIndicator(); });
 function buildMiniHead(){
   let el = document.getElementById('miniHead');
-  const banner = document.querySelector('.page-banner');
+  const banner = document.querySelector('.page-banner,.uhd');
   const page = banner ? currentPage() : null;
   if(!page){ if(el) el.classList.remove('show'); return; }
   if(!el){ el = document.createElement('div'); el.id = 'miniHead'; el.className = 'mini-head'; document.body.appendChild(el); }
@@ -18176,7 +18280,7 @@ function buildMiniHead(){
 function updateMiniHeadVisibility(){
   const el = document.getElementById('miniHead');
   if(!el) return;
-  const banner = document.querySelector('.page-banner');
+  const banner = document.querySelector('.page-banner,.uhd');
   const show = !!banner && banner.getBoundingClientRect().bottom < 6;
   el.classList.toggle('show', show);
 }
@@ -23676,7 +23780,7 @@ toggleUnitDone = (function(orig){
 })(toggleUnitDone);
 
 /* light blooms where the finger lands on a card, the way glass catches it */
-const GLOW_SEL = '.unit-card,.page-card,.part-row,.flash-banner,.bd-strip,.gm-entry,.up-card,.toc-head,.prog-panel,.streak-card,.recent-chip,.quiz-opt';
+const GLOW_SEL = '.scn,.prt,.unit-card,.page-card,.part-row,.flash-banner,.bd-strip,.gm-entry,.up-card,.toc-head,.prog-panel,.streak-card,.recent-chip,.quiz-opt';
 document.addEventListener('pointerdown', function(e){
   if(e.pointerType === 'mouse' && e.button !== 0) return;
   if(!motionOK() || editMode) return;
