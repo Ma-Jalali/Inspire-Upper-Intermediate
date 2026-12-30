@@ -74,7 +74,7 @@ test('every part has its picture; nothing is cut off or too small to tap', async
 
 test('the part cards are slim, and a tick never covers the picture', async () => {
   const { page, close } = await at(['u8']); await page.evaluate(() => { unitsDone = ['u8']; render(); }); await page.waitForTimeout(700);
-  for (const c of await parts(page).evaluateAll((l) => l.map((x) => { const t = x.querySelector('.prt-ok').getBoundingClientRect(), n = x.querySelector('.prt-name').getBoundingClientRect(); return { h: x.offsetHeight, left: t.right <= n.left }; }))) { assert.ok(c.h <= 88 && c.h >= 72, 'height ' + c.h); assert.ok(c.left); }
+  for (const c of await parts(page).evaluateAll((l) => l.map((x) => { const t = x.querySelector('.prt-ok').getBoundingClientRect(), n = x.querySelector('.prt-name').getBoundingClientRect(); return { h: x.offsetHeight, left: t.right <= n.left }; }))) { assert.ok(c.h <= 70 && c.h >= 60, 'height ' + c.h); assert.ok(c.left); }
   await close();
 });
 
