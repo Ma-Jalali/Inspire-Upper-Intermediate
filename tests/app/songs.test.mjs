@@ -59,7 +59,7 @@ test('the teacher’s own song: gaps come from the answer key, and the words are
 
 test('360 px and large text: nothing runs off the side, and buttons are big enough', async () => {
   const { page, close } = await open({ width: 360, large: true }); await go(page);
-  for (let i = 0; i < 4; i++) { await page.evaluate((x) => songTab(x), i); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'tab ' + i); assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.sg-tabs button,.sg-bank button,.sg-o,.sg-go,.sg-next,.sg .rv-say')].filter((b) => b.getBoundingClientRect().height < 44).map((b) => b.className)), []); }
+  for (let i = 0; i < 4; i++) { await page.evaluate((x) => songTab(x), i); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'tab ' + i); assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.sg-tabs button,.sg-bank button,.sg-o,.sg-go,.sg .rd-next,.sg .rv-say')].filter((b) => b.getBoundingClientRect().height < 44).map((b) => b.className)), []); }
   await close();
 });
 
@@ -68,5 +68,12 @@ test('anything else the teacher puts on a songs page still shows under the songs
   p.blocks = [{ id: 'note', type: 'text', text: 'Bring your headphones on Tuesday' }];
   const { page, close } = await open({ course: c }); await page.evaluate(() => navigate('push', () => { pageStack = ['u8', 'u8s']; render(); }));
   assert.equal(await page.locator('.sgl .sgc').count(), 5); assert.ok(await page.getByText('Bring your headphones on Tuesday').isVisible());
+  await close();
+});
+
+test('the record turns while the song plays, and stops with it; only YouTube can say so', async () => {
+  const { page, close } = await open(); await go(page); const live = () => page.evaluate(() => document.querySelector('.sg').classList.contains('live'));
+  const say = (n, origin = 'https://www.youtube-nocookie.com') => page.evaluate(([i, o]) => window.dispatchEvent(new MessageEvent('message', { origin: o, data: JSON.stringify({ event: 'onStateChange', info: i }) })), [n, origin]);
+  await say(1, 'https://example.test'); assert.equal(await live(), false); await say(1); assert.equal(await live(), true); await say(2); assert.equal(await live(), false);
   await close();
 });
