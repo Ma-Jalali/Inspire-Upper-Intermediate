@@ -49,3 +49,8 @@ test('nothing is cut off or too small, on small phones and with large text', asy
     assert.deepEqual(bad, []); await close();
   }
 });
+
+test('the unit cards are slim rows of one size', async () => {
+  const { page, close } = await home(); const h = await page.locator('.scn').evaluateAll((l) => l.map((x) => x.offsetHeight));
+  assert.ok(Math.max(...h) <= 112, h.join()); assert.equal(await page.locator('.scn').evaluateAll((l) => new Set(l.map((x) => x.getBoundingClientRect().left)).size), 1); await close();
+});
