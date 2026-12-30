@@ -34,7 +34,9 @@ test('each topic is a card with its picture, where it comes from and its steps i
 
 test('the list of topics jumps to a topic and shows how far you are', async () => {
   const { page, close } = await at(V); const r = page.locator('.tpr button');
-  assert.deepEqual(await r.locator('b').allInnerTexts(), ['Talking about Change', 'Dare to Disagree']);
+  assert.deepEqual(await r.locator('b').allInnerTexts(), await page.locator('.tpc-n').allInnerTexts()); assert.deepEqual(await r.evaluateAll((l) => l.map((e) => e.getAttribute('aria-label'))), ['Group 1: Talking about Change', 'Group 2: Dare to Disagree']);
+  /* one slim row of words: the pictures are on the topics below */
+  assert.equal(await page.locator('.tpr img').count(), 0); assert.ok(await page.locator('.tpr').evaluate((e) => e.offsetHeight <= 64 && e.scrollWidth <= e.clientWidth)); const w = await r.evaluateAll((l) => l.map((e) => Math.round(e.offsetWidth))); assert.ok(Math.abs(w[0] - w[1]) <= 1);
   await r.nth(1).click(); await page.waitForFunction(() => { const y = document.querySelectorAll('.tpc')[1].getBoundingClientRect().top; return y > 0 && y < 130; }, null, { timeout: 4000 });
   await page.waitForFunction(() => /Dare to Disagree/.test((document.querySelector('.mini-head.show') || {}).textContent || ''), null, { timeout: 4000 }); assert.equal(await page.locator('#toTopBtn').isVisible(), false);
   await close();
