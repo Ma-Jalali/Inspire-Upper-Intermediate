@@ -10414,6 +10414,41 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .gr .pd:active .pd-a,html #app .gr .rc:active .rc-a{transform:none;} .gr .pd-a > img,.gr .rc-a > img{transition:transform .35s var(--ma-spring, ease);} .gr .pd:active img,.gr .rc:active img{transform:translateY(-4px);}
   @media (min-width:560px){ .gr{grid-template-columns:repeat(4,minmax(0,1fr));} .pr{grid-template-columns:repeat(6,minmax(0,1fr));} .cell::before,.gr .pd-a::before{right:calc(-300% - 78px);} .gr .rc-a::before{right:calc(-412.8% - 78px);} .gr > :nth-child(4n+3)::before,.gr > :nth-child(4n+3) .pd-a::before,.gr > :nth-child(4n+3) .rc-a::before{content:none;} }
 
+  /* ---- home: the units, each one a small 3D scene ---- */
+  html #app .scn-grid{container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-auto-flow:dense;}
+  html #app .scn{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:11px 13px 14px;border-radius:26px;background:var(--sc);color:#fff;text-align:left;cursor:pointer;
+    box-shadow:0 1px 2px rgba(17,22,38,.12), 0 14px 24px -14px var(--sd);-webkit-tap-highlight-color:transparent;opacity:0;animation:unitIn .5s cubic-bezier(.2,.8,.3,1) var(--d,0s) forwards;
+    transition:transform .42s var(--v-spring), box-shadow .3s ease;}
+  html #app .scn.wide{grid-column:1/-1;min-height:226px;min-height:64cqw;}
+  html #app .scn:active{transform:scale(.975);transition:transform .12s ease;}
+  html #app .scn:focus-visible{outline:3px solid var(--sd);outline-offset:3px;}
+  html #app .scn > img{position:absolute;left:0;top:0;width:100%;aspect-ratio:3/4;object-fit:cover;z-index:-2;transition:transform .7s var(--v-spring);
+    -webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent);}
+  html #app .scn.wide > img{height:100%;aspect-ratio:auto;object-position:100% 50%;}
+  html #app .scn:active > img{transform:scale(1.045);}
+  html #app .scn::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top, var(--sd) 6%, transparent 38%), linear-gradient(to top, var(--sd) 4%, transparent 48%);}
+  html #app .scn.wide::before{background:radial-gradient(90% 105% at 0% 100%, var(--sd) 10%, transparent 60%), radial-gradient(90% 105% at 0% 100%, var(--sd) 8%, transparent 74%);}
+  html #app .scn::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1.5px 0 rgba(255,255,255,.42);}
+  html #app .scn-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:28px;margin-bottom:92%;}
+  html #app .scn.wide .scn-top{margin-bottom:12px;}
+  html #app .scn-no{padding:4px 11px 5px;border-radius:99px;background:#fff;color:var(--sd);font:700 14px/1.35 var(--font-head);white-space:nowrap;}
+  html #app .scn-tag{display:inline-flex;align-items:center;gap:4px;min-width:28px;height:28px;justify-content:center;padding:0 9px;border-radius:99px;background:var(--sd);color:#fff;font:600 13px/1 var(--font-head);}
+  html #app .scn-tag svg{width:14px;height:14px;flex:none;}
+  html #app .scn-tag.ok{padding:0;background:#fff;color:var(--sd);}
+  html #app .scn-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;container-type:inline-size;}
+  html #app .scn.wide .scn-txt{width:43%;}
+  html #app .scn-name{font:700 18px/1.16 var(--font-display);font-size:min(19px,15.4cqw);letter-spacing:-.018em;overflow-wrap:break-word;max-width:100%;}
+  html #app .scn.wide .scn-name{font-size:25px;font-size:min(27px,19cqw);line-height:1.08;letter-spacing:-.026em;}
+  html #app .scn-bar{display:flex;gap:4px;width:100%;margin:10px 0 6px;}
+  html #app .scn-bar i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.34);}
+  html #app .scn-bar i.on{background:#fff;}
+  html #app .scn-parts{font:500 14px/1.3 var(--font-head);}
+  html #app .scn-ic{position:absolute;z-index:-1;left:50%;top:44px;width:84px;height:84px;margin-left:-42px;display:grid;place-items:center;border-radius:28px;background:rgba(255,255,255,.24);}
+  html #app .scn-ic svg{width:46px;height:46px;}
+  html #app .scn.shut{filter:saturate(.4);}
+  html #app .scn .card-del{top:8px;right:8px;width:32px;height:32px;z-index:3;}
+  @media (hover:hover){ html #app .scn:hover > img{transform:scale(1.045);} }
+  @media (prefers-reduced-motion:reduce){ html #app .scn{animation:none;opacity:1;} html #app .scn,html #app .scn > img{transition:none;} }
   /* ---- songs: a bright player. The song's own picture lights the whole page, and everything sits on glass over it ---- */
   .sg,.sgc,.sg-up{--st:var(--sd);--sb:color-mix(in srgb,var(--sc) 14%,#fff);--gl:rgba(255,255,255,.74);--ln:rgba(110,125,155,.26);} html[data-theme="dark"] :is(.sg,.sgc,.sg-up){--st:color-mix(in srgb,var(--sc) 50%,#fff);--sb:color-mix(in srgb,var(--sc) 24%,transparent);--gl:rgba(24,28,44,.72);}
   .sg{position:relative;isolation:isolate;padding-bottom:30px;font:400 17px/1.5 var(--font-head);color:var(--ink);}
@@ -17444,34 +17479,24 @@ function pageCard(p, i, neutral){
     '<div class="card-sub">'+(locked ? 'Opens soon' : pageSubtitle(p))+'</div></div>' +
     '<div class="card-chevron">'+(locked ? iconHTML('lock') : '›')+'</div></div>';
 }
+/* one 3D scene for each unit of the book: [words in its name, picture, its colour, the deeper shade under the words, wide card] */
+const UNIT_SCENES = [
+  [/identity/i, 'identity', '#1FBFAE', '#057D74', 1], [/heal the world/i, 'heal', '#FFB52B', '#B95600'], [/sociali[sz]ing/i, 'social', '#3F77FF', '#2350DC'], [/working life/i, 'work', '#25B877', '#0A7C4D'],
+  [/personal development/i, 'grow', '#FF7A50', '#CB4116'], [/wedding/i, 'wedding', '#FF4F9C', '#D0217A', 1], [/work.?life balance/i, 'balance', '#2FAEF2', '#0B72B8'], [/fitness/i, 'sport', '#FA4B58', '#D0243B'],
+  [/food for thought/i, 'food', '#43BE56', '#277F3A'], [/social issues/i, 'voice', '#5566F2', '#414FDB']];
+function unitScene(name){ const s = UNIT_SCENES.find(function(x){ return x[0].test(name); }); return s ? {img:'art/units/'+s[1]+'.webp', c:s[2], d:s[3], wide:!!s[4]} : null; }
 function unitCard(p, i){
-  const cls = pageColorClass(p, i);
-  const parts = unitParts(p.title);
-  const hasCover = p.cover && p.cover.trim();
-  const done = isUnitDone(p.id);
-  const numeral = parts ? parts.num : '';
-  const name = parts ? (parts.name || ('Unit ' + parts.num)) : p.title;
-  const locked = isLockedForViewer(p.id), hid = !locked && hiddenInPath(p.id);
-  return '<div class="unit-card '+cls+(done?' is-done':'')+(locked?' is-locked':'')+'" style="--d:'+(i*0.045).toFixed(3)+'s" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+p.id+'\')')+'">' +
-    (locked ? '<span class="lock-pill">'+iconHTML('lock')+'Opens soon</span>' : '') +
-    (!locked && memberLocked(p.id) ? '<span class="acct-lock">'+iconHTML('lock')+'Students</span>' : '') +
-    (hid ? '<span class="hid-pill">'+iconHTML('lock')+'Hidden</span>' : '') +
-    (hasCover ? '<div class="unit-card-inner"><div class="unit-thumb" style="background-image:url(\''+escapeAttr(convertDriveImageUrl(p.cover))+'\')"></div></div>' : '') +
-    '<span class="unit-mesh" aria-hidden="true"></span>' +
-    (numeral && !hasCover ? '<span class="unit-ghost" aria-hidden="true">'+escapeHtml(numeral)+'</span>' : '') +
-    (!hasCover ? '<span class="unit-wm" aria-hidden="true">'+iconHTML(p.icon)+'</span>' : '') +
-    delOverlay(p) +
-    '<div class="unit-card-top">' +
-      (numeral ? '<span class="unit-numeral"><span class="un-label">Unit</span><span class="un-fig">'+escapeHtml(numeral)+'</span></span>'
-               : '<span class="unit-num">Page</span>') +
-      '<span class="unit-icon">'+iconHTML(p.icon)+'</span>' +
-    '</div>' +
-    '<div class="unit-rule"></div>' +
-    '<div class="unit-name">'+escapeHtml(name)+'</div>' +
-    '<span class="unit-sub">'+((p.children||[]).length ? (p.children.length + (p.children.length===1 ? ' part' : ' parts')) : ((p.blocks||[]).length ? (p.blocks.length + (p.blocks.length===1 ? ' section' : ' sections')) : 'Coming soon'))+'</span>' +
-    '<span class="unit-go" aria-hidden="true">\u203A</span>' +
-    (done ? '<span class="unit-done-tick" title="Marked as done">'+iconHTML('check')+'</span>' : '') +
-  '</div>';
+  const parts = unitParts(p.title), name = parts ? (parts.name || ('Unit ' + parts.num)) : p.title, locked = isLockedForViewer(p.id);
+  const cover = p.cover && p.cover.trim() ? convertDriveImageUrl(p.cover) : '', sc = unitScene(name), src = cover || (sc ? sc.img : '');
+  const kids = (p.children||[]).filter(function(c){ return !isLockedForViewer(c.id); }), all = isUnitDone(p.id), n = all ? kids.length : kids.filter(partDone).length, done = all || (n > 0 && n === kids.length);
+  const says = locked ? 'Opens soon' : done ? 'Finished' : n ? n+' of '+kids.length+' done' : kids.length ? kids.length+(kids.length === 1 ? ' part' : ' parts') : (p.blocks||[]).length ? 'Open' : 'Coming soon';
+  const tag = locked ? iconHTML('lock') : memberLocked(p.id) ? iconHTML('lock')+'Students' : hiddenInPath(p.id) ? iconHTML('lock')+'Hidden' : done ? HW_TICK : '';
+  const open = locked ? 'lockedTap()' : 'openPage(\''+p.id+'\')';
+  return '<div class="scn'+(sc && sc.wide ? ' wide' : '')+(locked ? ' shut' : '')+(done ? ' done' : '')+'" role="link" tabindex="0" style="--d:'+(i*0.045).toFixed(3)+'s;'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#4F86E8;--sd:#1D3F8F')+'" onclick="'+open+'" onkeydown="if(event.target===this&&event.key===\'Enter\')'+open+'">'+
+    (src ? '<img src="'+escapeAttr(src)+'" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="scn-ic" aria-hidden="true">'+iconHTML(p.icon)+'</span>')+
+    '<span class="scn-top"><span class="scn-no">'+(parts ? 'Unit '+escapeHtml(parts.num) : 'Page')+'</span>'+(tag ? '<span class="scn-tag'+(tag === HW_TICK ? ' ok' : '')+'">'+tag+'</span>' : '')+'</span>'+
+    '<span class="scn-txt"><b class="scn-name">'+escapeHtml(name)+'</b>'+(kids.length && !locked ? '<span class="scn-bar" aria-hidden="true">'+kids.map(function(c){ return '<i'+(all || partDone(c) ? ' class="on"' : '')+'></i>'; }).join('')+'</span>' : '')+'<span class="scn-parts">'+says+'</span></span>'+
+    delOverlay(p)+'</div>';
 }
 
 function renderHome(){
@@ -17908,7 +17933,7 @@ function renderHomeGrid(){
     '<div class="section-label">Practice</div>' +
     quickGridHTML(pod) +
     (generals.length ? ('<div class="section-label">Course</div>' + courseRowHTML(generals)) : '') +
-    (units.length ? ('<div class="section-label">Units<span class="sl-count">'+units.length+'</span></div><div class="unit-grid">' + units.map(function(p,i){ return unitCard(p,i); }).join('') + '</div>') : '') +
+    (units.length ? ('<div class="section-label">Units<span class="sl-count">'+units.length+'</span></div><div class="scn-grid">' + units.map(function(p,i){ return unitCard(p,i); }).join('') + '</div>') : '') +
     (editMode ? '<button class="btn primary full" onclick="openNewPageModal(null)">+ New page</button>' : '');
 }
 /* a numbered page inside a unit ("1. Vocabulary") reads as a part of that unit */
@@ -23676,7 +23701,7 @@ toggleUnitDone = (function(orig){
 })(toggleUnitDone);
 
 /* light blooms where the finger lands on a card, the way glass catches it */
-const GLOW_SEL = '.unit-card,.page-card,.part-row,.flash-banner,.bd-strip,.gm-entry,.up-card,.toc-head,.prog-panel,.streak-card,.recent-chip,.quiz-opt';
+const GLOW_SEL = '.scn,.unit-card,.page-card,.part-row,.flash-banner,.bd-strip,.gm-entry,.up-card,.toc-head,.prog-panel,.streak-card,.recent-chip,.quiz-opt';
 document.addEventListener('pointerdown', function(e){
   if(e.pointerType === 'mouse' && e.button !== 0) return;
   if(!motionOK() || editMode) return;

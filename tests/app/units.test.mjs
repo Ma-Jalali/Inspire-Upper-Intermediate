@@ -1,0 +1,51 @@
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { openApp, stop } from './harness.mjs';
+import { makeCourse, unit } from './course.mjs';
+after(stop);
+const NAMES = ['A Sense of Identity', 'Heal the World, Heal Ourselves', 'Socialising', 'Working Life', 'Personal Development and Change', 'Money and Weddings', 'Work-Life Balance', 'Health, Fitness and Sport', 'Food for Thought', 'Social Issues'];
+const full = (change) => { const c = makeCourse(); c.pages = c.pages.filter((p) => p.section !== 'units').concat(NAMES.map((n, i) => unit(i + 1, n, []))); if (change) change(c); return c; };
+const home = async (o = {}) => { const a = await openApp({ width: 390, height: 844, course: full(), ...o }); await a.page.evaluate(() => { selectedTab = 'home'; pageStack = []; render(); }); await a.page.locator('.scn').first().waitFor(); return a; };
+const card = (page, n) => page.locator('.scn').nth(n - 1);
+
+test('every unit has its own picture, its number, its name and its parts', async () => {
+  const { page, close } = await home(); const c = page.locator('.scn'); assert.equal(await c.count(), 10);
+  assert.deepEqual(await page.locator('.scn-name').allInnerTexts(), NAMES);
+  assert.deepEqual(await page.locator('.scn-no').allInnerTexts(), NAMES.map((n, i) => 'Unit ' + (i + 1)));
+  const src = await page.locator('.scn > img').evaluateAll((l) => l.map((i) => i.getAttribute('src'))); assert.equal(new Set(src).size, 10);
+  const { statSync } = await import('node:fs'); src.forEach((s) => { const k = statSync(new URL('../../' + s, import.meta.url)).size; assert.ok(k > 8000 && k < 90000, s + ' ' + k); });
+  assert.match(await card(page, 2).innerText(), /4 parts/); assert.equal(await card(page, 2).locator('.scn-bar i').count(), 4);
+  await close();
+});
+
+test('a unit shows how many parts are finished', async () => {
+  const { page, close } = await home({ storage: { 'cbh-quiz-scores': { u2vq: [{ c: 1, t: 1 }] }, 'cbh-visited': { u2g: 1 } } });
+  assert.equal(await card(page, 2).locator('.scn-bar i.on').count(), 2); assert.match(await card(page, 2).innerText(), /2 of 4 done/); assert.match(await card(page, 3).innerText(), /4 parts/);
+  await page.evaluate(() => { unitsDone = ['u2']; render(); }); assert.match(await card(page, 2).innerText(), /Finished/); assert.equal(await card(page, 2).locator('.scn-bar i.on').count(), 4);
+  await close();
+});
+
+test('a tap or the Enter key opens the unit; a hidden unit stays shut', async () => {
+  const { page, close } = await home({ course: full((c) => { c.pages.find((p) => p.id === 'u4').hidden = true; }) });
+  const stack = () => page.evaluate(() => pageStack.slice());
+  await card(page, 4).click(); assert.deepEqual(await stack(), []); assert.match(await card(page, 4).innerText(), /Opens soon/);
+  await card(page, 3).click(); await page.waitForFunction(() => pageStack.length); assert.deepEqual(await stack(), ['u3']);
+  await page.evaluate(() => goHome()); await card(page, 5).waitFor(); await page.waitForFunction(() => !pageStack.length); await card(page, 5).focus(); await page.keyboard.press('Enter'); await page.waitForFunction(() => pageStack.length); assert.deepEqual(await stack(), ['u5']);
+  await close();
+});
+
+test('a unit with another name still gets a good card, and the teacher’s own cover wins', async () => {
+  const { page, close } = await home({ course: full((c) => { c.pages.find((p) => p.id === 'u3').title = 'Unit 3 — Space Travel'; c.pages.find((p) => p.id === 'u5').cover = 'art/lib/hand.webp'; }) });
+  assert.equal(await card(page, 3).locator('img').count(), 0); assert.equal(await card(page, 3).locator('.scn-ic svg').count(), 1); assert.match(await card(page, 5).locator('img').getAttribute('src'), /hand\.webp/);
+  await close();
+});
+
+test('nothing is cut off or too small, on small phones and with large text', async () => {
+  for (const o of [{ width: 360 }, { width: 360, large: true }, { width: 390, dark: true }]) {
+    const { page, close } = await home(o);
+    const bad = await page.evaluate(() => { const out = []; if (document.documentElement.scrollWidth > innerWidth) out.push('sideways');
+      document.querySelectorAll('.scn').forEach((c) => { const r = c.getBoundingClientRect(); c.querySelectorAll('.scn-no,.scn-name,.scn-parts').forEach((t) => { t.style.overflowWrap = 'normal'; /* a word that has to break shows as too wide */ const b = t.getBoundingClientRect(), s = getComputedStyle(t); if (b.left < r.left || b.right > r.right + .5 || b.bottom > r.bottom || b.top < r.top || t.scrollWidth > t.clientWidth + 1) out.push(t.className + ' ' + t.textContent); if (parseFloat(s.fontSize) < 13) out.push('small ' + t.className); if (s.textAlign === 'center') out.push('centred'); }); });
+      return out; });
+    assert.deepEqual(bad, []); await close();
+  }
+});
