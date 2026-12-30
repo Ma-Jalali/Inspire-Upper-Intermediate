@@ -26,11 +26,12 @@ const bridge = (c, o = 1) => `<g fill="none" stroke="${c}" opacity="${o}"><path 
 const opera = (c) => `<g fill="${c}"><path d="M0 24h62l-3 6H3z"/><path d="M6 24C7 13 13 6 22 3c1 9-2 17-7 21zM18 24C20 13 26 7 35 5c0 8-3 15-8 19zM32 24c1-8 6-13 13-15 0 6-2 11-6 15zM46 24c1-5 4-8 9-9 0 4-2 7-4 9z"/></g>`;
 
 /* tonight's homework: the harbour at dusk. The ferry moves on, and more windows light, with each part */
-function dusk(lit, h = 164, day) {
+const boatX = [36, 104, 146, 196];
+function dusk(lit, h = 164, day, still) {
   /* the same harbour by day, for "opens at 5 pm" and days off: sun, blue water, no lights */
   const C = day ? { s: [[0, '#1C69BC'], [.5, '#63B2EC'], [.85, '#D5EEFA'], [1, '#F3F6E4']], w: [[0, '#8FD3F2'], [.2, '#3F9FDD'], [1, '#15619F']], far: '#8DB9DC', b: '#4A78AE', o: '#FFFFFF' }
     : { s: [[0, '#132C5E'], [.42, '#2F5FA6'], [.78, '#C98BA0'], [1, '#FFC58C']], w: [[0, '#7E7FA8'], [.18, '#345F9C'], [1, '#0F2C58']], far: '#3D5488', b: '#22386B', o: '#F4DCC8' };
-  const p = 'd' + (++uid), x = [36, 104, 146, 196][lit];
+  const p = 'd' + (++uid), x = boatX[lit];
   const city = [[196, 62, 11], [208, 50, 9], [218, 66, 13], [232, 40, 8], [241, 57, 12], [254, 46, 10], [265, 61, 12], [278, 53, 9], [288, 68, 15]];
   let lights = ''; city.forEach(([cx, cy, w], i) => { for (let y = cy + 4; y < 84; y += 5) for (let k = 0; k < 2; k++) if ((i * 7 + y + k * 3) % 4 < 2) lights += `<rect x="${cx + 2 + k * 4}" y="${y}" width="1.7" height="2" fill="#FFD98A" opacity=".8"/>`; });
   let glints = ''; for (let i = 0; i < 40; i++) glints += `<path d="M${i < 26 ? (i * 47) % 350 : -(i * 83) % 420} ${98 + (i * 13) % 62}h${8 + (i * 5) % 16}" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity="${(.08 + (i % 4) * .045).toFixed(2)}"/>`;
@@ -45,11 +46,15 @@ function dusk(lit, h = 164, day) {
   <g transform="translate(286 62)">${opera(C.o)}</g>
   <rect x="-1200" y="90" width="1600" height="${h - 90}" fill="url(#${p}w)"/><path d="M-1200 90.5h1600" stroke="#FFD9AE" stroke-width="1" opacity=".5"/>
   <path d="M296 94h44l-6 5h-30zM290 102h54" fill="${C.o}" stroke="${C.o}" opacity=".22"/>${glints}
-  ${lit ? `<ellipse cx="${x + 20 + lit * 22}" cy="126" rx="${40 + lit * 20}" ry="34" fill="url(#${p}g)" opacity=".5"/>` : ''}
+  ${still ? '' : duskBoat(lit, p, x)}</svg>`;
+}
+const duskBoat = (lit, p, x) => `${lit ? `<ellipse cx="${x + 20 + lit * 22}" cy="126" rx="${40 + lit * 20}" ry="34" fill="url(#${p}g)" opacity=".5"/>` : ''}
   <g class="fer"><g transform="translate(${x} 86)">${ferry(lit)}</g>
   ${[0, 1, 2].slice(0, lit).map((k) => `<path d="M${x + 20 + k * 33} 144h24M${x + 24 + k * 33} 149h15M${x + 22 + k * 33} 154h19" stroke="#FFDF8A" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`).join('')}
-  <path d="M${x - 34} 141q8-4 16 0t16 0 16 0M${x - 48} 146q8-3 16 0t16 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/><path d="M${x + 6} 140q8-3.4 16 0t16 0 16 0 16 0 16 0 16 0 16 0 10 0" fill="none" stroke="#CFE2FA" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></g></svg>`;
-}
+  <path d="M${x - 34} 141q8-4 16 0t16 0 16 0M${x - 48} 146q8-3 16 0t16 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/><path d="M${x + 6} 140q8-3.4 16 0t16 0 16 0 16 0 16 0 16 0 16 0 10 0" fill="none" stroke="#CFE2FA" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></g>`;
+/* the same ferry in the same place, on a layer of its own */
+const boat = (lit, h = 164, day) => { const p = 'b' + (++uid); return `<svg class="dusk" viewBox="0 -26 358 ${h + 26}" preserveAspectRatio="xMaxYMax meet" overflow="visible" aria-hidden="true"><defs>${rg(p + 'g', [[0, '#FFDF8A', .75], [1, '#FFDF8A', 0]])}</defs>${duskBoat(lit, p, boatX[lit])}</svg>`; };
+
 
 /* people for the covers */
 const runner = (x, y, s, skin, top, short, hair, lean = 0) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${lean})" stroke-linecap="round" stroke-linejoin="round" fill="none">
@@ -214,7 +219,7 @@ const storyAny = (t) => { let h = 0; for (const c of t) h = (h * 31 + c.charCode
 const story = (t) => byTitle[norm(t)] || storyAny(String(t || ''));
 const SONG = [[/hand in hand/i, '#E8A13A', '#C8443A', songArt.b], [/ones who stay/i, '#4B66D6', '#7C3FB8', songArt.c], [/rest assured/i, '#19A596', '#2466A8', songArt.a]];
 return {
-  dusk, beach,
+  dusk, boat, boatX, beach,
   coverSVG(t) { const c = story(t), p = 'pc' + (++uid); return { svg: `<svg viewBox="0 0 120 164" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${c.art(p)}</svg>`, ink: c.c, bg: c.bg, hook: c.h || '' }; },
   podSVG(t) { const k = Object.keys(POD).find((x) => POD[x].re.test(t)); return `<svg viewBox="0 0 120 120" aria-hidden="true">${k ? POD[k].art() : podAny(String(t || ''))}</svg>`; },
   songSVG(t) { const s = SONG.find((x) => x[0].test(t)) || [0, '#5B6FE0', '#C2569B', '<path d="M36 66V28l32-8v38" fill="none" stroke="#fff" stroke-width="5"/><circle cx="29" cy="66" r="9" fill="#fff"/><circle cx="61" cy="58" r="9" fill="#fff"/>'], p = 'pr' + (++uid);
