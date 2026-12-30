@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { openApp, stop } from './harness.mjs';
@@ -75,4 +76,18 @@ test('dark mode keeps every line readable', async () => {
     const bad = await page.evaluate(() => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = (v) => { c.clearRect(0, 0, 1, 1); c.fillStyle = v; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; }, lum = (v) => { const [r, g, b] = v.map((x) => { x /= 255; return x <= 0.04 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
       return [...document.querySelectorAll('.stp-t,.stp-s,.tpr b,.src b,.lrn h3,.lrn li,.tpc-b .b-text,.utb-t,.unt-done,[class*=utab] span')].filter((e) => e.offsetHeight).map((e) => { let b = e; while (b && rgb(getComputedStyle(b).backgroundColor)[3] < 200) b = b.parentElement; const x = lum(rgb(getComputedStyle(e).color)), y = lum(b ? rgb(getComputedStyle(b).backgroundColor) : [8, 10, 20]); return [(Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), e.className + ' ' + e.textContent.slice(0, 20)]; }).filter((r) => r[0] < 4.5); });
     assert.deepEqual(bad, []); await close(); }
+});
+/* in every part picture the scene's middle is 78.7% across and 51.5% down the file */
+test('the pictures in "What you will learn" sit in the middle of their box, and the box in the middle of its row', async () => {
+  const { page, close } = await at(['u8']); const r = await page.evaluate(async () => {
+    const box = document.createElement('div'); box.style.width = '320px'; const k = partKind({ title: 'Grammar' }), li = '<li>Modals of advice, permission, obligation and prohibition</li>';
+    box.innerHTML = '<div class="lrn"><span class="lrn-i"><img src="' + k.img + '" alt=""></span><div><h3>Grammar</h3><ul>' + li + li + '</ul></div></div>'; document.querySelector('#app').append(box); await new Promise(requestAnimationFrame); const i = box.querySelector('img'); await i.decode();
+    const b = box.querySelector('.lrn-i').getBoundingClientRect(), m = i.getBoundingClientRect(), row = box.querySelector('.lrn').getBoundingClientRect(), s = getComputedStyle(i), z = Math.max(m.width / i.naturalWidth, m.height / i.naturalHeight), w = i.naturalWidth * z, h = i.naturalHeight * z, [px, py] = s.objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+    const x = m.left + (m.width - w) * px, y = m.top + (m.height - h) * py;
+    return { dx: x + w * .787 - (b.left + b.width / 2), dy: y + h * .515 - (b.top + b.height / 2), row: b.top + b.height / 2 - (row.top + row.height / 2), full: m.left <= b.left && m.top <= b.top && m.right >= b.right && m.bottom >= b.bottom, tall: row.height > b.height + 30 }; });
+  assert.ok(r.tall && r.full, JSON.stringify(r)); for (const k of ['dx', 'dy', 'row']) assert.ok(Math.abs(r[k]) < 1.2, k + ' ' + JSON.stringify(r)); await close();
+});
+test('every step picture fills its box edge to edge, and every picture file is there', async () => {
+  const { page, close } = await at(V); const r = await page.evaluate(async () => { const o = [], i = document.querySelector('.stp-i img'); await i.decode(); for (const e of document.querySelectorAll('.stp-i')) { const b = e.getBoundingClientRect(), m = e.querySelector('img').getBoundingClientRect(); if (m.width < b.width - .5 || m.height < b.height - .5 || b.width < 78) o.push([b.width, m.width]); } return { o, src: i.getAttribute('src') }; });
+  assert.deepEqual(r.o, []); for (const k of ['lesson', 'a', 'b', 'c', 'test', 'slides', 'words', 'key', 'plan']) assert.ok(existsSync(new URL('../../' + r.src.replace(/-[a-z]+\.webp/, '-' + k + '.webp'), import.meta.url)), k); await close();
 });
