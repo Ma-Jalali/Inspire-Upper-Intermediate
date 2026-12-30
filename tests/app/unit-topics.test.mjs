@@ -87,12 +87,6 @@ test('the pictures in "What you will learn" sit in the middle of their box, and 
     return { dx: x + w * .787 - (b.left + b.width / 2), dy: y + h * .515 - (b.top + b.height / 2), row: b.top + b.height / 2 - (row.top + row.height / 2), full: m.left <= b.left && m.top <= b.top && m.right >= b.right && m.bottom >= b.bottom, tall: row.height > b.height + 30 }; });
   assert.ok(r.tall && r.full, JSON.stringify(r)); for (const k of ['dx', 'dy', 'row']) assert.ok(Math.abs(r[k]) < 1.2, k + ' ' + JSON.stringify(r)); await close();
 });
-test('the box behind every step picture is the same light blue, open or closed, whatever the topic colour', async () => {
-  for (const u of [['u8'], V]) {
-    const { page, close } = await at(u); const r = await page.evaluate(() => { const g = () => [...document.querySelectorAll('.stp-i')].map(e => getComputedStyle(e).backgroundColor); const a = g(); document.querySelectorAll('.stp').forEach(e => e.classList.add('open')); return [...new Set(a.concat(g()))]; });
-    assert.deepEqual(r, ['rgb(227, 237, 255)']); await close();
-  }
-});
 test('every step picture is big and in the middle of its box, and every picture file is there', async () => {
   const { page, close } = await at(V); const r = await page.evaluate(async () => { const o = [], i = document.querySelector('.stp-i img'); await i.decode(); for (const e of document.querySelectorAll('.stp-i')) { const b = e.getBoundingClientRect(), m = e.querySelector('img').getBoundingClientRect(); if (m.width < 64 || m.height > b.height || Math.abs(m.left + m.width / 2 - b.left - b.width / 2) > 1 || Math.abs(m.top + m.height / 2 - b.top - b.height / 2) > 1) o.push([b.width, m.width]); } return { o, src: i.getAttribute('src') }; });
   assert.deepEqual(r.o, []); for (const k of ['lesson', 'a', 'b', 'c', 'test', 'slides', 'words', 'key', 'plan']) assert.ok(existsSync(new URL('../../' + r.src.replace(/-[a-z]+\.webp/, '-' + k + '.webp'), import.meta.url)), k); await close();

@@ -10460,13 +10460,13 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* steps: pictures on one line, from the lesson to the last practice */
   html #app#app .stps{position:relative;display:grid;gap:8px;}
   html #app#app .stps > .block{position:relative;margin:0;padding:0;border:0;background:none;box-shadow:none;} html #app#app .stps > .block::after,html #app#app .stp::before,html #app#app .stp::after,html #app#app .stp > .toggle-body::before,html #app#app .stp > .toggle-body::after{content:none;display:none;}
-  html #app#app .stps > .block:not(:last-child)::before{content:'';position:absolute;z-index:0;left:47px;top:74px;bottom:-12px;width:4px;border-radius:4px;background:#E3EDFF;}
+  html #app#app .stps > .block:not(:last-child)::before{content:'';position:absolute;z-index:0;left:47px;top:74px;bottom:-12px;width:4px;border-radius:4px;background:var(--tl);}
   html #app#app .stp{position:relative;z-index:1;margin:0;padding:0;border:0;border-radius:24px;background:none;box-shadow:none;scroll-margin-top:calc(74px + env(safe-area-inset-top));}
   html #app#app .stp > .toggle-head{display:flex;align-items:center;gap:13px;min-height:78px;margin:0;padding:7px 12px 7px 9px;border:0;border-radius:24px;background:none;box-shadow:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--v-spring);}
   html #app#app .stp > .toggle-head::before,html #app#app .stp > .toggle-head::after{content:none;}
   html #app#app .stp > .toggle-head:active{transform:scale(.98);}
   html #app#app .stp > .toggle-head:focus-visible,html #app .tpr button:focus-visible,html #app .stc button:focus-visible{outline:3px solid var(--td,#1C46BE);outline-offset:2px;}
-  html #app#app .stp-i{flex:none;display:grid;place-items:center;width:80px;height:74px;border-radius:22px;background:#E3EDFF;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8);}
+  html #app#app .stp-i{flex:none;display:grid;place-items:center;width:80px;height:74px;border-radius:22px;background:var(--tl);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8);}
   html #app#app .stp-i img{display:block;width:68px;height:68px;object-fit:contain;transition:transform .45s var(--v-spring);}
   html #app#app .stp.open .stp-i img{transform:scale(1.1) rotate(-4deg);}
   html #app#app .stp-x{flex:1;min-width:0;}
@@ -10479,7 +10479,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app#app .stp.open .stp-c{transform:rotate(90deg);}
   html #app#app .stp.open{background:var(--card,#fff);box-shadow:inset 0 0 0 2px var(--tl);}
   html #app#app .stp.open > .toggle-head{border-radius:24px 24px 0 0;background:var(--tl);}
-  html #app#app .stp.open .stp-i{box-shadow:0 0 0 2.5px #fff;}
+  html #app#app .stp.open .stp-i{background:#fff;}
   html #app#app .stp.open > .toggle-head .stp-t,html #app#app .stp.open > .toggle-head .stp-s,html #app#app .stp.open > .toggle-head .stp-c{color:var(--td);}
   html #app#app .stp > .toggle-body{padding:16px 14px 14px;margin:0;border:0;}
   html #app#app .stpp::before{content:none;} html #app#app .stpp{padding:14px 12px;margin-bottom:22px;}
@@ -10523,7 +10523,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html[data-theme="dark"]{--card:#161C2E;}
   html[data-theme="dark"] #app :is(.tpc,.tpr button,.abu,.stpp){--tl:#29344F !important;}
   html[data-theme="dark"] #app .src{color:#fff;} html[data-theme="dark"] #app .lrn{background:#202A42;} html[data-theme="dark"] #app .tpr-p u{background:var(--tc);}
-  html[data-theme="dark"] #app#app#app .stp.open > .toggle-head :is(.stp-t,.stp-s,.stp-c){color:#fff;} html[data-theme="dark"] #app#app#app .stp-i{background:#CFDDF8;box-shadow:none;} html[data-theme="dark"] #app#app .stps > .block:not(:last-child)::before{background:#29344F;}
+  html[data-theme="dark"] #app#app#app .stp.open > .toggle-head :is(.stp-t,.stp-s,.stp-c){color:#fff;} html[data-theme="dark"] #app#app#app .stp.open > .toggle-head .stp-i{background:#161C2E;} html[data-theme="dark"] #app#app .stp-i{box-shadow:none;}
   html[data-theme="dark"] .mini-head.nice :is(.mh-back,.mh-top){color:#fff !important;} html[data-theme="dark"] .mh-seg i.on{background:#fff;}
   @media (prefers-reduced-motion:reduce){ html #app :is(.stp > .toggle-head,.stp-i img,.tpr button,.stc-k,.stc-t button,.tpr-p u,.stp-c){transition:none;} }
   /* ---- text tools: accordion, tabs, flip cards, cards, steps, timeline, key numbers ---- */
