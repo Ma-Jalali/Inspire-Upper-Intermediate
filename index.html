@@ -10435,7 +10435,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .ptb button:active{transform:scale(.95);}
   html #app .ptb button.on{background:var(--sd);color:#fff;font-weight:600;}
   html #app .ptb i{position:relative;display:grid;place-items:center;width:44px;height:36px;border-radius:13px;background:var(--sc);color:#fff;}
-  html #app .ptb i img{width:100%;height:100%;border-radius:inherit;object-fit:cover;object-position:88% 50%;}
+  html #app .ptb i img{width:100%;height:100%;border-radius:inherit;object-fit:cover;object-position:85% 50%;}
   html #app .ptb i svg{width:20px;height:20px;}
   html #app .ptb em{position:absolute;right:-5px;top:-5px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#0A7C5B;box-shadow:0 1px 4px rgba(17,22,38,.3);}
   html #app .ptb em svg{width:11px;height:11px;}
@@ -18121,7 +18121,7 @@ function childPartInfo(page){
 const PART_KINDS = [
   [/vocab|word/i, 'vocab', '#1FBC8C', '#0A7C5B', ''], [/grammar/i, 'grammar', '#3F77FF', '#2350DC', ''], [/reading|stor(y|ies)/i, 'reading', '#FF8540', '#BF4A0A', 'Reading'],
   [/song|music/i, 'songs', '#FF5AA2', '#D0217A', ''], [/writ|blog/i, 'writing', '#FFBC36', '#94600A', '']];
-function partKind(p){ const k = PART_KINDS.find(function(x){ return x[0].test(p.title || ''); }); return k ? {k:k[1], c:k[2], d:k[3], s:k[4], img:'art/units/p-'+k[1]+'.webp'} : null; }
+function partKind(p){ const k = PART_KINDS.find(function(x){ return x[0].test(p.title || ''); }); return k ? {k:k[1], c:k[2], d:k[3], s:k[4], img:'art/units/w-'+k[1]+'.webp'} : null; }
 /* where a page sits: its unit, the part it belongs to, and the page itself */
 function unitPlace(page){
   const path = pathToRoot(page.id), u = path.length ? findPage(state.pages, path[0]) : null;
