@@ -11,13 +11,13 @@ const at = async (stack, o = {}) => { const a = await openApp({ width: 390, heig
 const stack = (page, want) => page.waitForFunction((w) => pageStack.join() === w, want.join(), { timeout: 4000 }).then(() => true, () => page.evaluate(() => pageStack.join()));
 const parts = (page) => page.locator('.prt-list .prt');
 
-test('a unit opens with its own picture and its parts come first, in order', async () => {
+test('a unit opens with its own picture says what it is about, then shows its parts in order', async () => {
   const { page, close } = await at(['u8']);
   assert.match(await page.locator('.uhd img').getAttribute('src'), /sport\.webp/); assert.match(await page.locator('.uhd').innerText(), /Unit 8[\s\S]*Health, Fitness and Sport[\s\S]*4 parts/);
   assert.deepEqual(await parts(page).locator('.prt-name').allInnerTexts(), ['Vocabulary', 'Grammar', 'Extra Reading', 'Songs']); assert.deepEqual(await parts(page).locator('.prt-no').allInnerTexts(), ['1', '2', '3', '4']);
   assert.match(await parts(page).nth(0).innerText(), /2 word groups/); assert.match(await parts(page).nth(2).innerText(), /2 stories/); assert.match(await parts(page).nth(3).innerText(), /5 songs/);
   assert.doesNotMatch(await page.locator('.prt-list').innerText(), /section/);
-  assert.equal(await page.evaluate(() => { const p = document.querySelector('.prt-list'), o = [...document.querySelectorAll('.toggle-head')].find((x) => /Overview/.test(x.textContent)); return !!(p.compareDocumentPosition(o) & 4); }), true);
+  assert.equal(await page.evaluate(() => { const p = document.querySelector('.prt-list'), o = document.querySelector('.abu .stp'); return !!(o.compareDocumentPosition(p) & 4); }), true);
   assert.equal(await page.locator('.breadcrumb').count(), 0);
   await close();
 });

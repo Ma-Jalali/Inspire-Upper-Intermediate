@@ -1,0 +1,80 @@
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { openApp, stop } from './harness.mjs';
+import { makeCourse } from './course.mjs';
+after(stop);
+const quiz = (id, n) => ({ id, type: 'quiz', title: 'Quiz', questions: Array.from({ length: n }, (_, i) => ({ qid: id + i, kind: 'mc', prompt: 'Question ' + i, options: ['Yes', 'No'], correct: [0] })) });
+const tog = (id, title, blocks) => ({ id, type: 'toggle', title, open: false, blocks });
+const topic = (n, title, from) => [{ id: 'h' + n, type: 'heading', level: 2, text: `Group ${n} – ${title}` }, { id: 'x' + n, type: 'text', text: from }, { id: 'im' + n, type: 'image', frame: 'none', label: '', imgKey: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' },
+  tog('l' + n, '📘 Lesson', [{ id: 'l' + n + 't', type: 'text', text: '<b>alter</b>: to change a part' }]), tog('a' + n, '✏️ Practice A: What does it mean?', [quiz('qa' + n, 3)]), tog('b' + n, '✏️ Practice B: Complete the sentences', [quiz('qb' + n, 2), quiz('qc' + n, 2)]), { id: 'd' + n, type: 'divider', style: 'soft' }];
+const course = (change) => { const c = makeCourse(); const u = c.pages.find((p) => p.id === 'u8');
+  u.blocks = [tog('ov', 'Unit 8 Overview', [{ id: 'o1', type: 'callout', text: 'Starts on page 68.' }, { id: 'o2', type: 'heading', level: 3, text: 'Vocabulary' }, { id: 'o3', type: 'bulleted', items: ['Talking about change'] }, { id: 'o4', type: 'heading', level: 3, text: 'Grammar' }, { id: 'o5', type: 'table', headers: ['Focus', 'Language point'], rows: [['Grammar 1', 'First conditional']] }, tog('o6', 'Slides and handouts', [{ id: 'o7', type: 'bulleted', items: ['Paste the Google Drive link here'] }])]),
+    { id: 'cl', type: 'clip', label: 'Unit 8 — Introduction', url: 'https://example.test/v.mp4' }];
+  u.children[0].blocks = [...topic(1, 'Talking about Change', '<b>From the coursebook: change verbs.</b> Pages 69 and 70, Exercises B and C. Eight verbs that mean change.'), ...topic(2, 'Dare to Disagree', '<b>From the TED Talk: Dare to Disagree, by Margaret Heffernan.</b> Pages 70 and 71. Words for speaking up.')];
+  if (change) change(u, c); return c; };
+const at = async (stack, o = {}) => { const a = await openApp({ width: 390, height: 844, course: course(), ...o }); await a.page.evaluate((s) => { selectedTab = 'home'; pageStack = s; render(); }, stack); return a; };
+const V = ['u8', 'u8v'];
+
+test('a unit tells about itself first, then shows its parts', async () => {
+  const { page, close } = await at(['u8']);
+  const y = await page.evaluate(() => ['.abu .plyr,.abu video', '.abu .stp', '.prt-list'].map((s) => document.querySelector(s).getBoundingClientRect().top)); assert.ok(y[0] < y[1] && y[1] < y[2], String(y));
+  assert.match(await page.locator('.abu .vid-t').innerText(), /Introduction/); assert.match(await page.locator('.abu video').getAttribute('poster'), /topics\/video/);
+  await page.locator('.abu .toggle-head').click(); const learn = await page.locator('.abu').innerText(); assert.match(learn, /Talking about change[\s\S]*First conditional/); assert.doesNotMatch(learn, /Paste the Google/);
+  assert.equal(await page.locator('.abu .lrn').count(), 2); await close();
+});
+
+test('each topic is a card with its picture, where it comes from and its steps in order', async () => {
+  const { page, close } = await at(V); const t = page.locator('.tpc');
+  assert.equal(await t.count(), 2); assert.deepEqual(await t.locator('h2').allInnerTexts(), ['Talking about Change', 'Dare to Disagree']); assert.match(await t.nth(0).innerText(), /Group 1 of 2/);
+  assert.match(await t.nth(0).locator('.tpc-h img').getAttribute('src'), /topics\/change\.webp/); assert.match(await t.nth(0).locator('.src').innerText(), /Change verbs[\s\S]*Coursebook, pages 69 and 70, Exercises B and C/); assert.equal(await t.locator('.b-image').count(), 0);
+  assert.deepEqual(await t.nth(0).locator('.stp-t').allInnerTexts(), ['Lesson', 'What does it mean?', 'Complete the sentences']); assert.match(await t.nth(0).locator('.stp').nth(2).innerText(), /Practice B, 4 questions/);
+  assert.equal(await page.locator('#pageToc').isVisible(), false); await close();
+});
+
+test('the list of topics jumps to a topic and shows how far you are', async () => {
+  const { page, close } = await at(V); const r = page.locator('.tpr button');
+  assert.deepEqual(await r.locator('b').allInnerTexts(), ['Talking about Change', 'Dare to Disagree']);
+  await r.nth(1).click(); await page.waitForFunction(() => { const y = document.querySelectorAll('.tpc')[1].getBoundingClientRect().top; return y > 0 && y < 130; }, null, { timeout: 4000 });
+  await page.waitForFunction(() => /Dare to Disagree/.test((document.querySelector('.mini-head.show') || {}).textContent || ''), null, { timeout: 4000 }); assert.equal(await page.locator('#toTopBtn').isVisible(), false);
+  await close();
+});
+
+test('opening the lesson ticks it, and the way on goes to the next step', async () => {
+  const { page, close } = await at(V); const s = page.locator('.tpc').nth(0).locator('.stp');
+  assert.match(await s.nth(0).innerText(), /Start/); await s.nth(0).locator('.toggle-head').click();
+  await page.waitForFunction(() => document.querySelector('.stp').classList.contains('ok')); assert.match(await page.locator('.tpc-p').nth(0).innerText(), /1 of 3/); assert.match(await s.nth(1).innerText(), /Next/);
+  await s.nth(0).locator('.stp-n').click(); await page.waitForFunction(() => { const l = document.querySelectorAll('.stp'); return !l[0].classList.contains('open') && l[1].classList.contains('open'); }); assert.match(await s.nth(1).innerText(), /Question 0/);
+  await page.evaluate(() => { quizScores.qa1 = [{ c: 2, t: 3 }]; topicSync(); }); assert.match(await s.nth(1).innerText(), /2 of 3 correct/); assert.match(await page.locator('.tpc-p').nth(0).innerText(), /2 of 3/);
+  await close();
+});
+
+test('a story is a book with its first line, and each part of it is one tap away', async () => {
+  const { page, close } = await at(['u8', 'u8r']); const c = page.locator('.stc');
+  assert.equal(await c.count(), 2); assert.match(await c.nth(0).locator('.stc-k img').getAttribute('src'), /late\.webp/); assert.match(await c.nth(0).innerText(), /Never Too Late to Start[\s\S]*never run a single step/);
+  assert.deepEqual(await c.nth(0).locator('.stc-t button').allInnerTexts(), ['Reading', 'Vocabulary', 'Questions']);
+  await c.nth(0).locator('.stc-t button').nth(1).click(); await page.waitForFunction(() => readingOpen && readingTab === 1, null, { timeout: 4000 }); await close();
+});
+
+test('the teacher still edits the plain blocks', async () => {
+  const { page, close } = await at(V); await page.evaluate(() => { editMode = true; render(); });
+  assert.equal(await page.locator('.tpc,.tpr').count(), 0); assert.equal(await page.locator('.toggle-title[contenteditable="true"]').count(), 6); await close();
+});
+
+test('nothing is cut off, too small or sideways', async () => {
+  for (const o of [{ width: 360 }, { width: 360, large: true }, { width: 390, dark: true }]) for (const s of [['u8'], V, ['u8', 'u8r']]) {
+    const { page, close } = await at(s, o);
+    const bad = await page.evaluate(async () => { const out = []; if (document.documentElement.scrollWidth > innerWidth) out.push('sideways');
+      for (const i of document.querySelectorAll('.tpc img,.tpr img,.stc img,.abu img')) { i.loading = 'eager'; await i.decode().catch(() => out.push('no picture ' + i.src)); }
+      document.querySelectorAll('.tpr button,.stp .toggle-head,.stc button').forEach((b) => { if (b.offsetHeight < 44) out.push('low ' + b.className); });
+      document.querySelectorAll('.tpc h2,.stp-t,.stp-s,.stc b,.stc-t button,.tpr b,.src b,.vid-t b').forEach((t) => { if (t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).display !== 'inline') out.push('cut ' + t.textContent); if (parseFloat(getComputedStyle(t).fontSize) < 13) out.push('small ' + t.textContent); });
+      return out; });
+    assert.deepEqual([s.join(), bad], [s.join(), []]); await close();
+  }
+});
+
+test('dark mode keeps every line readable', async () => {
+  for (const s of [['u8'], V]) { const { page, close } = await at(s, { dark: true }); if (s.length === 1) await page.locator('.abu .toggle-head').click(); else await page.locator('.stp .toggle-head').first().click(); await page.waitForTimeout(500);
+    const bad = await page.evaluate(() => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = (v) => { c.clearRect(0, 0, 1, 1); c.fillStyle = v; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; }, lum = (v) => { const [r, g, b] = v.map((x) => { x /= 255; return x <= 0.04 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      return [...document.querySelectorAll('.stp-t,.stp-s,.tpr b,.src b,.lrn h3,.lrn li,.tpc-b .b-text,.stp-n b,.utb-t,.unt-done,[class*=utab] span')].filter((e) => e.offsetHeight).map((e) => { let b = e; while (b && rgb(getComputedStyle(b).backgroundColor)[3] < 200) b = b.parentElement; const x = lum(rgb(getComputedStyle(e).color)), y = lum(b ? rgb(getComputedStyle(b).backgroundColor) : [8, 10, 20]); return [(Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), e.className + ' ' + e.textContent.slice(0, 20)]; }).filter((r) => r[0] < 4.5); });
+    assert.deepEqual(bad, []); await close(); }
+});
