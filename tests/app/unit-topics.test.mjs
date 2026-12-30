@@ -47,11 +47,40 @@ test('opening the lesson ticks it; there are no numbers and no "Next"', async ()
   await close();
 });
 
-test('a story is a book with its first line, and each part of it is one tap away', async () => {
+test('a story is a book with its first line and one invitation to read, not a list of tasks', async () => {
   const { page, close } = await at(['u8', 'u8r']); const c = page.locator('.stc');
   assert.equal(await c.count(), 2); assert.match(await c.nth(0).locator('.stc-k img').getAttribute('src'), /late\.webp/); assert.match(await c.nth(0).innerText(), /Never Too Late to Start[\s\S]*never run a single step/);
-  assert.deepEqual(await c.nth(0).locator('.stc-t button').allInnerTexts(), ['Reading', 'Vocabulary', 'Questions']);
-  await c.nth(0).locator('.stc-t button').nth(1).click(); await page.waitForFunction(() => readingOpen && readingTab === 1, null, { timeout: 4000 }); await close();
+  assert.equal(await c.nth(0).locator('button').count(), 1); assert.doesNotMatch(await c.nth(0).innerText(), /Vocabulary|Questions/); assert.match(await c.nth(0).innerText(), /Start reading/);
+  await c.nth(0).locator('button').click(); await page.waitForFunction(() => readingOpen && readingTab === 0, null, { timeout: 4000 });
+  await page.evaluate(() => { readingOpen = null; render(); }); assert.match(await c.nth(0).innerText(), /Keep reading/); await close();
+});
+
+test('a story keeps its own colour inside, and its words are easy to read', async () => {
+  const { page, close } = await at(['u8', 'u8r']); const r = await page.evaluate(() => {
+    const bg = (s) => getComputedStyle(document.querySelector(s)).backgroundColor, out = bg('.stc'), ink = getComputedStyle(document.querySelector('.stc-m')).color; document.querySelector('.stc-m').click(); return { out, ink }; });
+  await page.waitForSelector('.rd-hero'); const n = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('.rd-hero')); return { out: s.backgroundColor, ink: s.color, img: s.backgroundImage }; });
+  assert.deepEqual([n.out, n.ink, n.img], [r.out, r.ink, 'none']);
+  const low = await page.evaluate(() => { const L = (h) => { const v = [1, 3, 5].map((i) => { const c = parseInt(h.substr(i, 2), 16) / 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+    return ['#FAB86E', '#304775', '#B74FB2', '#85CDA4', '#BEE0B2', '#182141', '#AEDED5', '#834935', '#419F5D', '#ACCBDF'].filter((h) => { const t = calmTone(h); return 1.05 / (L(t.d) + .05) < 5 || (L(t.l) + .05) / (L('#1B2233') + .05) < 5; }); });
+  assert.deepEqual(low, []); await close();
+});
+
+test('exercises, buttons and tabs inside a coloured page wear the colour of that page', async () => {
+  const { page, close } = await at(V); await page.evaluate(() => { document.querySelectorAll('.stp > .toggle-head').forEach((e) => e.click()); });
+  const r = await page.evaluate(() => { const o = [], hex = (c) => { const i = document.createElement('i'); i.style.color = c; document.body.append(i); const v = getComputedStyle(i).color; i.remove(); return v; };
+    document.querySelectorAll('.tpc').forEach((t) => { const d = hex(getComputedStyle(t).getPropertyValue('--td')); t.querySelectorAll('.quiz-badge,.quiz-qnum').forEach((e) => { o.push(getComputedStyle(e).color === d); }); t.querySelectorAll('.quiz-check-btn').forEach((e) => { o.push(getComputedStyle(e).backgroundColor === d); }); }); return o; });
+  assert.ok(r.length > 2 && r.every(Boolean), String(r)); await close();
+});
+
+test('the word stress card in Sounds has white words on a deep colour', async () => {
+  const { page, close } = await at(['u8']); const c = await page.evaluate(() => { pageStack = []; selectedTab = 'sounds'; render(); const s = getComputedStyle(document.querySelector('button.st-card')); return [s.color, s.backgroundImage]; });
+  assert.equal(c[0], 'rgb(255, 255, 255)'); assert.doesNotMatch(c[1], /255, 210, 90/); await close();
+});
+
+test('writing keeps the colour of writing in the class blog', async () => {
+  const { page, close } = await at(['u8']); const c = await page.evaluate(() => { const u = findPage(state.pages, 'u8'); u.children.push({ id: 'u8w', title: '5. Writing', icon: 'pen', section: 'units', colorFamily: 'g-teal', cover: '', children: [], blocks: [{ id: 'bw1', type: 'blog', title: 'Our blog posts', prompt: 'Write your own post.' }] }); pageStack = ['u8', 'u8w']; render();
+    const s = getComputedStyle(document.querySelector('.cb-block')); return [s.getPropertyValue('--cb-d').trim(), s.getPropertyValue('--cb-grad')]; });
+  assert.equal(c[0], '#845B00'); assert.match(c[1], /845B00/); await close();
 });
 
 test('the teacher still edits the plain blocks', async () => {
@@ -65,7 +94,7 @@ test('nothing is cut off, too small or sideways', async () => {
     const bad = await page.evaluate(async () => { const out = []; if (document.documentElement.scrollWidth > innerWidth) out.push('sideways');
       for (const i of document.querySelectorAll('.tpc img,.tpr img,.stc img,.abu img')) { i.loading = 'eager'; await i.decode().catch(() => out.push('no picture ' + i.src)); }
       document.querySelectorAll('.tpr button,.stp .toggle-head,.stc button').forEach((b) => { if (b.offsetHeight < 44) out.push('low ' + b.className); });
-      document.querySelectorAll('.tpc h2,.stp-t,.stp-s,.stc b,.stc-t button,.tpr b,.src b,.vid-t b').forEach((t) => { if (t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).display !== 'inline') out.push('cut ' + t.textContent); if (parseFloat(getComputedStyle(t).fontSize) < 13) out.push('small ' + t.textContent); });
+      document.querySelectorAll('.tpc h2,.stp-t,.stp-s,.stc b,.stc-p,.tpr b,.src b,.vid-t b').forEach((t) => { if (t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).display !== 'inline') out.push('cut ' + t.textContent); if (parseFloat(getComputedStyle(t).fontSize) < 13) out.push('small ' + t.textContent); });
       return out; });
     assert.deepEqual([s.join(), bad], [s.join(), []]); await close();
   }
