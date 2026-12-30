@@ -2,7 +2,8 @@
 const text = (id, t = 'Some words to read.') => ({ id, type: 'text', text: t });
 const mc = (qid, n) => ({ qid, kind: 'mc', prompt: 'Question ' + n, options: ['Yes', 'No', 'Maybe'], correct: [0], explain: 'Because it is.' });
 export const reading = (id, title) => ({ id, type: 'reading', title, audio: '', active: 0, blocks: [
-  { id: id + 'a', type: 'tabpage', title: 'Reading', blocks: [text(id + 'p', title + '. This is the first line of the story.')] },
+  { id: id + 'a', type: 'tabpage', title: 'Reading', blocks: [text(id + 'p', title + '. This is the first line of the story. <b>Made small talk</b> with a <b>volunteer</b>.')] },
+  { id: id + 'v', type: 'tabpage', title: 'Vocabulary', blocks: [text(id + 'w', '<b>make small talk</b>: have a light, polite conversation<br><b>a volunteer</b>: a person who works for no money<br><b>clock in / clock out</b>: record the time you start / finish work')] },
   { id: id + 'b', type: 'tabpage', title: 'Questions', blocks: [{ id: id + 'q', type: 'quiz', title: 'Questions', questions: [mc(id + '1', 1), mc(id + '2', 2)] }] }] });
 export const page = (id, title, blocks = [text(id + 'x')], extra = {}) => ({ id, title, icon: 'book', blocks, children: [], ...extra });
 export const unit = (n, name, stories, song) => ({ id: 'u' + n, title: `Unit ${n} — ${name}`, section: 'units', icon: 'book', colorFamily: 'g-plum', blocks: [], children: [

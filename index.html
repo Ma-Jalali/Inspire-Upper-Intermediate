@@ -6393,6 +6393,39 @@
   html #app .rd-edit-field input{font:inherit;font-size:14px;font-weight:500;color:var(--ink);padding:9px 12px;border-radius:12px;border:1px solid var(--hair);background:var(--surface);}
   html #app .rd-edit-note{font-size:12.5px;color:var(--ink-soft);}
 
+  /* ---- Extra Reading: story, words and questions share one size (17px), always from the left ---- */
+  html #app .rd-body .b-text-view,html #app .rd-body .quiz-prompt-view,html #app .rd-body .quiz-opt-label,html #app .rd-body .quiz-instr-view,html .rd-story .b-text-view{font-size:17px;text-align:left;}
+  html #app .rd-body .quiz-opt-label{line-height:1.45;}
+  html #app .rd-body.rd-story{padding:24px 22px 20px;}
+  html .rd-story .b-text-view{line-height:1.68;font-weight:400;letter-spacing:0;word-spacing:0;color:var(--ink-read);}
+  html .rd-story .tl-blank{min-height:0;height:18px;}
+  /* the words from the Vocabulary tab: a soft marker line in the colour of the page. Tap one for its meaning */
+  html .rd-story .b-text-view b,html .rd-story .b-text-view strong{font-weight:600;color:var(--rd);cursor:pointer;padding:0 1px;margin:0 -1px;
+    background:linear-gradient(color-mix(in srgb,var(--rm) 26%,transparent),color-mix(in srgb,var(--rm) 26%,transparent)) 0 92%/100% .42em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+  html[data-theme="dark"] .rd-story .b-text-view b,html[data-theme="dark"] .rd-story .b-text-view strong{color:var(--rl);}
+  html #app .rd-body.rd-story > .block:first-child .tl:first-child::first-letter,html #app .rd-body.rd-story > .block:has(img) + .block .tl:first-child::first-letter{
+    float:left;font-family:var(--font-display);font-size:3.35em;line-height:.8;font-weight:700;padding:.09em .09em 0 0;color:var(--rd);}
+  html[data-theme="dark"] #app .rd-body.rd-story > .block:first-child .tl:first-child::first-letter,html[data-theme="dark"] #app .rd-body.rd-story > .block:has(img) + .block .tl:first-child::first-letter{color:var(--rl);}
+  /* word list */
+  html #app .rd-body.rd-words{padding:6px 0;}
+  html #app .rd-body .rv{line-height:1.42;letter-spacing:0;word-spacing:0;}
+  .rv-row{display:flex;align-items:center;gap:12px;padding:15px 14px 15px 22px;position:relative;}
+  .rv-row + .rv-row::before{content:'';position:absolute;top:0;left:22px;right:22px;height:1px;background:var(--hair);}
+  .rv-t{flex:1;min-width:0;} html #app .rv-t b{display:block;width:fit-content;max-width:100%;font-family:var(--font-display);font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--rd);margin-bottom:4px;cursor:pointer;}
+  html[data-theme="dark"] #app .rv-t b{color:var(--rl);} .rv-d{display:block;color:var(--ink-read);}
+  .rv-c{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre;}
+  html #app .rv-say{flex-shrink:0;width:44px;height:44px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--rd);background:color-mix(in srgb,var(--rm) 15%,transparent);transition:transform .2s var(--v-spring,ease);}
+  html[data-theme="dark"] #app .rv-say{color:var(--rl);} .rv-say svg{width:21px;height:21px;} html #app .rv-say:active{transform:scale(.9);} html #app .rv-say.on{color:#fff;background:var(--rd);}
+  /* on to the next tab */
+  html #app .rd-next{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:54px;margin:14px 0 4px;border:0;border-radius:18px;cursor:pointer;font:700 17px/1.2 var(--font-head);color:#fff;background:var(--g-crimson);box-shadow:0 14px 26px -16px rgba(var(--accent-rgb),.9);transition:transform .2s var(--v-spring,ease);}
+  html #app .rd-next:active{transform:scale(.98);} .rd-next svg{width:20px;height:20px;}
+  /* the book's cover on the coloured card at the top */
+  .rd-book{position:absolute;right:18px;top:18px;width:82px;height:104px;border-radius:4px 9px 9px 4px;overflow:hidden;transform:rotate(4deg);box-shadow:0 14px 22px -10px rgba(6,20,30,.6),0 0 0 1px rgba(255,255,255,.35);}
+  .rd-book img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;} .rd-book::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,rgba(0,0,0,.16) 5px,transparent 11px);}
+  html #app .rd-hero:has(.rd-book) .xc-hero-title,html #app .rd-hero:has(.rd-book) .xc-hero-kicker{padding-right:96px;} html #app .rd-hero:has(.rd-book){min-height:140px;} html #app .rd-hero:has(.rd-book) .xc-hero-chips{padding-right:92px;}
+  @media (max-width:374px){ .rd-book{width:62px;height:80px;right:14px;} html #app .rd-hero:has(.rd-book) .xc-hero-title{font-size:23px;} html #app .rd-hero:has(.rd-book) .xc-hero-title,html #app .rd-hero:has(.rd-book) .xc-hero-kicker{padding-right:68px;} html #app .rd-hero:has(.rd-book) .xc-hero-chips{padding-right:0;} }
+  /* the teacher's own meaning, first on the word card */
+  .ws-own{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(var(--accent-rgb),.07);color:var(--ink);} .ws-own b{font-weight:700;}
   html #app .rd-crumbs{margin:-2px 0 12px;}
   html #app .rd-crumbs .breadcrumb{max-width:100%;}
   /* body text wraps normally. "text-wrap:pretty" made Safari on iPhone re-balance whole paragraphs,
@@ -10352,7 +10385,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .ft{min-width:0;flex:1;} html .lb2 .ft h2{font-size:19px;color:var(--bc);} .ft p{margin:8px 0 0;font:500 15.5px/1.42 var(--font-head);color:var(--bc);text-wrap:pretty;} html #app .ft .go{margin-top:16px;background:#fff;color:#14213D;box-shadow:none;}
   /* books: a hinge down the left, pages down the right */
   html #app .bk{position:relative;flex:none;width:122px;aspect-ratio:120/164;padding:0;border:0;border-radius:4px 7px 7px 4px;background:var(--bb);text-align:left;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;box-shadow:1.5px .5px 0 #FBF7EC,2.5px 1px 0 #D9D0BC,4px 1.5px 0 #F4EEDF,5px 2px 0 rgba(90,70,45,.55),7px 7px 9px -2px rgba(25,20,40,.38);transition:transform .35s var(--ma-spring, ease);}
-  html #app .bk:active,html #app .pd:active .pd-a,html #app .rc:active .rc-a,html #app .tl:active .tl-a{transform:translateY(-4px);} .bk > img,.pd-a > img,.rc-a > img,.tl-a > img,.trk-a > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;-webkit-user-drag:none;}
+  html #app .bk:active,html #app .pd:active .pd-a,html #app .rc:active .rc-a,html #app .ptl:active .ptl-a{transform:translateY(-4px);} .bk > img,.pd-a > img,.rc-a > img,.ptl-a > img,.trk-a > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;-webkit-user-drag:none;}
   .bk::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(255,255,255,.3) 3%,rgba(0,0,0,.16) 6%,transparent 9.5%,transparent 93%,rgba(255,255,255,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.35);pointer-events:none;}
   .bk b{position:absolute;z-index:1;left:14px;right:7px;top:10px;font:800 14.5px/1.1 var(--font-display);letter-spacing:-.015em;color:var(--bc);text-wrap:balance;overflow-wrap:break-word;} .bk.lg b{right:4px;font-size:12.5px;line-height:1.08;text-wrap:wrap;} html #app .gr .bk b{font-size:17px;left:18px;right:9px;top:13px;} html #app .gr .bk.lg b{font-size:15.5px;}
   html #app .bk.big{width:min(148px,37vw);} .bk.big b{font-size:18.5px;top:13px;left:17px;} .bk.big.lg b{font-size:16px;}
@@ -10365,14 +10398,14 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .shf::before,.cell::before,.gr .pd-a::before,.gr .rc-a::before{content:'';position:absolute;left:0;right:0;height:36px;background:var(--oak) 0 0/max(100%,560px) 36px,#D29A62;filter:drop-shadow(0 9px 7px rgba(35,25,20,.26));}
   .shf.bks::before{top:calc(10px + 122px*164/120 - 13px);} .shf.pds::before{top:calc(10px + 142px - 13px);} .shf.rcs::before{top:calc(10px + 142px - 13px);} .bks .row{padding-bottom:34px;gap:17px;}
   html #app .pd,html #app .rc{flex:none;width:142px;align-self:flex-start;border:0;background:none;padding:0;text-align:left;color:var(--ink);cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;}
-  .pd-a,.rc-a,.tl-a{position:relative;display:block;aspect-ratio:1;transition:transform .35s var(--ma-spring, ease);} .pd-a{border-radius:20px;background:var(--bb);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 9px -3px rgba(25,20,40,.42);}
+  .pd-a,.rc-a,.ptl-a{position:relative;display:block;aspect-ratio:1;transition:transform .35s var(--ma-spring, ease);} .pd-a{border-radius:20px;background:var(--bb);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 9px -3px rgba(25,20,40,.42);}
   .pd-a .pl{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:#fff;color:#141824;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.25);} html #app .pd-a .pl svg{width:20px;height:20px;stroke:none;} .pd-a .ok{right:auto;left:8px;bottom:8px;}
   .pd b,.rc b{display:block;margin-top:34px;font:700 14.5px/1.27 var(--font-head);text-wrap:pretty;overflow-wrap:break-word;} .rc small{display:block;margin-top:2px;font:500 13px/1.3 var(--font-head);color:var(--ink-soft);}
   /* records: the sleeve, with the record looking out */
   html #app .rc{width:182px;} .rc-a{width:78%;border-radius:5px;} .rc-a > img{background:var(--bb);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 9px -3px rgba(25,20,40,.45);}
   .vin{position:absolute;top:3%;right:-25%;width:94%;height:94%;border-radius:50%;background:radial-gradient(circle,#F4EFE2 0 2.5%,var(--bb,var(--tb)) 3% 17%,#0E1018 17.5% 19%,transparent 19.5%),conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.2) 13%,transparent 19% 58%,rgba(255,255,255,.16) 63%,transparent 69%),repeating-radial-gradient(circle,#171923 0 1.6px,#262A38 2.4px 3.2px);box-shadow:2px 5px 9px -2px rgba(15,12,30,.5);}
-  .pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;} html #app .tl{border:0;background:none;display:block;padding:0;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:700 15px/1.2 var(--font-head);color:var(--ink);text-align:center;}
-  .tl-a{margin-bottom:9px;border-radius:24px;background:var(--bb);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 14px -10px color-mix(in srgb,var(--bb) 60%,#1A1830);}
+  .pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;} html #app .ptl{border:0;background:none;display:block;padding:0;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:700 15px/1.2 var(--font-head);color:var(--ink);text-align:center;}
+  .ptl-a{margin-bottom:9px;border-radius:24px;background:var(--bb);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 14px -10px color-mix(in srgb,var(--bb) 60%,#1A1830);}
   /* one list */
   .lbl h2{margin:2px 2px 12px;font-size:28px;} .lbl h3{margin:26px 2px 12px;font:700 16px/1.3 var(--font-head);color:var(--ink);} .lbl h2 + section h3{margin-top:0;} .lbl.wall{border-radius:26px 26px 0 0;margin-top:8px;padding-top:20px;}
   .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;} html #app .gr .bk,html #app .gr .pd,html #app .gr .rc{width:100%;} .cell{position:relative;z-index:0;padding-bottom:22px;} .gr .pd,.gr .rc{position:relative;z-index:0;} .gr2{gap:22px 20px;}
@@ -13877,13 +13910,14 @@ function wsOnTap(e){
     word = txt.slice(a, b).replace(/^['\u2019-]+|['\u2019-]+$/g,'');
   }
   if(!word || word.length < 2 || !/[A-Za-z]/.test(word)) return;
-  openWordSheet(word, wsSentence(block, word));
+  const row = t.closest('.rv-row');
+  openWordSheet(word, row ? rdInStory(row.querySelector('b').textContent) : wsSentence(block, word), row && !bold ? null : rdOwnWord(word));
 }
 document.addEventListener('click', function(e){ try{ wsOnTap(e); }catch(err){} }, true);
 
-function openWordSheet(word, context){
+function openWordSheet(word, context, own){
   wsStopRec();
-  wsState = {word:word, context:context||'', loading:true, defs:[], phonetic:'', error:''};
+  wsState = {word:word, context:context||'', own:own||null, loading:true, defs:[], phonetic:'', error:''};
   wsCheck = null;
   paintWordSheet();
   speakWord(word);
@@ -13980,7 +14014,7 @@ function wsCompare(){
 }
 function wsSave(){
   if(!wsState) return;
-  const d = wsState.defs[0];
+  const d = wsState.own ? {d:wsState.own.d} : wsState.defs[0];
   const back = (d ? ((d.pos ? '('+d.pos+') ' : '') + d.d) : '') +
     (wsState.context ? ((d ? '\n' : '') + '\u201C' + wsState.context + '\u201D') : '');
   if(!back.trim()){ showMiniToast('Nothing to save yet'); return; }
@@ -14006,7 +14040,8 @@ function paintWordSheet(){
   else if(s.defs.length) defs = s.defs.map(function(d){
       return '<div class="ws-def">'+(d.pos ? '<span class="ws-pos">'+escapeHtml(d.pos)+'</span>' : '')+'<span>'+escapeHtml(d.d)+'</span>'+(d.ex ? '<em>\u201C'+hlExample(d.ex, d.exMk, [s.word])+'\u201D</em>' : '')+'</div>';
     }).join('');
-  else defs = '<div class="ws-none">'+escapeHtml(s.error)+'</div>';
+  else defs = s.own ? '' : '<div class="ws-none">'+escapeHtml(s.error)+'</div>';
+  if(s.own) defs = '<div class="ws-def ws-own"><b>'+escapeHtml(s.own.w)+'</b><span>'+escapeHtml(s.own.d)+'</span></div>' + defs;
   host.innerHTML =
     '<div class="ws-back" onclick="if(event.target===this)closeWordSheet()">' +
       '<div class="ws-sheet" role="dialog" aria-label="Word">' +
@@ -14025,7 +14060,7 @@ function paintWordSheet(){
         (recOn ? '<div class="ws-recbar"><i></i>Recording\u2026 say it now</div>' : '') +
         '<div class="ws-defs">'+defs+'</div>' +
         (s.src==='mw' && s.defs.length ? '<div class="ws-credit"><span class="mw-badge">M-W</span>Merriam-Webster\u2019s Learner\u2019s Dictionary</div>' : '') +
-        (s.context ? '<div class="ws-ctx"><span>In the lesson</span>\u201C'+escapeHtml(s.context)+'\u201D</div>' : '') +
+        (s.context ? '<div class="ws-ctx"><span>In the lesson</span>\u201C'+escapeHtml(/^\u201C[^\u201D]*\u201D?$|^\u201C[^\u201D]*\u201D[^\u201C]*$/.test(s.context) ? s.context.replace(/[\u201C\u201D]/g, '') : s.context.replace(/^\u201C(?=[^\u201D]*$)/, ''))+'\u201D</div>' : '') +
         '<div class="ws-actions">' +
           '<button class="ws-act ghost" onclick="wsOpenDict()">Full dictionary</button>' +
           '<button class="ws-act'+(saved?' done':'')+'" onclick="'+(saved?'':'wsSave()')+'">'+(saved ? '\u2713 In your Cards' : '+ Save to Cards')+'</button>' +
@@ -23141,6 +23176,10 @@ function closeReading(){
   _navScrollTo = id ? '[data-rd="'+id+'"]' : null;
   navigate('pop', function(){ readingOpen = null; render(); });
 }
+function rdCoverHTML(b){
+  const a = libArt('story', b.title||'');
+  return a.k && a.hook ? '<span class="rd-book" aria-hidden="true" style="background-color:'+a.bg+'">'+libImg(a, true)+'</span>' : '<span class="xc-hero-art" aria-hidden="true">'+readingGlyph()+'</span>';
+}
 function renderReadingScreen(page, b){
   const vis = readingVisibleTabs(b);
   if(vis.length && !vis.some(function(o){ return o.i === readingTab; })) readingTab = vis[0].i;
@@ -23150,7 +23189,7 @@ function renderReadingScreen(page, b){
   let h = '<div class="rd-progress" aria-hidden="true"><i id="rdProg"></i></div>' +
     '<button class="search-back" onclick="closeReading()">← ' + escapeHtml(libFrom && libFrom.kind === 'read' ? 'Library' : info && info.name ? info.name : page.title) + '</button>' +
     '<div class="xc-hero rd-hero" style="background:'+GRAD_VAR[readingHue(b)]+'">' +
-      '<span class="xc-hero-art" aria-hidden="true">'+readingGlyph()+'</span>' +
+      rdCoverHTML(b) +
       '<div class="xc-hero-kicker">'+escapeHtml(unit + (info && info.name ? info.name : 'Reading'))+'</div>' +
       '<div class="xc-hero-title">'+escapeHtml(b.title||'Reading')+'</div>' +
       '<span class="rd-hero-lines" aria-hidden="true"></span>' +
@@ -23180,7 +23219,61 @@ function renderReadingScreen(page, b){
 function readingBodyHTML(b){
   const t = (b.blocks||[])[readingTab];
   if(!t || !readingTabHasContent(t)) return '<div class="rd-body rd-empty">Nothing here yet.</div>';
-  return '<div class="rd-body rd-t'+readingTab+'" data-tabpage="'+t.id+'">' + renderBlocks(t.blocks, t.id) + '</div>';
+  const vis = readingVisibleTabs(b), nx = vis[vis.findIndex(function(o){ return o.i === readingTab; }) + 1];
+  let words = 0;
+  const h = (t.blocks||[]).map(function(x, i){
+    const w = x.type === 'text' && !/^read/i.test(t.title||'') ? rdWordList(x.text) : null;
+    if(!w) return renderBlock(x, t.blocks, i, t.id);
+    words = 1; return rdWordsHTML(x, w);
+  }).join('');
+  return '<div class="rd-body rd-t'+readingTab+(words ? ' rd-words' : (t.blocks||[]).some(function(x){ return x.type === 'quiz'; }) ? '' : ' rd-story')+'" style="'+rdHueStyle(b)+'" data-tabpage="'+t.id+'">' + h + '</div>' +
+    (nx ? '<button class="rd-next" onclick="readingSetTab('+nx.i+')"><span>Next: '+escapeHtml(nx.t.title||'')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '');
+}
+function rdHueStyle(b){ const p = RTILE_PAL[readingHue(b)] || RTILE_PAL['g-teal']; return '--rl:'+p[0]+';--rm:'+p[1]+';--rd:'+p[2]; }
+/* ---- a "word: meaning" list. The teacher writes it as plain lines with the word in bold; students get a real word list.
+   Nothing is stored differently, so every unit (and every new reading) gets it by itself ---- */
+function rdWordList(text){
+  const rows = String(text||'').split(/<br\s*\/?>|<\/p>|<\/div>|\n/i).filter(function(l){ return stripTags(l).replace(/&nbsp;/g,' ').trim(); }), out = [];
+  for(const l of rows){ const m = l.match(/^\s*(?:<(?:p|div|span)[^>]*>\s*)*<(b|strong)[^>]*>([\s\S]*?)<\/\1>\s*(:?)\s*([\s\S]+)$/i); if(!m) return null;
+    let w = m[2], d = m[4]; if(!m[3]){ if(!/:\s*$/.test(stripTags(w))) return null; w = w.replace(/\s*:\s*/, ''); }
+    out.push({w:w, d:d}); }
+  return out.length > 2 ? out : null;
+}
+const RD_SAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function rdWordsHTML(x, list){
+  /* ": " stays in the text (hidden), so highlights students made before still find their place */
+  return '<div class="block" data-bid="'+x.id+'"><div class="b-text b-text-view rv">' + list.map(function(r){
+    return '<div class="rv-row"><div class="rv-t"><b>'+r.w+'</b><span class="rv-c">: </span><span class="rv-d">'+r.d+'</span></div><button class="rv-say" onclick="rdSay(this)" aria-label="Listen to '+escapeAttr(rdPlain(r.w))+'">'+RD_SAY+'</button></div>';
+  }).join('') + '</div></div>';
+}
+function rdPlain(h){ const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g,' ').trim(); }
+function rdSay(btn){
+  const w = btn.parentNode.querySelector('b').textContent.replace(/\([^)]*\)/g,'').replace(/\s*\/\s*/g,', ').trim();
+  document.querySelectorAll('.rv-say.on').forEach(function(x){ x.classList.remove('on'); }); btn.classList.add('on');
+  ttsSay(w, .85, function(){ btn.classList.remove('on'); }); setTimeout(function(){ btn.classList.remove('on'); }, 4000);
+}
+/* the teacher's own meaning for a word of the story: "made small talk" finds "make small talk" */
+const RD_BASE = {made:'make', spoke:'speak', taken:'take', took:'take', got:'get', getting:'get', came:'come', went:'go', had:'have', has:'have', led:'lead', became:'become', kept:'keep', done:'do', did:'do', felt:'feel', left:'leave', lost:'lose', fell:'fall', gave:'give', paid:'pay', told:'tell'};
+const RD_SMALL = /^(a|an|the|to|be|is|was|were|are|been|being|of|someone|something|sb|sth|my|his|her|their|our|your|its|it)$/;
+function rdRoots(t){ const w = String(t||'').toLowerCase().replace(/\u2019/g,"'").replace(/\([^)]*\)/g,' ').replace(/'s\b/g,'').match(/[a-z]+/g) || []; const c = w.filter(function(x){ return !RD_SMALL.test(x); }); return (c.length ? c : w).map(function(x){ return RD_BASE[x] || x; }); }
+function rdSame(a, b){ if(a === b) return 1; const n = Math.min(a.length, b.length); if(n < 3) return 0; const k = n > 5 ? n - 2 : n > 3 ? n - 1 : n; return a.slice(0,k) === b.slice(0,k) && Math.abs(a.length - b.length) < 5 ? .9 : 0; }
+function rdMatch(a, b){ const x = rdRoots(a), y = rdRoots(b); if(!x.length || !y.length) return 0;
+  const hit = function(p, q){ return p.reduce(function(n, w){ return n + Math.max.apply(null, q.map(function(v){ return rdSame(w, v); })); }, 0); }; return (hit(x, y) + hit(y, x)) / (x.length + y.length); }
+function rdOpenBlock(){ const page = readingIsOpen() && currentPage(); return page ? findBlockNode(page.blocks||[], readingOpen.block) : null; }
+function rdForms(w){ return w.split('/').concat(w, w.replace(/[()]/g, '')); }
+function rdOwnWord(word){
+  const b = rdOpenBlock(); let best = null, top = .6; if(!b) return null;
+  (b.blocks||[]).forEach(function(t){ if(/^read/i.test(t.title||'')) return; (t.blocks||[]).forEach(function(x){ ((x.type === 'text' && rdWordList(x.text)) || []).forEach(function(r){
+    const w = rdPlain(r.w); rdForms(w).forEach(function(one){ const n = rdMatch(word, one); if(n > top){ top = n; best = {w:w, d:rdPlain(r.d)}; } }); }); }); });
+  return best;
+}
+/* where the story uses a word from the list */
+function rdInStory(word){
+  const b = rdOpenBlock(), host = document.createElement('div'); let best = null, top = .6; if(!b) return '';
+  host.innerHTML = ((((b.blocks||[])[0]||{}).blocks)||[]).filter(function(x){ return x.type === 'text'; }).map(function(x){ return x.text; }).join('');
+  host.querySelectorAll('b,strong').forEach(function(e){ rdForms(word).forEach(function(one){ const n = rdMatch(e.textContent, one); if(n > top){ top = n; best = e; } }); });
+  const p = best && best.closest('p,div'); if(!p) return ''; const said = best.textContent;
+  return ((p.textContent.match(/[^.!?]+[.!?]*[\u201D"]?/g) || []).filter(function(x){ return x.indexOf(said) >= 0; })[0] || '').trim();
 }
 function readingSetTab(i){
   const page = currentPage(); const b = page && readingOpen ? findBlockNode(page.blocks||[], readingOpen.block) : null;
@@ -23193,8 +23286,9 @@ function readingSetTab(i){
   body.querySelectorAll('.reveal').forEach(function(e){ e.classList.add('shown'); });
   if(motionOK() && body.animate) body.animate([{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], {duration:320, easing:'cubic-bezier(.22,1,.36,1)'});
   try{ rdApplyHighlights(); }catch(e){}
-  const seg = document.querySelector('.rd-seg');
-  if(seg && seg.getBoundingClientRect().top < 0) seg.scrollIntoView({block:'start', behavior: motionOK() ? 'smooth' : 'auto'});
+  /* the tabs stay at the top while you scroll: a new tab always starts from its first line */
+  const seg = document.querySelector('.rd-seg'), up = seg ? body.getBoundingClientRect().top - seg.getBoundingClientRect().bottom - 14 : 0;
+  if(up < -1) window.scrollBy(0, up);
 }
 function readingJump(id, dir){
   const page = currentPage(); if(!page) return;
@@ -28559,7 +28653,7 @@ function acctLibraryPanel(p){
   if(pods.length) w += libShelf('Podcasts', 'listen', 'pds', pods.slice().sort(function(a, b){ return a.done - b.done; }).slice(0, 7).map(libPod).join(''));
   if(songs.length) w += libShelf('Songs', 'songs', 'rcs', songs.map(libSong).join(''));
   if(w) h += '<div class="wall">'+w+'</div>';
-  const tile = function(k, t, go){ const a = libArt('tile', k); return '<button class="tl" onclick="'+go+'"><span class="tl-a" style="--bb:'+a.bg+'">'+libImg(a)+'</span><span>'+t+'</span></button>'; };
+  const tile = function(k, t, go){ const a = libArt('tile', k); return '<button class="ptl" onclick="'+go+'"><span class="ptl-a" style="--bb:'+a.bg+'">'+libImg(a)+'</span><span>'+t+'</span></button>'; };
   h += libShelf('Practise', '', '', '<div class="pr">' + (libItems('grammar').length ? tile('grammar', 'Grammar', 'libOpen(\'grammar\')') : '') + tile('words', 'Words', 'libOpen(\'words\')') +
     tile('speaking', 'Speaking', 'libHub(openExams)') + tile('sounds', 'Sounds', 'libHub(openSounds)') + tile('pairs', 'Pairs', 'libHub(openXcol)') + tile('mistakes', 'Mistakes', 'libHub(openReview)') + '</div>');
   return h + '</div>';
@@ -28749,7 +28843,7 @@ function acctHwPaint(intro){
   if(d.reading && d.reading.block){
     const rb = acctHwFindBlock(d.reading.block);
     h += '<details class="hw-read"'+(sentRes || acctHw.readShut ? '' : ' open')+' ontoggle="if(acctHw)acctHw.readShut=!this.open"><summary><span>'+(d.part === 3 && d.kind === 'reading' ? 'Read: ' : 'Read first: ')+escapeHtml(d.reading.title || 'the text')+'</span><i aria-hidden="true"></i></summary>' +
-      '<div class="hw-read-b">' + (rb && rb.blocks ? renderBlocks(rb.blocks, 'hwread') : '<p class="ma-fine">Open the lesson to read the text.</p>') + '</div></details>';
+      '<div class="hw-read-b rd-story" style="--rl:#FFC9A0;--rm:#F08A3C;--rd:#A3480F">' + (rb && rb.blocks ? renderBlocks(rb.blocks, 'hwread') : '<p class="ma-fine">Open the lesson to read the text.</p>') + '</div></details>';
   }
   h += d.items.map(function(it, i){ return acctHwItemHTML(it, i, sentRes ? sentRes.res[i] : practiceRes ? practiceRes[i] : null); }).join('');
   if(d.lesson) h += '<button class="hw-lesson" onclick="acctHwLesson()">Need help? Open the lesson for this homework</button>';
