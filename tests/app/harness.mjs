@@ -44,7 +44,7 @@ export async function openApp({ profile = profileWith(), course = makeCourse(), 
   await start();
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, hasTouch: true, isMobile: true, serviceWorkers: 'block', timezoneId: 'Australia/Sydney', locale: 'en-AU', reducedMotion, ...(userAgent ? { userAgent } : {}) });
   const page = await ctx.newPage(), calls = [], problems = []; page.setDefaultTimeout(4000);
-  await page.clock.setFixedTime(new Date(now));
+  if (now) await page.clock.setFixedTime(new Date(now));   /* now: '' keeps the real clock, for tests that read every frame */
   page.on('pageerror', (e) => problems.push('Error in the app: ' + e.message));
   await page.route('**/*', async (r) => {
     const q = r.request(), u = new URL(q.url());
