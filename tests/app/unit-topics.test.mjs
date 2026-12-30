@@ -21,7 +21,7 @@ test('a unit tells about itself first, then shows its parts', async () => {
   const y = await page.evaluate(() => ['.abu .plyr,.abu video', '.abu .stp', '.prt-list'].map((s) => document.querySelector(s).getBoundingClientRect().top)); assert.ok(y[0] < y[1] && y[1] < y[2], String(y));
   assert.match(await page.locator('.abu .vid-t').innerText(), /Introduction/); assert.match(await page.locator('.abu video').getAttribute('poster'), /topics\/video/);
   await page.locator('.abu .toggle-head').click(); const learn = await page.locator('.abu').innerText(); assert.match(learn, /Talking about change[\s\S]*First conditional/); assert.doesNotMatch(learn, /Paste the Google/);
-  assert.equal(await page.locator('.abu .lrn').count(), 2); await close();
+  assert.deepEqual(await page.locator('.abu .lrn h3').allTextContents(), ['Vocabulary', 'Grammar', 'Coursebook']); await close();
 });
 
 test('each topic is a card with its picture, where it comes from and its steps in order', async () => {
@@ -106,15 +106,21 @@ test('dark mode keeps every line readable', async () => {
       return [...document.querySelectorAll('.stp-t,.stp-s,.tpr b,.src b,.lrn h3,.lrn li,.tpc-b .b-text,.utb-t,.unt-done,[class*=utab] span')].filter((e) => e.offsetHeight).map((e) => { let b = e; while (b && rgb(getComputedStyle(b).backgroundColor)[3] < 200) b = b.parentElement; const x = lum(rgb(getComputedStyle(e).color)), y = lum(b ? rgb(getComputedStyle(b).backgroundColor) : [8, 10, 20]); return [(Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), e.className + ' ' + e.textContent.slice(0, 20)]; }).filter((r) => r[0] < 4.5); });
     assert.deepEqual(bad, []); await close(); }
 });
-/* in every part picture the scene's middle is 78.7% across and 51.5% down the file */
-test('the pictures in "What you will learn" sit in the middle of their box, and the box in the middle of its row', async () => {
-  const { page, close } = await at(['u8']); const r = await page.evaluate(async () => {
-    const box = document.createElement('div'); box.style.width = '320px'; const k = partKind({ title: 'Grammar' }), li = '<li>Modals of advice, permission, obligation and prohibition</li>';
-    box.innerHTML = '<div class="lrn"><span class="lrn-i"><img src="' + k.img + '" alt=""></span><div><h3>Grammar</h3><ul>' + li + li + '</ul></div></div>'; document.querySelector('#app').append(box); await new Promise(requestAnimationFrame); const i = box.querySelector('img'); await i.decode();
-    const b = box.querySelector('.lrn-i').getBoundingClientRect(), m = i.getBoundingClientRect(), row = box.querySelector('.lrn').getBoundingClientRect(), s = getComputedStyle(i), z = Math.max(m.width / i.naturalWidth, m.height / i.naturalHeight), w = i.naturalWidth * z, h = i.naturalHeight * z, [px, py] = s.objectPosition.split(' ').map((v) => parseFloat(v) / 100);
-    const x = m.left + (m.width - w) * px, y = m.top + (m.height - h) * py;
-    return { dx: x + w * .787 - (b.left + b.width / 2), dy: y + h * .515 - (b.top + b.height / 2), row: b.top + b.height / 2 - (row.top + row.height / 2), full: m.left <= b.left && m.top <= b.top && m.right >= b.right && m.bottom >= b.bottom, tall: row.height > b.height + 30 }; });
-  assert.ok(r.tall && r.full, JSON.stringify(r)); for (const k of ['dx', 'dy', 'row']) assert.ok(Math.abs(r[k]) < 1.2, k + ' ' + JSON.stringify(r)); await close();
+/* "What you will learn" is one calm list, the same in every unit, however the teacher typed it */
+const learn = async (page, blocks) => page.evaluate((bl) => { const box = document.createElement('div'); box.className = 'lrn-test'; box.innerHTML = learnHTML({ id: 'x', blocks: bl }); document.querySelector('.abu .stp').append(box);
+  return [...box.querySelectorAll('.lrn')].map((e) => [e.querySelector('h3').textContent, ...[...e.querySelectorAll('li')].map((l) => l.textContent)]); }, blocks);
+test('"What you will learn" has the same clear list for every way of typing it', async () => {
+  const { page, close } = await at(['u8']);
+  assert.deepEqual(await learn(page, [{ id: 'a', type: 'bulleted', items: ['<b>Vocabulary</b>:&nbsp;Personal growth,&nbsp;Consumerism', '<span><b>Grammar</b>: </span><span>Present perfect, </span>Articles (a, an, the)', '<b>Writing</b>: A hotel review'] }]), [['Vocabulary', 'Personal growth', 'Consumerism'], ['Grammar', 'Present perfect', 'Articles (a, an, the)'], ['Writing', 'A hotel review']]);
+  assert.deepEqual(await learn(page, [{ id: 'a', type: 'bulleted', items: ['<b>Vocabulary</b>: Work &amp; Jobs', '<b>Grammar</b> Point 1:&nbsp; Narrative tenses', '<b>Grammar Point 2</b>: Time phrases'] }]), [['Vocabulary', 'Work & Jobs'], ['Grammar', 'Narrative tenses', 'Time phrases']]);
+  assert.deepEqual(await learn(page, [{ id: 'c', type: 'callout', text: 'Starts on page 68 of Inspire Upper-Intermediate.' }, { id: 'h', type: 'heading', text: 'Vocabulary' }, { id: 'b', type: 'bulleted', items: ['Advice, permission and rules'] }, { id: 'g', type: 'heading', text: 'Grammar' }, { id: 't', type: 'table', rows: [['1', 'a) Zero conditionals / b) Time clauses'], ['2', 'Relative clauses / a) Where vs which / b) Prepositions']] }]),
+    [['Vocabulary', 'Advice, permission and rules'], ['Grammar', 'Zero conditionals', 'Time clauses', 'Relative clauses: where vs which, prepositions'], ['Coursebook', 'Starts on page 68']]);
+  await close();
+});
+test('"What you will learn" looks like the Extra Collocations list: no boxes in a box, a small calm picture beside each name', async () => {
+  const { page, close } = await at(['u8']); await page.locator('.abu .toggle-head').click(); await page.waitForTimeout(400);
+  const r = await page.evaluate(() => [...document.querySelectorAll('.abu .lrn')].map((e) => { const i = e.querySelector('.pic-tile'), a = i.getBoundingClientRect(), h = e.querySelector('h3').getBoundingClientRect(), s = getComputedStyle(e); return { bg: s.backgroundColor, img: e.querySelectorAll('img').length, w: a.width, off: Math.abs(a.top + a.height / 2 - h.top - h.height / 2), note: parseFloat(getComputedStyle(e.querySelector('li')).fontSize) }; }));
+  assert.ok(r.length >= 2); for (const x of r) { assert.equal(x.bg, 'rgba(0, 0, 0, 0)'); assert.equal(x.img, 0); assert.ok(x.w <= 40 && x.off < 1.5, JSON.stringify(x)); assert.equal(x.note, 14.5); } await close();
 });
 test('every step picture fills its small box and sits in the middle of its box, and every picture file is there', async () => {
   const { page, close } = await at(V); const r = await page.evaluate(async () => { const o = [], i = document.querySelector('.stp-i img'); await i.decode(); for (const e of document.querySelectorAll('.stp-i')) { const b = e.getBoundingClientRect(), m = e.querySelector('img').getBoundingClientRect(); if (m.width < 44 || m.height > b.height || Math.abs(m.left + m.width / 2 - b.left - b.width / 2) > 1 || Math.abs(m.top + m.height / 2 - b.top - b.height / 2) > 1) o.push([b.width, m.width]); } return { o, src: i.getAttribute('src') }; });
