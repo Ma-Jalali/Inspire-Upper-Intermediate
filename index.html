@@ -10387,9 +10387,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .scn.wide .scn-txt{width:43%;}
   html #app .scn-name{font:700 18px/1.16 var(--font-display);font-size:min(19px,15.4cqw);letter-spacing:-.018em;overflow-wrap:break-word;max-width:100%;}
   html #app .scn.wide .scn-name{font-size:25px;font-size:min(27px,19cqw);line-height:1.08;letter-spacing:-.026em;}
-  html #app .scn-bar{display:flex;gap:4px;width:100%;margin:10px 0 6px;}
-  html #app .scn-bar i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.34);}
-  html #app .scn-bar i.on{background:#fff;}
   html #app .scn-parts{font:500 14px/1.3 var(--font-head);}
   html #app .scn-ic{position:absolute;z-index:-1;left:50%;top:44px;width:84px;height:84px;margin-left:-42px;display:grid;place-items:center;border-radius:28px;background:rgba(255,255,255,.24);}
   html #app .scn-ic svg{width:46px;height:46px;}
@@ -10411,27 +10408,27 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .uhd-txt{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;}
   html #app .uhd.part .uhd-txt{width:56%;}
   html #app .uhd-name{margin:0;font:700 26px/1.08 var(--font-display);font-size:min(29px,8.1cqw);letter-spacing:-.026em;color:#fff;text-align:left;max-width:100%;overflow-wrap:break-word;}
-  html #app .prt-list{display:grid;gap:11px;margin-bottom:14px;}
-  html #app .prt{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:116px;padding:14px 15px;border-radius:26px;background:var(--sc);color:#fff;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(17,22,38,.12), 0 14px 22px -15px var(--sd);-webkit-tap-highlight-color:transparent;
+  html #app .prt-list{display:grid;gap:10px;margin-bottom:14px;}
+  html #app .prt{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:82px;padding:9px 15px;border-radius:23px;background:var(--sc);color:#fff;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(17,22,38,.12), 0 14px 22px -15px var(--sd);-webkit-tap-highlight-color:transparent;
     opacity:0;animation:unitIn .5s cubic-bezier(.2,.8,.3,1) var(--d,0s) forwards;transition:transform .42s var(--v-spring), box-shadow .3s ease;}
   html #app .prt:active{transform:scale(.975);transition:transform .12s ease;}
-  html #app .prt:focus-visible,html #app .ptb button:focus-visible,html #app .und:focus-visible{outline:3px solid var(--sd,#2350DC);outline-offset:3px;}
-  html #app .prt > img{position:absolute;right:0;top:0;height:100%;width:80%;object-fit:cover;object-position:100% 50%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);transition:transform .7s var(--v-spring);}
+  html #app .prt:focus-visible,html #app .ptb button:focus-visible{outline:3px solid var(--sd,#2350DC);outline-offset:3px;}
+  html #app .prt > img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:100% 50%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);transition:transform .7s var(--v-spring);}
   html #app .prt:active > img{transform:scale(1.04);}
   html #app .prt::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--sd) 12%,transparent 66%);}
   html #app .prt::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1.5px 0 rgba(255,255,255,.4);}
   html #app .prt-txt{display:flex;align-items:center;gap:12px;width:63%;min-width:0;}
-  html #app .prt-no{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--sd);font:700 17px/1 var(--font-head);}
+  html #app .prt-no{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--sd);font:700 17px/1 var(--font-head);}
   html #app .prt-in{min-width:0;}
   html #app .prt-name{display:block;font:700 21px/1.12 var(--font-display);font-size:min(22px,6.5cqw);letter-spacing:-.02em;overflow-wrap:break-word;}
   html #app .prt-sub{display:flex;align-items:center;gap:5px;margin-top:5px;font:500 14px/1.3 var(--font-head);}
   html #app .prt-sub svg{width:14px;height:14px;flex:none;}
   html #app .prt-ok{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--sd);box-shadow:0 2px 6px rgba(17,22,38,.18);}
   html #app .prt-ok svg{width:16px;height:16px;}
-  html #app .prt.plain{min-height:92px;}
+  html #app .prt-no .prt-ok{right:-9px;top:auto;bottom:-8px;width:20px;height:20px;box-shadow:0 0 0 2px var(--sd);} html #app .prt-no .prt-ok svg{width:12px;height:12px;}
   html #app .prt.plain .prt-txt{width:78%;}
-  html #app .prt-ic{position:absolute;right:16px;top:50%;width:54px;height:54px;margin-top:-27px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.24);}
-  html #app .prt-ic svg{width:28px;height:28px;}
+  html #app .prt-ic{position:absolute;right:15px;top:50%;width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.24);}
+  html #app .prt-ic svg{width:25px;height:25px;}
   html #app .prt.shut{filter:saturate(.4);}
   html #app .prt .card-del{top:8px;right:8px;width:32px;height:32px;z-index:3;}
   html #app .ptb{display:flex;gap:2px;margin:0 0 12px;padding:6px;border-radius:26px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(17,22,38,.08), 0 12px 22px -16px rgba(17,22,38,.35);overflow-x:auto;scrollbar-width:none;}
@@ -10444,10 +10441,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .ptb i svg{width:20px;height:20px;}
   html #app .ptb em{position:absolute;right:-5px;top:-5px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#0A7C5B;box-shadow:0 1px 4px rgba(17,22,38,.3);}
   html #app .ptb em svg{width:11px;height:11px;}
-  html #app .und{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:2px 0 4px;padding:10px 15px;border:0;border-radius:20px;background:var(--card,#fff);color:var(--ink);font:600 15.5px/1.3 var(--font-head);text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(17,22,38,.08), 0 12px 22px -18px rgba(17,22,38,.35);}
-  html #app .und i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--hair-strong,#B9BECC);color:transparent;}
-  html #app .und i svg{width:14px;height:14px;}
-  html #app .und.on i{background:#0A7C5B;color:#fff;box-shadow:none;}
   @media (prefers-reduced-motion:reduce){ html #app .prt{animation:none;opacity:1;} html #app .prt,html #app .prt > img,html #app .ptb button{transition:none;} }
   /* ---- topics, steps, stories and the unit's own video ---- */
   html.mh-on #toTopBtn{opacity:0;pointer-events:none;visibility:hidden;}
@@ -11617,8 +11610,13 @@ async function restoreLocalBackup(){
 function persistUI(){ window.storage.set('ui-prefs', JSON.stringify({dark:darkMode, textSize:textSize, accent:accent, accentPickedV:(accentPicked?16:0), headFont:headFont, readFont:readFont}), false).catch(()=>{}); }
 function persistRecent(){ window.storage.set('dict-recent', JSON.stringify(dictRecent), false).catch(()=>{}); }
 function persistRecentPages(){ window.storage.set('recent-pages', JSON.stringify(recentPages), false).catch(()=>{}); }
-function persistUnitsDone(){ window.storage.set('units-done', JSON.stringify(unitsDone), false).catch(()=>{}); }
-function isUnitDone(id){ return unitsDone.indexOf(id) !== -1; }
+/* a unit is finished when all its open parts are; units a student marked by hand before stay finished */
+function isUnitDone(id){
+  if(unitsDone.indexOf(id) !== -1) return true;
+  const u = findPage(state.pages, id), kids = ((u && u.children) || []).filter(function(c){ return !isLockedForViewer(c.id); });
+  return kids.length > 0 && kids.every(partDone);
+}
+function doneUnits(){ return unitPages().filter(function(u){ return isUnitDone(u.id); }).length; }
 function isFav(id){ return favPages.indexOf(id) !== -1; }
 function toggleFav(id){
   if(isFav(id)) favPages = favPages.filter(function(x){ return x!==id; });
@@ -11739,14 +11737,6 @@ function favRailHTML(){
         '<span class="rc-dot '+g+'">'+iconHTML(p.icon)+'</span>' +
         '<span class="recent-name">'+escapeHtml(p.title)+'</span></div>';
     }).join('') + '</div>';
-}
-function toggleUnitDone(id){
-  const wasDone = isUnitDone(id);
-  if(wasDone) unitsDone = unitsDone.filter(function(x){ return x!==id; });
-  else unitsDone = unitsDone.concat([id]);
-  persistUnitsDone();
-  render();
-  if(!wasDone && typeof fireConfetti === 'function') fireConfetti();
 }
 let _revealObs = null;
 function setupReveal(){
@@ -15761,7 +15751,7 @@ function badgeStats(){
   ['quiz','cards','fixed','ielts','shadow','game','live','read','mission','goal','challenge','duelwin'].forEach(function(k){ c[k] = c[k]||0; });
   let perfect = false; Object.keys(quizScores).forEach(function(k){ (quizScores[k]||[]).forEach(function(r){ if(r.t && r.c === r.t) perfect = true; }); });
   let sound = 0; Object.keys(soundBest||{}).forEach(function(k){ if(soundBest[k] > sound) sound = soundBest[k]; });
-  return {c:c, perfect:perfect, best:bestStreak(), cards:myCards.length, sound:sound, units:(unitsDone||[]).length, stars:deviceGet('stars', []).length};
+  return {c:c, perfect:perfect, best:bestStreak(), cards:myCards.length, sound:sound, units:doneUnits(), stars:deviceGet('stars', []).length};
 }
 function earnedBadges(){ const s = badgeStats(); return BADGES.filter(function(b){ try{ return b.ok(s); }catch(e){ return false; } }); }
 function checkNewBadges(){
@@ -15824,7 +15814,7 @@ function courseRowHTML(pages){
 }
 /* the Today card: one ring, three numbers and the single most useful next step */
 function todayCardHTML(){
-  const units = unitPages().length, done = (unitsDone||[]).length, pct = units ? Math.round(done/units*100) : 0;
+  const units = unitPages().length, done = doneUnits(), pct = units ? Math.round(done/units*100) : 0;
   const streak = streakDays(), due = cardsDue().length, wrong = mistakeCount(), got = earnedBadges().length;
   let cta, go;
   if(due) { cta = 'Practise '+due+(due===1?' card':' cards'); go = 'startFlashcards()'; }
@@ -16016,7 +16006,7 @@ function quickGridHTML(pod){
 }
 /* the hub: your progress, your cards, the podcasts and the extra collocations, as four tiles with a live number each */
 function hubGridHTML(pod){
-  const got = earnedBadges().length, units = unitPages().length, done = (unitsDone||[]).length;
+  const got = earnedBadges().length, units = unitPages().length, done = doneUnits();
   const pct = units ? Math.round(done/units*100) : 0, streak = streakDays(), due = cardsDue().length;
   const eps = pod ? (pod.blocks||[]).filter(function(b){ return /^(embed|audio|clip|link)$/.test(b.type); }).length : 0;
   const podLocked = pod && isLockedForViewer(pod.id);
@@ -16065,7 +16055,7 @@ function progressSnapshot(){
   for(let i=0;i<7;i++){ const d = new Date(); d.setDate(d.getDate()-i); if(act[dayKey(d)]) d7++; }
   return {name:studentName(), t:Date.now(), streak:streakDays(), days7:d7, quizzes:scores.length,
     avg: scores.length ? Math.round(scores.reduce(function(a,b){ return a+b; },0)/scores.length*100) : null,
-    units:(unitsDone||[]).length, cards:myCards.length, mistakes:mistakeCount(), badges:earnedBadges().length,
+    units:doneUnits(), cards:myCards.length, mistakes:mistakeCount(), badges:earnedBadges().length,
     hw: Object.keys(hwDone),
     xpw:weekXP(), xpl:lastWeekXP(), wk:weekKey(), nick:deviceGet('nick',''), hide:!!deviceGet('lb-hide', false), team:deviceGet('team',''),
     wp: wpItems().filter(wpIsDone).map(function(it){ return it.id; }), ch:chSnap(), wg:weekGoal(), wd:weekActiveDays(),
@@ -17677,7 +17667,7 @@ function unitCard(p, i){
   return '<div class="scn'+(sc && sc.wide ? ' wide' : '')+(locked ? ' shut' : '')+(done ? ' done' : '')+'" role="link" tabindex="0" style="--d:'+(i*0.045).toFixed(3)+'s;'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#4F86E8;--sd:#1D3F8F')+'" onclick="'+open+'" onkeydown="if(event.target===this&&event.key===\'Enter\')'+open+'">'+
     (src ? '<img src="'+escapeAttr(src)+'" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="scn-ic" aria-hidden="true">'+iconHTML(p.icon)+'</span>')+
     '<span class="scn-top"><span class="scn-no">'+(parts ? 'Unit '+escapeHtml(parts.num) : 'Page')+'</span>'+(tag ? '<span class="scn-tag'+(tag === HW_TICK ? ' ok' : '')+'">'+tag+'</span>' : '')+'</span>'+
-    '<span class="scn-txt"><b class="scn-name">'+escapeHtml(name)+'</b>'+(kids.length && !locked ? '<span class="scn-bar" aria-hidden="true">'+kids.map(function(c){ return '<i'+(all || partDone(c) ? ' class="on"' : '')+'></i>'; }).join('')+'</span>' : '')+(says ? '<span class="scn-parts">'+says+'</span>' : '')+'</span>'+
+    '<span class="scn-txt"><b class="scn-name">'+escapeHtml(name)+'</b>'+(says ? '<span class="scn-parts">'+says+'</span>' : '')+'</span>'+
     delOverlay(p)+'</div>';
 }
 
@@ -17709,7 +17699,7 @@ function progressPanelHTML(){
     '</div>' +
     '<div class="prog-text">' +
       '<div class="prog-title">'+done+' of '+units.length+' units done</div>' +
-      '<div class="prog-sub">'+(done===units.length ? 'Every unit complete. Nice work.' : (done===0 ? 'Open a unit and mark it done as you finish.' : pct+'% of the course covered'))+'</div>' +
+      '<div class="prog-sub">'+(done===units.length ? 'Every unit complete. Nice work.' : (done===0 ? 'A unit is done when you finish all its parts.' : pct+'% of the course covered'))+'</div>' +
       '<div class="prog-segs" aria-hidden="true">'+segs+'</div>' +
     '</div>' +
   '</div>';
@@ -18289,11 +18279,11 @@ function goPart(id){ if(isLockedForViewer(id)){ lockedTap(); return; } navigate(
 function partCard(c, i){
   const m = String(c.title||'').match(/^\s*(\d+)\s*[.)]\s*(.+)$/), un = unitParts(c.title), at = unitPlace(c), kind = un ? null : partKind(at && at.part || c), sc = un ? unitScene(un.name) : null;
   const locked = isLockedForViewer(c.id), hid = !locked && hiddenInPath(c.id), own = un || (at && at.part === c), img = un ? (sc ? sc.img : '') : own && kind ? kind.img : '', col = sc || kind;
-  const done = !locked && (partDone(c) || (at && isUnitDone(at.u.id))), says = locked ? 'Opens soon' : hid ? 'Hidden from students' : un ? 'Unit '+un.num : partSays(c);
+  const done = !locked && (partDone(c) || (at && isUnitDone(at.u.id))), tick = done && !un ? '<span class="prt-ok" role="img" aria-label="Done">'+HW_TICK+'</span>' : '', num = m && own, says = locked ? 'Opens soon' : hid ? 'Hidden from students' : un ? 'Unit '+un.num : partSays(c);
   return '<div class="prt'+(img ? '' : ' plain')+(locked ? ' shut' : '')+'" role="button" tabindex="0" style="--d:'+(i*0.05).toFixed(2)+'s;'+(col ? '--sc:'+col.c+';--sd:'+col.d : '--sc:#4F86E8;--sd:#2A5BB8')+'" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+c.id+'\')')+'" onkeydown="if(event.target===this&&event.key===\'Enter\')this.click()">'+
     (img ? '<img src="'+img+'" alt="" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="prt-ic" aria-hidden="true">'+iconHTML(c.icon)+'</span>')+
-    '<span class="prt-txt">'+(m && own ? '<span class="prt-no">'+escapeHtml(m[1])+'</span>' : '')+'<span class="prt-in"><b class="prt-name">'+escapeHtml(un ? un.name || c.title : m ? m[2].trim() : c.title)+'</b><span class="prt-sub">'+(says ? (locked || hid ? iconHTML('lock') : '')+escapeHtml(says) : '')+'</span></span></span>'+
-    (done && !un ? '<span class="prt-ok" role="img" aria-label="Done">'+HW_TICK+'</span>' : '')+delOverlay(c)+'</div>';
+    '<span class="prt-txt">'+(num ? '<span class="prt-no">'+escapeHtml(m[1])+tick+'</span>' : '')+'<span class="prt-in"><b class="prt-name">'+escapeHtml(un ? un.name || c.title : m ? m[2].trim() : c.title)+'</b><span class="prt-sub">'+(says ? (locked || hid ? iconHTML('lock') : '')+escapeHtml(says) : '')+'</span></span></span>'+
+    (num ? '' : tick)+delOverlay(c)+'</div>';
 }
 function unitPartsHTML(page){ return '<div class="prt-list">'+listedKids(page).map(partCard).join('')+'</div>'; }
 /* the top of a unit and of every page in it */
@@ -18303,7 +18293,7 @@ function unitHeadHTML(page, at){
   return '<div class="uhd'+(un ? '' : ' part')+'" style="'+(col ? '--sc:'+col.c+';--sd:'+col.d : '--sc:#4F86E8;--sd:#2A5BB8')+'">'+(img ? '<img src="'+escapeAttr(img)+'" alt="" decoding="async" draggable="false" onerror="this.remove()">' : '')+
     '<span class="scn-no">'+(un ? 'Unit '+escapeHtml(un.num) : at.up ? escapeHtml(crumbLabel(at.up)) : 'Unit '+escapeHtml(unitParts(at.u.title).num))+'</span>'+
     '<div class="uhd-txt"><h1 class="uhd-name">'+escapeHtml(un ? un.name || page.title : info ? info.name : page.title)+'</h1>'+
-    (un && kids.length ? '<span class="scn-bar" aria-hidden="true">'+kids.map(function(c){ return '<i'+(all || partDone(c) ? ' class="on"' : '')+'></i>'; }).join('')+'</span><span class="scn-parts">'+(n === kids.length ? 'Finished' : '')+'</span>' : '')+'</div></div>';
+    (un && kids.length && n === kids.length ? '<span class="scn-parts">Finished</span>' : '')+'</div></div>';
 }
 function unitTabsHTML(at){
   if(!at.part || at.kids.length < 2) return '';
@@ -18430,10 +18420,6 @@ function renderPageDetail(){
   }
   if(!nice){ const bc = renderBreadcrumb(); html += '<div class="head-row">' + (bc ? '<div class="breadcrumb bc-below">'+bc+'</div>' : ''); }
   if(!nice) html += '<div class="page-actions">' +
-    (unitParts(page.title)
-      ? '<button class="chip-btn done-btn '+(isUnitDone(page.id)?'on':'')+'" onclick="toggleUnitDone(\''+page.id+'\')">' +
-        (isUnitDone(page.id) ? iconHTML('check')+' Unit done' : 'Mark unit as done') + '</button>'
-      : '') +
     fav +
     (editMode ? '' : pageStatsHTML(page)) +
   '</div></div>';
@@ -18458,8 +18444,7 @@ function renderPageDetail(){
   const songs = !editMode && isSongPage(page) ? renderSongList(page) : '', isUnit = nice && !at.part;
   /* a unit tells what it is about, then shows its parts */
   if(isUnit){
-    html += aboutUnitHTML(page)+(listedKids(page).length ? '<div class="section-label">In this unit</div>'+unitPartsHTML(page) : '')+
-      '<button class="und'+(isUnitDone(page.id) ? ' on' : '')+'" aria-pressed="'+isUnitDone(page.id)+'" onclick="toggleUnitDone(\''+page.id+'\')"><i>'+HW_TICK+'</i>'+(isUnitDone(page.id) ? 'Unit finished' : 'Mark this unit as finished')+'</button>';
+    html += aboutUnitHTML(page)+(listedKids(page).length ? '<div class="section-label">In this unit</div>'+unitPartsHTML(page) : '');
   }
   if(!isUnit) html += songs || renderRootParts(page.blocks);
   if(editMode) html += renderAddBlockControl('ROOT');
@@ -24214,9 +24199,6 @@ document.addEventListener('click', function(e){
   if(editMode || !e.isTrusted) return;
   if(e.target.closest && e.target.closest('.task-check,.tl-task,.rv-btn,.rv-head')) uiSound('tick');
 }, true);
-toggleUnitDone = (function(orig){
-  return function(id){ const was = isUnitDone(id); const out = orig.apply(this, arguments); if(!was){ uiSound('success'); haptic('success'); } return out; };
-})(toggleUnitDone);
 
 /* light blooms where the finger lands on a card, the way glass catches it */
 const GLOW_SEL = '.scn,.prt,.unit-card,.page-card,.part-row,.flash-banner,.bd-strip,.gm-entry,.up-card,.toc-head,.prog-panel,.streak-card,.recent-chip,.quiz-opt';
