@@ -28,12 +28,28 @@ test('a lesson is a short list of sections, one open at a time', async () => {
   await close();
 });
 
-test('words stand down the side and turn into flip cards', async () => {
+test('words stand down the side, without flip cards', async () => {
   const { page, close } = await at(V); await openLesson(page); const g = page.locator('.tk-g').first();
   assert.deepEqual((await g.locator('.tk-rail button').allInnerTexts()).map((x) => x.trim()), ['transform', 'modify', 'alter']); const [r, p] = await g.evaluate((e) => ['.tk-rail', '.tk-pans'].map((s) => e.querySelector(s).getBoundingClientRect().left)); assert.ok(p > r + 60, 'side by side');
   assert.match(await g.locator('.tk-p:visible').innerText(), /to change completely/); await g.locator('.tk-rail button').nth(2).click(); assert.match(await g.locator('.tk-p:visible').innerText(), /\+ noun[\s\S]*to change a part[\s\S]*He altered it/);
-  await g.locator('.tk-sw button').nth(1).click(); const f = g.locator('.tk-f'); assert.equal(await f.count(), 3); assert.equal(await f.first().getAttribute('aria-pressed'), 'false'); await f.first().click(); assert.equal(await f.first().getAttribute('aria-pressed'), 'true'); assert.match(await f.first().locator('.tk-fb').innerText(), /to change completely/);
+  assert.equal(await page.locator('.tk-sw,.tk-f').count(), 0);
   await close();
+});
+
+test('the side list uses short forms; the word itself is written in full', async () => {
+  const { page, close } = await at(V);
+  const short = { 'give someone a compliment': 'give sb a compliment', 'put somebody at ease': 'put sb at ease', 'put something on hold': 'put sth on hold', 'take something personally': 'take sth personally', 'get (someone) down': 'get sb down', 'hit it off (with someone)': 'hit it off', 'to deny (sb sth)': 'deny', 'soft on (sth)': 'soft on',
+    'a first impression': 'first impression', '(a) concern': 'concern', 'a (water) shortage': 'shortage', 'to make a (huge) difference': 'make a difference', 'take (back) control (of)': 'take control', 'a heavy workload / a light workload': 'heavy / light workload', 'set a goal / achieve a goal': 'set / achieve a goal', 'the day shift / the night shift': 'day / night shift',
+    'clock in / clock out': 'clock in / out', 'full-time / part-time': 'full-time / part-time', 'a hen’s night · a buck’s night': 'hen’s / buck’s night', 'a bridesmaid · the maid of honour': 'bridesmaid / maid of honour', 'accept / turn down an offer': 'accept / turn down an offer', 'the bride and the groom': 'bride and groom', 'chat': 'chat', 'stress that…': 'stress that…', 'at the expense of': 'at the expense of' };
+  assert.deepEqual(await page.evaluate((l) => l.map(tkShort), Object.keys(short)), Object.values(short));
+  assert.deepEqual(await page.evaluate(() => ['give someone a <b>compliment</b>', 'someone’s idea', 'to deny (sb sth)', 'soft on (sth)', 'Someone else'].map(tkFull)), ['give somebody a <b>compliment</b>', 'somebody’s idea', 'to deny (somebody something)', 'soft on (something)', 'Somebody else']);
+  await close();
+  const c = course((u) => { u.children[0].blocks[2].blocks = [word('x1', 'give someone a compliment', 'to say something nice about someone'), word('x2', 'listen enthusiastically', 'to listen with interest'), word('x3', 'judgemental', 'quick to criticise')]; });
+  for (const width of [390, 360]) { const a = await at(V, { width, fonts: true }, c), p = a.page; await p.locator('.stp .toggle-head').first().click(); const g = p.locator('.tk-g').first(), b = g.locator('.tk-rail button');
+    assert.equal((await b.first().innerText()).trim(), 'give sb a compliment'); assert.equal(await b.first().getAttribute('aria-label'), 'give somebody a compliment');
+    const card = await g.locator('.tk-p:visible').innerText(); assert.match(card, /give somebody a compliment/); assert.match(card, /nice about somebody/); assert.doesNotMatch(card, /someone|\bsb\b/); assert.equal(await g.locator('.tk-say').first().getAttribute('data-w'), 'give somebody a compliment');
+    const m = await g.evaluate((e) => { const r = e.querySelector('.tk-rail'), n = e.querySelector('.tk-pans'), t = e.querySelector('.tk-side'); return { share: n.offsetWidth / t.offsetWidth, cut: [...r.querySelectorAll('span')].some((x) => x.scrollWidth > x.clientWidth + 1), low: [...r.children].some((x) => x.offsetHeight < 44), hy: getComputedStyle(r.querySelector('button')).hyphens, broken: [...r.querySelectorAll('span')].some((x) => { const n = x.firstChild; return [...n.data.matchAll(/\S+/g)].some((w) => { const q = document.createRange(); q.setStart(n, w.index); q.setEnd(n, w.index + w[0].length); return q.getClientRects().length > 1; }); }) }; });
+    assert.ok(m.share > 0.54, 'room for the meaning: ' + m.share); assert.equal(m.cut, false); assert.equal(m.broken, false, 'no word is broken over two lines'); assert.equal(m.low, false); assert.notEqual(m.hy, 'auto'); await a.close(); }
 });
 
 test('tables, rules and mistakes each get the tool that suits them', async () => {

@@ -10565,18 +10565,17 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app#app .tk .tk-bar button{position:relative;isolation:isolate;flex:1 1 auto;min-height:44px;padding:6px 10px;border-radius:13px;font:500 14px/1.2 var(--font-head);text-align:center;color:var(--kt);}
   html #app .tk-m{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--k);} html #app#app .tk .tk-bar button[aria-selected="true"]{color:#fff;font-weight:600;}
   html #app .tk-across > .tk-pans{padding:12px 3px 2px;}
-  html #app .tk-side{display:grid;grid-template-columns:minmax(88px,31%) minmax(0,1fr);align-items:stretch;border-radius:18px;background:var(--kl);padding:5px;}
-  html #app .tk-rail{display:flex;flex-direction:column;gap:2px;padding-right:5px;min-width:0;}
-  html #app#app .tk .tk-rail button{position:relative;isolation:isolate;display:flex;align-items:center;min-height:44px;padding:6px 6px 6px 9px;border-radius:13px;font:500 14px/1.2 var(--font-head);color:var(--kt);overflow-wrap:anywhere;hyphens:auto;}
-  html #app .tk-rail button span{min-width:0;} html #app#app .tk .tk-rail button[aria-selected="true"]{color:#fff;font-weight:600;}
-  html #app .tk-side > .tk-pans{min-width:0;padding:11px 12px 13px;border-radius:14px;background:var(--card,#fff);}
+  html #app .tk-side{display:grid;grid-template-columns:fit-content(36%) minmax(0,1fr);gap:14px;align-items:start;}
+  html #app .tk-rail{display:flex;flex-direction:column;gap:2px;padding:4px;min-width:min-content;border-radius:17px;background:var(--kl);}
+  html #app#app .tk .tk-rail button{position:relative;isolation:isolate;display:flex;align-items:center;min-width:76px;min-height:44px;padding:6px 8px 7px 9px;border-radius:13px;font:500 13.5px/1.22 var(--font-head);color:var(--kt);overflow-wrap:normal;word-break:normal;hyphens:manual;}
+  html #app .tk-rail button span{min-width:0;text-wrap:balance;} html #app#app .tk .tk-rail button[aria-selected="true"]{color:#fff;}
+  html #app .tk-side > .tk-pans{min-width:0;padding:3px 0 6px;}
   html #app .tk-w{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;} html #app .tk-w b{min-width:0;padding-top:9px;font:700 18px/1.15 var(--font-display);letter-spacing:-.015em;color:var(--ink);overflow-wrap:break-word;}
   html #app#app .tk-w .tk-say{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-3px 0 0;border:5px solid transparent;border-radius:50%;background:var(--kl) padding-box;color:var(--kt);} html #app .tk-say svg{width:18px;height:18px;} html #app#app .tk-w .tk-say.on{background:var(--k) padding-box;color:#fff;}
   html #app .tk-tag{display:inline-block;margin:0;font:500 12.5px/1.3 var(--font-head);color:var(--ink-soft);}
   html #app#app .tk-p p.tk-def{margin-top:5px;} html #app#app :is(.tk-one,.tk-side) p.tk-ex{margin-top:8px;padding-left:10px;border-left:3px solid var(--k);} html #app .tk-ex mark,html #app .tk-ex mark.hl{background:none !important;color:inherit !important;font-weight:600;padding:0;}
   html #app .tk-phr{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;} html #app .tk-phr span{padding:4px 9px 5px;border-radius:10px;background:var(--kl);color:var(--kt);font:400 13.5px/1.3 var(--font-head);}
   html #app .tk-one{padding:11px 14px;border-radius:17px;background:var(--card,#fff);box-shadow:inset 0 0 0 5px var(--kl);}
-  html #app .tk-sw{display:flex;gap:16px;margin:0 2px 4px;} html #app#app .tk-g .tk-sw button{min-height:44px;padding:4px 2px;font:500 13.5px/1.2 var(--font-head);color:var(--ink-soft);} html #app#app .tk-g .tk-sw button[aria-pressed="true"]{color:var(--kt);font-weight:600;box-shadow:inset 0 -3px 0 -0.5px var(--kt);}
   /* flip cards */
   html #app .tk-fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;} html #app .tk-f{perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:20px;}
   html #app .tk-fi{display:grid;height:100%;min-height:96px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);} html #app .tk-f[aria-pressed="true"] .tk-fi{transform:rotateY(180deg);}
@@ -21150,7 +21149,7 @@ function closeLightbox(){
    the course text is never changed, only how it is shown. Everything stays on the page (hidden), so search can open the part it needs. */
 const TK_KINDS = [['', 'Tabs across'], ['side', 'Tabs down the side'], ['acc', 'Accordion'], ['card', 'Cards'], ['flip', 'Flip cards'], ['step', 'Steps'], ['time', 'Timeline'], ['num', 'Key numbers'], ['more', 'Show more']];
 const TK_FIRST = {side:['Tab 1', 'Tab 2', 'Tab 3'], acc:['First title', 'Second title', 'Third title'], card:['Card 1', 'Card 2'], flip:['Front 1', 'Front 2'], step:['First step', 'Second step', 'Third step'], time:['Monday', 'Tuesday', 'Wednesday'], num:['10', '25'], more:['The short part', 'The rest']};
-const tkAt = {}, tkReg = {};   /* what is open, and the words of each group */
+const tkAt = {};   /* what is open */
 const TK_PLUS = '<i class="tk-pl" aria-hidden="true"></i>';
 function tkClean(h){ return String(h || '').replace(/^(\s|&nbsp;|<br\s*\/?>)+|(\s|&nbsp;|<br\s*\/?>)+$/gi, ''); }
 function tkName(h){ const t = stripTags(h), n = noEmoji(t); return n && !/^(or|and)\b/i.test(n) ? n : t; }
@@ -21167,7 +21166,7 @@ function tkAccHTML(key, items, cls, num){
 function tkPansHTML(items, at){ return '<div class="tk-pans">'+items.map(function(x, i){ return '<div class="tk-p" role="tabpanel"'+(x.id ? ' data-bid="'+x.id+'"' : '')+(i === at ? '' : ' hidden')+'>'+x.b+'</div>'; }).join('')+'</div>'; }
 function tkTabsHTML(key, items, side){
   const at = tkNow(key, items.length);
-  return '<div class="tk '+(side ? 'tk-side' : 'tk-across')+'" data-tk="'+key+'"><div class="'+(side ? 'tk-rail' : 'tk-bar')+'" role="tablist"'+(side ? ' aria-orientation="vertical"' : '')+'>'+items.map(function(x, i){ return '<button role="tab" aria-selected="'+(i === at)+'" onclick="tkPick(this)">'+(i === at ? '<i class="tk-m"></i>' : '')+'<span>'+x.t+'</span></button>'; }).join('')+'</div>'+tkPansHTML(items, at)+'</div>';
+  return '<div class="tk '+(side ? 'tk-side' : 'tk-across')+'" data-tk="'+key+'"><div class="'+(side ? 'tk-rail' : 'tk-bar')+'" role="tablist"'+(side ? ' aria-orientation="vertical"' : '')+'>'+items.map(function(x, i){ return '<button role="tab" aria-selected="'+(i === at)+'"'+(x.say ? ' aria-label="'+escapeAttr(x.say)+'"' : '')+' onclick="tkPick(this)">'+(i === at ? '<i class="tk-m"></i>' : '')+'<span>'+x.t+'</span></button>'; }).join('')+'</div>'+tkPansHTML(items, at)+'</div>';
 }
 function tkFlipsHTML(items){
   return '<div class="tk tk-fs">'+items.map(function(x){ return '<div class="tk-f" role="button" tabindex="0" aria-pressed="false"'+(x.id ? ' data-bid="'+x.id+'"' : '')+' onclick="tkFlip(this)" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();tkFlip(this);}"><span class="tk-fi"><span class="tk-ff"><b>'+x.t+'</b></span><span class="tk-fb">'+(x.back || x.b)+'</span></span></div>'; }).join('')+'</div>';
@@ -21245,19 +21244,24 @@ function tkWord(html){
   l.slice(1).forEach(function(x){ const c = x.match(/^<b>\s*(?:Common phrases?|Use it|Phrases?)\s*:?\s*<\/b>\s*:?\s*([\s\S]+)$/i); if(c && tkWhole(c[1])) o.phr = o.phr.concat(c[1].split(/\s·\s/).map(tkClean)); else if(/^<i>[\s\S]*<\/i>$/i.test(x)) o.ex.push(x.replace(/^<i>|<\/i>$/gi, '')); else o.more.push(x); });
   return o;
 }
-function tkWordHTML(o){
+/* "someone" is always "somebody"; the narrow list at the side says sb and sth */
+function tkFull(h){ return String(h || '').replace(/<[^>]*>|\b(some(?:one|body)|sb|sth)\b/gi, function(m, w){ if(!w) return m; const t = /^(sth)$/i.test(w) ? 'something' : 'somebody'; return /^S/.test(w) ? t.charAt(0).toUpperCase()+t.slice(1) : t; }); }
+function tkShort(h){
+  const t = stripTags(tkFull(h)).replace(/\bsomebody\b/gi, 'sb').replace(/\bsomething\b/gi, 'sth').replace(/\((sb|sth)\)(?=\s*\S)/g, '$1').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  const p = t.split(/\s[\/·]\s/).map(function(x){ return x.trim().replace(/^(to|an?|the)\s+(?=\S)/i, '').replace(/ and (an?|the) /g, ' and '); }); if(p.length !== 2) return p.join(' / ');
+  const a = p[0].split(' '), b = p[1].split(' '), least = Math.min(a.length, b.length) - 1; let k = 0;
+  while(k < least && a[a.length-1-k] === b[b.length-1-k]) k++; if(k) return a.slice(0, -k).join(' ')+' / '+p[1];
+  while(k < least && a[k] === b[k]) k++; return p[0]+' / '+b.slice(k).join(' ');
+}
+function tkWordHTML(x){
+  const all = function(l){ return l.map(tkFull); }, o = {w:tkFull(x.w), tag:tkFull(x.tag), def:tkFull(x.def), more:all(x.more), ex:all(x.ex), phr:all(x.phr)};
   const say = stripTags(o.w).replace(/\([^)]*\)/g, '').replace(/\s*\/\s*/g, ', ').trim();
   return '<div class="tk-w"><b'+(/[^\s\-\/]{10,}/.test(stripTags(o.w)) ? ' class="long"' : '')+'>'+o.w+'</b><button class="tk-say" data-w="'+escapeAttr(say)+'" onclick="tkSay(this)" aria-label="Listen to '+escapeAttr(say)+'">'+RD_SAY+'</button></div>'+(o.tag ? '<span class="tk-tag">'+o.tag+'</span>' : '')+
     '<div class="b-text"><p class="tk-def">'+o.def+'</p>'+o.more.map(function(x){ return '<p class="tk-note">'+x+'</p>'; }).join('')+(o.ex.length ? o.ex.map(function(x){ return '<p class="tk-ex">'+x+'</p>'; }).join('') : '')+(o.phr.length ? '<div class="tk-phr">'+o.phr.map(function(x){ return '<span>'+x+'</span>'; }).join('')+'</div>' : '')+'</div>';
 }
 function tkGroupHTML(id, words){
-  tkReg[id] = words; return '<div class="tk-g" data-g="'+id+'">'+tkGroupIn(id)+'</div>';
+  return '<div class="tk-g">'+tkTabsHTML('w'+id, words.map(function(x){ return {id:x.id, t:escapeHtml(tkShort(x.o.w)), say:stripTags(tkFull(x.o.w)), b:tkWordHTML(x.o)}; }), true)+'</div>';
 }
-function tkGroupIn(id){
-  const l = tkReg[id], flip = tkAt['m'+id], items = l.map(function(x){ return {id:x.id, t:x.o.w, b:tkWordHTML(x.o), back:'<span class="tk-fd">'+x.o.def+'</span>'}; });
-  return '<div class="tk-sw" role="group" aria-label="How to study">'+['Learn', 'Flip cards'].map(function(t, i){ return '<button aria-pressed="'+(i === (flip ? 1 : 0))+'" onclick="tkMode(\''+id+'\','+i+')">'+t+'</button>'; }).join('')+'</div>'+(flip ? tkFlipsHTML(items) : tkTabsHTML('w'+id, items, true));
-}
-function tkMode(id, i){ tkAt['m'+id] = i; const g = document.querySelector('.tk-g[data-g="'+id+'"]'); g.innerHTML = tkGroupIn(id); tkEnter(g.lastElementChild); haptic(); }
 
 /* --- one rule: "WILL: meaning / Form: … / • Label: example / Clue words: …" --- */
 function tkRule(b){
