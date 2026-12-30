@@ -25,9 +25,9 @@ test('a unit opens with its own picture says what it is about, then shows its pa
 test('a finished part has a tick, and nothing tells you what to do next', async () => {
   const { page, close } = await at(['u8']); const ticks = () => parts(page).evaluateAll((l) => l.map((x) => !!x.querySelector('.prt-ok')));
   assert.deepEqual(await ticks(), [false, false, false, false]);
-  await page.evaluate(() => { ['u8vq', 'u8waq', 'u8wbq'].forEach((q) => { quizScores[q] = [{ c: 1, t: 1 }]; }); render(); }); assert.deepEqual(await ticks(), [true, false, false, false]); assert.equal(await page.locator('.uhd .scn-bar .on').count(), 1);
+  await page.evaluate(() => { ['u8vq', 'u8waq', 'u8wbq'].forEach((q) => { quizScores[q] = [{ c: 1, t: 1 }]; }); render(); }); assert.deepEqual(await ticks(), [true, false, false, false]); assert.equal(await page.locator('.scn-bar,.und').count(), 0);
   assert.doesNotMatch(await page.locator('#app').innerText(), /\bNext\b|Start here|\d+ (words|quiz|songs|stories|parts|word groups)/);
-  await page.evaluate(() => toggleUnitDone('u8')); assert.deepEqual(await ticks(), [true, true, true, true]);
+  await page.evaluate(() => { unitsDone = ['u8']; render(); }); assert.deepEqual(await ticks(), [true, true, true, true]);
   await close();
 });
 
@@ -65,9 +65,28 @@ test('every part has its picture; nothing is cut off or too small to tap', async
     const { page, close } = await at(s, o);
     const bad = await page.evaluate(async () => { const out = []; if (document.documentElement.scrollWidth > innerWidth) out.push('sideways');
       const im = [...document.querySelectorAll('.uhd img,.prt img,.ptb img')]; for (const i of im) { i.loading = 'eager'; await i.decode().catch(() => out.push('no picture ' + i.src)); }
-      document.querySelectorAll('.ptb button,.prt,.und').forEach((b) => { if (b.offsetHeight < 44) out.push('low ' + b.className); });
+      document.querySelectorAll('.ptb button,.prt').forEach((b) => { if (b.offsetHeight < 44) out.push('low ' + b.className); });
       document.querySelectorAll('.uhd-name,.prt-name,.prt-sub,.ptb span').forEach((t) => { t.style.overflowWrap = 'normal'; if (t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).display !== 'inline') out.push('cut ' + t.className + ' ' + t.textContent); if (parseFloat(getComputedStyle(t).fontSize) < 12.5) out.push('small ' + t.textContent); });
       return out; });
     assert.deepEqual([s.join(), bad], [s.join(), []]); await close();
   }
+});
+
+test('the part cards are slim, and a tick never covers the picture', async () => {
+  const { page, close } = await at(['u8']); await page.evaluate(() => { unitsDone = ['u8']; render(); }); await page.waitForTimeout(700);
+  for (const c of await parts(page).evaluateAll((l) => l.map((x) => { const t = x.querySelector('.prt-ok').getBoundingClientRect(), n = x.querySelector('.prt-name').getBoundingClientRect(); return { h: x.offsetHeight, left: t.right <= n.left }; }))) { assert.ok(c.h <= 88 && c.h >= 72, 'height ' + c.h); assert.ok(c.left); }
+  await close();
+});
+
+test('a unit is finished by itself when all its parts are done', async () => {
+  const { page, close } = await at(['u8']); assert.deepEqual(await page.evaluate(() => [isUnitDone('u8'), doneUnits()]), [false, 0]);
+  await page.evaluate(() => { const u = findPage(state.pages, 'u8'); u.children.forEach((c) => { visitedPages[c.id] = 1; const q = quizIdsIn(c.blocks); (c.children || []).forEach((k) => quizIdsIn(k.blocks, q)); q.forEach((id) => { quizScores[id] = [{ c: 1, t: 1 }]; }); if (!c.blocks.length && !q.length) c.hidden = true; }); render(); });
+  assert.deepEqual(await page.evaluate(() => [isUnitDone('u8'), doneUnits()]), [true, 1]); assert.match(await page.locator('.uhd').innerText(), /Finished/);
+  await close();
+});
+
+test('the picture at the top of a unit or a part is a slim banner', async () => {
+  const { page, close } = await at(['u8']); const high = () => page.locator('.uhd').evaluate((x) => x.offsetHeight);
+  assert.ok(await high() <= 140, 'unit ' + await high()); await page.evaluate(() => { pageStack = ['u8', 'u8g']; render(); }); assert.ok(await high() <= 116, 'part ' + await high());
+  await close();
 });
