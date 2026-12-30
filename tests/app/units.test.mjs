@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { openApp, stop } from './harness.mjs';
@@ -53,4 +54,17 @@ test('nothing is cut off or too small, on small phones and with large text', asy
 test('the unit cards are slim rows of one size', async () => {
   const { page, close } = await home(); const h = await page.locator('.scn').evaluateAll((l) => l.map((x) => x.offsetHeight));
   assert.ok(Math.max(...h) <= 112, h.join()); assert.equal(await page.locator('.scn').evaluateAll((l) => new Set(l.map((x) => x.getBoundingClientRect().left)).size), 1); await close();
+});
+test('every unit row shows its whole wide scene, and the picture file is there', async () => {
+  const { page, close } = await home(); const l = await page.locator('.scn').evaluateAll((a) => a.filter((x) => x.querySelector('img')).map((x) => ({ src: x.querySelector('img').getAttribute('src'), wide: x.classList.contains('wide'), w: x.querySelector('img').offsetWidth / x.offsetHeight })));
+  assert.ok(l.length > 0); for (const r of l) { assert.match(r.src, /^art\/units\/h-[a-z]+\.webp$/); assert.ok(existsSync(new URL('../../' + r.src, import.meta.url)), r.src); assert.ok(r.wide && r.w > 1.6, JSON.stringify(r)); } await close();
+});
+test("the teacher's own cover keeps its own place in a unit row", async () => {
+  const { page, close } = await home(); const wide = await page.evaluate(() => { const p = unitPages()[0]; p.cover = 'https://example.com/a.jpg'; render(); return document.querySelector('.scn').classList.contains('wide'); });
+  assert.equal(wide, false); await close();
+});
+test('on a small phone with large text, the unit name keeps clear of the picture', async () => {
+  const { page, close } = await openApp({ width: 360, height: 740, large: true, course: full() });
+  const over = await page.evaluate(async () => { const o = []; for (const p of unitPages()) { selectedTab = 'home'; pageStack = []; openPage(p.id); await new Promise((r) => setTimeout(r, 60)); const h = document.querySelector('.uhd'), t = document.querySelector('.uhd-txt'); if (h.offsetWidth - (t.offsetLeft + t.offsetWidth) < 132) o.push(p.title + ' ' + (h.offsetWidth - t.offsetLeft - t.offsetWidth)); } return o; });
+  assert.deepEqual(over, []); await close();
 });

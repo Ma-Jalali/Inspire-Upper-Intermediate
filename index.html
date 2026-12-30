@@ -10371,8 +10371,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .scn:active{transform:scale(.975);transition:transform .12s ease;}
   html #app .scn:focus-visible{outline:3px solid var(--sd);outline-offset:3px;}
   html #app .scn > img{position:absolute;right:0;top:0;width:31%;height:100%;object-fit:cover;object-position:50% 43%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%);transition:transform .7s var(--v-spring);}
-  html #app .scn > img[src$="/voice.webp"]{object-position:50% 8%;}
-  html #app .scn.wide > img{width:47%;object-position:100% 50%;}
+  html #app .scn.wide > img{width:62%;object-position:100% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);}
   html #app .scn:active > img{transform:scale(1.045);}
   html #app .scn::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--sd) 14%,transparent 78%);}
   html #app .scn::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1.5px 0 rgba(255,255,255,.42);}
@@ -10396,15 +10395,13 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .uhd-top .page-actions{margin:0;flex:none;}
   html #app .uhd{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-height:132px;padding:12px 16px 13px;margin-bottom:14px;border-radius:25px;background:var(--sc);color:#fff;text-align:left;box-shadow:0 1px 2px rgba(17,22,38,.12), 0 16px 26px -16px var(--sd);}
   html #app .uhd > img{position:absolute;right:0;top:0;width:39.5%;height:100%;object-fit:cover;object-position:50% 43%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%);}
-  html #app .uhd > img[src$="/voice.webp"]{object-position:50% 8%;}
-  html #app .uhd.wide > img{width:64%;object-position:100% 50%;}
-  html #app .uhd.part > img{width:80%;object-position:100% 50%;}
+  html #app .uhd.wide > img,html #app .uhd.part > img{width:80%;object-position:100% 50%;}
   html #app .uhd::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--sd) 14%,transparent 74%);}
   html #app .uhd.part::before{background:linear-gradient(90deg,var(--sd) 10%,transparent 72%);}
   html #app .uhd::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1.5px 0 rgba(255,255,255,.42);}
   html #app .uhd.part{min-height:108px;}
   html #app .uhd-txt{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;}
-  html #app .uhd .uhd-txt{width:60%;}
+  html #app .uhd .uhd-txt{width:60%;} html #app .uhd.wide .uhd-txt{width:min(60%,calc(100cqw - 118px));}
   html #app .uhd-name{margin:0;font:700 23px/1.1 var(--font-display);font-size:min(25px,6.7cqw);letter-spacing:-.026em;color:#fff;text-align:left;max-width:100%;overflow-wrap:break-word;}
   html #app .prt-list{display:grid;gap:10px;margin-bottom:14px;}
   html #app .prt{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:82px;padding:9px 15px;border-radius:23px;background:var(--sc);color:#fff;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(17,22,38,.12), 0 14px 22px -15px var(--sd);-webkit-tap-highlight-color:transparent;
@@ -17649,12 +17646,12 @@ function pageCard(p, i, neutral){
     '<div class="card-sub">'+(locked ? 'Opens soon' : pageSubtitle(p))+'</div></div>' +
     '<div class="card-chevron">'+(locked ? iconHTML('lock') : '›')+'</div></div>';
 }
-/* one 3D scene for each unit of the book: [words in its name, picture, its colour, the deeper shade under the words, wide card] */
+/* one 3D scene for each unit of the book: [words in its name, picture, its colour, the deeper shade under the words] */
 const UNIT_SCENES = [
-  [/identity/i, 'identity', '#1FBFAE', '#057D74', 1], [/heal the world/i, 'heal', '#FFB52B', '#B95600'], [/sociali[sz]ing/i, 'social', '#3F77FF', '#2350DC'], [/working life/i, 'work', '#25B877', '#0A7C4D'],
-  [/personal development/i, 'grow', '#FF7A50', '#CB4116'], [/wedding/i, 'wedding', '#FF4F9C', '#D0217A', 1], [/work.?life balance/i, 'balance', '#2FAEF2', '#0B72B8'], [/fitness/i, 'sport', '#FA4B58', '#D0243B'],
+  [/identity/i, 'identity', '#1FBFAE', '#057D74'], [/heal the world/i, 'heal', '#FFB52B', '#B95600'], [/sociali[sz]ing/i, 'social', '#3F77FF', '#2350DC'], [/working life/i, 'work', '#25B877', '#0A7C4D'],
+  [/personal development/i, 'grow', '#FF7A50', '#CB4116'], [/wedding/i, 'wedding', '#FF4F9C', '#D0217A'], [/work.?life balance/i, 'balance', '#2FAEF2', '#0B72B8'], [/fitness/i, 'sport', '#FA4B58', '#D0243B'],
   [/food for thought/i, 'food', '#43BE56', '#277F3A'], [/social issues/i, 'voice', '#5566F2', '#414FDB']];
-function unitScene(name){ const s = UNIT_SCENES.find(function(x){ return x[0].test(name); }); return s ? {img:'art/units/'+s[1]+'.webp', c:s[2], d:s[3], wide:!!s[4]} : null; }
+function unitScene(name){ const s = UNIT_SCENES.find(function(x){ return x[0].test(name); }); return s ? {img:'art/units/h-'+s[1]+'.webp', c:s[2], d:s[3]} : null; }
 function unitCard(p, i){
   const parts = unitParts(p.title), name = parts ? (parts.name || ('Unit ' + parts.num)) : p.title, locked = isLockedForViewer(p.id);
   const cover = p.cover && p.cover.trim() ? convertDriveImageUrl(p.cover) : '', sc = unitScene(name), src = cover || (sc ? sc.img : '');
@@ -17662,7 +17659,7 @@ function unitCard(p, i){
   const says = locked ? 'Opens soon' : done ? 'Finished' : kids.length || (p.blocks||[]).length ? '' : 'Coming soon';
   const tag = locked ? iconHTML('lock') : memberLocked(p.id) ? iconHTML('lock')+'Students' : hiddenInPath(p.id) ? iconHTML('lock')+'Hidden' : done ? HW_TICK : '';
   const open = locked ? 'lockedTap()' : 'openPage(\''+p.id+'\')';
-  return '<div class="scn'+(sc && sc.wide ? ' wide' : '')+(locked ? ' shut' : '')+(done ? ' done' : '')+'" role="link" tabindex="0" style="--d:'+(i*0.045).toFixed(3)+'s;'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#4F86E8;--sd:#1D3F8F')+'" onclick="'+open+'" onkeydown="if(event.target===this&&event.key===\'Enter\')'+open+'">'+
+  return '<div class="scn'+(sc && !cover ? ' wide' : '')+(locked ? ' shut' : '')+(done ? ' done' : '')+'" role="link" tabindex="0" style="--d:'+(i*0.045).toFixed(3)+'s;'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#4F86E8;--sd:#1D3F8F')+'" onclick="'+open+'" onkeydown="if(event.target===this&&event.key===\'Enter\')'+open+'">'+
     (src ? '<img src="'+escapeAttr(src)+'" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="scn-ic" aria-hidden="true">'+iconHTML(p.icon)+'</span>')+
     '<span class="scn-top"><span class="scn-no">'+(parts ? 'Unit '+escapeHtml(parts.num) : 'Page')+'</span>'+(tag ? '<span class="scn-tag'+(tag === HW_TICK ? ' ok' : '')+'">'+tag+'</span>' : '')+'</span>'+
     '<span class="scn-txt"><b class="scn-name">'+escapeHtml(name)+'</b>'+(says ? '<span class="scn-parts">'+says+'</span>' : '')+'</span>'+
@@ -18288,7 +18285,7 @@ function unitPartsHTML(page){ return '<div class="prt-list">'+listedKids(page).m
 function unitHeadHTML(page, at){
   const un = at.part ? null : unitParts(page.title), sc = un && unitScene(un.name), kind = at.part && partKind(at.part), col = sc || kind, cover = page.cover && page.cover.trim() ? convertDriveImageUrl(page.cover) : '';
   const img = cover || (sc ? sc.img : kind ? kind.img : ''), info = childPartInfo(page), kids = at.kids, all = isUnitDone(at.u.id), n = all ? kids.length : kids.filter(partDone).length;
-  return '<div class="uhd'+(un ? sc && sc.wide && !cover ? ' wide' : '' : ' part')+'" style="'+(col ? '--sc:'+col.c+';--sd:'+col.d : '--sc:#4F86E8;--sd:#2A5BB8')+'">'+(img ? '<img src="'+escapeAttr(img)+'" alt="" decoding="async" draggable="false" onerror="this.remove()">' : '')+
+  return '<div class="uhd'+(un ? sc && !cover ? ' wide' : '' : ' part')+'" style="'+(col ? '--sc:'+col.c+';--sd:'+col.d : '--sc:#4F86E8;--sd:#2A5BB8')+'">'+(img ? '<img src="'+escapeAttr(img)+'" alt="" decoding="async" draggable="false" onerror="this.remove()">' : '')+
     '<span class="scn-no">'+(un ? 'Unit '+escapeHtml(un.num) : at.up ? escapeHtml(crumbLabel(at.up)) : 'Unit '+escapeHtml(unitParts(at.u.title).num))+'</span>'+
     '<div class="uhd-txt"><h1 class="uhd-name">'+escapeHtml(un ? un.name || page.title : info ? info.name : page.title)+'</h1>'+
     (un && kids.length && n === kids.length ? '<span class="scn-parts">Finished</span>' : '')+'</div></div>';

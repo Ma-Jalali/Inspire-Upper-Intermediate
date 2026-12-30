@@ -1,7 +1,7 @@
 /* Inspire service worker: makes the hub installable, keeps a copy for when the
    connection drops, and shows push reminders. Course content and progress always
    come from the network first, so students see the newest version when online. */
-const CACHE = 'inspire-v208';
+const CACHE = 'inspire-v209';
 const SHELL = ['./', './index.html', './art/profile-art.js', './art/songs.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const CDN = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.plyr.io'];
 
