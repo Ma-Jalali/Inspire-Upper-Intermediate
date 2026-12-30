@@ -10624,9 +10624,9 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   @media (prefers-reduced-motion:reduce){ html #app :is(.tk-fi,.tk-pl,.tk-pl::after,.tk-n){transition:none;} }
   /* ---- the way back: one line at the top that says where you are ---- */
   html #app .uhd-top{gap:9px;min-height:44px;margin-bottom:12px;}
-  html #app#app .uhd-top .page-back{flex:none;display:grid;place-items:center;width:44px;height:44px;max-width:none;padding:0;border-radius:50%;}
+  html #app#app .uhd-top .page-back{flex:none;margin:0;display:grid;place-items:center;width:44px;height:44px;max-width:none;padding:0;border-radius:50%;}
   html #app .trl{flex:1;min-width:0;display:flex;align-items:center;gap:1px;font:500 16px/1.2 var(--font-head);white-space:nowrap;overflow:hidden;} html #app .trl button{flex:none;min-height:44px;padding:0 5px;border:0;background:none;color:var(--ink-soft);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;} html #app .trl button:focus-visible{outline:3px solid #1C46BE;outline-offset:-3px;border-radius:10px;}
-  html #app .trl.far{font-size:14.5px;} html #app .trl.far :is(button,b){padding-left:3px;padding-right:3px;} html #app .trl b{min-width:0;padding:0 5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;} html #app .trl svg{flex:none;width:13px;height:13px;color:var(--ink-soft);opacity:.7;}
+  html #app .trl.far{font-size:14px;gap:0;} html #app .trl.far :is(button,b){padding-left:2px;padding-right:2px;} html #app .trl b{min-width:0;padding:0 5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;} html #app .trl svg{flex:none;width:13px;height:13px;color:var(--ink-soft);opacity:.7;}
   html #app#app .uhd-top .fav-btn{display:grid;place-items:center;width:44px;height:44px;min-width:0;padding:0;border-radius:50%;font-size:20px;line-height:1;}
   html #app :is(.stp-s,.prt-sub,.tpc-p,.scn-parts):empty{display:none;}
   /* ---- songs: a bright player. The song's own picture lights the whole page, and everything sits on glass over it ---- */
@@ -18154,7 +18154,7 @@ const TOPIC_ART = [
 var stepOf = {};   /* the steps on the page that is open: block id -> what to show */
 function noEmoji(t){ return String(t || '').replace(/^[\s\uFE0F\u200D\u{1F000}-\u{1FAFF}\u2190-\u2BFF]+/u, '').trim(); }
 function stepInfo(b, vk){
-  const t = noEmoji(b.title), m = t.match(/^(Practice(?:\s+[A-Z0-9])?)\s*[:.\u2013\u2014-]\s*(.+)$/i), q = quizIdsIn(b.blocks), s = {id:b.id, b:b, quiz:q, name:m ? m[2] : t, tag:m ? m[1] : '', pic:'plan'};
+  const t = noEmoji(b.title), m = t.match(/^(Practice(?:\s+[A-Z0-9])?)\s*[:.\u2013\u2014-]\s*(.+)$/i), q = quizIdsIn(b.blocks), s = {id:b.id, b:b, quiz:q, name:tkNoCount(m ? m[2] : t), tag:m ? m[1] : '', pic:'plan'};
   const L = m && (m[1].match(/\s([A-Z])$/i) || [])[1];
   s.pic = L && /[abc]/i.test(L) ? L.toLowerCase() : /^lesson/i.test(t) ? 'lesson' : q.length || m ? 'test' : /slide|review|handout/i.test(t) ? 'slides' : /answer|key/i.test(t) ? 'key' : /overview/i.test(t) ? 'plan' : 'words';
   return s;

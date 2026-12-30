@@ -75,5 +75,6 @@ test('nothing scrolls sideways or gets too small to tap', async () => {
 
 test('a title with a number of words is shown without the number', async () => {
   const { page, close } = await openApp({ course: course() });
-  assert.deepEqual(await page.evaluate(() => ['13 high-impact words and phrases', '02 Getting Up', '3 types of question'].map(tkNoCount)), ['High-impact words and phrases', '02 Getting Up', '3 types of question']); await close();
+  assert.deepEqual(await page.evaluate(() => ['13 high-impact words and phrases', '02 Getting Up', '3 types of question'].map(tkNoCount)), ['High-impact words and phrases', '02 Getting Up', '3 types of question']);
+  assert.equal(await page.evaluate(() => stepInfo({ id: 'x', title: '✨ 13 high-impact words and phrases', blocks: [] }, true).name), 'High-impact words and phrases'); await close();
 });
