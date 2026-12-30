@@ -105,11 +105,11 @@ test('a song opens alone with its words and answers; its own name is used', asyn
   s.blocks = [{ id: 'pic', type: 'image', imgKey: 'https://example.test/p.png', label: '' }, { id: 's1', type: 'audio', label: 'Hand in Hand', url: 'https://example.test/s1.mp3' }, { id: 'w1', type: 'text', text: 'Sunday morning, the radio is on' }, { id: 'k1', type: 'toggle', title: 'Answer key', open: false, blocks: [{ id: 'k1t', type: 'text', text: 'chop' }] },
     { id: 's2', type: 'toggle', title: 'Second Song', open: false, blocks: [{ id: 's2a', type: 'audio', label: 'x', url: 'https://example.test/s2.mp3' }, { id: 'w2', type: 'text', text: 'Other words here' }] }];
   const { page, close } = await lib({ course: c }); assert.deepEqual(titles((await groups(page)).listen.filter((x) => x.u === 'Food for Thought')), ['Hand in Hand', 'Second Song', 'Watermelon Sugar', 'Lemon Tree', 'Sugar', 'I Heard It Through the Grapevine']);
-  await page.locator('.sgc', { hasText: 'Hand in Hand' }).click(); await page.locator('.sg').waitFor(); let t = await page.locator('.sg-body').innerText();
+  await page.locator('.sgc', { hasText: 'Hand in Hand' }).click(); await page.locator('.sg').waitFor(); await page.evaluate(() => songTab('lyrics')); let t = await page.locator('#sgBody').innerText();
   assert.match(t, /Sunday morning/); assert.match(t, /Answer key/); assert.doesNotMatch(t, /Other words/); assert.equal(await page.locator('.sg .xp').count(), 1); assert.equal(await page.locator('.sg [data-bid="pic"]').count(), 0);
-  await page.getByText('Answer key').click(); assert.match(await page.locator('.sg-body').innerText(), /chop/);
+  await page.getByText('Answer key').click(); assert.match(await page.locator('#sgBody').innerText(), /chop/);
   await page.locator('.search-back').click(); await page.locator('.sgc', { hasText: 'Second Song' }).click(); await page.locator('.sg').waitFor(); assert.equal(await page.locator('.sg h1').innerText(), 'Second Song');
-  t = await page.locator('.sg-body').innerText(); assert.match(t, /Other words here/); assert.doesNotMatch(t, /Sunday morning/);
+  t = await page.locator('#sgBody').innerText(); assert.match(t, /Other words here/); assert.doesNotMatch(t, /Sunday morning/);
   await page.locator('.search-back').click(); assert.deepEqual(await at(page), LIB);
   await close();
 });

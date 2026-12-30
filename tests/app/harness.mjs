@@ -59,6 +59,7 @@ export async function openApp({ profile = profileWith(), course = makeCourse(), 
       let a = replies[body.action]; if (typeof a === 'function') a = await a(body, calls);
       if (a === undefined && body.action === 'me') a = { profile };
       if (a === undefined && body.action === 'chat') return r.fulfill({ status: 404, json: {} });
+      if (fn === 'songs') a = replies.words || { words: '', timed: '' };
       if (a === undefined && fn === 'push') a = { ok: true };
       if (a === undefined && ['msgSeen', 'pushSave', 'pushDrop', 'logout'].includes(body.action)) a = { ok: true };
       if (a === undefined) { problems.push('No answer for ' + fn + ' ' + JSON.stringify(body).slice(0, 200)); return r.fulfill({ status: 500, json: {} }); }
