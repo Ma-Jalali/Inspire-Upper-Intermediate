@@ -25,9 +25,9 @@ test('a unit tells about itself first, then shows its parts', async () => {
 
 test('each topic is a card with its picture, where it comes from and its steps in order', async () => {
   const { page, close } = await at(V); const t = page.locator('.tpc');
-  assert.equal(await t.count(), 2); assert.deepEqual(await t.locator('h2').allInnerTexts(), ['Talking about Change', 'Dare to Disagree']); assert.match(await t.nth(0).innerText(), /Group 1 of 2/);
+  assert.equal(await t.count(), 2); assert.deepEqual(await t.locator('h2').allInnerTexts(), ['Talking about Change', 'Dare to Disagree']); assert.match(await t.nth(0).innerText(), /Group 1/);
   assert.match(await t.nth(0).locator('.tpc-h img').getAttribute('src'), /topics\/change\.webp/); assert.match(await t.nth(0).locator('.src').innerText(), /Change verbs[\s\S]*Coursebook, pages 69 and 70, Exercises B and C/); assert.equal(await t.locator('.b-image').count(), 0);
-  assert.deepEqual(await t.nth(0).locator('.stp-t').allInnerTexts(), ['Lesson', 'What does it mean?', 'Complete the sentences']); assert.match(await t.nth(0).locator('.stp').nth(2).innerText(), /Practice B, 4 questions/);
+  assert.deepEqual(await t.nth(0).locator('.stp-t').allInnerTexts(), ['Lesson', 'What does it mean?', 'Complete the sentences']); assert.match(await t.nth(0).locator('.stp').nth(2).innerText(), /Practice B$/);
   assert.equal(await page.locator('#pageToc').isVisible(), false); await close();
 });
 
@@ -39,12 +39,10 @@ test('the list of topics jumps to a topic and shows how far you are', async () =
   await close();
 });
 
-test('opening the lesson ticks it, and the way on goes to the next step', async () => {
-  const { page, close } = await at(V); const s = page.locator('.tpc').nth(0).locator('.stp');
-  assert.match(await s.nth(0).innerText(), /Start/); await s.nth(0).locator('.toggle-head').click();
-  await page.waitForFunction(() => document.querySelector('.stp').classList.contains('ok')); assert.match(await page.locator('.tpc-p').nth(0).innerText(), /1 of 3/); assert.match(await s.nth(1).innerText(), /Next/);
-  await s.nth(0).locator('.stp-n').click(); await page.waitForFunction(() => { const l = document.querySelectorAll('.stp'); return !l[0].classList.contains('open') && l[1].classList.contains('open'); }); assert.match(await s.nth(1).innerText(), /Question 0/);
-  await page.evaluate(() => { quizScores.qa1 = [{ c: 2, t: 3 }]; topicSync(); }); assert.match(await s.nth(1).innerText(), /2 of 3 correct/); assert.match(await page.locator('.tpc-p').nth(0).innerText(), /2 of 3/);
+test('opening the lesson ticks it; there are no numbers and no "Next"', async () => {
+  const { page, close } = await at(V); const s = page.locator('.tpc').nth(0).locator('.stp'), none = /\bNext\b|\bStart\b|\d+ (steps|words|questions)|\d of \d/; assert.doesNotMatch(await page.locator('.tpc').nth(0).innerText(), none);
+  await s.nth(0).locator('.toggle-head').click(); await page.waitForFunction(() => document.querySelector('.stp').classList.contains('ok')); assert.doesNotMatch(await page.locator('.tpc').nth(0).innerText(), none);
+  await page.evaluate(() => { quizScores.qa1 = [{ c: 2, t: 3 }]; topicSync(); }); assert.match(await s.nth(1).innerText(), /2 of 3 correct/); await page.evaluate(() => { quizScores.qb1 = quizScores.qc1 = [{ c: 2, t: 2 }]; topicSync(); }); assert.match(await page.locator('.tpc-p').nth(0).innerText(), /Finished/);
   await close();
 });
 
@@ -75,6 +73,6 @@ test('nothing is cut off, too small or sideways', async () => {
 test('dark mode keeps every line readable', async () => {
   for (const s of [['u8'], V]) { const { page, close } = await at(s, { dark: true }); if (s.length === 1) await page.locator('.abu .toggle-head').click(); else await page.locator('.stp .toggle-head').first().click(); await page.waitForTimeout(500);
     const bad = await page.evaluate(() => { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = (v) => { c.clearRect(0, 0, 1, 1); c.fillStyle = v; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; }, lum = (v) => { const [r, g, b] = v.map((x) => { x /= 255; return x <= 0.04 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-      return [...document.querySelectorAll('.stp-t,.stp-s,.tpr b,.src b,.lrn h3,.lrn li,.tpc-b .b-text,.stp-n b,.utb-t,.unt-done,[class*=utab] span')].filter((e) => e.offsetHeight).map((e) => { let b = e; while (b && rgb(getComputedStyle(b).backgroundColor)[3] < 200) b = b.parentElement; const x = lum(rgb(getComputedStyle(e).color)), y = lum(b ? rgb(getComputedStyle(b).backgroundColor) : [8, 10, 20]); return [(Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), e.className + ' ' + e.textContent.slice(0, 20)]; }).filter((r) => r[0] < 4.5); });
+      return [...document.querySelectorAll('.stp-t,.stp-s,.tpr b,.src b,.lrn h3,.lrn li,.tpc-b .b-text,.utb-t,.unt-done,[class*=utab] span')].filter((e) => e.offsetHeight).map((e) => { let b = e; while (b && rgb(getComputedStyle(b).backgroundColor)[3] < 200) b = b.parentElement; const x = lum(rgb(getComputedStyle(e).color)), y = lum(b ? rgb(getComputedStyle(b).backgroundColor) : [8, 10, 20]); return [(Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), e.className + ' ' + e.textContent.slice(0, 20)]; }).filter((r) => r[0] < 4.5); });
     assert.deepEqual(bad, []); await close(); }
 });

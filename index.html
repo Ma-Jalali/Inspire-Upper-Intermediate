@@ -209,7 +209,6 @@
   .pt-art{display:none;}
   .ri{display:none;}
   .hub-art,.gm-art,.snd-wm{display:none;}
-  .rd-hl-lab{display:none;}
   html #app .pod-icon, html[data-theme="dark"] #app .flash-banner-icon.pod-icon{background:linear-gradient(140deg,#D58BFF,#A24DF0 55%,#7A2AD0) !important;color:#fff;}
   html:not([data-theme="dark"]) #app .flash-banner-icon.pod-icon.has-ri{background:none !important;}
   html #app .pod-banner .flash-banner-txt{padding-right:112px;}
@@ -6281,50 +6280,6 @@
   html[data-theme="dark"] #app .xc-score.perfect{color:#FFC76B;background:rgba(245,166,35,0.16);}
   html[data-theme="dark"] #app .xc-join{background:#1E2438;color:var(--xc-soft);}
 
-  /* ---- tabs inside a page (view mode): one card, a tinted tab strip and a sliding accent underline ---- */
-  html #app .tabs-v2{margin:8px 0 16px;}
-  html #app .tabs-v2 .tabs-hint{display:flex;align-items:center;gap:6px;margin:0 6px 8px;font-family:var(--font-head);font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink-soft);}
-  html #app .tabs-v2 .tabs-hint-ico{width:15px;height:15px;flex-shrink:0;color:var(--crimson);transform-origin:40% 20%;animation:tabsTap 3s ease-in-out infinite;}
-  @keyframes tabsTap{0%,72%,100%{transform:rotate(0) translateY(0);}80%{transform:rotate(-8deg) translateY(-1.5px);}88%{transform:rotate(0) translateY(1px);}}
-  html #app .tabs-v2 .tabs-dots{margin-left:auto;display:flex;align-items:center;gap:4px;}
-  html #app .tabs-v2 .tabs-dots i{width:6px;height:6px;border-radius:3px;background:rgba(118,118,128,0.28);transition:width .35s cubic-bezier(.32,.72,0,1), background .3s ease;}
-  html #app .tabs-v2 .tabs-dots i.on{width:16px;background:var(--crimson);}
-  html #app .tabs-v2 .tabs-card{position:relative;border-radius:20px;overflow:hidden;background:var(--surface);
-    box-shadow:0 1px 2px rgba(10,16,40,0.05), 0 16px 32px -24px rgba(10,16,40,0.45), inset 0 0 0 1px var(--hair);}
-  html #app:not(.editing) .tabs-v2 .tabs-bar{position:relative;display:flex;align-items:stretch;width:100%;max-width:100%;gap:0;padding:0;margin:0;border-radius:0;overflow:visible;
-    background:linear-gradient(180deg,rgba(118,118,128,0.07),rgba(118,118,128,0.035));box-shadow:inset 0 -1px 0 var(--hair);}
-  html #app:not(.editing) .tabs-v2 .tab-pill{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;
-    padding:13px 10px 14px;margin:0;border:none;border-radius:0;opacity:1;cursor:pointer;background:none;box-shadow:none;
-    font-family:var(--font-head);font-size:14px;font-weight:600;letter-spacing:-0.005em;color:var(--ink-soft);
-    transition:color .25s ease, background .25s ease;-webkit-tap-highlight-color:transparent;}
-  html #app:not(.editing) .tabs-v2 .tab-pill + .tab-pill::before{content:'';position:absolute;left:0;top:30%;bottom:30%;width:1px;background:var(--hair);}
-  html #app:not(.editing) .tabs-v2 .tab-pill:not(.on):active{background:rgba(118,118,128,0.08);}
-  @media (hover:hover){ html #app:not(.editing) .tabs-v2 .tab-pill:not(.on):hover{color:var(--ink);} }
-  html #app:not(.editing) .tabs-v2 .tab-pill.on{color:var(--ink);font-weight:700;background:linear-gradient(180deg,rgba(var(--accent-rgb),0),rgba(var(--accent-rgb),0.05));}
-  html #app .tabs-v2 .tabs-ind{position:absolute;left:calc(100% / var(--n) * var(--i));bottom:0;width:calc(100% / var(--n));height:3px;pointer-events:none;z-index:1;}
-  html #app .tabs-v2 .tabs-ind::after{content:'';position:absolute;left:22%;right:22%;bottom:0;height:3px;border-radius:3px 3px 0 0;
-    background:linear-gradient(90deg,var(--crimson),var(--gold-bright,var(--crimson)));box-shadow:0 -2px 8px rgba(var(--accent-rgb),0.35);}
-  html #app .tabs-v2 .tab-pill.nudge .tab-pill-label::after{content:'';display:inline-block;width:6px;height:6px;margin-left:6px;vertical-align:2px;border-radius:50%;background:var(--crimson);
-    animation:tabsNudge 2s ease-out infinite;}
-  @keyframes tabsNudge{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0.45);}70%,100%{box-shadow:0 0 0 6px rgba(var(--accent-rgb),0);}}
-  html #app .tabs-v2 .tabs-body{position:relative;padding:16px 16px 12px;}
-  html #app .tabs-v2 .tabs-body > .block-tabpage{padding-top:0;padding-bottom:0;}
-  html #app .tabs-v2 .tabs-body .tabpage-body > .block:first-child{padding-top:0;margin-top:0;}
-  html #app .tabs-v2 .tabs-foot{display:flex;justify-content:flex-end;margin-top:8px;padding-top:10px;border-top:1px solid var(--hair);}
-  html #app .tabs-v2 .tabs-next{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border:none;border-radius:999px;cursor:pointer;background:none;
-    font-family:var(--font-head);font-size:12.5px;font-weight:600;color:var(--ink-soft);transition:background .2s ease, transform .2s var(--v-spring,ease);}
-  html #app .tabs-v2 .tabs-next:active{transform:scale(.97);background:rgba(118,118,128,0.08);}
-  html #app .tabs-v2 .tabs-next b{font-weight:700;color:var(--ink);}
-  html #app .tabs-v2 .tabs-next i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
-    font-size:13px;color:#fff;background:var(--crimson);box-shadow:0 4px 10px -4px rgba(var(--accent-rgb),0.7);}
-  html #app .tabs-v2 .tabs-next i:first-child{margin-right:2px;}
-  html[data-theme="dark"] #app .tabs-v2 .tabs-card{background:#161C2E;box-shadow:0 16px 32px -24px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.08);}
-  html[data-theme="dark"] #app:not(.editing) .tabs-v2 .tabs-bar{background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.025));box-shadow:inset 0 -1px 0 rgba(255,255,255,0.07);}
-  html[data-theme="dark"] #app:not(.editing) .tabs-v2 .tab-pill.on{color:#fff;background:linear-gradient(180deg,rgba(var(--accent-rgb),0),rgba(var(--accent-rgb),0.10));}
-  html[data-theme="dark"] #app:not(.editing) .tabs-v2 .tab-pill + .tab-pill::before{background:rgba(255,255,255,0.08);}
-  html[data-theme="dark"] #app .tabs-v2 .tabs-foot{border-top-color:rgba(255,255,255,0.07);}
-  html[data-theme="dark"] #app .tabs-v2 .tabs-next b{color:#fff;}
-  @media (prefers-reduced-motion: reduce){ html #app .tabs-v2 .tabs-hint-ico, html #app .tabs-v2 .tab-pill.nudge .tab-pill-label::after{animation:none;} }
 
   /* ================= v80: one signature red + visual polish ================= */
   /* Extra Collocations now uses the same bright accent gradient as the quiz badges and buttons (--g-crimson) */
@@ -6417,8 +6372,6 @@
   html #app .rv-say{flex-shrink:0;width:44px;height:44px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--rd);background:color-mix(in srgb,var(--rm) 15%,transparent);transition:transform .2s var(--v-spring,ease);}
   html[data-theme="dark"] #app .rv-say{color:var(--rl);} .rv-say svg{width:21px;height:21px;} html #app .rv-say:active{transform:scale(.9);} html #app .rv-say.on{color:#fff;background:var(--rd);}
   /* on to the next tab */
-  html #app .rd-next{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:54px;margin:14px 0 4px;border:0;border-radius:18px;cursor:pointer;font:700 17px/1.2 var(--font-head);color:#fff;background:var(--g-crimson);box-shadow:0 14px 26px -16px rgba(var(--accent-rgb),.9);transition:transform .2s var(--v-spring,ease);}
-  html #app .rd-next:active{transform:scale(.98);} .rd-next svg{width:20px;height:20px;}
   /* the book's cover on the coloured card at the top */
   .rd-book{position:absolute;right:18px;top:18px;width:82px;height:104px;border-radius:4px 9px 9px 4px;overflow:hidden;transform:rotate(4deg);box-shadow:0 14px 22px -10px rgba(6,20,30,.6),0 0 0 1px rgba(255,255,255,.35);}
   .rd-book img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;} .rd-book::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,rgba(0,0,0,.16) 5px,transparent 11px);}
@@ -6426,8 +6379,6 @@
   @media (max-width:374px){ .rd-book{width:62px;height:80px;right:14px;} html #app .rd-hero:has(.rd-book) .xc-hero-title{font-size:23px;} html #app .rd-hero:has(.rd-book) .xc-hero-title,html #app .rd-hero:has(.rd-book) .xc-hero-kicker{padding-right:68px;} html #app .rd-hero:has(.rd-book) .xc-hero-chips{padding-right:0;} }
   /* the teacher's own meaning, first on the word card */
   .ws-own{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(var(--accent-rgb),.07);color:var(--ink);} .ws-own b{font-weight:700;}
-  html #app .rd-crumbs{margin:-2px 0 12px;}
-  html #app .rd-crumbs .breadcrumb{max-width:100%;}
   /* body text wraps normally. "text-wrap:pretty" made Safari on iPhone re-balance whole paragraphs,
      pushing words like "were" or "of" down to the next line although they fitted: ragged right edge,
      shorter lines and more scrolling. Headings keep text-wrap:balance. */
@@ -6572,7 +6523,6 @@
      group heading (the same treatment Unit 4's vocabulary groups use), then the words as flowing
      text with hairline dividers — no boxes, no shadows, no pills. Tapping a headword speaks it. */
   html #app .sheet-part:has(.vk-sec),
-  html #app .tabs-v2 .tabs-body:has(.vk-sec){padding-left:14px;padding-right:14px;}
   html #app .blocks .block.block-vksec{padding-top:2px;padding-bottom:2px;}
   html #app .blocks .block.block-vksec + .block.block-vksec{border-top:none;margin-top:14px;}
   /* section heading: coloured bar + bold title, like "Group 1 – ..." */
@@ -6663,7 +6613,6 @@
   html:not([data-theme="dark"]) #app .settings-card,
   html:not([data-theme="dark"]) #app .sheet-part,
   html:not([data-theme="dark"]) #app .toc-card,
-  html:not([data-theme="dark"]) #app .tabs-card,
   html:not([data-theme="dark"]) #app .cmt-box,
   html:not([data-theme="dark"]) #app .mc-add-card,
   html:not([data-theme="dark"]) #app .mc-stat,
@@ -7489,7 +7438,6 @@
   html:not([data-theme="dark"]) #app .b-reveal .rv-veil{background:#F5F6F9;box-shadow:inset 0 0 0 .5px rgba(60,60,67,0.08);}
   html:not([data-theme="dark"]) #app .b-reveal .rv-lines i{background:rgba(60,60,67,0.16);}
   /* the highlighter chip on a reading says what it opens */
-  html:not([data-theme="dark"]) #app .rd-hl-chip .rd-hl-lab{display:inline;}
   html:not([data-theme="dark"]) #app .rd-hl-chip{background:#fff;box-shadow:inset 0 0 0 .5px rgba(60,60,67,0.16), 0 1px 2px rgba(17,22,38,0.05);}
 
   /* ================= v111: answer choices show what you picked (light) ================= */
@@ -10480,7 +10428,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .prt-sub svg{width:14px;height:14px;flex:none;}
   html #app .prt-ok{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--sd);box-shadow:0 2px 6px rgba(17,22,38,.18);}
   html #app .prt-ok svg{width:16px;height:16px;}
-  html #app .prt-go{position:absolute;right:11px;bottom:11px;padding:6px 13px 7px;border-radius:99px;background:#fff;color:var(--sd);font:700 14px/1.2 var(--font-head);box-shadow:0 2px 8px rgba(17,22,38,.2);}
   html #app .prt.plain{min-height:92px;}
   html #app .prt.plain .prt-txt{width:78%;}
   html #app .prt-ic{position:absolute;right:16px;top:50%;width:54px;height:54px;margin-top:-27px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.24);}
@@ -10501,8 +10448,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .und i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--hair-strong,#B9BECC);color:transparent;}
   html #app .und i svg{width:14px;height:14px;}
   html #app .und.on i{background:#0A7C5B;color:#fff;box-shadow:none;}
-  html #app .nxp{margin:26px 0 8px;}
-  html #app .nxp h2{margin:0 4px 10px;font:700 21px/1.2 var(--font-display);letter-spacing:-.02em;color:var(--ink);text-align:left;}
   @media (prefers-reduced-motion:reduce){ html #app .prt{animation:none;opacity:1;} html #app .prt,html #app .prt > img,html #app .ptb button{transition:none;} }
   /* ---- topics, steps, stories and the unit's own video ---- */
   html.mh-on #toTopBtn{opacity:0;pointer-events:none;visibility:hidden;}
@@ -10532,7 +10477,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app#app .stp > .toggle-head{display:flex;align-items:center;gap:13px;min-height:78px;margin:0;padding:7px 12px 7px 9px;border:0;border-radius:24px;background:none;box-shadow:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--v-spring);}
   html #app#app .stp > .toggle-head::before,html #app#app .stp > .toggle-head::after{content:none;}
   html #app#app .stp > .toggle-head:active{transform:scale(.98);}
-  html #app#app .stp > .toggle-head:focus-visible,html #app .tpr button:focus-visible,html #app .stc button:focus-visible,html #app#app .stp-n:focus-visible{outline:3px solid var(--td,#1C46BE);outline-offset:2px;}
+  html #app#app .stp > .toggle-head:focus-visible,html #app .tpr button:focus-visible,html #app .stc button:focus-visible{outline:3px solid var(--td,#1C46BE);outline-offset:2px;}
   html #app#app .stp-i{flex:none;display:grid;place-items:center;width:70px;height:64px;border-radius:21px;background:var(--tl);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8);}
   html #app#app .stp-i img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(17,22,38,.2));transition:transform .45s var(--v-spring);}
   html #app#app .stp.open .stp-i img{transform:scale(1.1) rotate(-4deg);}
@@ -10541,7 +10486,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app#app .stp-s{display:block;margin-top:3px;font:400 14.5px/1.3 var(--font-head);color:var(--ink-soft);}
   html #app#app .stp-e{flex:none;display:grid;place-items:center;}
   html #app#app .stp-e i{font-style:normal;}
-  html #app#app .stp-now{padding:7px 14px 8px;border-radius:99px;background:var(--td);color:#fff;font:600 14.5px/1.2 var(--font-head);}
   html #app#app .stp-ok{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0A7C5B;color:#fff;} html #app#app .stp-ok svg{width:16px;height:16px;}
   html #app#app .stp-c{display:grid;place-items:center;width:30px;height:30px;color:var(--ink-soft);transition:transform .3s var(--v-spring);} html #app#app .stp-c svg{width:17px;height:17px;}
   html #app#app .stp.open .stp-c{transform:rotate(90deg);}
@@ -10551,8 +10495,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app#app .stp.open > .toggle-head .stp-t,html #app#app .stp.open > .toggle-head .stp-s,html #app#app .stp.open > .toggle-head .stp-c{color:var(--td);}
   html #app#app .stp > .toggle-body{padding:16px 14px 14px;margin:0;border:0;}
   html #app#app .stpp::before{content:none;} html #app#app .stpp{padding:14px 12px;margin-bottom:22px;}
-  html #app#app .stp-n{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;margin:18px 0 2px;padding:8px 16px 8px 10px;border:0;border-radius:22px;background:var(--td);color:#fff;text-align:left;cursor:pointer;box-shadow:0 14px 20px -14px var(--td);-webkit-tap-highlight-color:transparent;transition:transform .3s var(--v-spring);}
-  html #app#app .stp-n:active{transform:scale(.98);} html #app#app .stp-n img{width:48px;height:48px;} html #app#app .stp-n span{flex:1;min-width:0;} html #app#app .stp-n small{display:block;font:400 14px/1.3 var(--font-head);} html #app#app .stp-n b{display:block;font:600 17px/1.2 var(--font-head);overflow-wrap:break-word;} html #app#app .stp-n svg{width:18px;height:18px;flex:none;}
   /* the topics of the page, side by side */
   html #app .tpr{display:flex;gap:11px;margin:0 -16px 18px;padding:2px 16px 12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 16px;scrollbar-width:none;} html #app .tpr::-webkit-scrollbar{display:none;}
   html #app .tpr button{flex:1 0 152px;max-width:230px;display:flex;flex-direction:column;padding:6px 6px 12px;border:0;border-radius:24px;background:var(--card,#fff);color:var(--ink);text-align:left;cursor:pointer;scroll-snap-align:start;box-shadow:0 1px 2px rgba(17,22,38,.09), 0 14px 20px -16px var(--td);-webkit-tap-highlight-color:transparent;transition:transform .3s var(--v-spring);}
@@ -10578,7 +10520,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .b-embed.vid{margin:0 0 14px;padding:0;border:0;background:none;box-shadow:none;}
   html #app .vid .clip-landscape{position:relative;margin:0;border-radius:28px;overflow:hidden;background:radial-gradient(90% 120% at 74% 40%,rgba(255,255,255,.34),transparent 62%),linear-gradient(120deg,var(--td),var(--tc) 62%);box-shadow:0 1px 2px rgba(17,22,38,.12), 0 20px 30px -20px var(--td);}
   html #app .vid .plyr{border-radius:28px;} html #app .vid .plyr__poster{background-color:transparent;background-size:cover;background-position:50% 50%;} html #app .vid :is(.plyr,.plyr__video-wrapper,.plyr__poster-wrapper,video){background-color:transparent;} html #app .vid .plyr--playing,html #app .vid .plyr--playing .plyr__video-wrapper{background-color:#000;}
-  html #app .vid-t{position:absolute;z-index:2;left:0;right:0;top:0;padding:16px 18px 40px;color:#fff;text-align:left;pointer-events:none;transition:opacity .3s ease;} html #app .vid-t span{display:block;font:500 15px/1.3 var(--font-head);} html #app .vid-t b{display:block;font:700 24px/1.12 var(--font-display);font-size:min(24px,5.7vw);letter-spacing:-.025em;}
+  html #app .vid-t{position:absolute;z-index:2;left:0;right:0;top:0;padding:16px 18px 40px;color:#fff;text-align:left;pointer-events:none;transition:opacity .3s ease;} html #app .vid-t span{display:block;font:500 15px/1.3 var(--font-head);} html #app .vid-t b{max-width:62%;display:block;font:700 24px/1.12 var(--font-display);font-size:min(24px,5.7vw);letter-spacing:-.025em;}
   html #app .vid .plyr--playing ~ .vid-t{opacity:0;}
   html #app .vid .plyr:not(.plyr--playing) .plyr__control--overlaid{background:#fff !important;color:var(--td) !important;border:0;box-shadow:0 10px 26px -6px rgba(17,22,38,.45);} html #app .vid .plyr__control--overlaid svg{filter:none;}
   html #app#app .abu{margin-bottom:20px;} html #app#app .abu .stp{background:var(--card,#fff);box-shadow:0 1px 2px rgba(17,22,38,.08), 0 16px 24px -20px rgba(17,22,38,.4);}
@@ -10595,9 +10537,100 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html[data-theme="dark"] #app .src{color:#fff;} html[data-theme="dark"] #app .lrn{background:#202A42;} html[data-theme="dark"] #app .tpr-p u{background:var(--tc);}
   html[data-theme="dark"] #app#app#app .stp.open > .toggle-head :is(.stp-t,.stp-s,.stp-c){color:#fff;} html[data-theme="dark"] #app#app#app .stp.open > .toggle-head .stp-i{background:#161C2E;} html[data-theme="dark"] #app#app .stp-i{box-shadow:none;}
   html[data-theme="dark"] .mini-head.nice :is(.mh-back,.mh-top){color:#fff !important;} html[data-theme="dark"] .mh-seg i.on{background:#fff;}
-  @media (prefers-reduced-motion:reduce){ html #app :is(.stp > .toggle-head,.stp-i img,.stp-n,.tpr button,.stc-k,.stc-t button,.tpr-p u,.stp-c){transition:none;} }
+  @media (prefers-reduced-motion:reduce){ html #app :is(.stp > .toggle-head,.stp-i img,.tpr button,.stc-k,.stc-t button,.tpr-p u,.stp-c){transition:none;} }
+  /* ---- text tools: accordion, tabs, flip cards, cards, steps, timeline, key numbers ---- */
+  html #app :is(.tk,.tk-g,.tk-goal,.tk-box,.tk-one,.tk-vs,.tk-keep){--k:var(--td,#1C46BE);--kt:var(--td,#1C46BE);--kl:var(--tl,#E4ECFF);font:400 17px/1.55 var(--font-head);color:var(--ink);text-align:left;}
+  html[data-theme="dark"] #app :is(.tk,.tk-g,.tk-goal,.tk-box,.tk-one,.tk-vs,.tk-keep){--kt:#fff;--kl:#29344F;}
+  html #app#app :is(.tk,.tk-g,.tk-goal,.tk-box,.tk-one) button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  html #app :is(.tk,.tk-g,.tk-goal,.tk-box,.tk-one,.tk-vs) [hidden]{display:none !important;}
+  html #app#app :is(.tk,.tk-g,.tk-goal,.tk-box,.tk-one,.tk-vs) .b-text{margin:0;padding:0;font:inherit;color:inherit;text-align:left;border:0;background:none;box-shadow:none;}
+  html #app#app :is(.tk,.tk-g,.tk-goal,.tk-box,.tk-one,.tk-vs) p{margin:0 0 8px;padding:0;} html #app#app :is(.tk,.tk-g,.tk-goal,.tk-box,.tk-one,.tk-vs) .b-text > :last-child{margin-bottom:0;}
+  html #app :is(.tk,.tk-g,.tk-box,.tk-one,.tk-vs) button:focus-visible,html #app .tk-f:focus-visible{outline:3px solid var(--k);outline-offset:2px;}
+  html #app#app#app .tk-p > .block{margin:0;padding:0;} html #app#app#app :is(.tk-p,.stp > .toggle-body,.tk-page) > * + :is(.tk,.tk-g,.tk-box,.tk-one,.tk-goal,.block,[data-bid]){margin-top:16px;}
+  html #app#app :is(.stp > .toggle-body,.tk-page) .b-table:not(:has(th:nth-child(3))) .tcell{font-size:15.5px;line-height:1.45;}
+  html #app#app :is(.stp > .toggle-body,.tk-page) .bnr-body{font:400 16.5px/1.5 var(--font-head);text-align:left;} html #app#app :is(.stp > .toggle-body,.tk-page) .bnr-body :is(i,em){font-family:inherit;}
+  html[data-theme="dark"] #app .tk-page{--tl:#29344F !important;}
+  html #app .tk-ct{display:block;margin:0 0 5px;font:600 17px/1.3 var(--font-head);letter-spacing:-.008em;color:var(--ink);overflow-wrap:break-word;}
+  html #app :is(.tk,.tk-box) small{display:block;margin:0 0 2px;font:500 14px/1.3 var(--font-head);color:var(--ink-soft);}
+  /* what the lesson is for */
+  html #app .tk-goal{padding:2px 4px 4px;} html #app .tk-goal > b{display:block;margin:0 0 5px;font:700 20px/1.2 var(--font-display);letter-spacing:-.02em;color:var(--kt);}
+  html #app .tk-goal ul{margin:4px 0 8px;padding:0;list-style:none;} html #app .tk-goal li{display:flex;gap:10px;margin:0;padding:5px 0;} html #app .tk-goal li > i{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--kl);color:var(--kt);} html #app .tk-goal li svg{width:13px;height:13px;}
+  /* accordion */
+  html #app .tk-i{border-bottom:1.5px solid var(--kl);} html #app .tk-i:last-child{border-bottom:0;}
+  html #app#app .tk .tk-h{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:0;padding:10px 2px;border-radius:14px;color:var(--ink);scroll-margin-top:90px;}
+  html #app .tk-n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--kl);color:var(--kt);font:700 16px/1 var(--font-head);transition:transform .35s var(--v-spring);}
+  html #app .tk-t{flex:1;min-width:0;} html #app .tk-t b{display:block;font:600 17.5px/1.28 var(--font-head);letter-spacing:-.01em;overflow-wrap:break-word;}
+  html #app .tk-pl{position:relative;flex:none;width:32px;height:32px;border-radius:11px;box-shadow:inset 0 0 0 1.5px var(--kl);transition:transform .35s var(--v-spring);} html #app .tk-pl::before,html #app .tk-pl::after{content:'';position:absolute;left:10px;top:15px;width:12px;height:2px;border-radius:2px;background:var(--kt);} html #app .tk-pl::after{transform:rotate(90deg);transition:transform .3s ease;}
+  html #app .tk-i.open > .tk-h .tk-pl{background:var(--k);box-shadow:none;} html #app .tk-i.open > .tk-h > .tk-pl::before,html #app .tk-i.open > .tk-h > .tk-pl::after{background:#fff;} html #app .tk-i.open > .tk-h > .tk-pl::after{transform:none;}
+  html #app .tk-i.open > .tk-h > .tk-n{background:var(--k);color:#fff;} html #app#app .tk .tk-h:active .tk-n{transform:scale(.9);}
+  html #app .tk-acc > .tk-i > .tk-p{padding:2px 0 18px;}
+  html #app .tk-les{margin-top:14px;border-top:1.5px solid var(--kl);} html #app .tk-les > .tk-i > .tk-p{padding:4px 0 24px;}
+  html #app#app .stp > .toggle-body:has(> .tk-les){padding:16px 12px 6px;}
+  html #app .tk-ask{padding:2px 14px;border-radius:20px;background:var(--bg,#F3F5FA);} html #app .tk-ask > .tk-i{border-color:rgba(120,130,155,.2);} html #app .tk-ask .tk-t b{font-size:17px;font-weight:500;} html #app .tk-ask .tk-i.open .tk-t b{font-weight:600;}
+  html #app .tk-ask .tk-pl{box-shadow:none;background:var(--kl);}
+  html[data-theme="dark"] #app .tk-ask{background:#202A42;}
+  /* tabs: a marker glides from one to the next */
+  html #app .tk-bar{display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:20px;background:var(--kl);}
+  html #app#app .tk .tk-bar button{position:relative;isolation:isolate;flex:1 1 auto;min-height:44px;padding:8px 12px;border-radius:15px;font:500 16px/1.2 var(--font-head);text-align:center;color:var(--kt);}
+  html #app .tk-m{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--k);} html #app#app .tk .tk-bar button[aria-selected="true"]{color:#fff;font-weight:600;}
+  html #app .tk-across > .tk-pans{padding:16px 4px 2px;}
+  html #app .tk-side{display:grid;grid-template-columns:minmax(92px,34%) minmax(0,1fr);align-items:stretch;border-radius:22px;background:var(--kl);padding:5px;}
+  html #app .tk-rail{display:flex;flex-direction:column;gap:2px;padding-right:5px;min-width:0;}
+  html #app#app .tk .tk-rail button{position:relative;isolation:isolate;display:flex;align-items:center;min-height:46px;padding:8px 6px 8px 10px;border-radius:16px;font:500 15.5px/1.2 var(--font-head);color:var(--kt);overflow-wrap:anywhere;hyphens:auto;}
+  html #app .tk-rail button span{min-width:0;} html #app#app .tk .tk-rail button[aria-selected="true"]{color:#fff;font-weight:600;}
+  html #app .tk-side > .tk-pans{min-width:0;padding:15px 14px 16px;border-radius:18px;background:var(--card,#fff);}
+  html #app .tk-w{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;} html #app .tk-w b{min-width:0;padding-top:6px;font:700 22px/1.14 var(--font-display);letter-spacing:-.022em;color:var(--ink);overflow-wrap:break-word;}
+  html #app#app .tk-w .tk-say{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-3px 0 0;border-radius:50%;background:var(--kl);color:var(--kt);} html #app .tk-say svg{width:21px;height:21px;} html #app#app .tk-w .tk-say.on{background:var(--k);color:#fff;}
+  html #app .tk-tag{display:inline-block;margin:4px 0 0;font:500 14.5px/1.3 var(--font-head);color:var(--ink-soft);}
+  html #app#app .tk-p p.tk-def{margin-top:8px;} html #app#app :is(.tk-one,.tk-side) p.tk-ex{margin-top:10px;padding-left:12px;border-left:3px solid var(--k);} html #app .tk-ex mark,html #app .tk-ex mark.hl{background:none !important;color:inherit !important;font-weight:600;padding:0;}
+  html #app .tk-phr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;} html #app .tk-phr span{padding:5px 11px 6px;border-radius:13px;background:var(--kl);color:var(--kt);font:400 15.5px/1.3 var(--font-head);}
+  html #app .tk-one{padding:14px 16px;border-radius:20px;background:var(--card,#fff);box-shadow:inset 0 0 0 5px var(--kl);}
+  html #app .tk-sw{display:flex;gap:16px;margin:0 2px 8px;} html #app#app .tk-g .tk-sw button{min-height:44px;padding:4px 2px;font:500 15.5px/1.2 var(--font-head);color:var(--ink-soft);} html #app#app .tk-g .tk-sw button[aria-pressed="true"]{color:var(--kt);font-weight:600;box-shadow:inset 0 -3px 0 -0.5px var(--kt);}
+  /* flip cards */
+  html #app .tk-fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;} html #app .tk-f{perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:20px;}
+  html #app .tk-fi{display:grid;height:100%;min-height:132px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);} html #app .tk-f[aria-pressed="true"] .tk-fi{transform:rotateY(180deg);}
+  html #app :is(.tk-ff,.tk-fb){grid-area:1/1;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:14px;border-radius:20px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow-wrap:break-word;}
+  html #app .tk-ff{background:var(--k);color:#fff;} html #app .tk-ff b{font:700 20px/1.15 var(--font-display);letter-spacing:-.02em;} html #app .tk-fb{transform:rotateY(180deg);background:var(--kl);color:var(--ink);font-size:16px;line-height:1.4;}
+  /* cards, key numbers, steps, timeline, show more */
+  html #app .tk-card{display:grid;gap:10px;} html #app .tk-card > .tk-c{padding:15px 16px;border-radius:20px;background:var(--kl);} html #app .tk-card .tk-ct{color:var(--kt);}
+  html #app .tk-num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;} html #app .tk-num .tk-c{padding:15px 16px;border-radius:20px;background:var(--kl);} html #app .tk-num .tk-ct{font:700 36px/1 var(--font-display);letter-spacing:-.03em;color:var(--kt);}
+  html #app .tk-e{position:relative;display:flex;gap:12px;padding-bottom:16px;} html #app .tk-e:last-child{padding-bottom:0;} html #app .tk-e::before{content:'';position:absolute;left:21px;top:36px;bottom:-6px;width:3px;border-radius:3px;background:var(--kl);} html #app .tk-e:last-child::before{content:none;}
+  html #app#app .tk .tk-d{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;margin:-6px 0 0;} html #app .tk-d i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--k);color:#fff;font:700 16px/1 var(--font-head);} html #app .tk-e.ok .tk-d i{background:#0A7C5B;} html #app .tk-d svg{width:15px;height:15px;}
+  html #app .tk-eb{flex:1;min-width:0;padding-top:3px;} html #app .tk-time .tk-e::before{left:9px;top:20px;bottom:-4px;} html #app#app .tk-time .tk-d{width:21px;height:21px;margin:5px 0 0;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 5px var(--kl);}
+  html #app .tk-more > div + .tk-mr{margin-top:12px;} html #app .tk-mr > div + div{margin-top:12px;} html #app#app .tk-mb{border:0;font-family:var(--font-head);font-size:16px;cursor:pointer;min-height:46px;margin-top:10px;padding:8px 18px;border-radius:16px;background:var(--kl);color:var(--kt);font-weight:600;}
+  /* a rule */
+  html #app#app#app .rv-more{margin:14px 0 4px 22px;background:#EDF1F7;color:var(--rd,#1C46BE);} html[data-theme="dark"] #app#app#app .rv-more{background:#29344F;color:#fff;}
+  html[data-theme="dark"] #app#app .tk-ex b{color:#fff !important;}
+  html #app .vid-t b.long{font-size:18px;} html #app .tk-w b.long{padding-top:9px;font-size:18px;hyphens:auto;}
+  html #app#app .tk-rule p.tk-def{margin:0 0 12px;font-weight:500;font-size:18px;line-height:1.4;} html #app .tk-form{margin:0 0 6px;padding:11px 14px 12px;border-radius:16px;background:var(--kl);} html #app .tk-form small{color:var(--kt) !important;}
+  html #app .tk-use{padding:9px 0;} html #app .tk-use + .tk-use{border-top:1px solid rgba(120,130,155,.22);} html #app .tk-use > b:first-child:not(:only-child){display:block;font-weight:600;} html #app .tk-use strong{display:block;color:var(--kt) !important;font-weight:600 !important;}
+  html #app .tk-line{padding:5px 0;} html #app .tk-clue{margin-top:8px;} html #app .tk-clue .tk-phr{margin-top:6px;}
+  html #app .tk-box{padding:2px;} html #app#app .tk-box p.tk-def:last-child{margin:10px 0 0;}
+  /* two things side by side */
+  html #app .tk-vr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px;} html #app .tk-vt{margin-bottom:12px;} html #app#app .tk-vr > *{padding:11px 12px 12px !important;border-radius:16px !important;font-size:16.5px !important;line-height:1.42 !important;overflow-wrap:break-word;}
+  html #app#app .tk-vr > .tk-vh{font-weight:600;line-height:1.25 !important;color:#fff !important;}
+  html #app#app .tone-a{background:#E4ECFF !important;} html #app#app .tone-b{background:#D9F4EA !important;} html #app#app .tone-c{background:#EBE4FB !important;} html #app#app .tone-d{background:#FFEBD3 !important;}
+  html #app#app .tk-vh.tone-a{background:#1C46BE !important;} html #app#app .tk-vh.tone-b{background:#08684C !important;} html #app#app .tk-vh.tone-c{background:#6A3FC0 !important;} html #app#app .tk-vh.tone-d{background:#9A4B05 !important;}
+  html[data-theme="dark"] #app#app .tone-a:not(.tk-vh){background:#1E2E57 !important;} html[data-theme="dark"] #app#app .tone-b:not(.tk-vh){background:#133E33 !important;} html[data-theme="dark"] #app#app .tone-c:not(.tk-vh){background:#33275A !important;} html[data-theme="dark"] #app#app .tone-d:not(.tk-vh){background:#4A2F14 !important;}
+  /* mistakes */
+  html #app .tk-fixes{display:grid;gap:10px;margin-top:8px;} html #app .tk-fix{padding:13px 14px;border-radius:20px;background:var(--bg,#F3F5FA);} html[data-theme="dark"] #app .tk-fix{background:#202A42;}
+  html #app :is(.tk-ok,.tk-no){display:flex;gap:10px;align-items:flex-start;padding:3px 0;} html #app :is(.tk-ok,.tk-no) > span{flex:1;min-width:0;} html #app :is(.tk-ok,.tk-no) > i{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:#0A7C5B;color:#fff;font:700 13px/1 var(--font-head);} html #app .tk-no > i{background:#C23A2B;} html #app .tk-ok svg{width:13px;height:13px;}
+  html #app#app .tk-fix button{min-height:44px;margin:8px 0 0 34px;padding:8px 15px;border-radius:15px;background:var(--kl);color:var(--kt) !important;font:600 15.5px/1.2 var(--font-head);} html #app .tk-okb{margin-top:6px;}
+  /* a story in parts */
+  html #app .tk-off{display:none !important;} html #app .tk-keep{--k:var(--rd);display:flex;gap:10px;margin:14px 0 6px;} html #app .tk-keep button{min-height:54px;padding:10px 20px;border:0;border-radius:20px;font:600 17px/1.2 var(--font-head);cursor:pointer;-webkit-tap-highlight-color:transparent;} html #app .tk-keep .k{flex:1;background:var(--rd);color:#fff;} html #app .tk-keep .a{background:var(--card,#fff);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);} html #app .tk-keep button:active{transform:scale(.98);}
+  /* the teacher chooses how it is shown */
+  .tk-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;font:500 14px/1.2 var(--font-head);color:var(--ink-soft);} .tk-pick button{min-height:44px;padding:6px 13px;border:0;border-radius:14px;background:rgba(120,130,155,.14);color:var(--ink);font:500 14.5px/1.2 var(--font-head);cursor:pointer;} .tk-pick button.on{background:#1C46BE;color:#fff;}
+  html[data-textsize="large"] #app .tk-side{grid-template-columns:minmax(0,1fr);} html[data-textsize="large"] #app .tk-rail{flex-direction:row;flex-wrap:wrap;padding:0 0 5px;} html[data-textsize="large"] #app .tk-fs{grid-template-columns:minmax(0,1fr);}
+  @media (prefers-reduced-motion:reduce){ html #app :is(.tk-fi,.tk-pl,.tk-pl::after,.tk-n){transition:none;} }
+  /* ---- the way back: one line at the top that says where you are ---- */
+  html #app .uhd-top{gap:9px;min-height:44px;margin-bottom:12px;}
+  html #app#app .uhd-top .page-back{flex:none;display:grid;place-items:center;width:44px;height:44px;max-width:none;padding:0;border-radius:50%;}
+  html #app .trl{flex:1;min-width:0;display:flex;align-items:center;gap:1px;font:500 16px/1.2 var(--font-head);white-space:nowrap;overflow:hidden;} html #app .trl button{flex:none;min-height:44px;padding:0 5px;border:0;background:none;color:var(--ink-soft);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;} html #app .trl button:focus-visible{outline:3px solid #1C46BE;outline-offset:-3px;border-radius:10px;}
+  html #app .trl.far{font-size:14.5px;} html #app .trl.far :is(button,b){padding-left:3px;padding-right:3px;} html #app .trl b{min-width:0;padding:0 5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;} html #app .trl svg{flex:none;width:13px;height:13px;color:var(--ink-soft);opacity:.7;}
+  html #app#app .uhd-top .fav-btn{display:grid;place-items:center;width:44px;height:44px;min-width:0;padding:0;border-radius:50%;font-size:20px;line-height:1;}
+  html #app :is(.stp-s,.prt-sub,.tpc-p,.scn-parts):empty{display:none;}
   /* ---- songs: a bright player. The song's own picture lights the whole page, and everything sits on glass over it ---- */
-  .sg,.sgc,.sg-up{--st:var(--sd);--sb:color-mix(in srgb,var(--sc) 14%,#fff);--gl:rgba(255,255,255,.74);--ln:rgba(110,125,155,.26);} html[data-theme="dark"] :is(.sg,.sgc,.sg-up){--st:color-mix(in srgb,var(--sc) 50%,#fff);--sb:color-mix(in srgb,var(--sc) 24%,transparent);--gl:rgba(24,28,44,.72);}
+  .sg,.sgc{--st:var(--sd);--sb:color-mix(in srgb,var(--sc) 14%,#fff);--gl:rgba(255,255,255,.74);--ln:rgba(110,125,155,.26);} html[data-theme="dark"] :is(.sg,.sgc){--st:color-mix(in srgb,var(--sc) 50%,#fff);--sb:color-mix(in srgb,var(--sc) 24%,transparent);--gl:rgba(24,28,44,.72);}
   .sg{position:relative;isolation:isolate;padding-bottom:30px;font:400 17px/1.5 var(--font-head);color:var(--ink);}
   .sg-bg{position:absolute;z-index:-1;left:-16px;right:-16px;top:-150px;height:860px;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,var(--s2),var(--sc));opacity:.62;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent);} .sg-bg img{position:absolute;left:-15%;top:-5%;width:130%;height:100%;object-fit:cover;filter:blur(46px) saturate(1.7) brightness(1.18);opacity:.8;} html[data-theme="dark"] .sg-bg{opacity:.34;}
   html #app .sg > .search-back{background:var(--gl);color:var(--ink);}
@@ -10628,8 +10661,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* the words: when they have times, the line being sung is bright and the page follows it */
   .sg-ly{position:relative;margin:0 -6px 16px;padding:26px 22px;border-radius:30px;background:linear-gradient(165deg,color-mix(in srgb,var(--s2) 34%,var(--surface)),color-mix(in srgb,var(--sc) 20%,var(--surface)));} .sg-ly p{margin:0;font:600 20px/1.65 var(--font-head);color:var(--ink);} .sg-ly.timed{height:min(56vh,480px);padding:34px 18px 60%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;} .sg-ly::-webkit-scrollbar{display:none;}
   html #app .sg-ly button{display:block;width:100%;min-height:48px;padding:8px 6px;border:0;background:none;color:color-mix(in srgb,var(--ink) 64%,transparent);text-align:left;font:800 26px/1.22 var(--font-display);letter-spacing:-.025em;cursor:pointer;transform-origin:0 50%;transform:scale(.94);transition:transform .35s var(--v-spring,ease),color .25s;} html #app .sg-ly button.now{color:var(--st);transform:none;} .sg-ta{width:100%;height:220px;padding:14px;border:1px solid var(--ln);border-radius:18px;background:transparent;color:var(--ink);font:400 16px/1.5 var(--font-head);} .sg-tl b{display:block;font:800 26px/1.2 var(--font-display);color:var(--st);} .sg-tl span{display:block;margin-top:10px;color:var(--ink-soft);}
-  html #app .sg-nx{display:flex;align-items:center;justify-content:space-between;width:calc(100% + 12px);min-height:62px;margin:4px -6px 0;padding:0 22px;border:0;border-radius:31px;background:linear-gradient(100deg,var(--s2),var(--sc));color:#14203A;font:800 19px/1 var(--font-display);letter-spacing:-.015em;cursor:pointer;} .sg-nx svg{width:30px;height:30px;}
-  html #app .sg-up{display:flex;align-items:center;gap:16px;width:100%;margin:30px 0 90px;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;} .sg-upi{position:relative;flex:none;width:136px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--sc);} .sg-upi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;} .sg-up small{display:block;font:500 15.5px/1.35 var(--font-head);color:var(--ink-soft);} .sg-up b{display:block;font:800 20px/1.15 var(--font-display);letter-spacing:-.02em;}
   /* a poster: the picture, and its own colours running on under the name */
   html #app .sgc{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;width:100%;padding:0;border:0;border-radius:24px;overflow:hidden;background:var(--sc);color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 18px 28px -20px color-mix(in srgb,var(--sd) 80%,transparent);transition:transform .35s var(--v-spring,ease);-webkit-tap-highlight-color:transparent;} html #app .sgc:active{transform:scale(.97);}
   .sgc-m{position:absolute;z-index:-1;inset:0;overflow:hidden;} .sgc-m img{position:absolute;left:-20%;top:20%;width:140%;height:100%;object-fit:cover;transform:scaleY(-1);filter:blur(20px) saturate(1.8) brightness(1.4);} .sgc-m::after{content:'';position:absolute;inset:0;background:var(--gl);} .sgc-a{position:relative;display:block;flex:none;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,var(--s2),var(--sc));} .sgc-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
@@ -11686,14 +11717,14 @@ function toggleTocCard(){
 }
 function jumpToTocEntry(i){
   const el = document.querySelector('[data-toc="'+i+'"]');
-  if(!el) return;
+  if(!el) return; tkReveal(el);
   el.scrollIntoView({behavior:'smooth', block:'start'});
   el.classList.remove('toc-flash'); void el.offsetWidth; el.classList.add('toc-flash');
   setTimeout(function(){ el.classList.remove('toc-flash'); }, 1800);
 }
 function jumpToBlock(id){
   const el = document.querySelector('[data-bid="'+id+'"]');
-  if(!el) return;
+  if(!el) return; tkReveal(el);
   el.scrollIntoView({behavior:'smooth', block:'start'});
   el.classList.add('blk-flash');
   setTimeout(function(){ el.classList.remove('blk-flash'); }, 2100);
@@ -12776,7 +12807,7 @@ function blockPreviewLabel(b){
     case 'divider': return 'Divider';
     case 'timer': return 'Timer: '+(b.label||'Timed task');
     case 'gallery': return 'Gallery: '+((b.imgKeys||[]).length)+' images';
-    case 'tabs': return 'Tabs: '+((b.blocks||[]).map(function(t){ return t.title; }).join(' / '));
+    case 'tabs': return (TK_KINDS.find(function(k){ return k[0] === (b.show || ''); }) || TK_KINDS[0])[1]+': '+((b.blocks||[]).map(function(t){ return t.title; }).join(' / '));
     case 'tabpage': return 'Tab: '+(b.title||'Tab');
     case 'reveal': return 'Answer key: '+(b.title||'Answers');
     case 'reading': return 'Reading: '+(b.title||'Untitled');
@@ -13252,6 +13283,7 @@ function handleImportFile(input){
 function isContainer(b){ return !!(b && Array.isArray(b.blocks)); }
 function createBlock(type){
   const id = uid();
+  if(/^tk-/.test(type)){ const k = type.slice(3); return {id:id, type:'tabs', show:k, active:0, blocks:TK_FIRST[k].map(function(t){ return {id:uid(), type:'tabpage', title:t, blocks:[{id:uid(), type:'text', text:'Write here…'}]}; })}; }
   switch(type){
     case 'heading1': return {id, type:'heading', level:1, text:'Heading 1'};
     case 'heading2': return {id, type:'heading', level:2, text:'Heading 2'};
@@ -13335,7 +13367,7 @@ function toggleOpen(id){
     if(!existing){
       const body = document.createElement('div');
       body.className = 'toggle-body tg-js';
-      body.innerHTML = (stepOf[id] && !editMode ? stepOf[id].say ? learnHTML(node) : stepBodyHTML(node) : renderBlocks(node.blocks, node.id)) + (editMode ? renderAddBlockControl(node.id) : '');
+      body.innerHTML = (stepOf[id] && !editMode ? stepOf[id].say ? learnHTML(node) : stepBodyHTML(node) : renderBlocks(node.blocks, node.id)) + (editMode ? renderAddBlockControl(node.id)+tkPlainHTML(node) : '');
       wrap.appendChild(body);
       tgAnimateOpen(body);
     }
@@ -17639,13 +17671,13 @@ function unitCard(p, i){
   const parts = unitParts(p.title), name = parts ? (parts.name || ('Unit ' + parts.num)) : p.title, locked = isLockedForViewer(p.id);
   const cover = p.cover && p.cover.trim() ? convertDriveImageUrl(p.cover) : '', sc = unitScene(name), src = cover || (sc ? sc.img : '');
   const kids = (p.children||[]).filter(function(c){ return !isLockedForViewer(c.id); }), all = isUnitDone(p.id), n = all ? kids.length : kids.filter(partDone).length, done = all || (n > 0 && n === kids.length);
-  const says = locked ? 'Opens soon' : done ? 'Finished' : n ? n+' of '+kids.length+' done' : kids.length ? kids.length+(kids.length === 1 ? ' part' : ' parts') : (p.blocks||[]).length ? 'Open' : 'Coming soon';
+  const says = locked ? 'Opens soon' : done ? 'Finished' : kids.length || (p.blocks||[]).length ? '' : 'Coming soon';
   const tag = locked ? iconHTML('lock') : memberLocked(p.id) ? iconHTML('lock')+'Students' : hiddenInPath(p.id) ? iconHTML('lock')+'Hidden' : done ? HW_TICK : '';
   const open = locked ? 'lockedTap()' : 'openPage(\''+p.id+'\')';
   return '<div class="scn'+(sc && sc.wide ? ' wide' : '')+(locked ? ' shut' : '')+(done ? ' done' : '')+'" role="link" tabindex="0" style="--d:'+(i*0.045).toFixed(3)+'s;'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#4F86E8;--sd:#1D3F8F')+'" onclick="'+open+'" onkeydown="if(event.target===this&&event.key===\'Enter\')'+open+'">'+
     (src ? '<img src="'+escapeAttr(src)+'" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="scn-ic" aria-hidden="true">'+iconHTML(p.icon)+'</span>')+
     '<span class="scn-top"><span class="scn-no">'+(parts ? 'Unit '+escapeHtml(parts.num) : 'Page')+'</span>'+(tag ? '<span class="scn-tag'+(tag === HW_TICK ? ' ok' : '')+'">'+tag+'</span>' : '')+'</span>'+
-    '<span class="scn-txt"><b class="scn-name">'+escapeHtml(name)+'</b>'+(kids.length && !locked ? '<span class="scn-bar" aria-hidden="true">'+kids.map(function(c){ return '<i'+(all || partDone(c) ? ' class="on"' : '')+'></i>'; }).join('')+'</span>' : '')+'<span class="scn-parts">'+says+'</span></span>'+
+    '<span class="scn-txt"><b class="scn-name">'+escapeHtml(name)+'</b>'+(kids.length && !locked ? '<span class="scn-bar" aria-hidden="true">'+kids.map(function(c){ return '<i'+(all || partDone(c) ? ' class="on"' : '')+'></i>'; }).join('')+'</span>' : '')+(says ? '<span class="scn-parts">'+says+'</span>' : '')+'</span>'+
     delOverlay(p)+'</div>';
 }
 
@@ -18108,16 +18140,8 @@ function unitPlace(page){
   if(!u || u.section !== 'units' || !unitParts(u.title)) return null;
   return {u:u, part:path.length > 1 ? findPage(state.pages, path[1]) : null, up:path.length > 2 ? findPage(state.pages, path[path.length-2]) : null, kids:listedKids(u).filter(function(c){ return !isLockedForViewer(c.id); })};
 }
-function plural(n, one, many){ return n+' '+(n === 1 ? one : many || one+'s'); }
-function partSays(c){
-  if(c.subtitle) return c.subtitle;
-  const kids = listedKids(c), kind = partKind(c), k = kind && kind.k, st = (c.blocks||[]).filter(function(b){ return b.type === 'reading'; }).length, q = quizIdsIn(c.blocks).length;
-  if(k === 'songs' && isSongPage(c)){ const n = songsOf(c).length; if(n) return plural(n, 'song'); }
-  if(k === 'reading' && st) return plural(st, 'story', 'stories')+(kids.length ? ' and '+plural(kids.length, 'short text') : '');
-  if(kids.length) return plural(kids.length, k === 'vocab' ? 'word group' : 'page');
-  if(q) return 'Lesson and '+plural(q, 'quiz', 'quizzes');
-  return k === 'writing' ? 'Class writing' : (c.blocks||[]).length ? 'Open' : 'Coming soon';
-}
+/* a part says its name and nothing else: no numbers of words, quizzes or songs */
+function partSays(c){ return (c.blocks||[]).length || listedKids(c).length || isSongPage(c) ? '' : 'Coming soon'; }
 /* ---- topics: a page made of "heading, picture, lesson, practice" becomes one card per topic, with its steps in order ----
    Each topic has its own picture and colour: [words in its name, picture, colour] */
 const TOPIC_COL = {blue:['#2C66F5','#1C46BE','#E4ECFF'], coral:['#F5563A','#B23219','#FFE6DF'], green:['#0F9E75','#08684C','#D9F4EA'], amber:['#F5A00F','#8A5400','#FFF0CF'], pink:['#F0478B','#B01D5C','#FFE1EC'], teal:['#0C98AE','#06616F','#D8F3F7'], leaf:['#4E9F31','#2F691A','#E3F4D8']};
@@ -18130,13 +18154,9 @@ const TOPIC_ART = [
 var stepOf = {};   /* the steps on the page that is open: block id -> what to show */
 function noEmoji(t){ return String(t || '').replace(/^[\s\uFE0F\u200D\u{1F000}-\u{1FAFF}\u2190-\u2BFF]+/u, '').trim(); }
 function stepInfo(b, vk){
-  const t = noEmoji(b.title), m = t.match(/^(Practice(?:\s+[A-Z0-9])?)\s*[:.\u2013\u2014-]\s*(.+)$/i), q = quizIdsIn(b.blocks), s = {id:b.id, b:b, quiz:q, n:0, name:m ? m[2] : t, tag:m ? m[1] : '', pic:'plan', words:0};
-  (function walk(l){ (l||[]).forEach(function(x){ if(x.type === 'quiz') s.n += (x.questions||[]).length; walk(x.blocks); }); })(b.blocks);
+  const t = noEmoji(b.title), m = t.match(/^(Practice(?:\s+[A-Z0-9])?)\s*[:.\u2013\u2014-]\s*(.+)$/i), q = quizIdsIn(b.blocks), s = {id:b.id, b:b, quiz:q, name:m ? m[2] : t, tag:m ? m[1] : '', pic:'plan'};
   const L = m && (m[1].match(/\s([A-Z])$/i) || [])[1];
   s.pic = L && /[abc]/i.test(L) ? L.toLowerCase() : /^lesson/i.test(t) ? 'lesson' : q.length || m ? 'test' : /slide|review|handout/i.test(t) ? 'slides' : /answer|key/i.test(t) ? 'key' : /overview/i.test(t) ? 'plan' : 'words';
-  if(s.pic === 'lesson') s.words = (b.blocks||[]).filter(function(x){ return x.type === 'text' && /^\s*<b>[^<]{2,60}<\/b>[^:<]{0,60}:/.test(x.text || ''); }).length;
-  if(s.pic === 'words') (b.blocks||[]).forEach(function(x){ if(x.type === 'bulleted') s.words += x.items.filter(function(t){ return /^\s*<b>/.test(t); }).length; });
-  if(vk) s.words = s.words || vkCardsOf(b).length;
   return s;
 }
 function stepSeen(){ return deviceGet('step-seen', {}); }
@@ -18145,13 +18165,12 @@ function stepSays(s){
   if(s.say) return 'Words, grammar and writing';
   if(s.quiz.length){
     const did = s.quiz.filter(function(id){ return quizScores[id] && quizScores[id].length; }), tag = s.tag ? s.tag+', ' : '';
-    if(!did.length) return tag+plural(s.n, 'question');
-    if(did.length < s.quiz.length) return tag+did.length+' of '+s.quiz.length+' exercises done';
+    if(!did.length) return s.tag;
+    if(did.length < s.quiz.length) return tag+'started';
     let c = 0, t = 0; did.forEach(function(id){ const b = quizScores[id].reduce(function(x, y){ return y.c/y.t > x.c/x.t ? y : x; }); c += b.c; t += b.t; });
     return tag+c+' of '+t+' correct';
   }
-  if(s.words > 2) return plural(s.words, 'word')+(s.pic === 'lesson' ? ' with examples' : '');
-  return s.pic === 'lesson' ? 'Read this first' : s.pic === 'slides' ? 'Slides from class' : s.pic === 'key' ? 'Check your answers' : 'Tap to open';
+  return s.pic === 'slides' ? 'Slides from class' : s.pic === 'key' ? 'Check your answers' : '';
 }
 /* cut a page into topics, stories, and everything else */
 function pageFlow(blocks){
@@ -18169,7 +18188,7 @@ function pageFlow(blocks){
   const t = out.filter(function(x){ return x.k === 'topic'; });
   t.forEach(function(x, i){
     const full = stripTags(x.h.text || x.h.title || '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim(), m = full.match(/^(Group|Part|Topic)\s+(\d+)\s*[\u2013\u2014:.-]\s*(.+)$/i), a = TOPIC_ART.find(function(y){ return y[0].test(full); });
-    x.i = i; x.of = t.length; x.name = m ? m[3] : full; x.no = t.length > 1 ? (t.every(function(y){ return /^Group\s/i.test(stripTags(y.h.text || '')); }) ? 'Group ' : 'Topic ')+(i+1)+' of '+t.length : m ? m[1]+' '+m[2] : '';
+    x.i = i; x.of = t.length; x.name = m ? m[3] : full; x.no = t.length > 1 ? (t.every(function(y){ return /^Group\s/i.test(stripTags(y.h.text || '')); }) ? 'Group ' : 'Topic ')+(i+1) : m ? m[1]+' '+m[2] : '';
     x.img = a ? 'art/topics/'+a[1]+'.webp' : ''; x.c = TOPIC_COL[a ? a[2] : ['blue','coral','green','pink'][i % 4]];
   });
   return out;
@@ -18188,7 +18207,7 @@ function topicHTML(t){
     stepRunsHTML(t.list.filter(function(b){ return b.type !== 'divider' && !(b.type === 'image' && t.img && !(b.label && b.label.trim() && b.label !== 'Untitled image')); }), 'ROOT')+'</div></section>';
 }
 function topicVars(c){ return '--tc:'+c[0]+';--td:'+c[1]+';--tl:'+c[2]; }
-function topicCount(n, of){ return n >= of ? HW_TICK+'Finished' : n ? n+' of '+of+' done' : plural(of, 'step'); }
+function topicCount(n, of){ return n >= of ? HW_TICK+'Finished' : ''; }
 /* steps that follow each other share one line; everything else keeps its own look */
 function stepRunsHTML(list, box){
   let h = '', on = false;
@@ -18201,17 +18220,11 @@ function stepHTML(b){
     '<span class="stp-i" aria-hidden="true"><img src="art/topics/s-'+s.pic+'.webp" alt="" width="68" height="68" decoding="async" draggable="false"></span><span class="stp-x"><b class="stp-t">'+escapeHtml(s.name)+'</b><span class="stp-s">'+escapeHtml(stepSays(s))+'</span></span><span class="stp-e">'+stepEnd(s)+'</span></div>'+
     (b.open ? '<div class="toggle-body">'+(s.say ? learnHTML(b) : stepBodyHTML(b))+'</div>' : '')+'</div>';
 }
-function stepEnd(s){ return !s.say && stepDone(s) ? '<i class="stp-ok" role="img" aria-label="Done">'+HW_TICK+'</i>' : s.now ? '<i class="stp-now">'+s.now+'</i>' : '<i class="stp-c" aria-hidden="true">'+VK_CHEV+'</i>'; }
-function stepBodyHTML(b){
-  const s = stepOf[b.id], n = s.next && stepOf[s.next];
-  return renderBlocks(b.blocks, b.id)+(n ? '<button class="stp-n" onclick="goStep(\''+n.id+'\')"><img src="art/topics/s-'+n.pic+'.webp" alt="" width="68" height="68"><span><small>'+(n.topic !== s.topic ? 'Next topic' : 'Next')+'</small><b>'+escapeHtml(n.topic !== s.topic ? n.tname : n.tag || n.name)+'</b></span>'+VK_CHEV+'</button>' : '');
-}
-/* which step is the one to do now: the first that is not finished */
-function stepNow(){ let f = 0, any = false; Object.keys(stepOf).forEach(function(k){ if(stepDone(stepOf[k])) any = true; }); stepOf.order.forEach(function(k){ const s = stepOf[k]; s.now = ''; if(!f && !stepDone(s)){ f = 1; s.now = any ? 'Next' : 'Start'; } }); }
+function stepEnd(s){ return !s.say && stepDone(s) ? '<i class="stp-ok" role="img" aria-label="Done">'+HW_TICK+'</i>' : '<i class="stp-c" aria-hidden="true">'+VK_CHEV+'</i>'; }
+function stepBodyHTML(b){ return tkBlocksHTML(b.blocks, b.id, b); }
 function setSteps(flow){
   const o = []; stepOf = {}; Object.defineProperty(stepOf, 'order', {value:o});
   flow.forEach(function(x, i){ (x.k === 'topic' ? x.steps : x.k === 'step' ? x.list : []).forEach(function(b){ const s = stepOf[b.id] = stepInfo(b, vkIsSection(b)); s.topic = x.k === 'topic' ? i : -1; s.tname = x.name || s.name; o.push(b.id); }); });
-  o.forEach(function(k, i){ stepOf[k].next = o[i+1] || ''; }); stepNow();
 }
 function unitFlowHTML(blocks){
   const flow = pageFlow(blocks), t = flow.filter(function(x){ return x.k === 'topic'; }); setSteps(flow);
@@ -18228,24 +18241,18 @@ function topicRailHTML(t){
     return '<button style="'+topicVars(x.c)+'" onclick="goTopic('+x.i+')"><span class="tpr-a">'+(x.img ? '<img src="'+x.img+'" alt="" decoding="async" draggable="false">' : '')+'<i'+(n >= x.steps.length ? ' class="ok"' : '')+' aria-hidden="true">'+(n >= x.steps.length ? HW_TICK : x.i+1)+'</i></span><b>'+escapeHtml(x.name)+'</b><span class="tpr-p" aria-hidden="true"><u style="transform:scaleX('+(n/x.steps.length).toFixed(3)+')"></u></span></button>'; }).join('')+'</nav>';
 }
 function goTopic(i){ const e = document.getElementById('tpc'+i); if(e) e.scrollIntoView({behavior:motionOK() ? 'smooth' : 'auto', block:'start'}); }
-/* shut what is open and go on to another step */
-function goStep(id){
-  const page = currentPage(), w = document.querySelector('[data-step="'+id+'"]'); if(!w) return;
-  document.querySelectorAll('.stp.open').forEach(function(e){ const k = e.getAttribute('data-step'), n = findBlockNode(page.blocks, k), b = e.querySelector(':scope > .toggle-body'); if(k === id || !n) return; n.open = false; e.classList.remove('open'); e.querySelector('.toggle-head').setAttribute('aria-expanded', 'false'); if(b) b.remove(); });
-  w.scrollIntoView({behavior:'auto', block:'start'}); if(!w.classList.contains('open')) toggleOpen(id); const h = w.querySelector('.toggle-head'); try{ h.focus({preventScroll:true}); }catch(e){}
-}
 /* a step was opened or an exercise was finished: bring the ticks and counts up to date where they stand */
 function topicSync(){
-  if(!stepOf.order || !document.querySelector('.stp')) return; stepNow();
+  if(!stepOf.order || !document.querySelector('.stp')) return;
   stepOf.order.forEach(function(k){ const e = document.querySelector('[data-step="'+k+'"]'), s = stepOf[k]; if(!e) return; e.classList.toggle('ok', stepDone(s)); e.querySelector('.stp-s').textContent = stepSays(s); e.querySelector('.stp-e').innerHTML = stepEnd(s); });
   document.querySelectorAll('.tpc').forEach(function(c, i){ const all = c.querySelectorAll('.stp').length, n = c.querySelectorAll('.stp.ok').length, p = c.querySelector('.tpc-p'), r = document.querySelectorAll('.tpr button')[i]; p.innerHTML = topicCount(n, all);
     if(r){ r.querySelector('u').style.transform = 'scaleX('+(n/all).toFixed(3)+')'; const m = r.querySelector('i'); m.className = n >= all ? 'ok' : ''; m.innerHTML = n >= all ? HW_TICK : i+1; } });
 }
 /* a story is a book that lies on its own colour */
 function storyCardHTML(b, i){
-  const a = libArt('story', b.title), w = readingWords(b), vis = readingVisibleTabs(b), q = quizIdsIn(b.blocks), done = q.length && q.every(function(id){ return quizScores[id] && quizScores[id].length; }), seen = readingSeen()[b.id];
+  const a = libArt('story', b.title), vis = readingVisibleTabs(b), q = quizIdsIn(b.blocks), done = q.length && q.every(function(id){ return quizScores[id] && quizScores[id].length; }), seen = readingSeen()[b.id];
   return '<article class="stc" data-rd="'+b.id+'" style="--bb:'+a.bg+';--bc:'+a.ink+'"><button class="stc-m" onclick="openReading(\''+b.id+'\')"><span class="stc-k">'+libImg(a, !i)+'</span><span class="stc-x"><b>'+escapeHtml(b.title || 'Reading')+'</b>'+(a.hook ? '<span class="stc-h">'+escapeHtml(a.hook)+'</span>' : '')+
-    '<span class="stc-p">'+(done ? HW_TICK+'Finished' : seen ? 'Keep reading' : RD_ICO.clock+Math.max(1, Math.round(w/180))+' min')+(b.audio ? ', with audio' : '')+'</span></span></button>'+
+    (done || seen || b.audio ? '<span class="stc-p">' : '')+(done ? HW_TICK+'Finished' : seen ? 'Keep reading' : b.audio ? 'With audio' : '')+(done || seen || b.audio ? '</span>' : '')+'</span></button>'+
     (vis.length > 1 ? '<span class="stc-t">'+vis.map(function(o){ return '<button onclick="openReading(\''+b.id+'\','+o.i+')">'+readingTabIcon(o.t.title)+'<span>'+escapeHtml(o.t.title)+'</span></button>'; }).join('')+'</span>' : '')+'</article>';
 }
 /* ---- about a unit: its video, then what is in it ---- */
@@ -18268,7 +18275,7 @@ function learnHTML(b){
 function aboutUnitHTML(page){
   const all = (page.blocks||[]).filter(function(b){ return !(b.type === 'callout' && /^\s*Unit \d+ has \w+ parts/i.test(stripTags(b.text||''))); }), ov = all.filter(function(b){ return b.type === 'toggle' && /overview/i.test(b.title||''); })[0], vid = all.filter(function(b){ return b.type === 'clip' && b.url; }), rest = all.filter(function(b){ return b !== ov && vid.indexOf(b) < 0; });
   if(!all.length) return '';
-  const flow = [{k:'step', list:(ov ? [ov] : [])}]; setSteps(flow); if(ov){ const s = stepOf[ov.id]; s.name = 'What you will learn'; s.say = 'learn'; s.now = ''; }
+  const flow = [{k:'step', list:(ov ? [ov] : [])}]; setSteps(flow); if(ov){ const s = stepOf[ov.id]; s.name = 'What you will learn'; s.say = 'learn'; }
   return '<div class="section-label">About this unit</div><div class="abu blocks parts" style="'+topicVars(TOPIC_COL.blue)+'">'+vid.map(function(b, i){ return renderBlock(b, vid, i, 'ROOT'); }).join('')+(ov ? '<div class="stps">'+renderBlock(ov, [ov], 0, 'ROOT')+'</div>' : '')+'</div>'+(rest.length ? renderRootParts(rest) : '');
 }
 /* a class video in a unit wears the picture of its unit or part, with its name on it */
@@ -18278,44 +18285,40 @@ function clipFace(b){
   return {img:'art/topics/video.webp', name:name, of:'Unit '+un.num+' video', c:k || sc || {c:'#2C66F5', d:'#1C46BE'}};
 }
 function goPart(id){ if(isLockedForViewer(id)){ lockedTap(); return; } navigate('push', function(){ pageStack = pathToRoot(id); addMenuOpenFor = null; noteRecentPage(id); render(); }); }
-/* one picture card. o: tag (words on the white label), next (this is the one to do now), fn (what a tap does) */
-function partCard(c, i, o){
-  o = o || {}; const m = String(c.title||'').match(/^\s*(\d+)\s*[.)]\s*(.+)$/), un = unitParts(c.title), at = unitPlace(c), kind = un ? null : partKind(at && at.part || c), sc = un ? unitScene(un.name) : null;
+/* one picture card */
+function partCard(c, i){
+  const m = String(c.title||'').match(/^\s*(\d+)\s*[.)]\s*(.+)$/), un = unitParts(c.title), at = unitPlace(c), kind = un ? null : partKind(at && at.part || c), sc = un ? unitScene(un.name) : null;
   const locked = isLockedForViewer(c.id), hid = !locked && hiddenInPath(c.id), own = un || (at && at.part === c), img = un ? (sc ? sc.img : '') : own && kind ? kind.img : '', col = sc || kind;
   const done = !locked && (partDone(c) || (at && isUnitDone(at.u.id))), says = locked ? 'Opens soon' : hid ? 'Hidden from students' : un ? 'Unit '+un.num : partSays(c);
-  return '<div class="prt'+(img ? '' : ' plain')+(locked ? ' shut' : '')+(o.next ? ' now' : '')+'" role="button" tabindex="0" style="--d:'+(i*0.05).toFixed(2)+'s;'+(col ? '--sc:'+col.c+';--sd:'+col.d : '--sc:#4F86E8;--sd:#2A5BB8')+'" onclick="'+(locked ? 'lockedTap()' : (o.go || 'openPage')+'(\''+c.id+'\')')+'" onkeydown="if(event.target===this&&event.key===\'Enter\')this.click()">'+
+  return '<div class="prt'+(img ? '' : ' plain')+(locked ? ' shut' : '')+'" role="button" tabindex="0" style="--d:'+(i*0.05).toFixed(2)+'s;'+(col ? '--sc:'+col.c+';--sd:'+col.d : '--sc:#4F86E8;--sd:#2A5BB8')+'" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+c.id+'\')')+'" onkeydown="if(event.target===this&&event.key===\'Enter\')this.click()">'+
     (img ? '<img src="'+img+'" alt="" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="prt-ic" aria-hidden="true">'+iconHTML(c.icon)+'</span>')+
-    '<span class="prt-txt">'+(m && own ? '<span class="prt-no">'+escapeHtml(m[1])+'</span>' : '')+'<span class="prt-in"><b class="prt-name">'+escapeHtml(un ? un.name || c.title : m ? m[2].trim() : c.title)+'</b><span class="prt-sub">'+(locked || hid ? iconHTML('lock') : '')+escapeHtml(says)+'</span></span></span>'+
-    (done && !un ? '<span class="prt-ok" role="img" aria-label="Done">'+HW_TICK+'</span>' : o.next ? '<span class="prt-go">'+o.next+'</span>' : '')+delOverlay(c)+'</div>';
+    '<span class="prt-txt">'+(m && own ? '<span class="prt-no">'+escapeHtml(m[1])+'</span>' : '')+'<span class="prt-in"><b class="prt-name">'+escapeHtml(un ? un.name || c.title : m ? m[2].trim() : c.title)+'</b><span class="prt-sub">'+(says ? (locked || hid ? iconHTML('lock') : '')+escapeHtml(says) : '')+'</span></span></span>'+
+    (done && !un ? '<span class="prt-ok" role="img" aria-label="Done">'+HW_TICK+'</span>' : '')+delOverlay(c)+'</div>';
 }
-function unitPartsHTML(page){
-  const kids = listedKids(page), open = kids.filter(function(c){ return !isLockedForViewer(c.id); }), all = isUnitDone(page.id), now = all ? null : open.filter(function(c){ return !partDone(c); })[0], some = open.some(partDone);
-  return '<div class="prt-list">'+kids.map(function(c, i){ return partCard(c, i, {next:!editMode && c === now ? (some ? 'Next' : 'Start here') : ''}); }).join('')+'</div>';
-}
+function unitPartsHTML(page){ return '<div class="prt-list">'+listedKids(page).map(partCard).join('')+'</div>'; }
 /* the top of a unit and of every page in it */
 function unitHeadHTML(page, at){
   const un = at.part ? null : unitParts(page.title), sc = un && unitScene(un.name), kind = at.part && partKind(at.part), col = sc || kind, cover = page.cover && page.cover.trim() ? convertDriveImageUrl(page.cover) : '';
   const img = cover || (sc ? sc.img : kind ? kind.img : ''), info = childPartInfo(page), kids = at.kids, all = isUnitDone(at.u.id), n = all ? kids.length : kids.filter(partDone).length;
   return '<div class="uhd'+(un ? '' : ' part')+'" style="'+(col ? '--sc:'+col.c+';--sd:'+col.d : '--sc:#4F86E8;--sd:#2A5BB8')+'">'+(img ? '<img src="'+escapeAttr(img)+'" alt="" decoding="async" draggable="false" onerror="this.remove()">' : '')+
-    '<span class="scn-no">'+(un ? 'Unit '+escapeHtml(un.num) : at.up ? escapeHtml(crumbLabel(at.up)) : 'Unit '+escapeHtml(unitParts(at.u.title).num)+(info ? ', part '+escapeHtml(info.num) : ''))+'</span>'+
+    '<span class="scn-no">'+(un ? 'Unit '+escapeHtml(un.num) : at.up ? escapeHtml(crumbLabel(at.up)) : 'Unit '+escapeHtml(unitParts(at.u.title).num))+'</span>'+
     '<div class="uhd-txt"><h1 class="uhd-name">'+escapeHtml(un ? un.name || page.title : info ? info.name : page.title)+'</h1>'+
-    (un && kids.length ? '<span class="scn-bar" aria-hidden="true">'+kids.map(function(c){ return '<i'+(all || partDone(c) ? ' class="on"' : '')+'></i>'; }).join('')+'</span><span class="scn-parts">'+(n === kids.length ? 'Finished' : n ? n+' of '+kids.length+' done' : plural(kids.length, 'part'))+'</span>' : '')+'</div></div>';
+    (un && kids.length ? '<span class="scn-bar" aria-hidden="true">'+kids.map(function(c){ return '<i'+(all || partDone(c) ? ' class="on"' : '')+'></i>'; }).join('')+'</span><span class="scn-parts">'+(n === kids.length ? 'Finished' : '')+'</span>' : '')+'</div></div>';
 }
 function unitTabsHTML(at){
   if(!at.part || at.kids.length < 2) return '';
   return '<nav class="ptb" aria-label="Parts of this unit">'+at.kids.map(function(c){ const k = partKind(c), on = c === at.part;
     return '<button'+(on ? ' class="on" aria-current="page"' : '')+' style="'+(k ? '--sc:'+k.c+';--sd:'+k.d : '--sc:#4F86E8;--sd:#2A5BB8')+'" onclick="goPart(\''+c.id+'\')"><i aria-hidden="true">'+(k ? '<img src="'+k.img+'" alt="" draggable="false">' : iconHTML(c.icon))+(partDone(c) || isUnitDone(at.u.id) ? '<em>'+HW_TICK+'</em>' : '')+'</i><span>'+escapeHtml(k && k.s || crumbLabel(c))+'</span></button>'; }).join('')+'</nav>';
 }
-/* the next page of the same group, else the next part, else the next unit */
-function nextPage(page, at){
-  const after = function(list, x){ return list.slice(list.indexOf(x) + 1).filter(function(c){ return !isLockedForViewer(c.id); })[0]; };
-  return (at.up && after(listedKids(at.up), page)) || (at.part && after(listedKids(at.u), at.part)) || after(unitPages(), at.u) || null;
-}
-function nextPageHTML(page, at){ const n = at.part && nextPage(page, at); return n ? '<div class="nxp"><h2>'+(unitParts(n.title) ? 'Next unit' : 'Next')+'</h2>'+partCard(n, 0, {go:'goPart'})+'</div>' : ''; }
 function crumbLabel(p){
   const parts = unitParts(p.title);
   if(parts) return 'Unit ' + parts.num;
   return String(p.title).replace(/^\s*\d+\s*[.)]\s*/, '');
+}
+/* one line at the top of a unit page: where you are, and one tap to every step above it */
+function trailHTML(page, inside){
+  const path = pathToRoot(page.id), sep = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<nav class="trl'+(path.length + (inside ? 1 : 0) > 2 ? ' far' : '')+'" aria-label="Where you are">'+(path.length < 2 && !inside ? '<button onclick="goHome()">Home</button>'+sep : '')+path.map(function(id, k){ const t = escapeHtml(crumbLabel(findPage(state.pages, id))); return k === path.length-1 && !inside ? '<b aria-current="page">'+t+'</b>' : '<button onclick="'+(k === path.length-1 ? 'closeReading()' : 'goToCrumb('+k+')')+'">'+t+'</button>'+sep; }).join('')+(inside ? '<b aria-current="page">'+escapeHtml(inside)+'</b>' : '')+'</nav>';
 }
 /* breadcrumb: shown only inside child pages; follows the page tree, one tappable step per level */
 function renderBreadcrumb(extra){
@@ -18398,7 +18401,7 @@ function renderPageDetail(){
     ? ' style="background-image:linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.6)), url(\''+escapeAttr(coverUrl)+'\');"'
     : '';
   const at = unitPlace(page), nice = at && !editMode, fav = '<button class="chip-btn fav-btn '+(isFav(page.id)?'on':'')+'" onclick="toggleFav(\''+page.id+'\')">'+(isFav(page.id) ? '\u2605 Saved' : '\u2606 Save')+'</button>';
-  let html = nice ? '<div class="detail-topline uhd-top"><button class="search-back page-back" onclick="goBack()">\u2190 '+escapeHtml(backLabelFor(page))+'</button>'+(isLockedForViewer(page.id) ? '' : '<span class="page-actions">'+fav+'</span>')+'</div>'+unitTabsHTML(at)+unitHeadHTML(page, at) : '' +
+  let html = nice ? '<div class="detail-topline uhd-top"><button class="search-back page-back" data-v78="1" onclick="goBack()" aria-label="Back to '+escapeAttr(backLabelFor(page))+'"><span class="sb-chev">'+V78_CHEVRON+'</span></button>'+trailHTML(page)+(isLockedForViewer(page.id) ? '' : '<span class="page-actions"><button class="chip-btn fav-btn '+(isFav(page.id)?'on':'')+'" aria-label="'+(isFav(page.id) ? 'Saved' : 'Save this page')+'" onclick="toggleFav(\''+page.id+'\')">'+(isFav(page.id) ? '\u2605' : '\u2606')+'</button></span>')+'</div>'+unitTabsHTML(at)+unitHeadHTML(page, at) : '' +
     '<div class="detail-topline"><button class="search-back page-back" onclick="goBack()">← '+escapeHtml(backLabelFor(page))+'</button></div>' +
     '<div class="page-banner '+(hasCover?'has-cover':cls+((isTopLevel && page.section==='units') ? ' u-hue' : ''))+'"'+bannerStyle+'>' +
       (hasCover ? '' : '<span class="banner-aur"></span>' + bannerVectorsSVG()) +
@@ -18470,7 +18473,6 @@ function renderPageDetail(){
     }
     if((page.blocks||[]).length > 8) html += '<div class="to-top-wrap"><button class="to-top" onclick="window.scrollTo({top:0,behavior:\'smooth\'});var sc=document.querySelector(\'.app-scroll\');if(sc)sc.scrollTo({top:0,behavior:\'smooth\'});">\u2191 Back to top</button></div>';
   }
-  if(nice) html += nextPageHTML(page, at);
   return html;
 }
 /* the end of a unit page points onward: previous and next unit in their own colours */
@@ -18912,7 +18914,7 @@ function openFromSearchBlock(pageId, blockId){
   setTimeout(function(){
     const el = document.querySelector('[data-bid="'+blockId+'"]');
     if(el){
-      el.scrollIntoView({behavior:'smooth', block:'center'});
+      tkReveal(el); el.scrollIntoView({behavior:'smooth', block:'center'});
       el.classList.add('blk-flash');
       setTimeout(function(){ el.classList.remove('blk-flash'); }, 2100);
     }else{
@@ -20568,7 +20570,7 @@ function clipHTML(b){
       ('<div class="'+(portrait?'clip-portrait':'clip-landscape')+'">'+
         '<video class="js-player" playsinline controls preload="none" data-orient="'+(portrait?'portrait':'landscape')+'" data-plabel="'+escapeAttr(b.label||'Class video')+'" poster="'+(face && face.img ? face.img+'" data-face="1' : clipPosterURI(b.label, portrait))+'">'+
           '<source src="'+escapeAttr(url)+'"/>'+
-        '</video>'+(face ? '<div class="vid-t" aria-hidden="true"><span>'+escapeHtml(face.of)+'</span><b>'+escapeHtml(face.name)+'</b></div>' : '')+
+        '</video>'+(face ? '<div class="vid-t" aria-hidden="true"><span>'+escapeHtml(face.of)+'</span><b'+(face.name.length > 18 ? ' class="long"' : '')+'>'+escapeHtml(face.name)+'</b></div>' : '')+
       '</div>') :
       ('<div class="embed-empty">No video linked yet.</div>' +
         (editMode ? '<div class="clip-empty-hint">Upload the file to your Supabase "class-media" bucket, copy its public URL, then paste it below.</div>' : ''))
@@ -20941,9 +20943,9 @@ function renderBlockBody(b, containerId){
       return '<div class="b-toggle '+(b.explain?'b-explain':'')+' '+(b.open?'open':'')+'">' +
         '<div class="toggle-head" role="button" tabindex="0" aria-expanded="'+(b.open?'true':'false')+'" onclick="toggleOpen(\''+b.id+'\')" onkeydown="if((event.key===\'Enter\'||event.key===\' \')&&event.target===this){event.preventDefault();toggleOpen(\''+b.id+'\');}">' +
           '<span class="arrow">'+(b.explain ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1v.5h6v-.5c0-.4.1-.8.5-1.1A6 6 0 0 0 12 3z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>')+'</span>' +
-          '<span class="toggle-title" contenteditable="'+editMode+'"'+(editMode?' onclick="event.stopPropagation()"':'')+' onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.blur();}" oninput="onBlockField(\''+b.id+'\',\'title\',this.innerText)" onblur="render()">'+escapeHtml(b.title)+'</span>' +
+          '<span class="toggle-title" contenteditable="'+editMode+'"'+(editMode?' onclick="event.stopPropagation()"':'')+' onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.blur();}" oninput="onBlockField(\''+b.id+'\',\'title\',this.innerText)" onblur="render()">'+escapeHtml(editMode ? b.title : tkNoCount(b.title))+'</span>' +
         '</div>' +
-        (b.open ? ('<div class="toggle-body">'+renderBlocks(b.blocks,b.id)+(editMode?renderAddBlockControl(b.id):'')+'</div>') : '') +
+        (b.open ? ('<div class="toggle-body">'+renderBlocks(b.blocks,b.id)+(editMode?renderAddBlockControl(b.id)+tkPlainHTML(b):'')+'</div>') : '') +
       '</div>';
     case 'table':
       return tableHTML(b);
@@ -21094,37 +21096,237 @@ function closeLightbox(){
   if(host) host.innerHTML = '';
   lightboxAt = {id:null, i:0};
 }
+/* ================= text tools: accordion, tabs across or down the side, flip cards, cards, steps, timeline, key numbers, show more =================
+   One set of tools for every text. The teacher can add any of them ("Show as" turns one into another), and lessons use them by themselves:
+   the course text is never changed, only how it is shown. Everything stays on the page (hidden), so search can open the part it needs. */
+const TK_KINDS = [['', 'Tabs across'], ['side', 'Tabs down the side'], ['acc', 'Accordion'], ['card', 'Cards'], ['flip', 'Flip cards'], ['step', 'Steps'], ['time', 'Timeline'], ['num', 'Key numbers'], ['more', 'Show more']];
+const TK_FIRST = {side:['Tab 1', 'Tab 2', 'Tab 3'], acc:['First title', 'Second title', 'Third title'], card:['Card 1', 'Card 2'], flip:['Front 1', 'Front 2'], step:['First step', 'Second step', 'Third step'], time:['Monday', 'Tuesday', 'Wednesday'], num:['10', '25'], more:['The short part', 'The rest']};
+const tkAt = {}, tkReg = {};   /* what is open, and the words of each group */
+const TK_PLUS = '<i class="tk-pl" aria-hidden="true"></i>';
+function tkClean(h){ return String(h || '').replace(/^(\s|&nbsp;|<br\s*\/?>)+|(\s|&nbsp;|<br\s*\/?>)+$/gi, ''); }
+function tkName(h){ const t = stripTags(h), n = noEmoji(t); return n && !/^(or|and)\b/i.test(n) ? n : t; }
+function tkLines(h){ return String(h || '').replace(/<\/(div|p)>/gi, '<br>').replace(/<(div|p)[^>]*>/gi, '').split(/<br\s*\/?>/i).map(tkClean); }
+function tkWhole(h){ const o = (h.match(/<(b|i|em|strong|mark|span|u|a)\b[^>]*>/gi) || []).length, c = (h.match(/<\/(b|i|em|strong|mark|span|u|a)>/gi) || []).length; return o === c && !/^[^<]*<\//.test(h); }
+function tkNow(key, n, none){ const v = tkAt[key]; return v == null ? (none ? -1 : 0) : Math.min(v, n - 1); }
+
+/* --- the tools. An item is {id, t: title, b: what is in it} --- */
+function tkAccHTML(key, items, cls, num){
+  const at = tkNow(key, items.length);
+  return '<div class="tk tk-acc '+(cls || '')+'" data-tk="'+key+'">'+items.map(function(x, i){ const on = i === at;
+    return '<div class="tk-i'+(on ? ' open' : '')+'"'+(x.id ? ' data-bid="'+x.id+'"' : '')+'><button class="tk-h" aria-expanded="'+on+'" onclick="tkFold(this)">'+(num ? '<i class="tk-n">'+(i+1)+'</i>' : '')+'<span class="tk-t"><b>'+x.t+'</b></span>'+TK_PLUS+'</button><div class="tk-p"'+(on ? '' : ' hidden')+'>'+x.b+'</div></div>'; }).join('')+'</div>';
+}
+function tkPansHTML(items, at){ return '<div class="tk-pans">'+items.map(function(x, i){ return '<div class="tk-p" role="tabpanel"'+(x.id ? ' data-bid="'+x.id+'"' : '')+(i === at ? '' : ' hidden')+'>'+x.b+'</div>'; }).join('')+'</div>'; }
+function tkTabsHTML(key, items, side){
+  const at = tkNow(key, items.length);
+  return '<div class="tk '+(side ? 'tk-side' : 'tk-across')+'" data-tk="'+key+'"><div class="'+(side ? 'tk-rail' : 'tk-bar')+'" role="tablist"'+(side ? ' aria-orientation="vertical"' : '')+'>'+items.map(function(x, i){ return '<button role="tab" aria-selected="'+(i === at)+'" onclick="tkPick(this)">'+(i === at ? '<i class="tk-m"></i>' : '')+'<span>'+x.t+'</span></button>'; }).join('')+'</div>'+tkPansHTML(items, at)+'</div>';
+}
+function tkFlipsHTML(items){
+  return '<div class="tk tk-fs">'+items.map(function(x){ return '<div class="tk-f" role="button" tabindex="0" aria-pressed="false"'+(x.id ? ' data-bid="'+x.id+'"' : '')+' onclick="tkFlip(this)" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();tkFlip(this);}"><span class="tk-fi"><span class="tk-ff"><b>'+x.t+'</b></span><span class="tk-fb">'+(x.back || x.b)+'</span></span></div>'; }).join('')+'</div>';
+}
+function tkListHTML(kind, key, items){
+  const done = kind === 'step' && deviceGet('tk-done', {})[key] || [];
+  if(kind === 'card' || kind === 'num') return '<div class="tk tk-'+kind+'">'+items.map(function(x){ return '<div class="tk-c"'+(x.id ? ' data-bid="'+x.id+'"' : '')+'><b class="tk-ct">'+x.t+'</b><div>'+x.b+'</div></div>'; }).join('')+'</div>';
+  return '<div class="tk tk-'+kind+'" data-tk="'+key+'">'+items.map(function(x, i){ const on = done.indexOf(i) >= 0;
+    return '<div class="tk-e'+(on ? ' ok' : '')+'"'+(x.id ? ' data-bid="'+x.id+'"' : '')+'>'+(kind === 'step' ? '<button class="tk-d" aria-pressed="'+on+'" aria-label="Step '+(i+1)+' done" onclick="tkTick(this,'+i+')"><i>'+(on ? HW_TICK : i+1)+'</i></button>' : '<i class="tk-d" aria-hidden="true"></i>')+'<div class="tk-eb">'+(x.t ? '<b class="tk-ct">'+x.t+'</b>' : '')+'<div>'+x.b+'</div></div></div>'; }).join('')+'</div>';
+}
+function tkMoreHTML(items, open){
+  const part = function(x){ return '<div'+(x.id ? ' data-bid="'+x.id+'"' : '')+'>'+(x.t ? '<b class="tk-ct">'+x.t+'</b>' : '')+x.b+'</div>'; };
+  return '<div class="tk tk-more">'+part(items[0])+(items.length > 1 ? '<div class="tk-p tk-mr"'+(open ? '' : ' hidden')+'>'+items.slice(1).map(part).join('')+'</div>'+(open ? '' : '<button class="tk-mb" onclick="tkMore(this)">Show more</button>') : '')+'</div>';
+}
+/* a tabs block, shown the way the teacher chose */
+function tkShowHTML(b){
+  const k = b.show || '', items = (b.blocks || []).map(function(t, i){ return {id:t.id, t:escapeHtml(t.title || (k === 'more' ? '' : 'Tab '+(i+1))), b:tkBlocksHTML(t.blocks || [], t.id)}; });
+  if(!items.length) return '';
+  if(k === 'acc') return tkAccHTML(b.id, items); if(k === 'flip') return tkFlipsHTML(items); if(k === 'more') return tkMoreHTML(items);
+  return !k || k === 'side' ? tkTabsHTML(b.id, items, k === 'side') : tkListHTML(k, b.id, items);
+}
+function tkPickHTML(b){ return '<div class="tk-pick" role="group" aria-label="Show as"><span>Show as</span>'+TK_KINDS.map(function(k){ const on = (b.show || '') === k[0]; return '<button class="'+(on ? 'on' : '')+'" aria-pressed="'+on+'" onclick="tkShowAs(\''+b.id+'\',\''+k[0]+'\')">'+k[1]+'</button>'; }).join('')+'</div>'; }
+function tkShowAs(id, k){ const n = findBlockNode(currentPage().blocks, id); if(!n) return; if(k) n.show = k; else delete n.show; persist(); render(); }
+/* a title such as "13 useful words" is shown to students without its number */
+function tkNoCount(t){ return String(t || '').replace(/^\d+\s+(?=.*\b(words?|phrases?|expressions?|quiz|quizzes)\b)(.)/i, function(m, w, c){ return c.toUpperCase(); }); }
+function tkPlainHTML(b){ return b.blocks && b.blocks.filter(function(x){ return x.type === 'heading'; }).length > 1 ? '<div class="tk-pick"><button class="'+(b.plain ? '' : 'on')+'" aria-pressed="'+!b.plain+'" onclick="tkPlain(\''+b.id+'\')">Students see the headings as an accordion</button></div>' : ''; }
+function tkPlain(id){ const n = findBlockNode(currentPage().blocks, id); if(!n) return; if(n.plain) delete n.plain; else n.plain = true; persist(); render(); }
+
+/* --- what a tap does --- */
+function tkEnter(p, dx){ if(motionOK() && p.animate) p.animate([{opacity:0, transform:dx ? 'translateX('+dx+'px)' : 'translateY(-8px)'}, {opacity:1, transform:'none'}], {duration:300, easing:'cubic-bezier(.22,1,.36,1)'}); }
+function tkFold(btn, only){
+  const it = btn.parentNode, box = it.parentNode, was = it.classList.contains('open'), y = btn.getBoundingClientRect().top; if(only && was) return;
+  Array.from(box.children).forEach(function(e){ const on = e === it && !was, h = e.querySelector(':scope > .tk-h'); e.classList.toggle('open', on); h.setAttribute('aria-expanded', on); e.querySelector(':scope > .tk-p').hidden = !on; });
+  tkAt[box.getAttribute('data-tk')] = was ? -1 : Array.from(box.children).indexOf(it); haptic();
+  /* the one above it closed: keep the tapped title under the finger */
+  const by = btn.getBoundingClientRect().top - y; if(Math.abs(by) > 1) window.scrollBy(0, by);
+  if(!was) tkEnter(it.querySelector(':scope > .tk-p'));
+}
+function tkPick(btn, quiet){
+  const bar = btn.parentNode, box = bar.parentNode, l = Array.from(bar.children), i = l.indexOf(btn), old = bar.querySelector('.tk-m'), from = old && old.getBoundingClientRect(), was = old ? l.indexOf(old.parentNode) : -1; if(i === was) return;
+  l.forEach(function(e){ e.setAttribute('aria-selected', e === btn); });
+  Array.from(box.querySelector('.tk-pans').children).forEach(function(p, k){ p.hidden = k !== i; if(k === i && !quiet) tkEnter(p, bar.classList.contains('tk-bar') ? (i > was ? 16 : -16) : 0); });
+  tkAt[box.getAttribute('data-tk')] = i; haptic(); if(!old) return;
+  btn.insertBefore(old, btn.firstChild); const to = old.getBoundingClientRect();
+  if(motionOK() && old.animate && from.width && to.width) old.animate([{transformOrigin:'0 0', transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+(from.width/to.width)+','+(from.height/to.height)+')'}, {transformOrigin:'0 0', transform:'none'}], {duration:420, easing:'cubic-bezier(.16,1,.3,1)'});
+}
+function tkFlip(e){ e.setAttribute('aria-pressed', e.getAttribute('aria-pressed') !== 'true'); haptic(); }
+function tkTick(btn, i){
+  const e = btn.parentNode, k = e.parentNode.getAttribute('data-tk'), all = deviceGet('tk-done', {}), l = all[k] || [], on = l.indexOf(i) < 0; all[k] = on ? l.concat(i) : l.filter(function(x){ return x !== i; }); deviceSet('tk-done', all);
+  e.classList.toggle('ok', on); btn.setAttribute('aria-pressed', on); btn.firstChild.innerHTML = on ? HW_TICK : i+1; haptic();
+}
+function tkMore(btn){ const r = btn.previousElementSibling; r.hidden = false; tkEnter(r); btn.remove(); }
+function tkFix(btn){ const o = btn.nextElementSibling; o.hidden = false; btn.remove(); tkEnter(o); haptic(); }
+function tkSay(btn){ btn.classList.add('on'); const off = function(){ btn.classList.remove('on'); }; ttsSay(btn.getAttribute('data-w'), .85, off); setTimeout(off, 4000); }
+/* open whatever hides this part of the page */
+function tkReveal(el){
+  for(let e = el; e && e.id !== 'app'; e = e.parentElement){
+    if(e.classList.contains('tk-off')) tkStoryMore(99);
+    if(!e.hidden || !e.classList.contains('tk-p')) continue;
+    const up = e.parentNode;
+    if(up.classList.contains('tk-i')) tkFold(up.querySelector(':scope > .tk-h'), true);
+    else if(up.classList.contains('tk-pans')) tkPick(up.parentNode.firstElementChild.children[Array.from(up.children).indexOf(e)], true);
+    else { const b = up.querySelector(':scope > .tk-mb'); e.hidden = false; if(b) b.remove(); }
+  }
+}
+
+/* --- a word: its meaning, its phrases and an example --- */
+function tkWord(html){
+  const d = document.createElement('div'), o = {phr:[], ex:[], more:[]}; html = String(html || '');
+  if(/class=['"]vw-word/.test(html)){
+    d.innerHTML = html; const g = function(c){ const e = d.querySelector('.'+c); return e ? e.innerHTML : ''; }, c = d.querySelector('.vw-col'), lab = c && c.querySelector('b'); if(lab) lab.remove();
+    o.w = g('vw-word'); o.tag = g('vw-pos'); o.def = g('vw-def'); if(c) o.phr = c.innerHTML.split(/\s·\s/).map(tkClean); o.ex = Array.from(d.querySelectorAll('.vw-ex')).map(function(e){ return e.innerHTML; }); return o.w && o.def ? o : null;
+  }
+  const l = tkLines(html).filter(Boolean), m = (l[0] || '').match(/^<b>([^<]{2,46})<\/b>\s*((?:\([^)<]*\)\s*)*)(?::|=)\s*([\s\S]+)$/i);
+  if(!m || /^(your goal|by the end|form|rule|good news|remember|compare|part \d|exam tip|clue)/i.test(m[1]) || /[?!.]$/.test(m[1])) return null;
+  o.w = m[1].trim(); o.tag = m[2].replace(/^\(|\)\s*$/g, '').replace(/\)\s*\(/g, ', '); o.def = m[3];
+  l.slice(1).forEach(function(x){ const c = x.match(/^<b>\s*(?:Common phrases?|Use it|Phrases?)\s*:?\s*<\/b>\s*:?\s*([\s\S]+)$/i); if(c && tkWhole(c[1])) o.phr = o.phr.concat(c[1].split(/\s·\s/).map(tkClean)); else if(/^<i>[\s\S]*<\/i>$/i.test(x)) o.ex.push(x.replace(/^<i>|<\/i>$/gi, '')); else o.more.push(x); });
+  return o;
+}
+function tkWordHTML(o){
+  const say = stripTags(o.w).replace(/\([^)]*\)/g, '').replace(/\s*\/\s*/g, ', ').trim();
+  return '<div class="tk-w"><b'+(/[^\s\-\/]{10,}/.test(stripTags(o.w)) ? ' class="long"' : '')+'>'+o.w+'</b><button class="tk-say" data-w="'+escapeAttr(say)+'" onclick="tkSay(this)" aria-label="Listen to '+escapeAttr(say)+'">'+RD_SAY+'</button></div>'+(o.tag ? '<span class="tk-tag">'+o.tag+'</span>' : '')+
+    '<div class="b-text"><p class="tk-def">'+o.def+'</p>'+o.more.map(function(x){ return '<p class="tk-note">'+x+'</p>'; }).join('')+(o.ex.length ? o.ex.map(function(x){ return '<p class="tk-ex">'+x+'</p>'; }).join('') : '')+(o.phr.length ? '<div class="tk-phr">'+o.phr.map(function(x){ return '<span>'+x+'</span>'; }).join('')+'</div>' : '')+'</div>';
+}
+function tkGroupHTML(id, words){
+  tkReg[id] = words; return '<div class="tk-g" data-g="'+id+'">'+tkGroupIn(id)+'</div>';
+}
+function tkGroupIn(id){
+  const l = tkReg[id], flip = tkAt['m'+id], items = l.map(function(x){ return {id:x.id, t:x.o.w, b:tkWordHTML(x.o), back:'<span class="tk-fd">'+x.o.def+'</span>'}; });
+  return '<div class="tk-sw" role="group" aria-label="How to study">'+['Learn', 'Flip cards'].map(function(t, i){ return '<button aria-pressed="'+(i === (flip ? 1 : 0))+'" onclick="tkMode(\''+id+'\','+i+')">'+t+'</button>'; }).join('')+'</div>'+(flip ? tkFlipsHTML(items) : tkTabsHTML('w'+id, items, true));
+}
+function tkMode(id, i){ tkAt['m'+id] = i; const g = document.querySelector('.tk-g[data-g="'+id+'"]'); g.innerHTML = tkGroupIn(id); tkEnter(g.lastElementChild); haptic(); }
+
+/* --- one rule: "WILL: meaning / Form: … / • Label: example / Clue words: …" --- */
+function tkRule(b){
+  const l = tkLines(b.text).filter(Boolean), m = (l[0] || '').match(/^<b>([^<]{2,80})<\/b>\s*:?\s*([\s\S]*)$/), caps = m && /^[^a-z]*[A-Z][^a-z]*$/.test(m[1]); if(!m || l.length < 2 || !(caps || l.filter(function(x){ return /^•/.test(x); }).length > 1)) return null;
+  const t = caps ? m[1].trim().toLowerCase().replace(/\bi\b/g, 'I') : m[1].replace(/:\s*$/, ''), o = {caps:caps, t:t.charAt(0).toUpperCase()+t.slice(1), say:m[2] || '', l:[]};
+  l.slice(1).forEach(function(x){
+    const c = x.match(/^(?:•\s*)?<b>([^<]{2,40}?)\s*:\s*<\/b>\s*([\s\S]+)$/), dot = /^•/.test(x);
+    if(c && /^form$/i.test(c[1])) o.l.push('<div class="tk-form"><small>Form</small>'+c[2]+'</div>');
+    else if(c && /^clue/i.test(c[1])){ const i = c[2].replace(/^<i>|<\/i>$/g, ''), a = i.split(/\s·\s|,\s/); o.l.push('<div class="tk-clue"><small>'+c[1]+'</small>'+(a.length > 2 && a.every(tkWhole) ? '<div class="tk-phr">'+a.map(function(y){ return '<span>'+y+'</span>'; }).join('')+'</div>' : c[2])+'</div>'); }
+    else if(c && dot) o.l.push('<div class="tk-use"><b>'+c[1]+'</b><span>'+c[2]+'</span></div>');
+    else o.l.push('<div class="'+(dot ? 'tk-use' : 'tk-line')+'"><span>'+x.replace(/^•\s*/, '')+'</span></div>'); });
+  return o;
+}
+function tkRuleHTML(o, title){ return '<div class="tk-rule b-text">'+(title ? '<b class="tk-ct">'+o.t+'</b>' : '')+(o.say ? '<p class="tk-def">'+o.say+'</p>' : '')+o.l.join('')+'</div>'; }
+
+/* --- mistakes: the wrong sentence first; a tap shows the right one --- */
+function tkMarks(b){
+  const l = tkLines(b.text), head = [], on = [], tail = []; let bad = false, title = '';
+  l.forEach(function(x){ if(!x) return; if(!/[❌✅]/.test(x)){ (on.length ? tail : head).push(x); return; }
+    if(tail.length) bad = true;
+    x.split(/(?=[❌✅])/).forEach(function(y, i){ y = tkClean(y); if(!y) return; if(!/^[❌✅]/.test(y)){ if(i === 0) bad = true; return; } const ok = y.charAt(0) === '✅'; y = tkClean(y.replace(/^[❌✅]\uFE0F?/, '').replace(/\s*(·|→|\/)\s*$/, '')); if(!y || !tkWhole(y)) bad = true; on.push({ok:ok, h:y}); }); });
+  if(bad || on.length < 2 || !on.some(function(x){ return !x.ok; })) return null;
+  if(head.length && /^<b>[\s\S]*<\/b>$/.test(head[0])) title = stripTags(head.shift());
+  return {title:title.replace(/^Watch out!\s*/i, '').replace(/^\w/, function(c){ return c.toUpperCase(); }), say:head, on:on, tail:tail};
+}
+function tkMarksHTML(m){
+  const h = (m.title ? '<b class="tk-ct">'+escapeHtml(m.title)+'</b>' : '')+m.say.map(function(x){ return '<p class="tk-def b-text">'+x+'</p>'; }).join(''), g = [], row = function(x){ return '<div class="'+(x.ok ? 'tk-ok' : 'tk-no')+'"><i aria-hidden="true">'+(x.ok ? HW_TICK : '✕')+'</i><span class="b-text">'+x.h+'</span></div>'; };
+  const end = m.tail.map(function(x){ return '<p class="tk-def b-text">'+x+'</p>'; }).join('');
+  if(m.on[0].ok) return h+'<div class="tk-dos">'+m.on.map(row).join('')+'</div>'+end;
+  m.on.forEach(function(x){ const p = g[g.length-1]; if(!x.ok && (!p || p.ok.length)) g.push({no:[x], ok:[]}); else p[x.ok ? 'ok' : 'no'].push(x); });
+  return h+'<div class="tk-fixes">'+g.map(function(x){ return '<div class="tk-fix">'+x.no.map(row).join('')+(x.ok.length ? '<button onclick="tkFix(this)">Show the correct sentence</button><div class="tk-okb" hidden>'+x.ok.map(row).join('')+'</div>' : '')+'</div>'; }).join('')+'</div>'+end;
+}
+
+/* --- tables that are too wide for a phone --- */
+const TK_DOT = [['🔵', 'a'], ['🟢', 'b'], ['🟣', 'c'], ['🟠', 'd'], ['🎥', 'a'], ['✅', 'b']];
+function tkTone(h, i){ const t = TK_DOT.find(function(x){ return String(h).indexOf(x[0]) >= 0; }); return 'tone-'+(t ? t[1] : 'ab'[i]); }
+function tkTable(b){
+  const H = b.headers || [], R = b.rows || [], n = H.length, col = function(c){ return R.map(function(r){ return stripTags(r[c]); }); }, dot = function(h){ return TK_DOT.some(function(x){ return String(h).indexOf(x[0]) >= 0; }); }; if(R.length < 2 || b.noHeader || R.some(function(r){ return r.length !== n; })) return '';
+  const wrap = function(h){ return '<div class="block block-plain" data-bid="'+b.id+'">'+h+'</div>'; };
+  if(n === 3 && (/^step$/i.test(stripTags(H[0])) || col(0).every(function(t, i){ return t.indexOf(String(i+1)) === 0; })))
+    return wrap(tkListHTML('time', b.id, R.map(function(r){ return {t:cellHTML(r[1]), b:'<span class="b-text">'+cellHTML(r[2])+'</span>'}; })));
+  if((n === 3 && (/^(compare)?$/i.test(stripTags(H[0])) || (dot(H[1]) && dot(H[2])))) || (n === 2 && dot(H[0]) && dot(H[1]))){
+    const a = n - 2, ha = tkTone(H[a], 0), hb = tkTone(H[a+1], 1) === ha ? 'tone-b' : tkTone(H[a+1], 1);
+    return wrap('<div class="tk-vs"><div class="tk-vr tk-vt"><span class="tk-vh '+ha+'">'+tkName(H[a])+'</span><span class="tk-vh '+hb+'">'+tkName(H[a+1])+'</span></div>'+R.map(function(r){ return (a ? '<b class="tk-ct">'+cellHTML(r[0])+'</b>' : '')+'<div class="tk-vr"><div class="b-text '+ha+'">'+cellHTML(r[a])+'</div><div class="b-text '+hb+'">'+cellHTML(r[a+1])+'</div></div>'; }).join('')+'</div>');
+  }
+  if(n !== 3 || Math.max.apply(null, R.map(function(r){ return stripTags(r.join(' ')).length; })) < 48) return '';
+  return wrap(tkAccHTML(b.id, R.map(function(r){ return {t:cellHTML(r[0]), b:'<div class="tk-use"><small>'+tkName(H[1])+'</small><strong class="b-text">'+cellHTML(r[1])+'</strong></div><div class="tk-use"><small>'+tkName(H[2])+'</small><span class="b-text">'+cellHTML(r[2])+'</span></div>'}; }), 'tk-ask'));
+}
+
+/* --- a list of blocks, each shown with the tool that suits it --- */
+function tkRunHTML(list, box){
+  let h = '', i = 0;
+  const words = function(b){ return b.type === 'text' ? [tkWord(b.text)] : b.type === 'bulleted' ? (b.items || []).map(tkWord) : [null]; };
+  while(i < list.length){
+    const b = list[i], goal = tkGoalHTML(b); let k = i, g = [];
+    if(goal){ h += goal; i++; continue; }
+    while(k < list.length){ const w = words(list[k]); if(!w.length || w.some(function(x){ return !x; })) break; w.forEach(function(o, q){ g.push({id:q ? '' : list[k].id, o:o}); }); k++; }
+    if(g.length > 1){ h += tkGroupHTML(b.id, g); i = k; continue; }
+    if(g.length === 1){ h += '<div class="tk-one" data-bid="'+b.id+'">'+tkWordHTML(g[0].o)+'</div>'; i = k; continue; }
+    if(b.type === 'callout'){
+      g = []; k = i; while(k < list.length && list[k].type === 'callout'){ const r = tkRule(list[k]); if(!r || !r.caps) break; g.push({id:list[k].id, t:r.t, b:tkRuleHTML(r)}); k++; }
+      if(g.length > 1){ h += tkTabsHTML(b.id, g); i = k; continue; }
+      const m = !vkParse(b) && tkMarks(b), r = !m && tkRule(b);
+      if(m || r){ h += '<div class="tk-box" data-bid="'+b.id+'">'+(m ? tkMarksHTML(m) : tkRuleHTML(r, true))+'</div>'; i++; continue; }
+    }
+    if(b.type === 'numbered' && (b.items || []).length > 1 && b.items.join('').length > 90){ h += '<div data-bid="'+b.id+'">'+tkListHTML('step', b.id, b.items.map(function(t){ return {t:'', b:'<span class="b-text">'+t+'</span>'}; }))+'</div>'; i++; continue; }
+    const intro = b.type === 'text' && /class=['"]vw-intro/.test(b.text) && Object.assign({}, b, {text:b.text.replace(/<b>\s*\d+\s+([^<])/, function(x, c){ return '<b>'+c.toUpperCase(); }).replace(/\s*Learn them here[\s\S]*?(?=<\/span>\s*$)/, '')});
+    h += (b.type === 'table' && tkTable(b)) || renderBlock(intro || b, list, i, box); i++;
+  }
+  return h;
+}
+/* "Your goal" and "By the end of this lesson, you can" */
+function tkGoalHTML(b){
+  if(!b || b.type !== 'text' || !/^\s*(<div>|<p>)?\s*<b>\s*(your goal|by the end)/i.test(b.text || '')) return '';
+  const l = tkLines(b.text).filter(Boolean), t = l.filter(function(x){ return /^[✓✔]/.test(x); }), m = l[0].match(/^<b>\s*([^<]*?)\s*:?\s*<\/b>\s*:?\s*([\s\S]*)$/i); if(!m) return '';
+  return '<div class="tk-goal" data-bid="'+b.id+'"><b>'+m[1]+'</b><div class="b-text">'+(m[2] ? '<p>'+m[2].charAt(0).toUpperCase()+m[2].slice(1)+'</p>' : '')+(t.length ? '<ul>'+t.map(function(x){ return '<li><i aria-hidden="true">'+HW_TICK+'</i><span>'+x.replace(/^[✓✔]\s*/, '')+'</span></li>'; }).join('')+'</ul>' : '')+l.slice(1).filter(function(x){ return t.indexOf(x) < 0; }).map(function(x){ return '<p>'+x+'</p>'; }).join('')+'</div></div>';
+}
+/* a lesson: what it is for, then its headings as an accordion */
+function tkBlocksHTML(list, box, node){
+  if(editMode || (node && node.plain)) return renderBlocks(list, box);
+  const lead = [], secs = []; let cur = null;
+  list.forEach(function(b){ if(b.type === 'heading'){ cur = {id:b.id, t:escapeHtml(tkName(b.text)), l:[]}; secs.push(cur); } else (cur ? cur.l : lead).push(b); });
+  if(secs.length < 2 || quizIdsIn(list).length || secs.some(function(s){ return !s.l.length; })) return tkRunHTML(list, box);
+  /* mistakes and tips at the very end belong to the whole lesson */
+  const last = secs[secs.length-1], end = []; while(last.l.length > 1 && last.l[last.l.length-1].type === 'callout' && /^\s*<b>\s*(watch (out|the)|exam tip|small words|say it|common mist)/i.test(last.l[last.l.length-1].text || '')) end.unshift(last.l.pop());
+  if(end.length){ const x = end.map(function(b){ return b.text; }).join(' '), n = [/<b>[^<]*mistake/i.test(x) && 'common mistakes', /<b>[^<]*small words/i.test(x) && 'small words', /<b>\s*say it/i.test(x) && 'say it', /<b>\s*exam tip/i.test(x) && 'exam tip'].filter(Boolean), t = n.length ? n.slice(0, -1).join(', ')+(n.length > 1 ? ' and ' : '')+n[n.length-1] : 'watch out'; secs.push({id:'', t:t.charAt(0).toUpperCase()+t.slice(1), l:end}); }
+  return tkRunHTML(lead, box)+tkAccHTML('l'+box, secs.map(function(s){ return {id:s.id, t:s.t, b:tkRunHTML(s.l, box)}; }), 'tk-les', 1);
+}
+
+/* --- a story opens a few paragraphs at a time --- */
+function tkStory(){
+  const body = document.querySelector('#rdBody .rd-story'); if(!body || !readingOpen || editMode) return;
+  const all = Array.from(body.querySelectorAll('.b-text-view > .tl')), l = all.filter(function(e){ return e.textContent.trim(); }), old = document.querySelector('.tk-keep'); if(old) old.remove();
+  const id = readingOpen.block, n = 2 * (deviceGet('story-part', {})[id] || 1), on = l.length > 3 && body.textContent.split(/\s+/).length > 260 && n < l.length - (l.length % 2 ? 1 : 0);
+  let k = 0; all.forEach(function(e){ if(e.textContent.trim()) k++; e.classList.toggle('tk-off', on && (k > n || (k === n && !e.textContent.trim()))); }); if(!on) return;
+  body.insertAdjacentHTML('afterend', '<div class="tk-keep" style="'+escapeAttr(body.getAttribute('style') || '')+'"><button class="k" onclick="tkStoryMore(1)">Keep reading</button><button class="a" onclick="tkStoryMore(99)">Show all</button></div>');
+}
+function tkStoryMore(by){
+  const p = deviceGet('story-part', {}), id = readingOpen.block, was = document.querySelectorAll('#rdBody .tk-off'); p[id] = (p[id] || 1) + by; deviceSet('story-part', p); tkStory(); haptic();
+  if(by < 9) was.forEach(function(e){ if(!e.classList.contains('tk-off')) tkEnter(e); });
+}
+
 /* ---------- tabs ---------- */
 function tabsHTML(b){
+  if(!editMode) return tkShowHTML(b);
   const pages = b.blocks || [];
   const active = Math.min(b.active || 0, Math.max(0, pages.length - 1));
-  const v2 = !editMode && pages.length > 1;
-  const tried = v2 && deviceGet('tabs-tried', false);
   const label = function(t, ti){ return escapeHtml(t.title||('Tab '+(ti+1))); };
-  let foot = '';
-  if(v2){
-    const nx = active < pages.length - 1 ? active + 1 : 0;
-    foot = '<div class="tabs-foot"><button class="tabs-next" onclick="setActiveTab(\'' + b.id + '\',' + nx + ')">' +
-      (nx > active ? '<span>Next</span><b>'+label(pages[nx], nx)+'</b><i aria-hidden="true">→</i>' : '<i aria-hidden="true">←</i><span>Back to</span><b>'+label(pages[nx], nx)+'</b>') + '</button></div>';
-  }
-  return '<div class="b-tabs'+(v2?' tabs-v2':'')+'" data-tabs="'+b.id+'">' +
-    (v2 ? '<div class="tabs-hint"><svg class="tabs-hint-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6-6 6h-.6c-2 0-3.3-.8-4.4-2.3L4.6 14.3a1.4 1.4 0 0 1 2.2-1.7L9 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tap a tab to switch</span>' +
-      '<span class="tabs-dots" aria-label="Tab '+(active+1)+' of '+pages.length+'">' + pages.map(function(t, ti){ return '<i'+(ti===active?' class="on"':'')+'></i>'; }).join('') + '</span></div>' : '') +
-    (v2 ? '<div class="tabs-card">' : '') +
-    '<div class="tabs-bar"'+(v2?' role="tablist" style="--n:'+pages.length+';--i:'+active+'"':'')+'>' + pages.map(function(t, ti){
-      return '<button class="tab-pill'+(ti===active?' on':'')+(v2 && !tried && ti!==active?' nudge':'')+'"'+(v2?' role="tab" aria-selected="'+(ti===active)+'"':'')+' onclick="setActiveTab(\'' + b.id + '\',' + ti + ')">' +
-        '<span class="tab-pill-label"'+(editMode?' contenteditable="true" onclick="event.stopPropagation()" onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.blur();}" oninput="onBlockField(\'' + t.id + '\',\'title\',this.innerText)" onblur="render()"':'')+'>'+label(t, ti)+'</span>' +
-
-        (editMode && pages.length > 1 ? '<span class="tab-del" onclick="event.stopPropagation();deleteTab(\'' + b.id + '\',' + ti + ')">\u2715</span>' : '') +
+  return '<div class="b-tabs" data-tabs="'+b.id+'">'+(b.layout === 'reader' ? '' : tkPickHTML(b))+
+    '<div class="tabs-bar">' + pages.map(function(t, ti){
+      return '<button class="tab-pill'+(ti===active?' on':'')+'" onclick="setActiveTab(\'' + b.id + '\',' + ti + ')">' +
+        '<span class="tab-pill-label" contenteditable="true" onclick="event.stopPropagation()" onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.blur();}" oninput="onBlockField(\'' + t.id + '\',\'title\',this.innerText)" onblur="render()">'+label(t, ti)+'</span>' +
+        (pages.length > 1 ? '<span class="tab-del" onclick="event.stopPropagation();deleteTab(\'' + b.id + '\',' + ti + ')">\u2715</span>' : '') +
       '</button>';
-    }).join('') +
-    (editMode ? '<button class="tab-add" onclick="addTab(\'' + b.id + '\')">+</button>' : '') +
-    (v2 ? '<span class="tabs-ind" aria-hidden="true"></span>' : '') +
-    '</div>' +
-    '<div class="tabs-body">' + (pages[active]
-      ? renderBlocks([pages[active]], b.id)
-      : '<div class="embed-empty">No tabs yet.</div>') + foot + '</div>' +
-    (v2 ? '</div>' : '') +
+    }).join('') + '<button class="tab-add" onclick="addTab(\'' + b.id + '\')" aria-label="Add one more">+</button></div>' +
+    '<div class="tabs-body">' + (pages[active] ? renderBlocks([pages[active]], b.id) : '<div class="embed-empty">No tabs yet.</div>') + '</div>' +
   '</div>';
 }
 /* ---------- v94: reader-style tabs (full width, sticky segmented bar, same look as a reading screen) ---------- */
@@ -21142,7 +21344,8 @@ function readerTabsHTML(b){
 }
 function readerTabBodyHTML(t){
   if(!t) return '<div class="rd-body rd-empty">Nothing here yet.</div>';
-  return '<div class="rd-body" data-tabpage="'+t.id+'">' + renderBlocks(t.blocks || [], t.id) + '</div>';
+  const at = unitPlace(currentPage()), k = at && at.part && partKind(at.part), c = k && {vocab:TOPIC_COL.green, grammar:TOPIC_COL.blue, reading:TOPIC_COL.coral, songs:TOPIC_COL.pink}[k.k];
+  return '<div class="rd-body tk-page"'+(c ? ' style="'+topicVars(c)+'"' : '')+' data-tabpage="'+t.id+'">' + tkBlocksHTML(t.blocks || [], t.id, t) + '</div>';
 }
 function setReaderTab(id, ti){
   const page = currentPage(); const node = page ? findBlockNode(page.blocks || [], id) : null;
@@ -21165,7 +21368,6 @@ function setActiveTab(id, ti){
   if(!node) return;
   const prev = node.active || 0;
   node.active = ti;
-  if(!editMode){ try{ deviceSet('tabs-tried', true); }catch(e){} }
   const host = document.querySelector('[data-tabs="'+id+'"]');
   if(!host){ render(); return; }
   /* swap just this block's markup, so the page does not jump */
@@ -21177,10 +21379,6 @@ function setActiveTab(id, ti){
   if(fresh && !editMode){
     /* if the switch came from the button at the bottom, bring the tabs back into view */
     if(keepTop < 0) fresh.scrollIntoView({block:'start', behavior: motionOK() ? 'smooth' : 'auto'});
-    const ind = fresh.querySelector('.tabs-ind');
-    if(ind && motionOK() && ind.animate && prev !== ti){
-      ind.animate([{transform:'translateX('+((prev-ti)*100)+'%)'}, {transform:'translateX(0)'}], {duration:420, easing:'cubic-bezier(.32,.72,0,1)'});
-    }
     const body = fresh.querySelector('.tabs-body');
     if(body && motionOK() && body.animate){
       const dx = ti > prev ? 18 : -18;
@@ -21655,7 +21853,8 @@ function renderAddMenu(containerId){
     '<button onclick="addBlockTo(\''+containerId+'\',\'clip\')">'+iconHTML('video')+' Video (Supabase, best player)</button>' +
     '<button onclick="addBlockTo(\''+containerId+'\',\'audio\')">'+iconHTML('headphones')+' Audio (Drive)</button>' +
     '<button onclick="addBlockTo(\''+containerId+'\',\'reveal\')">\u2691 Answer key (hidden until revealed)</button>' +
-    '<button onclick="addBlockTo(\''+containerId+'\',\'tabs\')">\u25F1 Tabs</button>' +
+    '<button onclick="addBlockTo(\''+containerId+'\',\'tabs\')">\u25F1 Tabs across</button>' +
+    TK_KINDS.slice(1).map(function(k){ return '<button onclick="addBlockTo(\''+containerId+'\',\'tk-'+k[0]+'\')">\u25F1 '+k[1]+'</button>'; }).join('') +
     '<button onclick="addBlockTo(\''+containerId+'\',\'reading\')">'+iconHTML('document')+' Reading (audio + tabs, opens as its own screen)</button>' +
     '<button onclick="addBlockTo(\''+containerId+'\',\'blog\')">'+iconHTML('pencil')+' Class blog (students write posts, react and comment)</button>' +
     '<button onclick="addBlockTo(\''+containerId+'\',\'gallery\')">\u25A6 Image gallery</button>' +
@@ -23602,22 +23801,19 @@ function rdCoverHTML(b){
 function renderReadingScreen(page, b){
   const vis = readingVisibleTabs(b);
   if(vis.length && !vis.some(function(o){ return o.i === readingTab; })) readingTab = vis[0].i;
-  const sibs = readingSiblings(), at = sibs.indexOf(b), prev = sibs[at-1], next = sibs[at+1];
   const info = childPartInfo(page), unit = info && info.unitNum ? 'Unit ' + info.unitNum + ' · ' : '';
-  const au = readingDriveId(b.audio), w = readingWords(b);
+  const au = readingDriveId(b.audio);
   let h = '<div class="rd-progress" aria-hidden="true"><i id="rdProg"></i></div>' +
-    '<button class="search-back" onclick="closeReading()">← ' + escapeHtml(libFrom && libFrom.kind === 'read' ? 'Library' : info && info.name ? info.name : page.title) + '</button>' +
+    (libFrom && libFrom.kind === 'read' ? '<button class="search-back" onclick="closeReading()">← Library</button>' :
+      '<div class="detail-topline uhd-top"><button class="search-back page-back" data-v78="1" onclick="closeReading()" aria-label="Back to '+escapeAttr(crumbLabel(page))+'"><span class="sb-chev">'+V78_CHEVRON+'</span></button>'+trailHTML(page, b.title || 'Reading')+
+      '<span class="page-actions"><button class="chip-btn fav-btn rd-hl-chip" onclick="rdOpenList()" aria-label="My highlights">'+RD_ICO.hl+'</button></span></div>') +
     '<div class="xc-hero rd-hero" style="background:'+GRAD_VAR[readingHue(b)]+'">' +
       rdCoverHTML(b) +
       '<div class="xc-hero-kicker">'+escapeHtml(unit + (info && info.name ? info.name : 'Reading'))+'</div>' +
       '<div class="xc-hero-title">'+escapeHtml(b.title||'Reading')+'</div>' +
       '<span class="rd-hero-lines" aria-hidden="true"></span>' +
-      '<div class="xc-hero-chips">' + (w ? '<span>'+RD_ICO.clock+Math.max(1, Math.round(w/180))+' min read</span><span>'+w+' words</span>' : '') + (b.audio ? '<span>'+RD_ICO.audio+'Audio</span>' : '') + '</div>' +
+      '<div class="xc-hero-chips">' + (b.audio ? '<span>'+RD_ICO.audio+'Audio</span>' : '') + '</div>' +
     '</div>';
-  { const bc = renderBreadcrumb({label: b.title || 'Reading', cls: readingHue(b)});
-    const hc = rdHlCount(b.id);
-    const chip = '<button class="chip-btn rd-hl-chip" onclick="rdOpenList()" aria-label="My highlights">'+RD_ICO.hl+'<span class="rd-hl-lab">Highlights</span>'+(hc ? ' '+hc : '')+'</button>';
-    if(bc) h += '<div class="head-row rd-crumbs"><div class="breadcrumb bc-below">'+bc+'</div>'+chip+'</div>'; }
   if(b.audio){
     h += xpPlayerHTML(au ? { id: au, audioId: 'xcAudio', over: 'Listen while you read', title: b.title || 'Reading' } : { url: String(b.audio).trim(), audioId: 'xcAudio', over: 'Listen while you read', title: b.title || 'Reading' });
   }
@@ -23627,26 +23823,18 @@ function renderReadingScreen(page, b){
     }).join('') + '</div>';
   }
   h += '<div id="rdBody">' + readingBodyHTML(b) + '</div>';
-  if(prev || next){
-    h += '<nav class="xc-pager">' +
-      (prev ? '<button class="xc-pg prev" onclick="readingJump(\''+prev.id+'\',-1)"><span>← Previous</span><b>'+escapeHtml(prev.title||'Reading')+'</b></button>' : '<span></span>') +
-      (next ? '<button class="xc-pg next" onclick="readingJump(\''+next.id+'\',1)"><span>Next →</span><b>'+escapeHtml(next.title||'Reading')+'</b></button>' : '<span></span>') +
-    '</nav>';
-  }
   return h;
 }
 function readingBodyHTML(b){
   const t = (b.blocks||[])[readingTab];
   if(!t || !readingTabHasContent(t)) return '<div class="rd-body rd-empty">Nothing here yet.</div>';
-  const vis = readingVisibleTabs(b), nx = vis[vis.findIndex(function(o){ return o.i === readingTab; }) + 1];
   let words = 0;
   const h = (t.blocks||[]).map(function(x, i){
     const w = x.type === 'text' && !/^read/i.test(t.title||'') ? rdWordList(x.text) : null;
     if(!w) return renderBlock(x, t.blocks, i, t.id);
     words = 1; return rdWordsHTML(x, w);
   }).join('');
-  return '<div class="rd-body rd-t'+readingTab+(words ? ' rd-words' : (t.blocks||[]).some(function(x){ return x.type === 'quiz'; }) ? '' : ' rd-story')+'" style="'+rdHueStyle(b)+'" data-tabpage="'+t.id+'">' + h + '</div>' +
-    (nx ? '<button class="rd-next" onclick="readingSetTab('+nx.i+')"><span>Next: '+escapeHtml(nx.t.title||'')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '');
+  return '<div class="rd-body rd-t'+readingTab+(words ? ' rd-words' : (t.blocks||[]).some(function(x){ return x.type === 'quiz'; }) ? '' : ' rd-story')+'" style="'+rdHueStyle(b)+'" data-tabpage="'+t.id+'">' + h + '</div>';
 }
 function rdHueStyle(b){ const p = RTILE_PAL[readingHue(b)] || RTILE_PAL['g-teal']; return '--rl:'+p[0]+';--rm:'+p[1]+';--rd:'+p[2]; }
 /* ---- a "word: meaning" list. The teacher writes it as plain lines with the word in bold; students get a real word list.
@@ -23661,9 +23849,10 @@ function rdWordList(text){
 const RD_SAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function rdWordsHTML(x, list){
   /* ": " stays in the text (hidden), so highlights students made before still find their place */
-  return '<div class="block" data-bid="'+x.id+'"><div class="b-text b-text-view rv">' + list.map(function(r){
+  const row = function(r){
     return '<div class="rv-row"><div class="rv-t"><b>'+r.w+'</b><span class="rv-c">: </span><span class="rv-d">'+r.d+'</span></div><button class="rv-say" onclick="rdSay(this)" aria-label="Listen to '+escapeAttr(rdPlain(r.w))+'">'+RD_SAY+'</button></div>';
-  }).join('') + '</div></div>';
+  }, n = list.length > 8 ? 6 : list.length;
+  return '<div class="block" data-bid="'+x.id+'"><div class="b-text b-text-view rv">' + list.slice(0, n).map(row).join('') + (n < list.length ? '<div class="tk-p" hidden>'+list.slice(n).map(row).join('')+'</div><button class="tk-mb rv-more" onclick="tkMore(this)">Show more words</button>' : '') + '</div></div>';
 }
 function rdPlain(h){ const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g,' ').trim(); }
 function rdSay(btn){
@@ -23709,16 +23898,6 @@ function readingSetTab(i){
   const seg = document.querySelector('.rd-seg'), up = seg ? body.getBoundingClientRect().top - seg.getBoundingClientRect().bottom - 14 : 0;
   if(up < -1) window.scrollBy(0, up);
 }
-function readingJump(id, dir){
-  const page = currentPage(); if(!page) return;
-  const b = findBlockNode(page.blocks || [], id); if(!b) return;
-  xcolStopAudio();
-  rdHideSelToolbar(); rdCloseNote(); rdCloseList();
-  const p = readingSeen(); p[id] = 1; deviceSet('reading-seen', p);
-  const vis = readingVisibleTabs(b);
-  navigate(dir > 0 ? 'push' : 'pop', function(){ readingOpen = {page: page.id, block: id, depth: pageStack.length}; readingTab = vis.length ? vis[0].i : 0; render(); });
-}
-
 /* ================= v93: highlights & notes on reading blocks ================= */
 /* Select text inside a reading (any tab) to highlight it, with an optional personal note.
    Kept purely on-device (like cards/mistakes/badges), keyed by the reading block's id and
@@ -23729,11 +23908,6 @@ function readingJump(id, dir){
 function rdHlStore(){ return deviceGet('rd-highlights', {}); }
 function rdHlSaveStore(store){ deviceSet('rd-highlights', store); }
 function rdScopeKey(readingId, tabId){ return readingId + ':' + tabId; }
-function rdHlCount(readingId){
-  const store = rdHlStore(); let n = 0;
-  Object.keys(store).forEach(function(k){ if(k.indexOf(readingId + ':') === 0) n += (store[k]||[]).length; });
-  return n;
-}
 function rdHlForReading(readingId){
   const page = currentPage(); const b = page ? findBlockNode(page.blocks||[], readingId) : null;
   const store = rdHlStore(); const out = [];
@@ -23786,7 +23960,7 @@ function rdWrapRange(range, hlid, hasNote){
 }
 /* re-apply saved highlights after any render that shows a reading body */
 function rdApplyHighlights(){
-  if(!readingOpen) return;
+  if(!readingOpen) return; tkStory();
   const bodyEl = document.querySelector('#rdBody .rd-body[data-tabpage]');
   if(!bodyEl) return;
   const scope = rdScopeKey(readingOpen.block, bodyEl.getAttribute('data-tabpage'));
@@ -23950,7 +24124,7 @@ function rdJumpTo(tabId, hlid){
   setTimeout(function(){
     const mark = document.querySelector('.rd-hl[data-hlid="'+hlid+'"]');
     if(mark){
-      mark.scrollIntoView({block:'center', behavior: motionOK() ? 'smooth' : 'auto'});
+      tkReveal(mark); mark.scrollIntoView({block:'center', behavior: motionOK() ? 'smooth' : 'auto'});
       if(motionOK() && mark.animate) mark.animate([{outline:'2px solid transparent'},{outline:'2px solid rgba(255,170,30,0.9)'},{outline:'2px solid transparent'}], {duration:1100});
     }
   }, 260);
@@ -29041,7 +29215,6 @@ function closeSong(){
   if(libFrom && libFrom.kind === 'song' && pageStack.length < 2){ songReset(); libReturn(); return; }
   navigate('pop', function(){ songOpen = null; songReset(); render(); });
 }
-function songJump(id){ songHeard(id); navigate('push', function(){ songOpen.id = id; songReset(); render(); window.scrollTo(0, 0); }); }
 function libSongGo(pageId, id){ libMark('song'); acctLeaveSub(); songGo(pageId, id, function(){ selectedTab = 'home'; pageStack = [pageId]; }); }
 /* the best picture YouTube has: when the largest one isn't there, the next one down */
 function songThumbFix(img){
@@ -29204,21 +29377,19 @@ function songLyricsHTML(s, st){
   return '<section class="sg-card"><p class="sg-say">The words of this song aren’t here yet. You can read them on a lyrics website, or turn on <b>CC</b> in the video.</p><a class="sg-go" href="https://genius.com/search?q='+encodeURIComponent(s.t + ' ' + s.a)+'" target="_blank" rel="noopener">Open the lyrics</a></section>';
 }
 function songBodyHTML(s){
-  const st = songState(s), tabs = songTabs(s, st), nx = tabs[tabs.indexOf(st.tab) + 1];
-  const h = st.tab === 'words' ? songWordsHTML(s) : st.tab === 'lyrics' ? songLyricsHTML(s, st) : songSecs(st, st.tab).map(function(k){ return '<section class="sg-card" id="sgS-'+k+'">'+songSecHTML(k, s, st)+'</section>'; }).join('');
-  return h+(nx ? '<button class="sg-nx" onclick="songTab(\''+nx+'\')"><span>Next: '+SG_TABS[nx]+'</span>'+SG_I.play+'</button>' : '');
+  const st = songState(s);
+  return st.tab === 'words' ? songWordsHTML(s) : st.tab === 'lyrics' ? songLyricsHTML(s, st) : songSecs(st, st.tab).map(function(k){ return '<section class="sg-card" id="sgS-'+k+'">'+songSecHTML(k, s, st)+'</section>'; }).join('');
 }
 function songTabsHTML(s, st){ return songTabs(s, st).map(function(t){ return '<button role="tab" data-t="'+t+'" aria-selected="'+(t === st.tab)+'" onclick="songTab(\''+t+'\')">'+SG_TABS[t]+'</button>'; }).join(''); }
 function renderSong(page, s){
-  songFetch(s); const st = songState(s), l = songsOf(page), i = l.findIndex(function(x){ return x.id === s.id; }), nx = l[(i+1) % l.length];
+  songFetch(s); const st = songState(s);
   return '<div class="sg'+(s.y ? '' : ' own')+'" style="'+songStyle(s)+'"><div class="sg-bg" aria-hidden="true">'+songImg(s, true, true)+'</div>' +
     '<button class="search-back" onclick="closeSong()">← '+(libFrom && libFrom.kind === 'song' ? 'Library' : 'Songs')+'</button>' +
     '<div class="sg-deck"><div class="sg-v" id="sgV">'+(s.y ? '<button class="sg-play" onclick="songPlay()" aria-label="Play '+escapeAttr(s.t)+'">'+songImg(s, true)+'</button>' : '<div class="sg-cov">'+songImg(s, true)+songImg(s, true)+'</div>')+'</div>' +
       '<div class="sg-ctl"><button class="c-play" onclick="songToggle()" aria-label="Play">'+SG_I.play+SG_I.pause+'</button><button onclick="songSkip(-5)" aria-label="Back 5 seconds">'+SG_I.back+'</button><label class="c-bar"><input type="range" min="0" max="1000" value="0" aria-label="Move in the song" oninput="songBar(this.value)" onchange="songBar(this.value,1)"><span class="c-t">0:00</span></label><button class="c-sp" onclick="songSpeed()" aria-label="Speed">1×</button></div>' +
       (s.y ? '' : '<div class="sg-xp">'+xpPlayerHTML({id:driveIdOf(s.track.play.url), url:s.track.play.url, title:s.t})+'</div>') + '</div>' +
     '<header class="sg-h"><h1>'+escapeHtml(s.t)+'</h1><p>'+SG_I.eq+'<span>'+escapeHtml(s.a || 'Our own song')+'</span></p>'+(s.why ? '<small>'+escapeHtml(s.why)+'</small>' : '')+'</header>' +
-    '<div class="sg-tabs" role="tablist">'+songTabsHTML(s, st)+'</div><div id="sgBody">'+songBodyHTML(s)+'</div>' +
-    (l.length > 1 ? '<button class="sg-up" style="'+songStyle(nx)+'" onclick="songJump(\''+escapeAttr(nx.id)+'\')"><span class="sg-upi">'+songImg(nx)+'</span><span><small>Next song</small><b>'+escapeHtml(nx.t)+'</b><small>'+escapeHtml(nx.a || 'Our own song')+'</small></span></button>' : '') + '</div>';
+    '<div class="sg-tabs" role="tablist">'+songTabsHTML(s, st)+'</div><div id="sgBody">'+songBodyHTML(s)+'</div>' + '</div>';
 }
 /* only one part is drawn again, so the song never stops */
 function songPaint(k){ const s = songNow(), el = document.getElementById('sgS-' + k); if(!s || !el) return; el.innerHTML = songSecHTML(k, s, songSt); const p = el.querySelector('.sg-pop'); if(p){ const r = p.getBoundingClientRect(), c = el.getBoundingClientRect(), over = Math.max(0, r.right - c.right + 10); if(over) p.style.left = -Math.min(over, r.left - c.left - 8) + 'px'; const low = r.bottom + 100 - innerHeight; if(low > 0) window.scrollBy({top:low, behavior:motionOK() ? 'smooth' : 'auto'}); } }

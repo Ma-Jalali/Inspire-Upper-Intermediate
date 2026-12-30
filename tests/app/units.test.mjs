@@ -14,13 +14,13 @@ test('every unit has its own picture, its number, its name and its parts', async
   assert.deepEqual(await page.locator('.scn-no').allInnerTexts(), NAMES.map((n, i) => 'Unit ' + (i + 1)));
   const src = await page.locator('.scn > img').evaluateAll((l) => l.map((i) => i.getAttribute('src'))); assert.equal(new Set(src).size, 10);
   const { statSync } = await import('node:fs'); src.forEach((s) => { const k = statSync(new URL('../../' + s, import.meta.url)).size; assert.ok(k > 8000 && k < 90000, s + ' ' + k); });
-  assert.match(await card(page, 2).innerText(), /4 parts/); assert.equal(await card(page, 2).locator('.scn-bar i').count(), 4);
+  assert.doesNotMatch(await card(page, 2).innerText(), /parts/); assert.equal(await card(page, 2).locator('.scn-bar i').count(), 4);
   await close();
 });
 
 test('a unit shows how many parts are finished', async () => {
   const { page, close } = await home({ storage: { 'cbh-quiz-scores': { u2vq: [{ c: 1, t: 1 }] }, 'cbh-visited': { u2g: 1 } } });
-  assert.equal(await card(page, 2).locator('.scn-bar i.on').count(), 2); assert.match(await card(page, 2).innerText(), /2 of 4 done/); assert.match(await card(page, 3).innerText(), /4 parts/);
+  assert.equal(await card(page, 2).locator('.scn-bar i.on').count(), 2);
   await page.evaluate(() => { unitsDone = ['u2']; render(); }); assert.match(await card(page, 2).innerText(), /Finished/); assert.equal(await card(page, 2).locator('.scn-bar i.on').count(), 4);
   await close();
 });

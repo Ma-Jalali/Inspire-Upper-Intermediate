@@ -47,11 +47,17 @@ test('a highlight made in the old word list is still there', async () => {
   await close();
 });
 
-test('"Next" goes on to the next tab and starts it from the top', async () => {
+test('a new tab starts from the top, and nothing under the story leads away', async () => {
   const { page, close } = await story({ height: 420 });
-  await page.locator('.rd-next').click(); await page.locator('.rd-words').waitFor();
+  await page.evaluate(() => scrollTo(0, 600)); await page.locator('.rd-seg button').nth(1).click(); await page.locator('.rd-words').waitFor();
   assert.equal(await page.locator('.rd-seg [aria-selected="true"]').innerText(), 'Vocabulary');
   assert.ok(await page.evaluate(() => document.querySelector('.rd-body').getBoundingClientRect().top >= document.querySelector('.rd-seg').getBoundingClientRect().bottom - 1));
-  await page.locator('.rd-next').click(); await page.locator('.rd-body .b-quiz').waitFor(); assert.equal(await page.locator('.rd-next').count(), 0);
+  assert.equal(await page.locator('.rd-next,.xc-pager').count(), 0);
   await close();
+});
+
+test('the line at the top of a story says where you are and goes back', async () => {
+  const { page, close } = await openApp({ width: 390, height: 844 }); await page.evaluate(() => { selectedTab = 'home'; pageStack = ['u8', 'u8r']; render(); openReading('u8s1'); }); await page.locator('.rd-story').waitFor();
+  const path = page.locator('.trl'); assert.deepEqual(await path.locator('button').allInnerTexts(), ['Unit 8', 'Extra Reading']); assert.equal(await path.locator('b').innerText(), await page.locator('.rd-hero .xc-hero-title').innerText());
+  await path.locator('button').nth(1).click(); await page.waitForFunction(() => !readingOpen && pageStack.join() === 'u8,u8r'); await close();
 });
