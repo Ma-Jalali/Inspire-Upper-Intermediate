@@ -154,6 +154,8 @@ test('the Library fits at 360 with large text, and its rows scroll by themselves
   for (const k of ['', 'read', 'listen', 'songs', 'grammar', 'words']) { if (k) await page.evaluate((x) => libOpen(x), k); await page.waitForTimeout(60);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, k + ' is too wide');
     assert.deepEqual(await page.locator('#maPanel button').evaluateAll((b) => b.filter((x) => x.getBoundingClientRect().height < 43.5).map((x) => x.textContent)), []); }
+  await page.evaluate(() => { acctGo('lib'); }); await page.locator('.rc').first().click(); await page.locator('.trk').waitFor();
+  assert.deepEqual(await page.evaluate(() => { const r = document.querySelector('.xp').getBoundingClientRect().right; return [...document.querySelectorAll('.xp-wave,.xp-bars i,.xp-ctrl button,.trk-a,.trk .vin')].filter((x) => x.getBoundingClientRect().right > (x.closest('.xp') ? r : innerWidth) + .5).map((x) => x.className); }), []);
   await close();
 });
 
