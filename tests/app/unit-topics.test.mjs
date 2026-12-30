@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { openApp, stop } from './harness.mjs';
@@ -85,4 +86,8 @@ test('the pictures in "What you will learn" sit in the middle of their box, and 
     const x = m.left + (m.width - w) * px, y = m.top + (m.height - h) * py;
     return { dx: x + w * .787 - (b.left + b.width / 2), dy: y + h * .515 - (b.top + b.height / 2), row: b.top + b.height / 2 - (row.top + row.height / 2), full: m.left <= b.left && m.top <= b.top && m.right >= b.right && m.bottom >= b.bottom, tall: row.height > b.height + 30 }; });
   assert.ok(r.tall && r.full, JSON.stringify(r)); for (const k of ['dx', 'dy', 'row']) assert.ok(Math.abs(r[k]) < 1.2, k + ' ' + JSON.stringify(r)); await close();
+});
+test('every step picture fills its box edge to edge, and every picture file is there', async () => {
+  const { page, close } = await at(V); const r = await page.evaluate(async () => { const o = [], i = document.querySelector('.stp-i img'); await i.decode(); for (const e of document.querySelectorAll('.stp-i')) { const b = e.getBoundingClientRect(), m = e.querySelector('img').getBoundingClientRect(); if (m.width < b.width - .5 || m.height < b.height - .5 || b.width < 78) o.push([b.width, m.width]); } return { o, src: i.getAttribute('src') }; });
+  assert.deepEqual(r.o, []); for (const k of ['lesson', 'a', 'b', 'c', 'test', 'slides', 'words', 'key', 'plan']) assert.ok(existsSync(new URL('../../' + r.src.replace(/-[a-z]+\.webp/, '-' + k + '.webp'), import.meta.url)), k); await close();
 });
