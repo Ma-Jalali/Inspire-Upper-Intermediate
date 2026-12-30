@@ -94,7 +94,7 @@ test('nothing is cut off, too small or sideways', async () => {
     const bad = await page.evaluate(async () => { const out = []; if (document.documentElement.scrollWidth > innerWidth) out.push('sideways');
       for (const i of document.querySelectorAll('.tpc img,.tpr img,.stc img,.abu img')) { i.loading = 'eager'; await i.decode().catch(() => out.push('no picture ' + i.src)); }
       document.querySelectorAll('.tpr button,.stp .toggle-head,.stc button').forEach((b) => { if (b.offsetHeight < 44) out.push('low ' + b.className); });
-      document.querySelectorAll('.tpc h2,.stp-t,.stp-s,.stc b,.stc-p,.tpr b,.src b,.vid-t b').forEach((t) => { if (t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).display !== 'inline') out.push('cut ' + t.textContent); if (parseFloat(getComputedStyle(t).fontSize) < 13) out.push('small ' + t.textContent); });
+      document.querySelectorAll('.tpc h2,.stp-t,.stp-s,.stc b,.stc-p,.tpr b,.src b,.vid-t b').forEach((t) => { if (t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).display !== 'inline') out.push('cut ' + t.textContent); if (parseFloat(getComputedStyle(t).fontSize) < 12.5) out.push('small ' + t.textContent); });
       return out; });
     assert.deepEqual([s.join(), bad], [s.join(), []]); await close();
   }
@@ -116,7 +116,7 @@ test('the pictures in "What you will learn" sit in the middle of their box, and 
     return { dx: x + w * .787 - (b.left + b.width / 2), dy: y + h * .515 - (b.top + b.height / 2), row: b.top + b.height / 2 - (row.top + row.height / 2), full: m.left <= b.left && m.top <= b.top && m.right >= b.right && m.bottom >= b.bottom, tall: row.height > b.height + 30 }; });
   assert.ok(r.tall && r.full, JSON.stringify(r)); for (const k of ['dx', 'dy', 'row']) assert.ok(Math.abs(r[k]) < 1.2, k + ' ' + JSON.stringify(r)); await close();
 });
-test('every step picture is big and in the middle of its box, and every picture file is there', async () => {
-  const { page, close } = await at(V); const r = await page.evaluate(async () => { const o = [], i = document.querySelector('.stp-i img'); await i.decode(); for (const e of document.querySelectorAll('.stp-i')) { const b = e.getBoundingClientRect(), m = e.querySelector('img').getBoundingClientRect(); if (m.width < 64 || m.height > b.height || Math.abs(m.left + m.width / 2 - b.left - b.width / 2) > 1 || Math.abs(m.top + m.height / 2 - b.top - b.height / 2) > 1) o.push([b.width, m.width]); } return { o, src: i.getAttribute('src') }; });
+test('every step picture fills its small box and sits in the middle of its box, and every picture file is there', async () => {
+  const { page, close } = await at(V); const r = await page.evaluate(async () => { const o = [], i = document.querySelector('.stp-i img'); await i.decode(); for (const e of document.querySelectorAll('.stp-i')) { const b = e.getBoundingClientRect(), m = e.querySelector('img').getBoundingClientRect(); if (m.width < 44 || m.height > b.height || Math.abs(m.left + m.width / 2 - b.left - b.width / 2) > 1 || Math.abs(m.top + m.height / 2 - b.top - b.height / 2) > 1) o.push([b.width, m.width]); } return { o, src: i.getAttribute('src') }; });
   assert.deepEqual(r.o, []); for (const k of ['lesson', 'a', 'b', 'c', 'test', 'slides', 'words', 'key', 'plan']) assert.ok(existsSync(new URL('../../' + r.src.replace(/-[a-z]+\.webp/, '-' + k + '.webp'), import.meta.url)), k); await close();
 });

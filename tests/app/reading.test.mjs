@@ -17,11 +17,11 @@ test('ordinary lesson text is not bold and not centred', async () => {
 const story = async (o = {}) => { const a = await openApp({ width: 390, height: 844, storage: { 'cbh-ws-hint': 1 }, ...o }); await a.page.evaluate(() => { libRead('u8r', 'u8s1'); }); await a.page.locator('.rd-story').waitFor(); return a; };
 const tab = (page, n) => page.evaluate((i) => { readingSetTab(i); }, n);
 
-test('story, words and questions have one size, regular text, from the left', async () => {
+test('the story is the biggest text, then questions, then meanings; all regular and from the left', async () => {
   const { page, close } = await story();
   const a = await look(page, '.rd-story .tl'); await tab(page, 1); const b = await look(page, '.rv-d'); await tab(page, 2); const c = await look(page, '.quiz-opt-label'), d = await look(page, '.quiz-prompt-view');
-  for (const x of [a, b, c]) assert.deepEqual([x.size, x.weight], [17, 400]);
-  assert.equal(d.size, 17); for (const x of [a, b]) assert.equal(x.align, 'left');
+  assert.deepEqual([a, b, c].map((x) => [x.size, x.weight]), [[16.5, 400], [14.5, 400], [15, 400]]);
+  assert.equal(d.size, 15.5); for (const x of [a, b]) assert.equal(x.align, 'left');
   await close();
 });
 
