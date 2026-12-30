@@ -41,14 +41,14 @@ test('empty and hidden pages never show; a visible short text does', async () =>
   c.pages[1].hidden = true;  /* all of Unit 7 */
   const { page, close } = await lib({ course: c }); const g = await groups(page);
   assert.ok(titles(g.read).includes('A Quiet Morning')); assert.ok(!titles(g.read).includes('Secret Text')); assert.ok(!titles(g.read).includes('The Ferry at Sunrise'));
-  assert.deepEqual(titles(g.listen).filter((t) => t === 'Hand in Hand'), ['Hand in Hand']); assert.equal(await page.locator('.rc').count(), 1);
+  assert.deepEqual(titles(g.listen).filter((t) => t === 'Hand in Hand'), ['Hand in Hand']); assert.ok(titles(g.listen).includes('Physical')); assert.ok(!titles(g.listen).includes('The Lazy Song')); assert.equal(await page.locator('.sgc').count(), 10);
   await close();
 });
 
 test('a part of the Library with nothing in it isn’t there', async () => {
   const c = makeCourse(); c.pages = [unit(8, 'Health, Fitness and Sport', [])]; c.pages[0].children = c.pages[0].children.filter((x) => !/Grammar/.test(x.title));
   const { page, close } = await lib({ course: c });
-  assert.deepEqual(await page.locator('.lb2 h2').allInnerTexts(), ['Practise']); assert.equal(await page.locator('.pr button', { hasText: 'Grammar' }).count(), 0);
+  assert.deepEqual(await page.locator('.lb2 h2').allInnerTexts(), ['Songs', 'Practise']); assert.equal(await page.locator('.pr button', { hasText: 'Grammar' }).count(), 0);
   await close();
 });
 
@@ -104,11 +104,13 @@ test('a song opens alone with its words and answers; its own name is used', asyn
   const c = makeCourse(), s = c.pages.find((p) => p.id === 'u9').children.find((x) => x.id === 'u9s');
   s.blocks = [{ id: 'pic', type: 'image', imgKey: 'https://example.test/p.png', label: '' }, { id: 's1', type: 'audio', label: 'Hand in Hand', url: 'https://example.test/s1.mp3' }, { id: 'w1', type: 'text', text: 'Sunday morning, the radio is on' }, { id: 'k1', type: 'toggle', title: 'Answer key', open: false, blocks: [{ id: 'k1t', type: 'text', text: 'chop' }] },
     { id: 's2', type: 'toggle', title: 'Second Song', open: false, blocks: [{ id: 's2a', type: 'audio', label: 'x', url: 'https://example.test/s2.mp3' }, { id: 'w2', type: 'text', text: 'Other words here' }] }];
-  const { page, close } = await lib({ course: c }); assert.deepEqual(titles((await groups(page)).listen.filter((x) => x.u === 'Food for Thought')), ['Hand in Hand', 'Second Song']);
-  await page.locator('.rc', { hasText: 'Hand in Hand' }).click(); await one(page).waitFor(); let t = await one(page).innerText();
-  assert.match(t, /Sunday morning/); assert.match(t, /Answer key/); assert.doesNotMatch(t, /Second Song|Other words/); assert.equal(await page.locator('.trk .xp').count(), 1); assert.equal(await page.locator('.trk [data-bid="pic"]').count(), 0);
-  await page.getByText('Answer key').click(); assert.match(await one(page).innerText(), /chop/); assert.equal(await one(page).count(), 1);
-  await page.locator('.search-back').click(); await page.locator('.rc', { hasText: 'Second Song' }).click(); await one(page).waitFor(); t = await one(page).innerText(); assert.match(t, /Other words here/); assert.doesNotMatch(t, /Sunday morning|Hand in Hand/);
+  const { page, close } = await lib({ course: c }); assert.deepEqual(titles((await groups(page)).listen.filter((x) => x.u === 'Food for Thought')), ['Hand in Hand', 'Second Song', 'Watermelon Sugar', 'Lemon Tree', 'Sugar', 'I Heard It Through the Grapevine']);
+  await page.locator('.sgc', { hasText: 'Hand in Hand' }).click(); await page.locator('.sg').waitFor(); let t = await page.locator('.sg-body').innerText();
+  assert.match(t, /Sunday morning/); assert.match(t, /Answer key/); assert.doesNotMatch(t, /Other words/); assert.equal(await page.locator('.sg .xp').count(), 1); assert.equal(await page.locator('.sg [data-bid="pic"]').count(), 0);
+  await page.getByText('Answer key').click(); assert.match(await page.locator('.sg-body').innerText(), /chop/);
+  await page.locator('.search-back').click(); await page.locator('.sgc', { hasText: 'Second Song' }).click(); await page.locator('.sg').waitFor(); assert.equal(await page.locator('.sg h1').innerText(), 'Second Song');
+  t = await page.locator('.sg-body').innerText(); assert.match(t, /Other words here/); assert.doesNotMatch(t, /Sunday morning/);
+  await page.locator('.search-back').click(); assert.deepEqual(await at(page), LIB);
   await close();
 });
 
@@ -154,7 +156,7 @@ test('the Library fits at 360 with large text, and its rows scroll by themselves
   for (const k of ['', 'read', 'listen', 'songs', 'grammar', 'words']) { if (k) await page.evaluate((x) => libOpen(x), k); await page.waitForTimeout(60);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, k + ' is too wide');
     assert.deepEqual(await page.locator('#maPanel button').evaluateAll((b) => b.filter((x) => x.getBoundingClientRect().height < 43.5).map((x) => x.textContent)), []); }
-  await page.evaluate(() => { acctGo('lib'); }); await page.locator('.rc').first().click(); await page.locator('.trk').waitFor();
+  await page.evaluate(() => { acctGo('lib'); }); await page.locator('.sgc', { hasText: 'Hand in Hand' }).click(); await page.locator('.sg .xp').waitFor();
   assert.deepEqual(await page.evaluate(() => { const r = document.querySelector('.xp').getBoundingClientRect().right; return [...document.querySelectorAll('.xp-wave,.xp-bars i,.xp-ctrl button,.trk-a,.trk .vin')].filter((x) => x.getBoundingClientRect().right > (x.closest('.xp') ? r : innerWidth) + .5).map((x) => x.className); }), []);
   await close();
 });
