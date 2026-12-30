@@ -84,3 +84,9 @@ test('a unit is finished by itself when all its parts are done', async () => {
   assert.deepEqual(await page.evaluate(() => [isUnitDone('u8'), doneUnits()]), [true, 1]); assert.match(await page.locator('.uhd').innerText(), /Finished/);
   await close();
 });
+
+test('the picture at the top of a unit or a part is a slim banner', async () => {
+  const { page, close } = await at(['u8']); const high = () => page.locator('.uhd').evaluate((x) => x.offsetHeight);
+  assert.ok(await high() <= 140, 'unit ' + await high()); await page.evaluate(() => { pageStack = ['u8', 'u8g']; render(); }); assert.ok(await high() <= 116, 'part ' + await high());
+  await close();
+});
