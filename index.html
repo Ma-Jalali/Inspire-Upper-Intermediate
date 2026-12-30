@@ -5418,7 +5418,7 @@
   html #app .ex-model summary::-webkit-details-marker{display:none;}
   html #app .ex-model-ico{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(240,144,48,0.14);font-size:15px;}
   html #app .ex-model-chev{margin-left:auto;font-size:20px;transition:transform .25s var(--spring);}
-  html #app .ex-model[open] .ex-model-chev{transform:rotate(90deg);}
+  html #app .ex-model[open]:not(.shut) .ex-model-chev{transform:rotate(90deg);}
   html #app .ex-model-body{padding:2px 16px 14px;font-family:var(--font-read);font-size:16px;line-height:1.65;color:var(--ink);border-top:1px dashed rgba(240,144,48,0.3);}
   html #app .ex-model-body p{margin:10px 0 0;}
   html #app .exq .ex-model{margin:10px 0 0 36px;box-shadow:inset 0 0 0 1px rgba(240,144,48,0.25);}
@@ -8804,7 +8804,7 @@
   .ma-root details > summary::-webkit-details-marker{display:none;}
   .ma-root details > summary > i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--paper);position:relative;transition:transform .35s cubic-bezier(.22,1,.36,1);}
   .ma-root details > summary > i::before{content:'';position:absolute;left:10px;top:8px;width:7px;height:7px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(45deg);}
-  .ma-root details[open] > summary > i{transform:rotate(180deg);}
+  .ma-root details[open]:not(.shut) > summary > i{transform:rotate(180deg);}
   .ma-root details > summary:focus-visible{outline:2px solid var(--ink-soft);outline-offset:4px;border-radius:10px;}
   .ma-how > summary span{font:700 15px/1.3 var(--font-head);color:var(--ink);}
   .ma-how-b{padding-top:12px;}
@@ -9525,7 +9525,7 @@
   .hw-read > summary::-webkit-details-marker{display:none;}
   .hw-read > summary > i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--paper);position:relative;}
   .hw-read > summary > i::after{content:'';position:absolute;left:50%;top:45%;width:7px;height:7px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:translate(-50%,-50%) rotate(45deg);transition:transform .3s;}
-  .hw-read[open] > summary > i::after{transform:translate(-50%,-30%) rotate(-135deg);}
+  .hw-read[open]:not(.shut) > summary > i::after{transform:translate(-50%,-30%) rotate(-135deg);}
   .hw-read-b{padding:0 16px 16px;}
   .hw-lesson{display:block;width:100%;margin:6px 0 10px;border:0;background:none;color:#2E8FE0;font:700 14px/1.4 var(--font-head);cursor:pointer;padding:10px;}
   .hw-foot{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);
@@ -10550,9 +10550,10 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* accordion */
   html #app .tk-i{border-bottom:1.5px solid var(--kl);} html #app .tk-i:last-child{border-bottom:0;}
   html #app#app .tk .tk-h{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;margin:0;padding:7px 2px;border-radius:14px;color:var(--ink);scroll-margin-top:90px;}
+  html #app#app .tk .tk-h{position:relative;overflow:hidden;} html #app .tk-h > *:not(.tg-ripple){position:relative;z-index:1;} html #app .tk-h > .tg-ripple{background:radial-gradient(circle,color-mix(in srgb,var(--k) 16%,transparent) 0%,color-mix(in srgb,var(--k) 7%,transparent) 45%,transparent 70%);}
   html #app .tk-n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--kl);color:var(--kt);font:700 13.5px/1 var(--font-head);transition:transform .35s var(--v-spring);}
   html #app .tk-t{flex:1;min-width:0;} html #app .tk-t b{display:block;font:600 16px/1.28 var(--font-head);letter-spacing:-.01em;overflow-wrap:break-word;}
-  html #app .tk-pl{position:relative;flex:none;width:26px;height:26px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--kl);transition:transform .35s var(--v-spring);} html #app .tk-pl::before,html #app .tk-pl::after{content:'';position:absolute;left:8px;top:12px;width:10px;height:2px;border-radius:2px;background:var(--kt);} html #app .tk-pl::after{transform:rotate(90deg);transition:transform .3s ease;}
+  html #app .tk-pl{position:relative;flex:none;width:26px;height:26px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--kl);transition:transform .35s var(--v-spring);} html #app .tk-pl::before,html #app .tk-pl::after{content:'';position:absolute;left:8px;top:12px;width:10px;height:2px;border-radius:2px;background:var(--kt);} html #app .tk-pl::after{transform:rotate(90deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1);} html #app .tk-pl,html #app .tk-n{transition:transform .35s var(--v-spring),background .3s ease,color .3s ease,box-shadow .3s ease;}
   html #app .tk-i.open > .tk-h .tk-pl{background:var(--k);box-shadow:none;} html #app .tk-i.open > .tk-h > .tk-pl::before,html #app .tk-i.open > .tk-h > .tk-pl::after{background:#fff;} html #app .tk-i.open > .tk-h > .tk-pl::after{transform:none;}
   html #app .tk-i.open > .tk-h > .tk-n{background:var(--k);color:#fff;} html #app#app .tk .tk-h:active .tk-n{transform:scale(.9);}
   html #app .tk-acc > .tk-i > .tk-p{padding:1px 0 14px;}
@@ -10709,7 +10710,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* the homework page */
   html #app .ma-root .hwd{padding:0;overflow:hidden;} .hwd summary,.hwd .hwd-s{display:flex;align-items:center;gap:13px;min-height:62px;padding:9px 16px;box-sizing:border-box;list-style:none;} .hwd summary{cursor:pointer;} .hwd summary::-webkit-details-marker{display:none;}
   .hwd-r{flex:none;} .hwd-r svg{width:42px;height:42px;} .hwd-t{flex:1;min-width:0;} .hwd-t b{display:block;font:800 17px/1.25 var(--font-head);color:var(--ink);} .hwd-t small{display:block;margin-top:1px;font:500 13.5px/1.35 var(--font-head);color:var(--ink-soft);}
-  html #app .hwd summary > svg{flex:none;width:18px;height:18px;color:var(--ink-soft);stroke:none;transition:transform .35s var(--ma-spring, ease);} html #app .hwd[open] summary > svg{transform:rotate(90deg);}
+  html #app .hwd summary > svg{flex:none;width:18px;height:18px;color:var(--ink-soft);stroke:none;transition:transform .35s var(--ma-spring, ease);} html #app .hwd[open]:not(.shut) summary > svg{transform:rotate(90deg);}
   .hwd-b{padding:0 16px 12px;} .hwd-b > .pt:first-child{border-top:1px solid var(--line);} .hwd .cnt{padding-bottom:2px;}
   html #app .td .jfy-card{margin-top:14px;min-height:62px;box-sizing:border-box;} html #app .td .jfy-card .go{padding:0 20px;font-size:15px;}
   html #app .td .hw-how summary{min-height:44px;}
@@ -20400,10 +20401,10 @@ const TG_EASE_OPEN = 'cubic-bezier(.3,.6,.2,1)';
 const TG_EASE_CLOSE = 'cubic-bezier(.4,0,.6,1)';
 function tgAnimateOpen(body){
   if(tgReduced()) return;
-  const h = body.scrollHeight;
-  const dur = Math.round(Math.max(460, Math.min(720, 420 + h * 0.25)));
   body.style.overflow = 'hidden';
-  const a = body.animate([{height:'0px'}, {height:h+'px'}], {duration:dur, easing:TG_EASE_OPEN});
+  const h = body.scrollHeight, pad = getComputedStyle(body), pt = pad.paddingTop, pb = pad.paddingBottom;
+  const dur = Math.round(Math.max(460, Math.min(720, 420 + h * 0.25)));
+  const a = body.animate([{height:'0px', paddingTop:'0px', paddingBottom:'0px'}, {height:h+'px', paddingTop:pt, paddingBottom:pb}], {duration:dur, easing:TG_EASE_OPEN});
   const kids = Array.prototype.slice.call(body.children);
   const slide = kids.map(function(k){
     return k.animate([
@@ -20418,10 +20419,10 @@ function tgAnimateOpen(body){
 function tgAnimateClose(body, done){
   if(body._opening){ body._opening.cancel(); body._opening = null; }
   if(tgReduced()){ done(); return; }
-  const h = body.offsetHeight;
-  const dur = Math.round(Math.max(280, Math.min(440, 240 + h * 0.16)));
   body.style.overflow = 'hidden';
-  const a = body.animate([{height:h+'px'}, {height:'0px'}], {duration:dur, easing:TG_EASE_CLOSE, fill:'forwards'});
+  const h = body.offsetHeight, pad = getComputedStyle(body), pt = pad.paddingTop, pb = pad.paddingBottom;
+  const dur = Math.round(Math.max(280, Math.min(440, 240 + h * 0.16)));
+  const a = body.animate([{height:h+'px', paddingTop:pt, paddingBottom:pb}, {height:'0px', paddingTop:'0px', paddingBottom:'0px'}], {duration:dur, easing:TG_EASE_CLOSE, fill:'forwards'});
   const kids = Array.prototype.slice.call(body.children);
   const slide = kids.map(function(k){
     return k.animate([
@@ -20434,9 +20435,41 @@ function tgAnimateClose(body, done){
   body._closing = {cancel:function(){ stopped = true; body._closing = null; clear(); }};
   a.onfinish = function(){ if(stopped) return; body._closing = null; clear(); done(); };
 }
+/* everything else that folds (accordions, "Show more", hidden answers, fold-out cards) moves with the same two functions.
+   A folded part stays on the page and is hidden. now = no motion, for search */
+function foldShow(p, on, now){
+  if(on){
+    if(p._closing){ p._closing.cancel(); return; }
+    if(!p.hidden) return;
+    p.hidden = false; if(!now) tgAnimateOpen(p);
+  }else if(!p.hidden && now){ if(p._opening) p._opening.cancel(); if(p._closing) p._closing.cancel(); p.hidden = true; }
+  else if(!p.hidden && !p._closing) tgAnimateClose(p, function(){ p.hidden = true; });
+}
+/* while one part closes above another, the tapped title stays under the finger */
+let foldPinNow = 0;
+function foldPin(el, top){
+  const me = ++foldPinNow, end = performance.now() + (tgReduced() ? 0 : 780), root = document.documentElement, stop = function(){ if(foldPinNow === me){ foldPinNow++; root.style.overflowAnchor = ''; } };
+  root.style.overflowAnchor = 'none';   /* the browser must not correct it as well */
+  const step = function(){
+    if(foldPinNow !== me) return; if(!el.isConnected){ stop(); return; }
+    const by = el.getBoundingClientRect().top - top; if(Math.abs(by) > .5) window.scrollBy({top:by, behavior:'instant'});
+    if(performance.now() < end) requestAnimationFrame(step); else stop();
+  };
+  ['touchmove', 'wheel'].forEach(function(n){ window.addEventListener(n, stop, {passive:true, once:true}); }); step();
+}
+/* fold-out cards: the browser opens them with a jump, so the tap is handled here */
+document.addEventListener('click', function(e){
+  const s = e.target.closest && e.target.closest('summary'), d = s && s.parentNode;
+  if(!d || d.nodeName !== 'DETAILS' || e.defaultPrevented || tgReduced() || e.target.closest('a,button,input')) return;
+  const b = s.nextElementSibling; if(!b || b.nextElementSibling) return;
+  e.preventDefault();
+  if(!d.open){ d.open = true; tgAnimateOpen(b); }
+  else if(b._closing){ b._closing.cancel(); d.classList.remove('shut'); }
+  else { d.classList.add('shut'); tgAnimateClose(b, function(){ d.open = false; d.classList.remove('shut'); }); }
+});
 /* a soft ripple spreads from the finger when a toggle row is tapped */
 document.addEventListener('pointerdown', function(e){
-  const head = e.target.closest && e.target.closest('.toggle-head, .tl-toggleline');
+  const head = e.target.closest && e.target.closest('.toggle-head, .tl-toggleline, .tk-h');
   if(!head || tgReduced() || (e.target.isContentEditable)) return;
   const r = head.getBoundingClientRect();
   const size = Math.max(r.width, r.height) * 1.4;
@@ -21169,11 +21202,9 @@ function tkPlain(id){ const n = findBlockNode(currentPage().blocks, id); if(!n) 
 function tkEnter(p, dx){ if(motionOK() && p.animate) p.animate([{opacity:0, transform:dx ? 'translateX('+dx+'px)' : 'translateY(-8px)'}, {opacity:1, transform:'none'}], {duration:300, easing:'cubic-bezier(.22,1,.36,1)'}); }
 function tkFold(btn, only){
   const it = btn.parentNode, box = it.parentNode, was = it.classList.contains('open'), y = btn.getBoundingClientRect().top; if(only && was) return;
-  Array.from(box.children).forEach(function(e){ const on = e === it && !was, h = e.querySelector(':scope > .tk-h'); e.classList.toggle('open', on); h.setAttribute('aria-expanded', on); e.querySelector(':scope > .tk-p').hidden = !on; });
+  Array.from(box.children).forEach(function(e){ const on = e === it && !was, h = e.querySelector(':scope > .tk-h'); e.classList.toggle('open', on); h.setAttribute('aria-expanded', on); foldShow(e.querySelector(':scope > .tk-p'), on, only); });
   tkAt[box.getAttribute('data-tk')] = was ? -1 : Array.from(box.children).indexOf(it); haptic();
-  /* the one above it closed: keep the tapped title under the finger */
-  const by = btn.getBoundingClientRect().top - y; if(Math.abs(by) > 1) window.scrollBy(0, by);
-  if(!was) tkEnter(it.querySelector(':scope > .tk-p'));
+  if(!was && !only) foldPin(btn, y);
 }
 function tkPick(btn, quiet){
   const bar = btn.parentNode, box = bar.parentNode, l = Array.from(bar.children), i = l.indexOf(btn), old = bar.querySelector('.tk-m'), from = old && old.getBoundingClientRect(), was = old ? l.indexOf(old.parentNode) : -1; if(i === was) return;
@@ -21188,8 +21219,8 @@ function tkTick(btn, i){
   const e = btn.parentNode, k = e.parentNode.getAttribute('data-tk'), all = deviceGet('tk-done', {}), l = all[k] || [], on = l.indexOf(i) < 0; all[k] = on ? l.concat(i) : l.filter(function(x){ return x !== i; }); deviceSet('tk-done', all);
   e.classList.toggle('ok', on); btn.setAttribute('aria-pressed', on); btn.firstChild.innerHTML = on ? HW_TICK : i+1; haptic();
 }
-function tkMore(btn){ const r = btn.previousElementSibling; r.hidden = false; tkEnter(r); btn.remove(); }
-function tkFix(btn){ const o = btn.nextElementSibling; o.hidden = false; btn.remove(); tkEnter(o); haptic(); }
+function tkMore(btn){ const r = btn.previousElementSibling; btn.remove(); foldShow(r, true); }
+function tkFix(btn){ const o = btn.nextElementSibling; btn.remove(); foldShow(o, true); haptic(); }
 function tkSay(btn){ btn.classList.add('on'); const off = function(){ btn.classList.remove('on'); }; ttsSay(btn.getAttribute('data-w'), .85, off); setTimeout(off, 4000); }
 /* open whatever hides this part of the page */
 function tkReveal(el){
@@ -21550,21 +21581,24 @@ function toggleReveal(id){
   const body = wrap.querySelector(':scope > .rv-body');
   if(node.open){
     if(veil) veil.remove();
+    if(body && body._closing) body._closing.cancel();
     if(!body){
       const d = document.createElement('div');
       d.className = 'rv-body';
       d.innerHTML = renderBlocks(node.blocks, node.id);
-      wrap.appendChild(d);
-      initInlineToggles(d);
+      d.style.animation = 'none'; wrap.appendChild(d);
+      initInlineToggles(d); tgAnimateOpen(d);
     }
   }else{
-    if(body) body.remove();
-    if(!veil){
+    const cover = function(){
+      if(body) body.remove();
+      if(wrap.querySelector(':scope > .rv-veil')) return;
       const v = document.createElement('div');
       v.className = 'rv-veil';
       v.textContent = 'Tap Show when you are ready to check.';
       wrap.appendChild(v);
-    }
+    };
+    if(!body) cover(); else if(!body._closing) tgAnimateClose(body, cover);
   }
   /* revealed or hidden is view state — nothing to save */
 }
@@ -26465,7 +26499,6 @@ function acctRiseBar(el, delay, i){
 function acctHowToggle(d){
   const b = d.querySelector('.ma-how-b, .ma-round-b'); if(!b || !motionOK()) return;
   if(d.open){
-    maAnim(b, [{opacity:0, transform:'translateY(-6px)'}, {opacity:1, transform:'none'}], {duration:360, easing:'cubic-bezier(.22,1,.36,1)'});
     b.querySelectorAll('.ma-count').forEach(function(el){ acctCountUp(el, 60); });
     b.querySelectorAll('.ma-bar-fill').forEach(function(el, i){ acctGrowBar(el, 80 + Math.min(i, 14) * 40, i); });
   }
@@ -29151,10 +29184,13 @@ function hwPickedHTML(p){
   return e && !hwInMain(p, e.d) ? hwDayCardHTML(p, e, true, week, true) : '';
 }
 function hwPickShow(d){
-  hwPicked = d; const p = acct.profile, box = document.getElementById('wkDay'), h0 = box.offsetHeight;
-  box.innerHTML = hwPickedHTML(p);
+  hwPicked = d; const p = acct.profile, box = document.getElementById('wkDay');
+  if(box._closing) box._closing.cancel(); const h0 = box.offsetHeight, html = hwPickedHTML(p);
+  if(html) box.innerHTML = html;
   document.querySelectorAll('.wk button[aria-expanded]').forEach(function(b){ b.setAttribute('aria-expanded', !!d && b.getAttribute('onclick').indexOf(d) > 0); });
-  maAnim(box, [{height:h0 + 'px', opacity:d ? 0 : 1}, {height:box.offsetHeight + 'px', opacity:1}], {duration:380, fill:'none'});
+  if(!html) h0 ? tgAnimateClose(box, function(){ box.innerHTML = ''; }) : (box.innerHTML = '');
+  else if(!h0) tgAnimateOpen(box);
+  else maAnim(box, [{height:h0 + 'px', opacity:0}, {height:box.offsetHeight + 'px', opacity:1}], {duration:380, fill:'none'});
 }
 function hwPick(d, stay){
   const p = acct && acct.profile, say = document.getElementById('wkSay'); if(!p) return;
