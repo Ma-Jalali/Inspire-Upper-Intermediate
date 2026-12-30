@@ -26,7 +26,7 @@ test('a unit tells about itself first, then shows its parts', async () => {
 test('each topic is a card with its picture, where it comes from and its steps in order', async () => {
   const { page, close } = await at(V); const t = page.locator('.tpc');
   assert.equal(await t.count(), 2); assert.deepEqual(await t.locator('h2').allInnerTexts(), ['Talking about Change', 'Dare to Disagree']); assert.match(await t.nth(0).innerText(), /Group 1/);
-  assert.match(await t.nth(0).locator('.tpc-h img').getAttribute('src'), /topics\/change\.webp/); assert.match(await t.nth(0).locator('.src').innerText(), /Change verbs[\s\S]*Coursebook, pages 69 and 70, Exercises B and C/); assert.equal(await t.locator('.b-image').count(), 0);
+  assert.match(await t.nth(0).locator('.tpc-h img').getAttribute('src'), /topics\/p-change\.webp/); assert.match(await t.nth(0).locator('.src').innerText(), /Change verbs[\s\S]*Coursebook, pages 69 and 70, Exercises B and C/); assert.equal(await t.locator('.b-image').count(), 0);
   assert.deepEqual(await t.nth(0).locator('.stp-t').allInnerTexts(), ['Lesson', 'What does it mean?', 'Complete the sentences']); assert.match(await t.nth(0).locator('.stp').nth(2).innerText(), /Practice B$/);
   assert.equal(await page.locator('#pageToc').isVisible(), false); await close();
 });

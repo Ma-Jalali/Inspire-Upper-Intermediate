@@ -57,7 +57,7 @@ test('the unit cards are slim rows of one size', async () => {
 });
 test('every unit row shows its whole wide scene, and the picture file is there', async () => {
   const { page, close } = await home(); const l = await page.locator('.scn').evaluateAll((a) => a.filter((x) => x.querySelector('img')).map((x) => ({ src: x.querySelector('img').getAttribute('src'), wide: x.classList.contains('wide'), w: x.querySelector('img').offsetWidth / x.offsetHeight })));
-  assert.ok(l.length > 0); for (const r of l) { assert.match(r.src, /^art\/units\/h-[a-z]+\.webp$/); assert.ok(existsSync(new URL('../../' + r.src, import.meta.url)), r.src); assert.ok(r.wide && r.w > 1.6, JSON.stringify(r)); } await close();
+  assert.ok(l.length > 0); for (const r of l) { assert.match(r.src, /^art\/units\/c-[a-z]+\.webp$/); assert.ok(existsSync(new URL('../../' + r.src, import.meta.url)), r.src); assert.ok(r.wide && r.w > 1.6, JSON.stringify(r)); } await close();
 });
 test("the teacher's own cover keeps its own place in a unit row", async () => {
   const { page, close } = await home(); const wide = await page.evaluate(() => { const p = unitPages()[0]; p.cover = 'https://example.com/a.jpg'; render(); return document.querySelector('.scn').classList.contains('wide'); });
@@ -67,4 +67,11 @@ test('on a small phone with large text, the unit name keeps clear of the picture
   const { page, close } = await openApp({ width: 360, height: 740, large: true, course: full() });
   const over = await page.evaluate(async () => { const o = []; for (const p of unitPages()) { selectedTab = 'home'; pageStack = []; openPage(p.id); await new Promise((r) => setTimeout(r, 60)); const h = document.querySelector('.uhd'), t = document.querySelector('.uhd-txt'); if (h.offsetWidth - (t.offsetLeft + t.offsetWidth) < 132) o.push(p.title + ' ' + (h.offsetWidth - t.offsetLeft - t.offsetWidth)); } return o; });
   assert.deepEqual(over, []); await close();
+});
+test('white words are easy to read on every unit, part and topic colour, and each has its picture', async () => {
+  const { page, close } = await home(); const { low, imgs } = await page.evaluate(() => {
+    const L = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+    const all = [...UNIT_SCENES.map((r) => [r[1], r[3]]), ...PART_KINDS.map((r) => [r[1], r[3]]), ...Object.entries(TOPIC_COL).map(([k, c]) => [k, c[1]])];
+    return { low: all.filter(([, d]) => 1.05 / (L(d) + .05) < 4.5), imgs: [...UNIT_SCENES.map((r) => 'art/units/c-' + r[1]), ...PART_KINDS.map((r) => 'art/units/k-' + r[1]), ...TOPIC_ART.map((r) => 'art/topics/p-' + r[1])] }; });
+  assert.deepEqual(low, []); assert.deepEqual(imgs.filter((f) => !existsSync(new URL('../../' + f + '.webp', import.meta.url))), []); assert.ok(imgs.length > 40); await close();
 });

@@ -10441,7 +10441,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html.mh-on #toTopBtn{opacity:0;pointer-events:none;visibility:hidden;}
   html #app .blocks.flow,html #app#app .abu.blocks{display:block;padding:0;background:none;box-shadow:none;border:0;}
   html #app .tpc{position:relative;margin:0 0 22px;border-radius:30px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(17,22,38,.1), 0 24px 38px -26px var(--td);scroll-margin-top:calc(70px + env(safe-area-inset-top));}
-  html #app .tpc-h{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:30px 30px 0 0;background:linear-gradient(180deg,var(--tc) 40%,var(--td));color:#fff;}
+  html #app .tpc-h{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:30px 30px 0 0;background:linear-gradient(180deg,var(--tc) 40%,var(--td) 74%);color:#fff;}
   html #app .tpc-h > img{display:block;width:100%;height:auto;aspect-ratio:9/5;object-fit:cover;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);}
   html #app .tpc-h::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1.5px 0 rgba(255,255,255,.45);}
   html #app .tpc-t{position:relative;margin-top:-16px;padding:0 20px 20px;text-align:left;}
@@ -17648,10 +17648,10 @@ function pageCard(p, i, neutral){
 }
 /* one 3D scene for each unit of the book: [words in its name, picture, its colour, the deeper shade under the words] */
 const UNIT_SCENES = [
-  [/identity/i, 'identity', '#1FBFAE', '#057D74'], [/heal the world/i, 'heal', '#FFB52B', '#B95600'], [/sociali[sz]ing/i, 'social', '#3F77FF', '#2350DC'], [/working life/i, 'work', '#25B877', '#0A7C4D'],
-  [/personal development/i, 'grow', '#FF7A50', '#CB4116'], [/wedding/i, 'wedding', '#FF4F9C', '#D0217A'], [/work.?life balance/i, 'balance', '#2FAEF2', '#0B72B8'], [/fitness/i, 'sport', '#FA4B58', '#D0243B'],
-  [/food for thought/i, 'food', '#43BE56', '#277F3A'], [/social issues/i, 'voice', '#5566F2', '#414FDB']];
-function unitScene(name){ const s = UNIT_SCENES.find(function(x){ return x[0].test(name); }); return s ? {img:'art/units/h-'+s[1]+'.webp', c:s[2], d:s[3]} : null; }
+  [/identity/i, 'identity', '#4BA79F', '#006B65'], [/heal the world/i, 'heal', '#DBA156', '#8A5600'], [/sociali[sz]ing/i, 'social', '#648BD4', '#375A9C'], [/working life/i, 'work', '#5CA47F', '#236B4A'],
+  [/personal development/i, 'grow', '#DB8566', '#904226'], [/wedding/i, 'wedding', '#D47C9C', '#8C3D5D'], [/work.?life balance/i, 'balance', '#56A2CC', '#0E648A'], [/fitness/i, 'sport', '#D57273', '#923D41'],
+  [/food for thought/i, 'food', '#7EA260', '#476729'], [/social issues/i, 'voice', '#727DCB', '#4C549C']];
+function unitScene(name){ const s = UNIT_SCENES.find(function(x){ return x[0].test(name); }); return s ? {img:'art/units/c-'+s[1]+'.webp', c:s[2], d:s[3]} : null; }
 function unitCard(p, i){
   const parts = unitParts(p.title), name = parts ? (parts.name || ('Unit ' + parts.num)) : p.title, locked = isLockedForViewer(p.id);
   const cover = p.cover && p.cover.trim() ? convertDriveImageUrl(p.cover) : '', sc = unitScene(name), src = cover || (sc ? sc.img : '');
@@ -18116,9 +18116,9 @@ function childPartInfo(page){
 /* ---- the way through a unit: its parts, the bar that jumps between them, and what comes next ----
    Each kind of part has one picture and one colour in every unit: [words in its name, picture, colour, deeper shade, short name] */
 const PART_KINDS = [
-  [/vocab|word/i, 'vocab', '#1FBC8C', '#0A7C5B', ''], [/grammar/i, 'grammar', '#3F77FF', '#2350DC', ''], [/reading|stor(y|ies)/i, 'reading', '#FF8540', '#BF4A0A', 'Reading'],
-  [/song|music/i, 'songs', '#FF5AA2', '#D0217A', ''], [/writ|blog/i, 'writing', '#FFBC36', '#94600A', '']];
-function partKind(p){ const k = PART_KINDS.find(function(x){ return x[0].test(p.title || ''); }); return k ? {k:k[1], c:k[2], d:k[3], s:k[4], img:'art/units/s-'+k[1]+'.webp'} : null; }
+  [/vocab|word/i, 'vocab', '#52A88F', '#076C56', ''], [/grammar/i, 'grammar', '#648BD4', '#375A9C', ''], [/reading|stor(y|ies)/i, 'reading', '#DC8A5B', '#8E4513', 'Reading'],
+  [/song|music/i, 'songs', '#D47C9C', '#8C3D5D', ''], [/writ|blog/i, 'writing', '#D6A959', '#845B00', '']];
+function partKind(p){ const k = PART_KINDS.find(function(x){ return x[0].test(p.title || ''); }); return k ? {k:k[1], c:k[2], d:k[3], s:k[4], img:'art/units/k-'+k[1]+'.webp'} : null; }
 /* where a page sits: its unit, the part it belongs to, and the page itself */
 function unitPlace(page){
   const path = pathToRoot(page.id), u = path.length ? findPage(state.pages, path[0]) : null;
@@ -18129,7 +18129,7 @@ function unitPlace(page){
 function partSays(c){ return (c.blocks||[]).length || listedKids(c).length || isSongPage(c) ? '' : 'Coming soon'; }
 /* ---- topics: a page made of "heading, picture, lesson, practice" becomes one card per topic, with its steps in order ----
    Each topic has its own picture and colour: [words in its name, picture, colour] */
-const TOPIC_COL = {blue:['#2C66F5','#1C46BE','#E4ECFF'], coral:['#F5563A','#B23219','#FFE6DF'], green:['#0F9E75','#08684C','#D9F4EA'], amber:['#F5A00F','#8A5400','#FFF0CF'], pink:['#F0478B','#B01D5C','#FFE1EC'], teal:['#0C98AE','#06616F','#D8F3F7'], leaf:['#4E9F31','#2F691A','#E3F4D8']};
+const TOPIC_COL = {blue:['#648BD4','#375A9C','#E3EDFF'], coral:['#DB7E6B','#923F30','#FEE7E2'], green:['#5CA47F','#236B4A','#DFF3E7'], amber:['#DBA156','#8A5600','#F8EADA'], pink:['#D47C9C','#8C3D5D','#FCE6ED'], teal:['#48A5AF','#006A73','#DAF2F5'], leaf:['#7EA260','#476729','#E6F1DF']};
 const TOPIC_ART = [
   [/about change/i,'change','blue'], [/disagree/i,'disagree','coral'], [/conflict/i,'conflict','green'], [/weddings and money/i,'wedmoney','pink'], [/in debt/i,'debt','teal'], [/wedding tradition/i,'tradition','coral'],
   [/calmer life/i,'calm','teal'], [/mindful/i,'mindful','leaf'], [/stress/i,'stress','amber'], [/job growth/i,'jobs','blue'], [/working day/i,'workday','amber'], [/keep your goals/i,'goals','green'], [/success, ambition/i,'success','amber'], [/extra vocab/i,'extra','pink'],
@@ -18174,7 +18174,7 @@ function pageFlow(blocks){
   t.forEach(function(x, i){
     const full = stripTags(x.h.text || x.h.title || '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim(), m = full.match(/^(Group|Part|Topic)\s+(\d+)\s*[\u2013\u2014:.-]\s*(.+)$/i), a = TOPIC_ART.find(function(y){ return y[0].test(full); });
     x.i = i; x.of = t.length; x.name = m ? m[3] : full; x.no = t.length > 1 ? (t.every(function(y){ return /^Group\s/i.test(stripTags(y.h.text || '')); }) ? 'Group ' : 'Topic ')+(i+1) : m ? m[1]+' '+m[2] : '';
-    x.img = a ? 'art/topics/'+a[1]+'.webp' : ''; x.c = TOPIC_COL[a ? a[2] : ['blue','coral','green','pink'][i % 4]];
+    x.img = a ? 'art/topics/p-'+a[1]+'.webp' : ''; x.c = TOPIC_COL[a ? a[2] : ['blue','coral','green','pink'][i % 4]];
   });
   return out;
 }
@@ -18267,7 +18267,7 @@ function aboutUnitHTML(page){
 function clipFace(b){
   if(editMode || b.orient === 'portrait' || typeof currentPage !== 'function') return null; const p = currentPage(), at = p && unitPlace(p); if(!at || !b.url) return null;
   const un = unitParts(at.u.title), sc = unitScene(un.name), k = at.part && partKind(at.part), name = String(b.label || 'Class video').replace(/^\s*Unit \d+\s*[\u2013\u2014:-]\s*/i, '');
-  return {img:'art/topics/video.webp', name:name, of:'Unit '+un.num+' video', c:k || sc || {c:'#2C66F5', d:'#1C46BE'}};
+  return {img:'art/topics/video.webp', name:name, of:'Unit '+un.num+' video', c:k || sc || {c:'#648BD4', d:'#375A9C'}};
 }
 function goPart(id){ if(isLockedForViewer(id)){ lockedTap(); return; } navigate('push', function(){ pageStack = pathToRoot(id); addMenuOpenFor = null; noteRecentPage(id); render(); }); }
 /* one picture card */
@@ -18506,7 +18506,7 @@ function buildMiniHead(){
   if(!el){ el = document.createElement('div'); el.id = 'miniHead'; el.className = 'mini-head'; document.body.appendChild(el); }
   const parts = unitParts(page.title), at = editMode ? null : unitPlace(page), k = at && at.part && partKind(at.part), sc = at && !at.part && unitScene(parts.name), topics = at ? document.querySelectorAll('.tpc').length : 0;
   el.classList.toggle('nice', !!at);
-  if(at) el.setAttribute('style', '--tc:'+(k || sc || {c:'#2C66F5'}).c+';--td:'+(k || sc || {d:'#1C46BE'}).d); else el.removeAttribute('style');
+  if(at) el.setAttribute('style', '--tc:'+(k || sc || {c:'#648BD4'}).c+';--td:'+(k || sc || {d:'#375A9C'}).d); else el.removeAttribute('style');
   const cls = Array.prototype.find.call(banner.classList, function(c){ return /^g-/.test(c); }) || 'g-crimson';
   el.innerHTML = at ? '<button class="mh-back" onclick="goBack()" aria-label="Back">'+ARROW_SVG+'</button><span class="mh-pic" aria-hidden="true">'+(k || sc ? '<img src="'+(k || sc).img+'" alt="">' : '')+'</span><span class="mh-text"><small>'+escapeHtml('Unit '+unitParts(at.u.title).num+(at.part && topics ? ', '+(childPartInfo(at.part) || {name:crumbLabel(at.part)}).name : ''))+'</small><b data-own="'+escapeAttr(parts && !at.part ? parts.name || page.title : (childPartInfo(page) || {name:page.title}).name)+'"></b></span>'+
     (topics > 1 ? '<span class="mh-seg" aria-hidden="true">'+Array.from({length:topics}, function(){ return '<i></i>'; }).join('')+'</span>' : '')+MH_TOP :
