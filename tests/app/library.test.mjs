@@ -15,7 +15,7 @@ test('the front: this week’s story, stories, podcasts, songs and practice, wit
   const { page, close } = await lib(); const t = await text(page, '.lb2');
   assert.match(t, /This week’s story/); assert.match(await text(page, '.feat'), /Never Too Late to Start/);
   assert.deepEqual(await page.locator('.lb2 h2').allInnerTexts(), ['This week’s story', 'Stories', 'Podcasts', 'Songs', 'Practise']);
-  assert.doesNotMatch(t, /\d/); assert.equal(await page.locator('.lb2 .bk svg').count(), await page.locator('.lb2 .bk').count());
+  assert.doesNotMatch(t, /\d/); assert.equal(await page.locator('.lb2 .bk > img').count(), await page.locator('.lb2 .bk').count());
   assert.deepEqual(await page.locator('.pr button > span:last-child').allInnerTexts(), ['Grammar', 'Words', 'Speaking', 'Sounds', 'Pairs', 'Mistakes']);
   assert.equal((await page.locator('.bks .bk').allInnerTexts())[0], 'The Rope Between Us'); /* the other story of this week comes next, and the first is not repeated */
   assert.equal(await page.locator('.bks .bk', { hasText: 'Never Too Late to Start' }).count(), 0);
@@ -72,12 +72,49 @@ test('See all opens a list in the tab; the phone’s back button returns to the 
   await close();
 });
 
-test('podcasts and songs open at the right place', async () => {
-  const { page, close } = await lib(); await page.locator('.pd').nth(1).click(); await page.waitForTimeout(200);
-  assert.equal((await at(page)).tab, 'home'); assert.ok(await page.locator('[data-bid="e2a"]').isVisible());
-  await page.locator('.search-back').click(); assert.deepEqual(await at(page), LIB);
-  await page.locator('.sh', { hasText: 'Podcasts' }).getByText('See all').click(); assert.deepEqual(await page.locator('.lbl h3').allInnerTexts(), ['6 minute English', 'ESL Podcasts']); assert.match(await text(page, '.lbl'), /Introducing Yourself/); assert.doesNotMatch(await text(page, '.lbl'), /01/);
-  await page.locator('.sub-back').click(); await page.locator('.rc').first().click(); await page.waitForTimeout(200); assert.ok(await page.locator('[data-bid="u9song"]').isVisible());
+const one = (page) => page.locator('.trk');
+test('a podcast opens alone: its picture, name and player, and no other podcast', async () => {
+  const { page, close } = await lib(); const name = await page.locator('.pd b').nth(1).innerText(), others = (await groups(page)).listen.map((x) => x.t).filter((t) => t !== name);
+  await page.locator('.pd').nth(1).click(); await one(page).waitFor();
+  const t = await text(page, '#app'); assert.match(t, new RegExp(name.replace(/\?/g, '\\?'))); assert.match(t, /6 minute English/);
+  others.forEach((o) => assert.ok(!t.includes(o), o + ' is on the page'));
+  assert.equal(await page.locator('#app .xp').count(), 1); assert.match(await page.locator('#app .xp audio').getAttribute('src'), /e2/); assert.match(await page.locator('.trk-a > img').getAttribute('src'), /art\/lib\/[a-z]+\.webp/);
+  assert.equal(await page.locator('.breadcrumb').count(), 0);
+  await page.locator('.search-back').click(); assert.deepEqual(await at(page), LIB); assert.equal(await page.locator('.pd .ok').count(), 1);
+  await close();
+});
+
+test('from the list of podcasts, Back returns to the same place in the list', async () => {
+  const { page, close } = await lib({ height: 500 }); await page.locator('.sh', { hasText: 'Podcasts' }).getByText('See all').click();
+  assert.deepEqual(await page.locator('.lbl h3').allInnerTexts(), ['6 minute English', 'ESL Podcasts']); assert.match(await text(page, '.lbl'), /Introducing Yourself/); assert.doesNotMatch(await text(page, '.lbl'), /01/);
+  await page.locator('.lbl .pd').last().scrollIntoViewIfNeeded(); const y = await page.evaluate(() => scrollY); assert.ok(y > 0);
+  await page.locator('.lbl .pd').last().click(); await one(page).waitFor(); assert.equal(await page.evaluate(() => scrollY), 0); assert.match(await one(page).innerText(), /Introducing Yourself/); assert.doesNotMatch(await one(page).innerText(), /01/);
+  await page.locator('.search-back').click(); assert.deepEqual(await at(page), { ...LIB, sub: 'listen' }); assert.ok(Math.abs(await page.evaluate(() => scrollY) - y) < 3);
+  await close();
+});
+
+test('a list opens with its heading in view, below the tabs, on a phone with an island', async () => {
+  const { page, close } = await lib({ height: 700 }); await page.addStyleTag({ content: '.ma-root .ma-tabs{top:70px !important}' });
+  await page.locator('.sh', { hasText: 'Songs' }).scrollIntoViewIfNeeded(); await page.evaluate(() => { scrollTo(0, 500); libOpen('listen'); }); await page.waitForTimeout(80);
+  const gap = await page.evaluate(() => document.querySelector('.sub-back').getBoundingClientRect().top - document.querySelector('.ma-tabs').getBoundingClientRect().bottom); assert.ok(gap >= 0, 'the top is hidden by ' + -gap);
+  await close();
+});
+
+test('a song opens alone with its words and answers; its own name is used', async () => {
+  const c = makeCourse(), s = c.pages.find((p) => p.id === 'u9').children.find((x) => x.id === 'u9s');
+  s.blocks = [{ id: 'pic', type: 'image', imgKey: 'https://example.test/p.png', label: '' }, { id: 's1', type: 'audio', label: 'Hand in Hand', url: 'https://example.test/s1.mp3' }, { id: 'w1', type: 'text', text: 'Sunday morning, the radio is on' }, { id: 'k1', type: 'toggle', title: 'Answer key', open: false, blocks: [{ id: 'k1t', type: 'text', text: 'chop' }] },
+    { id: 's2', type: 'toggle', title: 'Second Song', open: false, blocks: [{ id: 's2a', type: 'audio', label: 'x', url: 'https://example.test/s2.mp3' }, { id: 'w2', type: 'text', text: 'Other words here' }] }];
+  const { page, close } = await lib({ course: c }); assert.deepEqual(titles((await groups(page)).listen.filter((x) => x.u === 'Food for Thought')), ['Hand in Hand', 'Second Song']);
+  await page.locator('.rc', { hasText: 'Hand in Hand' }).click(); await one(page).waitFor(); let t = await one(page).innerText();
+  assert.match(t, /Sunday morning/); assert.match(t, /Answer key/); assert.doesNotMatch(t, /Second Song|Other words/); assert.equal(await page.locator('.trk .xp').count(), 1); assert.equal(await page.locator('.trk [data-bid="pic"]').count(), 0);
+  await page.getByText('Answer key').click(); assert.match(await one(page).innerText(), /chop/); assert.equal(await one(page).count(), 1);
+  await page.locator('.search-back').click(); await page.locator('.rc', { hasText: 'Second Song' }).click(); await one(page).waitFor(); t = await one(page).innerText(); assert.match(t, /Other words here/); assert.doesNotMatch(t, /Sunday morning|Hand in Hand/);
+  await close();
+});
+
+test('the course page itself still shows everything on it', async () => {
+  const { page, close } = await lib(); await page.locator('.pd').first().click(); await one(page).waitFor();
+  await page.evaluate(() => { switchTab('search'); }); await page.evaluate(() => { openFromSearch('pod6'); }); assert.equal(await one(page).count(), 0); assert.match(await text(page, '#app'), /Can money buy happiness/); assert.match(await text(page, '#app'), /The smell of happiness/);
   await close();
 });
 
@@ -107,7 +144,7 @@ test('without full access, things that need an account still ask for one', async
 
 test('names we have no picture for, and no pictures at all', async () => {
   const c = makeCourse(); c.pages[2].children[2].blocks.push(reading('new1', 'A <b>Brand</b> New Story'));
-  const { page, close } = await lib({ course: c }); assert.equal(await page.locator('.bk svg').count(), 7); assert.match(await text(page, '.lb2'), /A <b>Brand<\/b> New Story/);
+  const { page, close } = await lib({ course: c }); assert.equal(await page.locator('.bk > img').count(), 7); assert.match(await text(page, '.lb2'), /A <b>Brand<\/b> New Story/);
   await page.evaluate(() => { delete window.ProfileArt; render(); }); assert.match(await text(page, '.feat'), /Never Too Late to Start/);
   await close();
 });
@@ -139,5 +176,13 @@ test('a hidden short text is not seen anywhere, and never takes a done tick away
   /* the teacher shows it: students see the row, and the tick stays */
   await page.evaluate(() => { findPage(state.pages, 'u8st').hidden = false; }); assert.match(await look(), /Short text: The Secret One/); assert.equal(await done(), true);
   await page.evaluate(() => { findPage(state.pages, 'u8st').hidden = true; setTeacherView(true); }); assert.match(await look(), /Short text: The Secret One/);
+  await close();
+});
+
+test('every picture the Library names is in the app, and small enough for a phone', async () => {
+  const { page, close } = await lib(); const names = await page.evaluate(() => ProfileArt.names); assert.ok(names.length > 60);
+  const { statSync } = await import('node:fs'); let all = 0;
+  names.forEach((n) => { const k = statSync(new URL('../../art/lib/' + n + '.webp', import.meta.url)).size; assert.ok(k > 3000 && k < 90000, n + ' ' + k); all += k; }); assert.ok(all < 4e6, 'all pictures: ' + all);
+  assert.deepEqual(await page.evaluate(() => ['The country that measures happiness', 'Why smells make us feel at home', 'Did Taylor Swift fans cause an earthquake?', 'Introducing Yourself'].map((t) => ProfileArt.lib('pod', t).k)), ['happy', 'smell', 'quake', 'intro']);
   await close();
 });
