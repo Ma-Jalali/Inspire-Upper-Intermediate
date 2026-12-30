@@ -10460,14 +10460,14 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* steps: pictures on one line, from the lesson to the last practice */
   html #app#app .stps{position:relative;display:grid;gap:8px;}
   html #app#app .stps > .block{position:relative;margin:0;padding:0;border:0;background:none;box-shadow:none;} html #app#app .stps > .block::after,html #app#app .stp::before,html #app#app .stp::after,html #app#app .stp > .toggle-body::before,html #app#app .stp > .toggle-body::after{content:none;display:none;}
-  html #app#app .stps > .block:not(:last-child)::before{content:'';position:absolute;z-index:0;left:48px;top:74px;bottom:-12px;width:4px;border-radius:4px;background:var(--tl);}
+  html #app#app .stps > .block:not(:last-child)::before{content:'';position:absolute;z-index:0;left:47px;top:74px;bottom:-12px;width:4px;border-radius:4px;background:var(--tl);}
   html #app#app .stp{position:relative;z-index:1;margin:0;padding:0;border:0;border-radius:24px;background:none;box-shadow:none;scroll-margin-top:calc(74px + env(safe-area-inset-top));}
   html #app#app .stp > .toggle-head{display:flex;align-items:center;gap:13px;min-height:78px;margin:0;padding:7px 12px 7px 9px;border:0;border-radius:24px;background:none;box-shadow:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--v-spring);}
   html #app#app .stp > .toggle-head::before,html #app#app .stp > .toggle-head::after{content:none;}
   html #app#app .stp > .toggle-head:active{transform:scale(.98);}
   html #app#app .stp > .toggle-head:focus-visible,html #app .tpr button:focus-visible,html #app .stc button:focus-visible{outline:3px solid var(--td,#1C46BE);outline-offset:2px;}
-  html #app#app .stp-i{flex:none;display:grid;place-items:center;width:82px;height:74px;border-radius:21px;overflow:hidden;background:var(--tl);box-shadow:0 5px 10px -5px rgba(17,22,38,.35);}
-  html #app#app .stp-i img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s var(--v-spring);}
+  html #app#app .stp-i{flex:none;display:grid;place-items:center;width:80px;height:74px;border-radius:22px;background:var(--tl);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8);}
+  html #app#app .stp-i img{display:block;width:68px;height:68px;object-fit:contain;transition:transform .45s var(--v-spring);}
   html #app#app .stp.open .stp-i img{transform:scale(1.1) rotate(-4deg);}
   html #app#app .stp-x{flex:1;min-width:0;}
   html #app#app .stp-t{display:block;font:600 17.5px/1.22 var(--font-head);letter-spacing:-.01em;color:var(--ink);overflow-wrap:break-word;}
@@ -18202,7 +18202,7 @@ function stepRunsHTML(list, box){
 function stepHTML(b){
   const s = stepOf[b.id];
   return '<div class="b-toggle stp'+(b.open ? ' open' : '')+(!s.say && stepDone(s) ? ' ok' : '')+'" data-step="'+b.id+'"><div class="toggle-head" role="button" tabindex="0" aria-expanded="'+(b.open ? 'true' : 'false')+'" onclick="toggleOpen(\''+b.id+'\')" onkeydown="if((event.key===\'Enter\'||event.key===\' \')&&event.target===this){event.preventDefault();toggleOpen(\''+b.id+'\');}">'+
-    '<span class="stp-i" aria-hidden="true"><img src="art/topics/n-'+s.pic+'.webp" alt="" width="82" height="74" decoding="async" draggable="false"></span><span class="stp-x"><b class="stp-t">'+escapeHtml(s.name)+'</b><span class="stp-s">'+escapeHtml(stepSays(s))+'</span></span><span class="stp-e">'+stepEnd(s)+'</span></div>'+
+    '<span class="stp-i" aria-hidden="true"><img src="art/topics/r-'+s.pic+'.webp" alt="" width="68" height="68" decoding="async" draggable="false"></span><span class="stp-x"><b class="stp-t">'+escapeHtml(s.name)+'</b><span class="stp-s">'+escapeHtml(stepSays(s))+'</span></span><span class="stp-e">'+stepEnd(s)+'</span></div>'+
     (b.open ? '<div class="toggle-body">'+(s.say ? learnHTML(b) : stepBodyHTML(b))+'</div>' : '')+'</div>';
 }
 function stepEnd(s){ return !s.say && stepDone(s) ? '<i class="stp-ok" role="img" aria-label="Done">'+HW_TICK+'</i>' : '<i class="stp-c" aria-hidden="true">'+VK_CHEV+'</i>'; }
