@@ -66,6 +66,8 @@ export async function openApp({ profile = profileWith(), course = makeCourse(), 
       return r.fulfill({ status: a.status || 200, json: a.json || a });
     }
     if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return fonts ? r.continue() : r.fulfill({ status: 200, contentType: 'text/css', body: '' });
+    /* a video's own picture: any picture will do in a test */
+    if (u.hostname === 'i.ytimg.com') return r.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="1280" height="720" fill="#C4146B"/></svg>' });
     if (u.hostname === 'cdn.plyr.io') return r.fulfill({ status: 200, contentType: u.pathname.endsWith('.css') ? 'text/css' : 'text/javascript', body: '' });
     if (u.hostname === 'example.test' && u.pathname.endsWith('.mp3')) return r.fulfill({ status: 200, contentType: 'audio/mpeg', body: '' });
     problems.push('Unexpected address: ' + q.method() + ' ' + u.origin + u.pathname); return r.fulfill({ status: 404, json: {} });
