@@ -75,9 +75,9 @@ test('white words are easy to read on every unit, part and topic colour, and eac
     return { low: all.filter(([, d]) => 1.05 / (L(d) + .05) < 4.5), imgs: [...UNIT_SCENES.map((r) => 'art/units/c-' + r[1]), ...PART_KINDS.map((r) => 'art/units/k-' + r[1]), ...TOPIC_ART.map((r) => 'art/topics/p-' + r[1])] }; });
   assert.deepEqual(low, []); assert.deepEqual(imgs.filter((f) => !existsSync(new URL('../../' + f + '.webp', import.meta.url))), []); assert.ok(imgs.length > 40); await close();
 });
-test('on a unit row the name leads: one typeface, a see-through number, and a good line break', async () => {
+test('on a unit row the name leads: a see-through number, a smaller name in the app’s own font, and a good line break', async () => {
   const { page, close } = await home(); const r = await page.evaluate(() => { const s = (q) => getComputedStyle(document.querySelector(q)); const n = s('.scn-name'), o = s('.scn-no');
     const two = document.querySelectorAll('.scn-name')[1], t = two.firstChild, g = document.createRange(), at = t.data.indexOf('Heal O'); g.setStart(t, at); g.setEnd(t, at + 4); const h = g.getBoundingClientRect(); g.setStart(t, 0); g.setEnd(t, 4); const f = g.getBoundingClientRect();
-    return { same: n.fontFamily.split(',')[0].includes('Outfit') && o.fontFamily.includes('Outfit'), w: n.fontWeight, num: o.color, bg: o.backgroundColor, below: h.top > f.top && Math.abs(h.left - f.left) < 2 }; });
-  assert.deepEqual(r, { same: true, w: '500', num: 'rgb(255, 255, 255)', bg: 'rgba(255, 255, 255, 0.17)', below: true }); await close();
+    return { font: n.fontFamily.includes('Bricolage'), size: parseFloat(n.fontSize) <= 19, w: n.fontWeight, num: o.color, bg: o.backgroundColor, below: h.top > f.top && Math.abs(h.left - f.left) < 2 }; });
+  assert.deepEqual(r, { font: true, size: true, w: '700', num: 'rgb(255, 255, 255)', bg: 'rgba(255, 255, 255, 0.17)', below: true }); await close();
 });
