@@ -81,6 +81,8 @@ export async function openApp({ profile = profileWith(), course = makeCourse(), 
   } catch (e) { /* a page without storage */ } }, { profile, dark, large, storage });
   await page.goto(base + hash);
   await page.waitForFunction(() => typeof state !== 'undefined' && state && state.pages && document.querySelector('#app .tab-item'));
+  /* the real fonts arrive beside the page, not before it: a test that measures text waits for them */
+  if (fonts) await page.waitForFunction(() => [...document.styleSheets].some((s) => /fonts\.googleapis/.test(s.href || '') && s.media.mediaText !== 'print'), null, { timeout: 15000 });
   await page.waitForTimeout(150);
   return { page, calls, close: async () => { await ctx.close(); if (problems.length) throw new Error(problems.join('\n')); } };
 }
