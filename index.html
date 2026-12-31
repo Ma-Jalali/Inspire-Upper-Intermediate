@@ -18155,6 +18155,8 @@ function partSays(c){ return (c.blocks||[]).length || listedKids(c).length || is
    Each topic has its own picture and colour: [words in its name, picture, colour] */
 const TOPIC_COL = {blue:['#648BD4','#375A9C','#E3EDFF'], coral:['#DB7E6B','#923F30','#FEE7E2'], green:['#5CA47F','#236B4A','#DFF3E7'], amber:['#DBA156','#8A5600','#F8EADA'], pink:['#D47C9C','#8C3D5D','#FCE6ED'], teal:['#48A5AF','#006A73','#DAF2F5'], leaf:['#7EA260','#476729','#E6F1DF']};
 const TOPIC_ART = [
+  [/art of conversation/i,'talk','blue'], [/^(group \d+ . )?dos and don/i,'dosdonts','coral'], [/heal ourselves/i,'healself','teal'], [/heal the world/i,'healworld','green'], [/not to love/i,'sport','coral'], [/walk and talk/i,'walktalk','leaf'],
+  [/rethinking food/i,'rethinkfood','amber'], [/in the kitchen/i,'kitchen','teal'], [/in the news/i,'news','blue'], [/politics and money/i,'politics','amber'], [/life on the streets/i,'streets','pink'],
   [/about change/i,'change','blue'], [/disagree/i,'disagree','coral'], [/conflict/i,'conflict','green'], [/weddings and money/i,'wedmoney','pink'], [/in debt/i,'debt','teal'], [/wedding tradition/i,'tradition','coral'],
   [/calmer life/i,'calm','teal'], [/mindful/i,'mindful','leaf'], [/stress/i,'stress','amber'], [/job growth/i,'jobs','blue'], [/working day/i,'workday','amber'], [/keep your goals/i,'goals','green'], [/success, ambition/i,'success','amber'], [/extra vocab/i,'extra','pink'],
   [/present simple and/i,'present','coral'], [/asking questions/i,'questions','teal'], [/^articles/i,'articles','green'], [/perfect simple/i,'bridge','blue'], [/perfect continuous/i,'hourglass','pink'], [/narrative/i,'narrative','teal'], [/time phrases/i,'timephrases','amber'], [/quantifiers/i,'quantity','leaf'],

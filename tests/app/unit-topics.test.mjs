@@ -128,3 +128,10 @@ test('every step picture fills its small box and sits in the middle of its box, 
   const { page, close } = await at(V); const r = await page.evaluate(async () => { const o = [], i = document.querySelector('.stp-i img'); await i.decode(); for (const e of document.querySelectorAll('.stp-i')) { const b = e.getBoundingClientRect(), m = e.querySelector('img').getBoundingClientRect(); if (m.width < 44 || m.height > b.height || Math.abs(m.left + m.width / 2 - b.left - b.width / 2) > 1 || Math.abs(m.top + m.height / 2 - b.top - b.height / 2) > 1) o.push([b.width, m.width]); } return { o, src: i.getAttribute('src') }; });
   assert.deepEqual(r.o, []); for (const k of ['lesson', 'a', 'b', 'c', 'test', 'slides', 'words', 'key', 'plan']) assert.ok(existsSync(new URL('../../' + r.src.replace(/-[a-z]+\.webp/, '-' + k + '.webp'), import.meta.url)), k); await close();
 });
+
+test('every vocabulary topic in the course shows its own picture, not the plain card', async () => {
+  const names = ['The Art of Conversation', 'Dos and Don’ts', 'Heal Ourselves', 'Heal the World', 'Success, Ambition and Risk', 'Job Growth Areas in Australia', 'Talking about Change', 'Weddings and Money', 'Mindful Living and Work-Life Balance', 'Sport: What’s Not to Love?', 'Walk and Talk', 'Rethinking Food', 'In the Kitchen', 'In the News', 'Politics and Money', 'Life on the Streets'];
+  const { page, close } = await at(V, { course: course((u) => { u.children[0].blocks = names.flatMap((n, i) => topic(i + 1, n, 'Words.')); }) });
+  const pics = await page.locator('.tpc').evaluateAll((l) => l.map((x) => (x.querySelector('.tpc-h img') || {}).src || 'plain')); assert.equal(pics.length, names.length);
+  assert.deepEqual(names.filter((n, i) => pics[i] === 'plain'), []); assert.equal(new Set(pics).size, names.length); await close();
+});
