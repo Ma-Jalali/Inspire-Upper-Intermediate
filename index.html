@@ -10365,7 +10365,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* ---- home: the units, each one a small 3D scene ---- */
   html #app .scn-grid{container-type:inline-size;display:grid;grid-template-columns:1fr;gap:10px;}
   @media (min-width:700px){ html #app .scn-grid{grid-template-columns:1fr 1fr;} }
-  html #app .scn{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;min-height:104px;padding:10px 15px 12px;border-radius:24px;background:var(--sc);color:#fff;text-align:left;cursor:pointer;
+  html #app .scn{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;min-height:108px;padding:12px 15px 13px 18px;border-radius:24px;background:var(--sc);color:#fff;text-align:left;cursor:pointer;
     box-shadow:0 1px 2px rgba(17,22,38,.12), 0 14px 24px -14px var(--sd);-webkit-tap-highlight-color:transparent;opacity:0;animation:unitIn .5s cubic-bezier(.2,.8,.3,1) var(--d,0s) forwards;
     transition:transform .42s var(--v-spring), box-shadow .3s ease;}
   html #app .scn:active{transform:scale(.975);transition:transform .12s ease;}
@@ -10377,11 +10377,13 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .scn::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1.5px 0 rgba(255,255,255,.42);}
   html #app .scn-top{display:flex;align-items:center;gap:7px;}
   html #app .scn-no{padding:4px 11px 5px;border-radius:99px;background:#fff;color:var(--sd);font:700 14px/1.35 var(--font-head);white-space:nowrap;}
+  /* on a unit row the number is a light, see-through label, so the name leads; the unit page keeps the white one */
+  html #app .scn .scn-no{padding:3px 11px 4px;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34), inset 0 1px 0 rgba(255,255,255,.35);color:#fff;font:500 13.5px/1.3 var(--font-head);letter-spacing:.005em;} html #app .scn-no b{font-weight:700;} html #app .scn .scn-tag{min-width:24px;height:24px;}
   html #app .scn-tag{display:inline-flex;align-items:center;gap:4px;min-width:28px;height:28px;justify-content:center;padding:0 9px;border-radius:99px;background:var(--sd);color:#fff;font:600 13px/1 var(--font-head);}
   html #app .scn-tag svg{width:14px;height:14px;flex:none;}
   html #app .scn-tag.ok{padding:0;background:#fff;color:var(--sd);}
-  html #app .scn-txt{display:flex;flex-direction:column;align-items:flex-start;width:66%;min-width:0;container-type:inline-size;}
-  html #app .scn-name{font:700 21px/1.12 var(--font-display);font-size:min(21.5px,9.2cqw);letter-spacing:-.022em;overflow-wrap:break-word;max-width:100%;}
+  html #app .scn-txt{display:flex;flex-direction:column;align-items:flex-start;width:68%;min-width:0;container-type:inline-size;}
+  html #app .scn-name{font:500 22px/1.14 Outfit,var(--font-head);font-size:min(22.5px,9.5cqw);letter-spacing:-.024em;text-wrap:balance;overflow-wrap:break-word;max-width:100%;}
   html #app .scn-parts{font:500 14px/1.3 var(--font-head);}
   html #app .scn-ic{position:absolute;z-index:-1;right:18px;top:50%;width:62px;height:62px;margin-top:-31px;display:grid;place-items:center;border-radius:21px;background:rgba(255,255,255,.24);}
   html #app .scn-ic svg{width:33px;height:33px;}
@@ -10723,76 +10725,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .td .hw-how summary{min-height:44px;}
   .hwp-sec{margin:20px 4px 9px;font:800 18px/1.2 var(--font-head);color:var(--ink);}
   .tch-door{display:block;margin:14px auto 4px;padding:12px 18px;min-height:44px;border:0;background:none;color:var(--ink-soft,#6b6b6b);font-family:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-/*HXCSS*/
-  /* ================= Home (v235) =================
-     Quiet page. Neutral lists carry the everyday things; colour comes from the unit scenes and from the one button to
-     press next. Sizes follow the phone's own scale: 32 title, 21 heading, 17 row, 13 to 15 small. */
-  html #app .hx{--hx-card:#fff;--hx-line:rgba(22,28,45,.09);--hx-fill:rgba(22,28,45,.05);--hx-soft:#646B7D;--hx-edge:0 0 0 .5px rgba(22,28,45,.07),0 1px 2px rgba(22,28,45,.04);--hx-r:26px;color:var(--ink);}
-  html[data-theme="dark"] #app .hx{--hx-card:#161C2B;--hx-line:rgba(255,255,255,.09);--hx-fill:rgba(255,255,255,.07);--hx-soft:#9BA5BD;--hx-edge:inset 0 0 0 .5px rgba(255,255,255,.1);}
-  html:not([data-theme="dark"]) #app:has(.hx){background:#F3F4F7;} html[data-theme="dark"] #app:has(.hx){background:#090C15;}
-  html #app:has(.hx){padding-bottom:150px;} html #app .hx svg{display:block;}
-  /* top: the date, the student's own things, and hello */
-  html #app .hx-top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 8px;margin:0 4px 18px;}
-  html #app .hx-date{font:500 15px/1.3 var(--font-head);color:var(--hx-soft);}
-  html #app .hx-top h1{grid-column:1/-1;margin:0;font:700 32px/1.08 var(--font-display);letter-spacing:-.032em;color:var(--ink);overflow-wrap:anywhere;text-wrap:balance;}
-  html #app .hx .hd-pills{gap:0;padding:3px;border-radius:99px;background:var(--hx-card);box-shadow:var(--hx-edge);}
-  html #app .hx .hd-pill{min-height:34px;padding:0 9px;background:none;border:0;box-shadow:none;color:var(--hx-soft);} html #app .hx .hd-pill b{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;}
-  html #app .hx .acct-pill{order:1;} html #app .hx .hd-pill.hd-streak.lit{color:#E8651A;} html #app .hx .hd-pill:active{opacity:.55;}
-  /* lists: one card, rows with a hairline between them */
-  html #app .hx-list{background:var(--hx-card);border-radius:var(--hx-r);box-shadow:var(--hx-edge);overflow:hidden;margin:0 0 16px;} html #app .hx-list:not(:has(.msn-row)){display:none;}
-  html #app .hx .hx-list{gap:0;}
-  html #app .hx .msn-row{position:relative;min-height:62px;margin:0;padding:11px 14px 11px 16px;gap:14px;border-radius:0;background:none;box-shadow:none;border:0;transform:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .18s;}
-  html #app .hx .msn-row:active{background:var(--hx-line);transform:none;}
-  html #app .hx .msn-row + .msn-row::before,html #app .hx .hwh + #homeChat .msn-row::before{content:'';position:absolute;top:0;left:62px;right:0;height:.5px;background:var(--hx-line);}
-  html #app .hx .msn-k{font:600 17px/1.25 var(--font-head);letter-spacing:-.012em;} html #app .hx .msn-s,html #app .hx .mbx-row.new .msn-s{font:400 14.5px/1.35 var(--font-head);color:var(--hx-soft);}
-  html #app .hx .hwh .msn-s{white-space:normal;text-wrap:balance;} html #app .hx .msn-chev{opacity:.42;margin-left:-4px;} html #app .hx .msn-chev svg{width:16px;height:16px;}
-  /* signs */
-  html #app .hx .qa-ico{position:relative;width:32px;height:32px;border-radius:0;background:none;box-shadow:none;border:0;animation:none;color:var(--ink);overflow:visible;} html #app .hx .qa-ico::before,html #app .hx .qa-ico::after{content:none;}
-  html #app .hx .qa-ico svg,html #app .hx .msn-row .qa-ico svg{width:32px;height:32px;filter:none;animation:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-  html #app .hx .qa-ico .w{fill:var(--crimson);fill-opacity:.11;stroke:none;} html #app .hx .qa-ico .s{fill:var(--hx-card);stroke:none;} html #app .hx .qa-ico .a{stroke:var(--crimson);stroke-width:2.1;} html #app .hx .qa-ico .f{fill:var(--crimson);stroke:none;}
-  /* homework */
-  html #app .hx .hwh.due .qa-ico{animation:none;} html #app .hx .hwh{padding-top:14px;padding-bottom:14px;margin:0;} html #app .hx .hwh-dots{gap:7px;margin-top:9px;}
-  html #app .hx .hwh-dots i{width:24px;height:24px;border-radius:50%;font:600 11.5px/1 var(--font-head);color:var(--hx-soft);background:var(--hx-line);} html #app .hx .hwh-dots i b{font-weight:600;}
-  html #app .hx .hwh-dots i.d-done{background:#16845B;color:#fff;} html #app .hx .hwh-dots i:is(.d-open,.d-started){background:none;color:#1467B3;box-shadow:inset 0 0 0 1.75px #1F7AD0;} html #app .hx .hwh-dots i.d-late{color:#855A00;background:rgba(245,185,62,.26);}
-  html[data-theme="dark"] #app .hx .hwh-dots i:is(.d-open,.d-started){color:#9AD2FA;box-shadow:inset 0 0 0 1.75px #58AEEF;} html[data-theme="dark"] #app .hx .hwh-dots i.d-late{color:#FCC453;}
-  html #app .hx .hwh-btn{min-height:40px;padding:0 19px;font:600 16px/1 var(--font-head);background:#1B73C7;box-shadow:inset 0 .5px 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(0,0,0,.14);} html #app .hx .hwh-btn.soft{background:var(--hx-line);color:var(--ink);border:0;box-shadow:none;}
-  html #app .hx .mbx-row-n{background:#16845B;color:#fff;box-shadow:none;}
-  /* news and class work: the same quiet card, told apart by their words and one small sign */
-  html #app .hx :is(.ann-card,.ex-card,.st-card,.hw-card){margin:0 0 16px;padding:16px;border:0;border-radius:var(--hx-r);background:var(--hx-card);box-shadow:var(--hx-edge);animation:none;}
-  html #app .hx :is(.ann-card,.ex-card,.st-card,.hw-card)::before,html #app .hx :is(.ann-card,.ex-card,.st-card,.hw-card)::after,html #app .hx .ann-glow{display:none;}
-  html #app .hx :is(.ann-ico,.ex-ico,.hw-ico){width:26px;height:26px;border-radius:0;background:none;box-shadow:none;color:var(--crimson);} html #app .hx :is(.ann-ico,.ex-ico,.hw-ico) svg{width:23px;height:23px;stroke:currentColor;}
-  html #app .hx :is(.ann-label,.ex-label,.st-t small){font:500 14.5px/1.3 var(--font-head);letter-spacing:0;text-transform:none;color:var(--hx-soft);} html #app .hx .ann-when{font:400 14px/1.3 var(--font-head);color:var(--hx-soft);}
-  html #app .hx .ann-text{font:500 17px/1.4 var(--font-head);color:var(--ink);} html #app .hx .ex-q{font:600 18px/1.35 var(--font-head);color:var(--ink);}
-  html #app .hx .hw-title{font:600 17px/1.25 var(--font-head);} html #app .hx .hw-left{padding:0;background:none;box-shadow:none;font:400 14.5px/1.3 var(--font-head);color:var(--hx-soft);} html #app .hx .hw-text{font:400 16px/1.4 var(--font-head);} html #app .hx .hw-due{font-weight:500;font-size:13.5px;}
-  html #app .hx .ex-send{min-height:50px;border:0;border-radius:99px;background:#1B73C7;box-shadow:none;color:#fff;font:600 17px/1 var(--font-head);} html #app .hx .ex-card :is(input.ex-in-name,textarea.ex-in-ans,textarea.ann-input),html #app .hx .ann-card textarea.ann-input{border:0;border-radius:16px;background:var(--hx-fill);box-shadow:none;}
-  /* the teacher's tools */
-  html #app .hx .tt-card{margin:0 0 16px;padding:16px;border:0;border-radius:var(--hx-r);background:var(--hx-card);box-shadow:var(--hx-edge);} html #app .hx .tt-head{margin:0 0 12px;font:600 17px/1.25 var(--font-head);letter-spacing:0;text-transform:none;color:var(--ink);}
-  html #app .hx .tt-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;} html #app .hx .tt-btn:is(.lv,.db,.lg,.qb){background:var(--hx-fill);grid-column:auto;} html #app .hx .tt-btn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:auto;min-width:0;min-height:84px;margin:0;padding:13px;border:0;border-radius:18px;background:var(--hx-line);box-shadow:none;color:var(--ink);text-shadow:none;text-align:left;} html #app .hx .tt-btn::before,html #app .hx .tt-btn::after{content:none;} html #app .hx .tt-btn b{font:600 15px/1.25 var(--font-head);color:var(--ink);}
-  html #app .hx :is(.ann-add,.hw-add){margin:0 0 16px;border:0;border-radius:99px;min-height:48px;background:var(--hx-card);box-shadow:var(--hx-edge);color:var(--ink);font:600 16px/1.2 var(--font-head);} html #app .hx .hw-add{margin:0;background:var(--hx-fill);box-shadow:none;} html #app .hx .ann-add svg{color:var(--crimson);}
-  html #app.editing .hx .ccs .msn-t{padding-right:42px;} html #app .hx .msn-row .card-del{top:50%;right:42px;margin-top:-16px;width:32px;height:32px;} html #app .hx .scn .card-del{top:8px;right:8px;}
-  /* headings */
-  html #app .hx-h{margin:30px 4px 12px;font:700 21px/1.2 var(--font-display);letter-spacing:-.024em;color:var(--ink);}
-  /* practice: eight signs on one card */
-  html #app .hx .qa-grid{container-type:inline-size;gap:0;margin:0;padding:8px 2px;border-radius:var(--hx-r);background:var(--hx-card);box-shadow:var(--hx-edge);}
-  html #app .hx .qa{min-height:84px;padding:12px 0 10px;gap:8px;justify-content:flex-start;border-radius:20px;animation:none;transition:background .18s;} html #app .hx .qa:active{transform:none;background:var(--hx-line);}
-  html #app .hx .qa-label{font:500 13px/1.2 var(--font-head);font-size:clamp(11px,3.85cqw,13px);letter-spacing:-.01em;color:var(--ink);}
-  html #app .hx .qa-badge{top:-5px;right:-11px;min-width:19px;height:19px;padding:0 5px;font:600 11.5px/1 var(--font-head);background:var(--crimson-dark);color:#fff;box-shadow:0 0 0 2px var(--hx-card);}
-  /* units: the pictures are the shelf */
-  html #app .hx .scn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px;} @media (min-width:700px){ html #app .hx .scn-grid{grid-template-columns:repeat(3,minmax(0,1fr));} }
-  html #app .hx .scn{display:block;min-height:0;padding:0;overflow:visible;border-radius:24px;background:none;box-shadow:none;color:var(--ink);animation:none;opacity:1;transform:none;} html #app .hx .scn::before,html #app .hx .scn::after{content:none;}
-  html #app .hx .scn-pic{position:relative;display:block;overflow:hidden;aspect-ratio:7/6;margin-bottom:9px;border-radius:24px;background:var(--sc);transition:transform .35s cubic-bezier(.2,.9,.3,1);}
-  html #app .hx .scn-pic::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.3);}
-  html #app .hx .scn-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;} html #app .hx .scn.wide img{object-position:100% 50%;}
-  html #app .hx .scn:active .scn-pic{transform:scale(.965);}
-  html #app .hx .scn-no{display:block;padding:0 3px;background:none;color:var(--hx-soft);font:500 14px/1.3 var(--font-head);} html #app .hx .scn-name{display:block;padding:0 3px;font:600 16.5px/1.22 var(--font-head);letter-spacing:-.014em;color:var(--ink);} html #app .hx .scn-parts{display:block;padding:2px 3px 0;font:400 14px/1.3 var(--font-head);color:var(--hx-soft);}
-  html #app .hx .scn-tag{position:absolute;z-index:1;left:9px;top:9px;} html #app .hx .scn-ic{z-index:0;left:50%;right:auto;margin-left:-31px;color:#fff;}
-  html #app .hx .scn.shut{filter:none;} html #app .hx .scn.shut .scn-pic{filter:saturate(.25);opacity:.75;}
-  /* the end of the page: which course this is */
-  html #app .hx-end{display:flex;align-items:center;gap:14px;margin:36px 4px 0;padding-top:20px;border-top:.5px solid var(--hx-line);font:400 14px/1.4 var(--font-head);color:var(--hx-soft);}
-  html #app .hx-end img{width:44px;height:auto;border-radius:5px;box-shadow:0 0 0 .5px rgba(0,0,0,.16),0 4px 10px -4px rgba(0,0,0,.35);} html #app .hx-end b{display:block;font-weight:600;color:var(--ink);} html #app .hx-end p{margin:0 0 2px;}
-  html #app .hx :is(.scn,.msn-row,.qa):focus-visible{outline:3px solid var(--crimson);outline-offset:2px;} html #app .hx .msn-row:focus-visible{outline-offset:-3px;border-radius:var(--hx-r);}
-  @media (max-width:365px){ html #app .hx-top h1{font-size:29px;} }
-  @media (prefers-reduced-motion:reduce){ html #app .hx .scn-pic{transition:none;} }
 </style>
 </head>
 <body>
@@ -11933,6 +11865,13 @@ function persistDailyPrefs(){ window.storage.set('daily-prefs', JSON.stringify({
 function persistDailyLog(){ window.storage.set('daily-log', JSON.stringify(dailyLog), false).catch(()=>{}); }
 /* ============ greeting, reading progress, back-to-top, confetti ============ */
 /* a small sun, half sun or moon beside the greeting, following the time of day */
+function greetingIconSVG(){
+  const h = new Date().getHours();
+  const core = h < 18
+    ? '<circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3.2v2M12 19v1.8M3.2 12h2M19 12h1.8M5.9 5.9l1.4 1.4M16.8 16.8l1.4 1.4M18.2 5.9l-1.4 1.4M7.3 16.8l-1.4 1.4"/></g>'
+    : '<path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.6 8.6 0 1 0 20 14.2z" fill="currentColor"/>';
+  return '<svg class="greet-ico" viewBox="0 0 24 24" aria-hidden="true">'+core+'</svg>';
+}
 function greetingText(){
   const h = new Date().getHours();
   if(h < 12) return 'Good morning';
@@ -13259,6 +13198,7 @@ function onWorkspaceTitleInput(v){ state.title=v; persist(); render(); }
 function onBylineInput(v){ state.byline = v.trim() || 'Mark Jalali'; persist(); render(); }
 function onTaglineInput(v){ state.tagline = v.trim() || DEFAULT_TAGLINE; persist(); render(); }
 function onTaglineEdited(el){ state.tagline = el.innerText.trim() || DEFAULT_TAGLINE; persist(); render(); }
+function setHeroColor(g){ state.heroColor = (g==='auto') ? null : g; persist(); render(); }
 
 /* ================= image compression & upload ================= */
 function compressImageFile(file, maxW, quality, cb){
@@ -16016,13 +15956,12 @@ function courseHeadHTML(page){
 const COURSE_NOTE = {document:'How it works', link:'Dictionaries and useful sites', calendar:'What we do from Monday to Friday'};
 function courseRowHTML(pages){
   const inside = editMode ? null : courseTabs()[1];
-  return '<div class="ccs hx-list">' + pages.filter(function(p){ return p !== inside; }).map(function(pg){
+  return '<div class="ccs">' + pages.filter(function(p){ return p !== inside; }).map(function(pg){
     const locked = isLockedForViewer(pg.id), note = locked ? 'Opens soon' : hiddenInPath(pg.id) ? 'Hidden' : COURSE_NOTE[pg.icon];
-    const go = locked ? 'lockedTap()' : 'openPage(\''+pg.id+'\')';
-    return '<div class="msn-row all'+(locked ? ' is-locked' : '')+'" role="button" tabindex="0" onkeydown="if(event.target===this&&event.key===\'Enter\')'+go+'" onclick="'+go+'">' + delOverlay(pg) +
-      '<span class="qa-ico">'+(hxArt(pg.icon) || iconHTML(pg.icon))+'</span>' +
+    return '<button class="msn-row all '+(COURSE_TINT[pg.icon] || 'cc-slate')+(locked ? ' is-locked' : '')+'" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+pg.id+'\')')+'">' + delOverlay(pg) +
+      '<span class="qa-ico">'+(courseArtSVG(pg.icon) || iconHTML(pg.icon))+'</span>' +
       '<span class="msn-t"><span class="msn-k">'+escapeHtml(pg.title||'')+'</span>'+(note ? '<span class="msn-s">'+note+'</span>' : '')+'</span>' +
-      '<span class="msn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>';
+      '<span class="msn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
   }).join('') + '</div>';
 }
 /* the Today card: one ring, three numbers and the single most useful next step */
@@ -16202,17 +16141,19 @@ function qaArtSVG(id){
 function quickGridHTML(pod){
   const wrong = mistakeCount();
   const items = [
-    {id:'prog', label:'My badges', go:'openBadges()'},
-    {id:'cards', label:'Word practice', go:'startFlashcards()'},
-    {id:'mist', label:'My mistakes', go:'openReview()', badge: wrong || 0},
-    {id:'snd', label:'Sounds', go:'openSounds()'},
-    {id:'gram', label:'Grammar hub', go:'openGrammarHub()'},
-    {id:'exam', label:'Speaking', go:'openExams()'},
-    pod ? {id:'pod', label:escapeHtml(pod.title), go:(isLockedForViewer(pod.id) ? 'lockedTap()' : 'openPage(\''+pod.id+'\')'), locked:isLockedForViewer(pod.id)} : null,
-    {id:'xcol', label:'Collocations', go:'openXcol()'}
+    {id:'prog', cls:'qa-gold', icon:'trophy', label:'My badges', go:'openBadges()'},
+    {id:'cards', cls:'qa-red', icon:'cards', label:'Word practice', go:'startFlashcards()'},
+    {id:'mist', cls:'qa-amber', icon:'target', label:'My mistakes', go:'openReview()', badge: wrong || 0},
+    {id:'snd', cls:'qa-blue', icon:'ear', label:'Sounds', go:'openSounds()'},
+    {id:'gram', cls:'qa-green', icon:'book', label:'Grammar hub', go:'openGrammarHub()'},
+    {id:'exam', cls:'qa-purple', icon:'mic', label:'Speaking', go:'openExams()'},
+    pod ? {id:'pod', cls:'qa-pink', icon:'headphones', label:escapeHtml(pod.title), go:(isLockedForViewer(pod.id) ? 'lockedTap()' : 'openPage(\''+pod.id+'\')'), locked:isLockedForViewer(pod.id)} : null,
+    {id:'xcol', cls:'qa-teal', icon:null, glyph:XC_ICON, label:'Collocations', go:'openXcol()'}
   ].filter(Boolean);
-  return '<div class="qa-grid">' + items.map(function(it){
-    return '<button class="qa'+(it.locked?' is-locked':'')+'" onclick="'+it.go+'"><span class="qa-ico">'+hxArt(it.id)+(it.badge ? '<b class="qa-badge">'+(it.badge>99?'99+':it.badge)+'</b>' : '')+'</span><span class="qa-label">'+it.label+'</span></button>';
+  return '<div class="qa-grid">' + items.map(function(it, i){
+    return '<button class="qa '+it.cls+(it.locked?' is-locked':'')+'" style="--d:'+(i*0.04).toFixed(2)+'s" onclick="'+it.go+'">' +
+      '<span class="qa-ico">'+(qaArtSVG(it.id) || it.glyph || iconHTML(it.icon))+(it.badge ? '<b class="qa-badge">'+(it.badge>99?'99+':it.badge)+'</b>' : '')+'</span>' +
+      '<span class="qa-label">'+it.label+'</span></button>';
   }).join('') + '</div>';
 }
 /* the hub: your progress, your cards, the podcasts and the extra collocations, as four tiles with a live number each */
@@ -17456,6 +17397,7 @@ function render(){
     renderAcctSheet();
   if(rows) rowsBack(app, rows);
   paintLinkModal();
+  fitHeroTitle();
   placeTabIndicator();
   buildPageToc();
   buildMiniHead();
@@ -17854,37 +17796,19 @@ const UNIT_SCENES = [
   [/food for thought/i, 'food', '#7EA260', '#476729'], [/social issues/i, 'voice', '#727DCB', '#4C549C']];
 function unitTint(n){ const u = unitPages()[n-1], s = u && unitScene(unitParts(u.title).name); return s ? 'linear-gradient(145deg,'+s.c+','+s.d+' 78%)' : 'var(--g-sage)'; }
 function unitScene(name){ const s = UNIT_SCENES.find(function(x){ return x[0].test(name); }); return s ? {img:'art/units/c-'+s[1]+'.webp', c:s[2], d:s[3]} : null; }
-/* a unit on Home: its scene as a picture, its number and its name under it */
 function unitCard(p, i){
   const parts = unitParts(p.title), name = parts ? (parts.name || ('Unit ' + parts.num)) : p.title, locked = isLockedForViewer(p.id);
   const cover = p.cover && p.cover.trim() ? convertDriveImageUrl(p.cover) : '', sc = unitScene(name), src = cover || (sc ? sc.img : '');
-  const kids = (p.children||[]).filter(function(c){ return !isLockedForViewer(c.id); }), done = isUnitDone(p.id);
+  const kids = (p.children||[]).filter(function(c){ return !isLockedForViewer(c.id); }), all = isUnitDone(p.id), n = all ? kids.length : kids.filter(partDone).length, done = all || (n > 0 && n === kids.length);
   const says = locked ? 'Opens soon' : done ? 'Finished' : kids.length || (p.blocks||[]).length ? '' : 'Coming soon';
   const tag = locked ? iconHTML('lock') : memberLocked(p.id) ? iconHTML('lock')+'Students' : hiddenInPath(p.id) ? iconHTML('lock')+'Hidden' : done ? HW_TICK : '';
   const open = locked ? 'lockedTap()' : 'openPage(\''+p.id+'\')';
-  return '<div class="scn'+(sc && !cover ? ' wide' : '')+(locked ? ' shut' : '')+(done ? ' done' : '')+'" role="link" tabindex="0" style="'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#648BD4;--sd:#375A9C')+'" onclick="'+open+'" onkeydown="if(event.target===this&&event.key===\'Enter\')'+open+'">'+
-    '<span class="scn-pic">'+(src ? '<img src="'+escapeAttr(src)+'" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="scn-ic" aria-hidden="true">'+iconHTML(p.icon)+'</span>')+
-      (tag ? '<span class="scn-tag'+(tag === HW_TICK ? ' ok' : '')+'">'+tag+'</span>' : '')+'</span>'+
-    '<span class="scn-no">'+(parts ? 'Unit '+escapeHtml(parts.num) : 'Page')+'</span><b class="scn-name">'+escapeHtml(name)+'</b>'+(says ? '<span class="scn-parts">'+says+'</span>' : '')+
+  return '<div class="scn'+(sc && !cover ? ' wide' : '')+(locked ? ' shut' : '')+(done ? ' done' : '')+'" role="link" tabindex="0" style="--d:'+(i*0.045).toFixed(3)+'s;'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#4F86E8;--sd:#1D3F8F')+'" onclick="'+open+'" onkeydown="if(event.target===this&&event.key===\'Enter\')'+open+'">'+
+    (src ? '<img src="'+escapeAttr(src)+'" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="scn-ic" aria-hidden="true">'+iconHTML(p.icon)+'</span>')+
+    '<span class="scn-top"><span class="scn-no">'+(parts ? 'Unit <b>'+escapeHtml(parts.num)+'</b>' : 'Page')+'</span>'+(tag ? '<span class="scn-tag'+(tag === HW_TICK ? ' ok' : '')+'">'+tag+'</span>' : '')+'</span>'+
+    '<span class="scn-txt"><b class="scn-name">'+escapeHtml(name)+'</b>'+(says ? '<span class="scn-parts">'+says+'</span>' : '')+'</span>'+
     delOverlay(p)+'</div>';
 }
-/* Home's own signs: drawn in the colour of the text, with one part in the app's colour */
-const HX_ART = {
-  hw:'<rect class="w" x="6.5" y="6.5" width="19" height="21" rx="5"/><path d="M11.5 6.5h-.2a4.8 4.8 0 0 0-4.8 4.8v11.4a4.8 4.8 0 0 0 4.8 4.8h9.4a4.8 4.8 0 0 0 4.8-4.8V11.3a4.8 4.8 0 0 0-4.8-4.8h-.2"/><rect x="11.5" y="4" width="9" height="5" rx="2.2"/><path class="a" d="M11.7 18.2l3 3 5.6-6.2"/>',
-  chat:'<path class="w" d="M16 5.5c6.4 0 11 4 11 9.4s-4.6 9.4-11 9.4c-1.2 0-2.3-.1-3.3-.4L7.5 27v-5.1C5.9 20.2 5 17.8 5 14.9c0-5.4 4.6-9.4 11-9.4z"/><path d="M16 5.5c6.4 0 11 4 11 9.4s-4.6 9.4-11 9.4c-1.2 0-2.3-.1-3.3-.4L7.5 27v-5.1C5.9 20.2 5 17.8 5 14.9c0-5.4 4.6-9.4 11-9.4z"/><path class="a" d="M11.2 13h9.6M11.2 17.2h5.6"/>',
-  document:'<path class="w" d="M16 6.5L29 13l-13 6.5L3 13z"/><path d="M16 6.5L29 13l-13 6.5L3 13z"/><path d="M8.5 16v5.6c0 2 3.4 4.1 7.5 4.1s7.5-2.1 7.5-4.1V16"/><path class="a" d="M28 13.7v7.8"/>',
-  calendar:'<rect class="w" x="5" y="7" width="22" height="20" rx="5.5"/><rect x="5" y="7" width="22" height="20" rx="5.5"/><path d="M5 13.2h22M11 4.2v4.6M21 4.2v4.6"/><rect class="f" x="17.3" y="17.2" width="5.2" height="5.2" rx="1.6"/>',
-  link:'<circle class="w" cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="11"/><path d="M5.5 12.5h21M5.5 19.5h21"/><path class="a" d="M16 5c-6 6.5-6 15.5 0 22 6-6.5 6-15.5 0-22z"/>',
-  prog:'<path class="w" d="M9.5 5h13v8.5a6.5 6.5 0 0 1-13 0z"/><path d="M9.5 5h13v8.5a6.5 6.5 0 0 1-13 0z"/><path d="M9.5 7.5H5.2c0 4.6 1.5 6.9 4.7 7.3M22.5 7.5h4.3c0 4.6-1.5 6.9-4.7 7.3M16 20v3.5"/><path class="a" d="M10.5 27h11"/>',
-  cards:'<rect x="4.2" y="8" width="15.5" height="19" rx="4" transform="rotate(-9 12 17.5)" opacity=".38"/><rect class="s" x="11" y="5" width="16" height="21" rx="4.4"/><rect class="w" x="11" y="5" width="16" height="21" rx="4.4"/><rect x="11" y="5" width="16" height="21" rx="4.4"/><path class="a" d="M15.2 18.6L19 10.7l3.8 7.9M16.5 16h5"/>',
-  mist:'<circle class="w" cx="14.5" cy="17.5" r="10.5"/><path d="M19.6 8.3a10.5 10.5 0 1 0 4.1 4.1"/><path d="M15.8 12.5a5.2 5.2 0 1 0 3.7 3.7"/><path class="a" d="M14.5 17.5L24 8M24 8V4.2M24 8h3.8"/>',
-  snd:'<path class="w" d="M4.5 12.5h4.3L15.5 7v18l-6.7-5.5H4.5z"/><path d="M4.5 13.7c0-.7.5-1.2 1.2-1.2h3.1l5.2-4.3c.6-.5 1.5-.1 1.5.7v14.2c0 .8-.9 1.2-1.5.7l-5.2-4.3H5.7c-.7 0-1.2-.5-1.2-1.2z"/><path class="a" d="M20 12.4a5.3 5.3 0 0 1 0 7.2"/><path d="M23.7 8.7a10.5 10.5 0 0 1 0 14.6"/>',
-  gram:'<path class="w" d="M16 9c-3-2.3-7-3-11.5-2.7v17.2C9 23.2 13 23.9 16 26.2c3-2.3 7-3 11.5-2.7V6.3C23 6 19 6.7 16 9z"/><path d="M16 9c-3-2.3-7-3-11.5-2.7v17.2C9 23.2 13 23.9 16 26.2c3-2.3 7-3 11.5-2.7V6.3C23 6 19 6.7 16 9zM16 9v17"/><path class="a" d="M20 12.9c1.2-.4 2.4-.6 3.7-.7M20 17.2c1.2-.4 2.4-.6 3.7-.7"/>',
-  exam:'<rect class="w" x="11" y="3.8" width="10" height="16" rx="5"/><rect x="11" y="3.8" width="10" height="16" rx="5"/><path d="M6.3 15.5a9.7 9.7 0 0 0 19.4 0M16 25.2V28"/><path class="a" d="M14.3 9h3.4M14.3 12.6h3.4"/>',
-  pod:'<path d="M5.5 20v-3.5a10.5 10.5 0 0 1 21 0V20"/><rect class="w" x="4.5" y="17.5" width="6" height="9.5" rx="3"/><rect x="4.5" y="17.5" width="6" height="9.5" rx="3"/><rect class="w" x="21.5" y="17.5" width="6" height="9.5" rx="3"/><rect x="21.5" y="17.5" width="6" height="9.5" rx="3"/><path class="a" d="M16 15.5v7M13 17.5v3M19 17.5v3"/>',
-  xcol:'<rect class="w" x="3.5" y="10" width="15" height="12" rx="6"/><path d="M15.5 10h-6a6 6 0 0 0 0 12h3a6 6 0 0 0 6-6"/><path class="a" d="M16.5 22h6a6 6 0 0 0 0-12h-3a6 6 0 0 0-6 6"/>'
-};
-function hxArt(id){ return HX_ART[id] ? '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+HX_ART[id]+'</svg>' : ''; }
 
 function renderHome(){
   if(pageStack.length===0) return renderHomeGrid();
@@ -17939,12 +17863,69 @@ function appIconSrc(){
   return l ? l.getAttribute('href') : '';
 }
 /* keep the course title on one line: shrink it just enough to fit the space beside the book */
+function fitHeroTitle(){
+  const el = document.querySelector('.hero-title');
+  if(!el) return;
+  const MAX = 34, MIN = 17;
+  /* measuring makes the phone lay out the whole page, so the same title on the same screen is measured once */
+  const key = sizeKey() + '|' + el.textContent;
+  if(fitHeroTitle.key === key){ el.style.fontSize = fitHeroTitle.size; return; }
+  el.style.fontSize = MAX + 'px';
+  const avail = el.clientWidth, need = el.scrollWidth;
+  if(avail > 0 && need > avail){
+    let fs = Math.max(MIN, Math.floor(MAX * avail / need * 10) / 10);
+    el.style.fontSize = fs + 'px';
+    /* letter-spacing doesn't scale perfectly, so nudge down until it truly fits */
+    while(fs > MIN && el.scrollWidth > el.clientWidth){ fs -= 0.5; el.style.fontSize = fs + 'px'; }
+  }
+  if(avail > 0){ fitHeroTitle.key = key; fitHeroTitle.size = el.style.fontSize; }
+}
 let _fontsN = 0;
 let _winW = window.innerWidth;   /* asking for it makes the phone lay the page out, so it is kept */
 window.addEventListener('resize', function(){ _winW = window.innerWidth; });
 function sizeKey(){ const d = document.documentElement; return _winW + '|' + (d.dataset.textsize || '') + '|' + (d.dataset.headfont || '') + '|' + (d.dataset.theme || '') + '|' + (document.fonts ? document.fonts.status : '') + _fontsN; }
-/* web fonts arrive after the first paint and are wider than the fallback, so what was measured before is measured again */
-if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function(){ _fontsN++; });
+window.addEventListener('resize', function(){ fitHeroTitle(); });
+if(document.fonts){
+  if(document.fonts.ready) document.fonts.ready.then(function(){ fitHeroTitle(); });
+  /* web fonts arrive after the first paint and are wider than the fallback, so refit when they land */
+  if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function(){ _fontsN++; fitHeroTitle(); });
+}
+window.addEventListener('load', function(){ setTimeout(fitHeroTitle, 60); });
+/* light appearance: flowing contour ribbons for the hero, drawn as a family of offset curves */
+function heroWavesSVG(){
+  let a = '', b = '';
+  for(let k=0;k<9;k++){
+    const o = k*7, op = (0.42 - k*0.038).toFixed(3);
+    a += '<path d="M-30 '+(214-o)+'C70 '+(176-o*1.1)+' 150 '+(246-o*1.25)+' 250 '+(168-o*0.9)+'S360 '+(70-o*0.6)+' 430 '+(54-o*0.5)+'" stroke-opacity="'+op+'"/>';
+  }
+  for(let k=0;k<6;k++){
+    const o = k*6, op = (0.26 - k*0.035).toFixed(3);
+    b += '<path d="M150 '+(260-o)+'C230 '+(214-o)+' 300 '+(236-o*1.2)+' 430 '+(150-o*0.8)+'" stroke-opacity="'+op+'"/>';
+  }
+  return '<svg class="hero-waves" viewBox="0 0 400 240" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">' +
+    '<defs><linearGradient id="hwFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#fff" stop-opacity="1"/></linearGradient>' +
+    '<mask id="hwMask"><rect width="400" height="240" fill="url(#hwFade)"/></mask></defs>' +
+    '<g mask="url(#hwMask)" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round">' +
+      '<g class="hw-a">'+a+'</g><g class="hw-b">'+b+'</g>' +
+      '<circle cx="356" cy="40" r="46" stroke-opacity=".16"/><circle cx="356" cy="40" r="30" stroke-opacity=".12"/>' +
+      '<circle cx="356" cy="40" r="2.2" fill="#fff" fill-opacity=".55" stroke="none" class="hw-dot"/>' +
+    '</g></svg>';
+}
+function constellationSVG(){
+  /* a fixed spark cluster: nodes + connecting lines that draw themselves once */
+  const pts = [[16,74],[38,40],[64,58],[88,26],[112,52],[140,30]];
+  let paths = '', dots = '';
+  for(let i=0;i<pts.length-1;i++){
+    const a = pts[i], b = pts[i+1];
+    const len = Math.round(Math.hypot(b[0]-a[0], b[1]-a[1]));
+    paths += '<path d="M'+a[0]+' '+a[1]+' L'+b[0]+' '+b[1]+'" style="--len:'+len+';animation-delay:'+(0.35+i*0.13).toFixed(2)+'s"/>';
+  }
+  pts.forEach(function(p,i){
+    const r = (i===1||i===4) ? 2.6 : 1.7;
+    dots += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" style="animation-delay:'+(0.5+i*0.13).toFixed(2)+'s"/>';
+  });
+  return '<svg class="hero-constel" viewBox="0 0 300 150" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">'+paths+dots+'</svg>';
+}
 /* ---- class announcement: posted by the teacher, shown at the top of Home ---- */
 let annDraft = null;
 function annDismissed(){ const a = state.announcement; return !!(a && deviceGet('ann-dismissed', 0) === a.updated); }
@@ -18235,20 +18216,36 @@ function renderHomeGrid(){
   const pod = podcastPage();
   const generals = generalPages().filter(function(p){ return p !== pod; });
   const units = unitPages();
+  const heroStyle = state.heroColor ? ' style="background:'+GRAD_VAR[state.heroColor]+';"' : '';
   const today = new Date().toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
-  const who = tchIn() ? ACCT_TEACHER : acctSignedIn() ? acctCallName() : '';
-  const say = String(state.tagline || ''), named = say.indexOf(state.title) !== -1;   /* a line that has the course's name in it needs no name above it */
   return installBarHTML() +   /* the very top of the page, only while the app isn't on the home screen */
-    '<div class="hx"><header class="hx-top"><span class="hx-date">'+escapeHtml(today)+'</span>'+statusPillsHTML()+'<h1>'+greetingText()+(who ? ', '+escapeHtml(who) : '')+'</h1></header>' +
-    acctBirthdayHTML() + announcementHTML() + liveJoinCardHTML() + homeMsgHTML() + exitTicketHTML() +
-    '<div class="hx-list">' + homeHwHTML() + homeChatHTML() + '</div>' +
-    starHTML() + weekPlanHTML() + homeworkHTML() +
-    '<h2 class="hx-h">Practice</h2>' + quickGridHTML(pod) +
-    (generals.length ? '<h2 class="hx-h">Course</h2>' + courseRowHTML(generals) : '') +
-    (units.length ? '<h2 class="hx-h">Units</h2><div class="scn-grid">' + units.map(unitCard).join('') + '</div>' : '') +
-    (editMode ? '<button class="btn primary full" onclick="openNewPageModal(null)">+ New page</button>' : '') +
-    '<footer class="hx-end"><img src="'+(state.bookImg||BOOK_IMG)+'" alt="Coursebook"/><div>'+(named ? '' : '<b>'+escapeHtml(state.title)+'</b>') +
-      '<p contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(say)+'</p><span>'+escapeHtml(state.byline)+'</span></div></footer></div>';
+    '<div class="home-date"><span>'+escapeHtml(today)+'</span>'+statusPillsHTML()+'</div>' +
+    '<div class="hero-card'+(state.heroColor?' custom':'')+'"'+heroStyle+'>' +
+      /* every decorative layer lives in one rounded, masked wrapper so nothing can poke past the corners (Safari) */
+      '<div class="hero-layers" aria-hidden="true">' +
+        '<span class="aur a1"></span><span class="aur a2"></span><span class="aur a3"></span>' +
+        constellationSVG() +
+        heroWavesSVG() +
+        '<span class="hero-shine"></span>' +
+      '</div>' +
+      '<div class="hero-top">' +
+        '<div class="hero-copy">' +
+          '<div class="hero-brand"><img class="hero-appicon" src="'+appIconSrc()+'" alt=""/><span class="hero-greet">'+greetingIconSVG()+greetingText()+'</span></div>' +
+          '<div class="hero-title serif">'+escapeHtml(state.title)+'</div>' +
+          '<div class="hero-eyebrow">'+escapeHtml(state.byline)+'</div>' +
+        '</div>' +
+        '<div class="hero-book"><img src="'+(state.bookImg||BOOK_IMG)+'" alt="Coursebook"/>' +
+          '<span class="hero-book-refl" aria-hidden="true" style="background-image:url('+JSON.stringify(state.bookImg||BOOK_IMG)+')"></span></div>' +
+      '</div>' +
+      '<div class="hero-tagline" contenteditable="'+editMode+'" onblur="onTaglineEdited(this)">'+escapeHtml(state.tagline)+'</div>' +
+    '</div>' +
+    homeChatHTML() + acctBirthdayHTML() + announcementHTML() +
+    liveJoinCardHTML() + starHTML() + homeMsgHTML() + homeHwHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
+    '<div class="section-label">Practice</div>' +
+    quickGridHTML(pod) +
+    (generals.length ? ('<div class="section-label">Course</div>' + courseRowHTML(generals)) : '') +
+    (units.length ? ('<div class="section-label">Units</div><div class="scn-grid">' + units.map(function(p,i){ return unitCard(p,i); }).join('') + '</div>') : '') +
+    (editMode ? '<button class="btn primary full" onclick="openNewPageModal(null)">+ New page</button>' : '');
 }
 /* a numbered page inside a unit ("1. Vocabulary") reads as a part of that unit */
 function childPartInfo(page){
@@ -19148,6 +19145,13 @@ function renderSettings(){
           '<button class="btn mini" onclick="document.getElementById(\'bookImgInput\').click()">Change</button>' +
           (state.bookImg ? '<button class="btn mini" onclick="resetBookImage()">Reset</button>' : '') +
         '</div>' +
+      '</div>' +
+      '<div class="settings-row stacked"><div class="settings-row-left"><div class="settings-icon has-ri g-plum"><span class="ri">'+richTileSVG('g-plum','sun')+'</span>'+iconHTML('sun')+'</div><div>Home banner colour</div></div>' +
+        '<div class="color-grid tight">' +
+          GRADIENTS.map(function(g){ return '<button class="color-swatch '+g+' '+(state.heroColor===g?'picked':'')+'" onclick="setHeroColor(\''+g+'\')"></button>'; }).join('') +
+          '<button class="color-swatch auto-swatch '+(!state.heroColor?'picked':'')+'" onclick="setHeroColor(\'auto\')">Default</button>' +
+        '</div>' +
+        '<div class="hint">Match the banner to your coursebook — pick any colour family for your unit banners.</div>' +
       '</div>' +
     '</div>' +
     '<div class="settings-card">' +
@@ -29029,10 +29033,10 @@ function homeWeekHTML(){
 
 /* ---------- Home: today's homework, the first thing a student sees ---------- */
 function homeHwHTML(){
-  if(editMode || teacherView || (tchIn() && !acctSignedIn())) return '';   /* the teacher has no homework to sign in for */
-  const art = '<span class="qa-ico" aria-hidden="true">' + hxArt('hw') + '</span>';
+  if(editMode || teacherView) return '';
+  const art = '<span class="qa-ico" aria-hidden="true">' + qaArtSVG('hw') + '</span>';
   const row = function(sub, btn, cls, go, dots){
-    return '<div class="msn-row hwh'+(cls ? ' ' + cls : '')+'" role="button" tabindex="0" onclick="'+go+'" onkeydown="if(event.key===\'Enter\')'+go.replace(/"/g,'&quot;')+'">' + art +
+    return '<div class="msn-row qa-hw hwh'+(cls ? ' ' + cls : '')+'" role="button" tabindex="0" onclick="'+go+'" onkeydown="if(event.key===\'Enter\')'+go.replace(/"/g,'&quot;')+'">' + art +
       '<span class="msn-t"><span class="msn-k">Homework</span><span class="msn-s">'+sub+'</span>'+(dots || '')+'</span>' + (btn || '<span class="msn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>') + '</div>';
   };
   if(!acctSignedIn()) return row('Sign in to see your homework', '<button class="hwh-btn soft" onclick="event.stopPropagation();openAccount(\'hw\')">Sign in</button>', '', "openAccount('hw')");
@@ -30459,7 +30463,7 @@ function mbxRowHTML(){
   const n = mbxNewAll(); let sub = tchIn() ? 'From your students' : 'Write to ' + ACCT_TEACHER;
   if(n){ const m = mbx.msgs.filter(function(x){ const r = x.from !== 'me' && mbxRoom(x.room); return r && mbxNew(r); }).pop(); sub = m ? (m.from === 'teacher' ? ACCT_TEACHER : m.from) + ': ' + mbxShort(m) : n + ' new'; }
   return '<div class="msn-row all mbx-row'+(n ? ' new' : '')+'" role="button" tabindex="0" aria-label="Messages. '+escapeAttr(n ? n + ' new. ' + sub : sub)+'" onclick="mbxOpen()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();mbxOpen();}">' +
-    '<span class="qa-ico" aria-hidden="true">'+hxArt('chat')+'</span>' +
+    '<span class="qa-ico" aria-hidden="true">'+qaArtSVG('chat')+'</span>' +
     '<span class="msn-t"><span class="msn-k">Messages</span><span class="msn-s">'+escapeHtml(sub)+'</span></span>' +
     (n ? '<span class="mbx-row-n">'+(n > 99 ? '99+' : n)+'</span>' : '') +
     '<span class="msn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>';
