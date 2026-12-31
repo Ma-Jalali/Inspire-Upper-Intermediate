@@ -10725,8 +10725,8 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   .tch-door{display:block;margin:14px auto 4px;padding:12px 18px;min-height:44px;border:0;background:none;color:var(--ink-soft,#6b6b6b);font-family:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /*HXCSS*/
   /* ================= Home (v235) =================
-     Quiet page, one picture. Neutral lists carry the everyday things; colour comes from the unit scenes and from the one
-     button to press next. Sizes follow the phone's own scale: 32 title, 21 heading, 17 row, 13 to 15 small. */
+     Quiet page. Neutral lists carry the everyday things; colour comes from the unit scenes and from the one button to
+     press next. Sizes follow the phone's own scale: 32 title, 21 heading, 17 row, 13 to 15 small. */
   html #app .hx{--hx-card:#fff;--hx-line:rgba(22,28,45,.09);--hx-fill:rgba(22,28,45,.05);--hx-soft:#646B7D;--hx-edge:0 0 0 .5px rgba(22,28,45,.07),0 1px 2px rgba(22,28,45,.04);--hx-r:26px;color:var(--ink);}
   html[data-theme="dark"] #app .hx{--hx-card:#161C2B;--hx-line:rgba(255,255,255,.09);--hx-fill:rgba(255,255,255,.07);--hx-soft:#9BA5BD;--hx-edge:inset 0 0 0 .5px rgba(255,255,255,.1);}
   html:not([data-theme="dark"]) #app:has(.hx){background:#F3F4F7;} html[data-theme="dark"] #app:has(.hx){background:#090C15;}
@@ -10757,15 +10757,6 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html[data-theme="dark"] #app .hx .hwh-dots i:is(.d-open,.d-started){color:#9AD2FA;box-shadow:inset 0 0 0 1.75px #58AEEF;} html[data-theme="dark"] #app .hx .hwh-dots i.d-late{color:#FCC453;}
   html #app .hx .hwh-btn{min-height:40px;padding:0 19px;font:600 16px/1 var(--font-head);background:#1B73C7;box-shadow:inset 0 .5px 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(0,0,0,.14);} html #app .hx .hwh-btn.soft{background:var(--hx-line);color:var(--ink);border:0;box-shadow:none;}
   html #app .hx .mbx-row-n{background:#16845B;color:#fff;box-shadow:none;}
-  /* the unit the class is on */
-  html #app .hx-now{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;margin:0 0 16px;border-radius:34px;background:var(--sd);color:#fff;cursor:pointer;transition:transform .35s cubic-bezier(.2,.9,.3,1);}
-  html #app .hx-now::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.34);}
-  html #app .hx-now > img{position:absolute;z-index:-1;left:0;top:0;width:100%;height:226px;object-fit:cover;object-position:100% 50%;-webkit-mask-image:linear-gradient(#000 56%,transparent 96%);mask-image:linear-gradient(#000 56%,transparent 96%);}
-  html #app .hx-now.own > img{object-position:50% 50%;} html #app .hx-now.bare .hx-now-t{padding-top:34px;}
-  html #app .hx-now-t{width:100%;padding:194px 20px 20px;} html #app .hx-now-t > span{font:500 15px/1.3 var(--font-head);}
-  html #app .hx-now-t h2{margin:1px 0 15px;font:700 27px/1.1 var(--font-display);letter-spacing:-.028em;text-wrap:balance;overflow-wrap:break-word;color:#fff;}
-  html #app .hx-now-t button{display:block;width:100%;min-height:50px;padding:8px 16px;border:0;border-radius:99px;background:#fff;color:var(--sd);font:600 17px/1.2 var(--font-head);letter-spacing:-.01em;cursor:pointer;}
-  html #app .hx-now:active{transform:scale(.985);} html #app .hx-now-t button:active{opacity:.82;}
   /* news and class work: the same quiet card, told apart by their words and one small sign */
   html #app .hx :is(.ann-card,.ex-card,.st-card,.hw-card){margin:0 0 16px;padding:16px;border:0;border-radius:var(--hx-r);background:var(--hx-card);box-shadow:var(--hx-edge);animation:none;}
   html #app .hx :is(.ann-card,.ex-card,.st-card,.hw-card)::before,html #app .hx :is(.ann-card,.ex-card,.st-card,.hw-card)::after,html #app .hx .ann-glow{display:none;}
@@ -10799,9 +10790,9 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   /* the end of the page: which course this is */
   html #app .hx-end{display:flex;align-items:center;gap:14px;margin:36px 4px 0;padding-top:20px;border-top:.5px solid var(--hx-line);font:400 14px/1.4 var(--font-head);color:var(--hx-soft);}
   html #app .hx-end img{width:44px;height:auto;border-radius:5px;box-shadow:0 0 0 .5px rgba(0,0,0,.16),0 4px 10px -4px rgba(0,0,0,.35);} html #app .hx-end b{display:block;font-weight:600;color:var(--ink);} html #app .hx-end p{margin:0 0 2px;}
-  html #app .hx :is(.hx-now,.scn,.msn-row,.qa):focus-visible{outline:3px solid var(--crimson);outline-offset:2px;} html #app .hx .msn-row:focus-visible{outline-offset:-3px;border-radius:var(--hx-r);}
+  html #app .hx :is(.scn,.msn-row,.qa):focus-visible{outline:3px solid var(--crimson);outline-offset:2px;} html #app .hx .msn-row:focus-visible{outline-offset:-3px;border-radius:var(--hx-r);}
   @media (max-width:365px){ html #app .hx-top h1{font-size:29px;} }
-  @media (prefers-reduced-motion:reduce){ html #app .hx :is(.hx-now,.scn-pic){transition:none;} }
+  @media (prefers-reduced-motion:reduce){ html #app .hx .scn-pic{transition:none;} }
 </style>
 </head>
 <body>
@@ -17877,24 +17868,6 @@ function unitCard(p, i){
     '<span class="scn-no">'+(parts ? 'Unit '+escapeHtml(parts.num) : 'Page')+'</span><b class="scn-name">'+escapeHtml(name)+'</b>'+(says ? '<span class="scn-parts">'+says+'</span>' : '')+
     delOverlay(p)+'</div>';
 }
-/* the unit at the top of Home: the one the class is on, or else the one opened last, or else the first that isn't finished */
-function homeUnit(){
-  const open = unitPages().filter(function(u){ return !isLockedForViewer(u.id) && unitParts(u.title); }), hw = acctSignedIn() && acct.profile.hw;
-  const inClass = hw && hw.unit && open.find(function(u){ return unitParts(u.title).num === String(hw.unit); }); if(inClass) return inClass;
-  for(const id of recentPages || []){ const at = pathToRoot(id)[0], u = at && open.find(function(x){ return x.id === at; }); if(u) return u; }
-  return open.find(function(u){ return !isUnitDone(u.id); }) || open[0] || null;
-}
-function homeUnitHTML(){
-  const u = homeUnit(); if(!u) return '';
-  const t = unitParts(u.title), name = t.name || 'Unit ' + t.num, sc = unitScene(name), cover = u.cover && u.cover.trim() ? convertDriveImageUrl(u.cover) : '', src = cover || (sc ? sc.img : '');
-  const kids = listedKids(u).filter(function(c){ return !isLockedForViewer(c.id) && ((c.blocks||[]).length || listedKids(c).length || isSongPage(c)); });
-  const next = kids.find(function(c){ return !partDone(c); }), part = next && ((childPartInfo(next) || {}).name || next.title);
-  const go = 'openPage(\''+u.id+'\')', say = !next || tchIn() ? 'Open unit' : (kids.some(partDone) ? 'Continue with ' : 'Start with ') + part;
-  return '<section class="hx-now'+(src ? '' : ' bare')+(cover ? ' own' : '')+'" style="'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#648BD4;--sd:#375A9C')+'" onclick="'+go+'">' +
-    (src ? '<img src="'+escapeAttr(src)+'" alt="" decoding="async" draggable="false" onerror="this.remove()">' : '') +
-    '<div class="hx-now-t"><span>Unit '+escapeHtml(t.num)+'</span><h2>'+escapeHtml(name)+'</h2>' +
-    '<button onclick="event.stopPropagation();'+(next && !tchIn() ? 'openFromSearch(\''+next.id+'\')' : go)+'">'+escapeHtml(say)+'</button></div></section>';
-}
 /* Home's own signs: drawn in the colour of the text, with one part in the app's colour */
 const HX_ART = {
   hw:'<rect class="w" x="6.5" y="6.5" width="19" height="21" rx="5"/><path d="M11.5 6.5h-.2a4.8 4.8 0 0 0-4.8 4.8v11.4a4.8 4.8 0 0 0 4.8 4.8h9.4a4.8 4.8 0 0 0 4.8-4.8V11.3a4.8 4.8 0 0 0-4.8-4.8h-.2"/><rect x="11.5" y="4" width="9" height="5" rx="2.2"/><path class="a" d="M11.7 18.2l3 3 5.6-6.2"/>',
@@ -18269,7 +18242,7 @@ function renderHomeGrid(){
     '<div class="hx"><header class="hx-top"><span class="hx-date">'+escapeHtml(today)+'</span>'+statusPillsHTML()+'<h1>'+greetingText()+(who ? ', '+escapeHtml(who) : '')+'</h1></header>' +
     acctBirthdayHTML() + announcementHTML() + liveJoinCardHTML() + homeMsgHTML() + exitTicketHTML() +
     '<div class="hx-list">' + homeHwHTML() + homeChatHTML() + '</div>' +
-    homeUnitHTML() + starHTML() + weekPlanHTML() + homeworkHTML() +
+    starHTML() + weekPlanHTML() + homeworkHTML() +
     '<h2 class="hx-h">Practice</h2>' + quickGridHTML(pod) +
     (generals.length ? '<h2 class="hx-h">Course</h2>' + courseRowHTML(generals) : '') +
     (units.length ? '<h2 class="hx-h">Units</h2><div class="scn-grid">' + units.map(unitCard).join('') + '</div>' : '') +
