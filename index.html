@@ -6845,15 +6845,17 @@
   /* ================= v126: the course row ================= */
   /* the Course rows: the same row as Messages and Homework */
   html #app .ccs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 8px;} html #app .ccs .msn-row{position:relative;margin:0;} html #app .ccs .msn-s{white-space:normal;} html #app .ccs .msn-row.is-locked{opacity:.6;}
-  html #app :is(.cc-blue,.crs.cc-blue,.crs.cc-blue ~ .toc-card){--qc:47,123,230;--sc:#3F8BF7;--sd:#1F55B5;--g:linear-gradient(155deg,#92C6FF 0%,#4B97FF 48%,#2263CF 100%);} html #app :is(.cc-teal,.crs.cc-teal,.crs.cc-teal ~ .toc-card){--qc:26,168,156;--sc:#22AFA2;--sd:#0A6A64;--g:linear-gradient(155deg,#90F2E5 0%,#3DCFC0 48%,#118F87 100%);} html #app :is(.cc-coral,.crs.cc-coral,.crs.cc-coral ~ .toc-card){--qc:224,54,43;--sc:#F56A53;--sd:#B5301F;--g:linear-gradient(155deg,#FF9F93 0%,#FF5B4D 48%,#D12A20 100%);} html #app .cc-slate{--qc:70,84,118;--g:linear-gradient(155deg,#B9C4DA 0%,#7C8AAA 48%,#46546F 100%);}
+  html #app :is(.cc-blue,.crs.cc-blue){--qc:47,123,230;--sc:#3F8BF7;--sd:#1F55B5;--g:linear-gradient(155deg,#92C6FF 0%,#4B97FF 48%,#2263CF 100%);} html #app :is(.cc-teal,.crs.cc-teal){--qc:26,168,156;--sc:#22AFA2;--sd:#0A6A64;--g:linear-gradient(155deg,#90F2E5 0%,#3DCFC0 48%,#118F87 100%);} html #app :is(.cc-coral,.crs.cc-coral){--qc:224,54,43;--sc:#F56A53;--sd:#B5301F;--g:linear-gradient(155deg,#FF9F93 0%,#FF5B4D 48%,#D12A20 100%);} html #app .cc-slate{--qc:70,84,118;--g:linear-gradient(155deg,#B9C4DA 0%,#7C8AAA 48%,#46546F 100%);}
   html #app .ccs .qa-ico{background:var(--g);} html #app .ccs .qa-ico svg{width:47px;height:47px;}
   /* a Course page opens like Sound practice: Back, a large picture, the title and a fine line drawing */
   html #app .crs-top{display:flex;align-items:flex-start;justify-content:space-between;} html #app#app .crs-top .fav-btn{display:grid;place-items:center;width:44px;height:44px;min-width:0;padding:0;border-radius:50%;font-size:20px;line-height:1;}
   html:not([data-theme="dark"]) #app .rv-hero.crs{--hub-c:var(--sc);}
   html #app .rv-hero.crs .rv-hero-ico .ricon svg{width:52px;height:52px;}
   html[data-theme="dark"] #app .rv-hero.crs .rv-hero-ico{position:relative;width:66px;height:66px;background:none;box-shadow:none !important;} html[data-theme="dark"] #app .rv-hero.crs .ri{display:block;position:absolute;inset:0;} html[data-theme="dark"] #app .rv-hero.crs .ricon{display:block;width:100%;height:100%;}
-  html #app .crs ~ .toc-card .toc-ico .ricon > path:first-of-type{fill:var(--sd);} html #app .crs ~ .toc-card .toc-no{background:var(--g);}
-  html #app .crt button{flex:1 1 0;} html #app .crt i{width:44px;height:38px;border-radius:13px;background:var(--g);} html #app .crt i svg{width:35px;height:35px;}
+  html #app .crt{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px;padding:4px;border-radius:16px;background:color-mix(in srgb, var(--line) 70%, var(--surface));box-shadow:inset 0 1px 2px rgba(10,20,50,.06);} html[data-theme="dark"] #app .crt{background:rgba(255,255,255,.07);box-shadow:none;}
+  html #app .crt-th{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:var(--surface);box-shadow:0 3px 10px -2px rgba(15,25,60,.16),0 1px 2px rgba(15,25,60,.08),inset 0 0 0 .5px rgba(15,25,60,.04);} html #app .crt.two .crt-th{transform:translateX(100%);} html[data-theme="dark"] #app .crt-th{background:rgba(255,255,255,.16);box-shadow:0 3px 10px -2px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);}
+  html #app .crt.go .crt-th{animation:crtBack .5s cubic-bezier(.32,.72,0,1);} html #app .crt.go.two .crt-th{animation-name:crtOn;} @keyframes crtOn{from{transform:none;}} @keyframes crtBack{from{transform:translateX(100%);}} @media (prefers-reduced-motion:reduce){ html #app .crt.go .crt-th{animation:none;} }
+  html #app .crt button{position:relative;min-width:0;min-height:44px;padding:10px 4px;border:0;border-radius:12px;background:none;font:700 14px/1.2 var(--font-head);color:var(--ink-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;} html #app .crt [aria-current]{color:var(--ink);} html #app .crt button:focus-visible{outline:2px solid var(--crimson);outline-offset:-2px;}
   html #app .td-stat + .td-stat{padding-left:14px;border-left:1px solid rgba(17,22,38,0.08);}
   html[data-theme="dark"] #app .td-stat + .td-stat{border-left-color:rgba(255,255,255,0.08);}
   html #app .td-stats{gap:0;} html #app .td-stat{padding-right:14px;}
@@ -15811,16 +15813,19 @@ const COURSE_LINE = {
 };
 const COURSE_SUB = {document:'How the course works, what each unit is about and what you will learn.', link:'Dictionaries and useful websites for your studies.', calendar:'What we do from Monday to Friday, unit by unit.'};
 const COURSE_PAL = {document:['#5DA9FF','#2F7BE6'], link:['#4FD9CC','#1AA89C'], calendar:['#FF7466','#DE3A2E']};
+/* the two plain tabs of the overview, like Homework and Library */
+let courseSlide = false;
+function courseTab(id){ if(pageStack[pageStack.length-1] === id) return; if(isLockedForViewer(id)){ lockedTap(); return; } courseSlide = true; pageStack = pathToRoot(id); noteRecentPage(id); render(); }
 /* the top of a Course page: the same as Sound practice and My mistakes */
 function courseHeadHTML(page){
-  const tabs = courseTabs(), k = page.icon, saved = isFav(page.id);
+  const tabs = courseTabs(), at = tabs.indexOf(page), top = at < 0 ? page : tabs[0], k = top.icon, saved = isFav(page.id), slide = courseSlide; courseSlide = false;
   const art = courseArtSVG(k).replace(/^<svg[^>]*>/, '<svg x="6" y="6" width="52" height="52" viewBox="0 0 64 64" overflow="visible">');
   return '<div class="crs-top"><button class="search-back page-back" onclick="goBack()">\u2190 Back</button>'+
     (isLockedForViewer(page.id) ? '' : '<button class="chip-btn fav-btn '+(saved ? 'on' : '')+'" aria-label="'+(saved ? 'Saved' : 'Save this page')+'" onclick="toggleFav(\''+page.id+'\')">'+(saved ? '\u2605' : '\u2606')+'</button>')+'</div>'+
     '<div class="rv-hero crs '+COURSE_TINT[k]+'"><svg class="hub-art" viewBox="0 0 170 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+COURSE_LINE[k]+'</g></svg>'+
       '<span class="rv-hero-ico has-ri"><span class="ri">'+flatTileSVG('crs'+k, COURSE_PAL[k], art)+'</span></span>'+
-      '<div class="rv-hero-txt"><div class="eyebrow">Course</div><h1 class="big-title serif">'+escapeHtml(page.title||'')+'</h1><div class="rv-hero-sub">'+COURSE_SUB[k]+'</div></div></div>'+
-    (tabs.indexOf(page) >= 0 ? '<nav class="ptb crt" aria-label="Parts of '+escapeAttr(tabs[0].title||'')+'">'+tabs.map(function(c, i){ return '<button class="'+COURSE_TINT[c.icon]+(c === page ? ' on" aria-current="page' : '')+'" onclick="goPart(\''+c.id+'\')"><i aria-hidden="true">'+courseArtSVG(c.icon)+'</i><span>'+escapeHtml(i ? c.title : 'About the course')+'</span></button>'; }).join('')+'</nav>' : '');
+      '<div class="rv-hero-txt"><div class="eyebrow">Course</div><h1 class="big-title serif">'+escapeHtml(top.title||'')+'</h1><div class="rv-hero-sub">'+COURSE_SUB[k]+'</div></div></div>'+
+    (at < 0 ? '' : '<nav class="crt'+(at ? ' two' : '')+(slide ? ' go' : '')+'" aria-label="'+escapeAttr(top.title||'')+'"><span class="crt-th" aria-hidden="true"></span>'+tabs.map(function(c, i){ return '<button'+(c === page ? ' aria-current="page"' : '')+' onclick="courseTab(\''+c.id+'\')">'+escapeHtml(i ? c.title : 'Overview')+'</button>'; }).join('')+'</nav>');
 }
 const COURSE_NOTE = {document:'How it works', link:'Dictionaries and useful sites', calendar:'What we do from Monday to Friday'};
 function courseRowHTML(pages){
@@ -18419,7 +18424,7 @@ function renderPageDetail(){
   const loc = findPageParentLoc(state.pages, page.id);
   const isTopLevel = loc && loc.arr===state.pages;
   const idx = isTopLevel ? sectionIndexOf(page) : (loc ? loc.idx : undefined);
-  const own = isTopLevel && page.section !== 'units' && {document:'g-sky', link:'g-gold', calendar:'g-crimson'}[page.icon];   /* a Course page has the colour of its picture */
+  const own = isTopLevel && page.section !== 'units' && {document:'g-sky', link:'g-sky', calendar:'g-crimson'}[page.icon];   /* a Course page has the colour of its picture */
   const cls = page.colorFamily || own || pageColorClass(page, idx);
   pageHueClass = cls + ((isTopLevel && page.section==='units') ? ' u-hue' : '');
   const hasCover = page.cover && page.cover.trim();
