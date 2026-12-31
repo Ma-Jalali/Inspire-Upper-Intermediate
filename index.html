@@ -192,7 +192,7 @@
   .app-scroll{padding:18px 16px 24px;animation:screenEnter .32s cubic-bezier(.22,.9,.3,1);}
   @keyframes screenEnter{ from{opacity:0;transform:translateY(12px);} to{opacity:1;transform:translateY(0);} }
   /* staggered entrance: first blocks of a page cascade in */
-  .app-scroll > *{animation:blockIn .5s cubic-bezier(.22,.9,.3,1) both;}
+  .app-scroll > *{animation:blockIn .5s cubic-bezier(.22,.9,.3,1) backwards;}   /* not "both": the phone would keep the whole long page as one moving layer */
   .app-scroll > *:nth-child(1){animation-delay:.02s;}
   .app-scroll > *:nth-child(2){animation-delay:.07s;}
   .app-scroll > *:nth-child(3){animation-delay:.12s;}
@@ -2648,7 +2648,7 @@
   /* unit cards marked done wear a bright check */
   html #app .unit-done-tick{background:#fff;color:var(--crimson);box-shadow:0 4px 10px -3px rgba(0,0,0,0.35);animation:tickPop .5s var(--spring) both;}
   /* part sheets ease in as they scroll into view */
-  html #app .sheet-part{animation:partIn .6s cubic-bezier(.2,.7,.2,1) both;}
+  html #app .sheet-part{animation:partIn .6s cubic-bezier(.2,.7,.2,1) backwards;}
   html #app .sheet-part:nth-of-type(2){animation-delay:.06s;} html #app .sheet-part:nth-of-type(3){animation-delay:.12s;}
   @keyframes partIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
   .no-anim .sheet-part{animation:none !important;}
@@ -20396,7 +20396,11 @@ function tgReduced(){ return !!(window.matchMedia && window.matchMedia('(prefers
    place instead of the rows appearing where they will end up. Closing slides it back up. */
 const TG_EASE_OPEN = 'cubic-bezier(.3,.6,.2,1)';
 const TG_EASE_CLOSE = 'cubic-bezier(.4,0,.6,1)';
+/* the browser likes to scroll by itself when a page gets longer: not while a part opens or shuts */
+let foldHoldT = 0;
+function foldHold(){ const r = document.documentElement; r.style.overflowAnchor = 'none'; clearTimeout(foldHoldT); foldHoldT = setTimeout(function(){ r.style.overflowAnchor = ''; }, 1000); }
 function tgAnimateOpen(body){
+  foldHold();
   if(tgReduced()) return;
   body.style.overflow = 'hidden';
   const h = body.scrollHeight, pad = getComputedStyle(body), pt = pad.paddingTop, pb = pad.paddingBottom;
@@ -20414,6 +20418,7 @@ function tgAnimateOpen(body){
   body.classList.remove('rail-in'); void body.offsetWidth; body.classList.add('rail-in');
 }
 function tgAnimateClose(body, done){
+  foldHold();
   if(body._opening){ body._opening.cancel(); body._opening = null; }
   if(tgReduced()){ done(); return; }
   body.style.overflow = 'hidden';
@@ -20442,18 +20447,8 @@ function foldShow(p, on, now){
   }else if(!p.hidden && now){ if(p._opening) p._opening.cancel(); if(p._closing) p._closing.cancel(); p.hidden = true; }
   else if(!p.hidden && !p._closing) tgAnimateClose(p, function(){ p.hidden = true; });
 }
-/* while one part closes above another, the tapped title stays under the finger */
-let foldPinNow = 0;
-function foldPin(el, top){
-  const me = ++foldPinNow, end = performance.now() + (tgReduced() ? 0 : 780), root = document.documentElement, stop = function(){ if(foldPinNow === me){ foldPinNow++; root.style.overflowAnchor = ''; } };
-  root.style.overflowAnchor = 'none';   /* the browser must not correct it as well */
-  const step = function(){
-    if(foldPinNow !== me) return; if(!el.isConnected){ stop(); return; }
-    const by = el.getBoundingClientRect().top - top; if(Math.abs(by) > .5) window.scrollBy({top:by, behavior:'instant'});
-    if(performance.now() < end) requestAnimationFrame(step); else stop();
-  };
-  ['touchmove', 'wheel'].forEach(function(n){ window.addEventListener(n, stop, {passive:true, once:true}); }); step();
-}
+/* Opening a part never closes another one and never scrolls the page: on a phone, scrolling while a height
+   changes makes the whole page jump about. tests/app/fold-motion.test.mjs guards this */
 /* fold-out cards: the browser opens them with a jump, so the tap is handled here */
 document.addEventListener('click', function(e){
   const s = e.target.closest && e.target.closest('summary'), d = s && s.parentNode;
@@ -21149,18 +21144,19 @@ function closeLightbox(){
    the course text is never changed, only how it is shown. Everything stays on the page (hidden), so search can open the part it needs. */
 const TK_KINDS = [['', 'Tabs across'], ['side', 'Tabs down the side'], ['acc', 'Accordion'], ['card', 'Cards'], ['flip', 'Flip cards'], ['step', 'Steps'], ['time', 'Timeline'], ['num', 'Key numbers'], ['more', 'Show more']];
 const TK_FIRST = {side:['Tab 1', 'Tab 2', 'Tab 3'], acc:['First title', 'Second title', 'Third title'], card:['Card 1', 'Card 2'], flip:['Front 1', 'Front 2'], step:['First step', 'Second step', 'Third step'], time:['Monday', 'Tuesday', 'Wednesday'], num:['10', '25'], more:['The short part', 'The rest']};
-const tkAt = {};   /* what is open */
+const tkAt = {};   /* what is open: a number for tabs, a list for accordions */
 const TK_PLUS = '<i class="tk-pl" aria-hidden="true"></i>';
 function tkClean(h){ return String(h || '').replace(/^(\s|&nbsp;|<br\s*\/?>)+|(\s|&nbsp;|<br\s*\/?>)+$/gi, ''); }
 function tkName(h){ const t = stripTags(h), n = noEmoji(t); return n && !/^(or|and)\b/i.test(n) ? n : t; }
 function tkLines(h){ return String(h || '').replace(/<\/(div|p)>/gi, '<br>').replace(/<(div|p)[^>]*>/gi, '').split(/<br\s*\/?>/i).map(tkClean); }
 function tkWhole(h){ const o = (h.match(/<(b|i|em|strong|mark|span|u|a)\b[^>]*>/gi) || []).length, c = (h.match(/<\/(b|i|em|strong|mark|span|u|a)>/gi) || []).length; return o === c && !/^[^<]*<\//.test(h); }
-function tkNow(key, n, none){ const v = tkAt[key]; return v == null ? (none ? -1 : 0) : Math.min(v, n - 1); }
+function tkOpenAt(key){ const v = tkAt[key]; return Array.isArray(v) ? v : [v || 0]; }
+function tkNow(key, n){ return Math.min(tkOpenAt(key)[0] || 0, n - 1); }
 
 /* --- the tools. An item is {id, t: title, b: what is in it} --- */
 function tkAccHTML(key, items, cls, num){
-  const at = tkNow(key, items.length);
-  return '<div class="tk tk-acc '+(cls || '')+'" data-tk="'+key+'">'+items.map(function(x, i){ const on = i === at;
+  const at = tkOpenAt(key);
+  return '<div class="tk tk-acc '+(cls || '')+'" data-tk="'+key+'">'+items.map(function(x, i){ const on = at.indexOf(i) >= 0;
     return '<div class="tk-i'+(on ? ' open' : '')+'"'+(x.id ? ' data-bid="'+x.id+'"' : '')+'><button class="tk-h" aria-expanded="'+on+'" onclick="tkFold(this)">'+(num ? '<i class="tk-n">'+(i+1)+'</i>' : '')+'<span class="tk-t"><b>'+x.t+'</b></span>'+TK_PLUS+'</button><div class="tk-p"'+(on ? '' : ' hidden')+'>'+x.b+'</div></div>'; }).join('')+'</div>';
 }
 function tkPansHTML(items, at){ return '<div class="tk-pans">'+items.map(function(x, i){ return '<div class="tk-p" role="tabpanel"'+(x.id ? ' data-bid="'+x.id+'"' : '')+(i === at ? '' : ' hidden')+'>'+x.b+'</div>'; }).join('')+'</div>'; }
@@ -21197,11 +21193,10 @@ function tkPlain(id){ const n = findBlockNode(currentPage().blocks, id); if(!n) 
 
 /* --- what a tap does --- */
 function tkEnter(p, dx){ if(motionOK() && p.animate) p.animate([{opacity:0, transform:dx ? 'translateX('+dx+'px)' : 'translateY(-8px)'}, {opacity:1, transform:'none'}], {duration:300, easing:'cubic-bezier(.22,1,.36,1)'}); }
-function tkFold(btn, only){
-  const it = btn.parentNode, box = it.parentNode, was = it.classList.contains('open'), y = btn.getBoundingClientRect().top; if(only && was) return;
-  Array.from(box.children).forEach(function(e){ const on = e === it && !was, h = e.querySelector(':scope > .tk-h'); e.classList.toggle('open', on); h.setAttribute('aria-expanded', on); foldShow(e.querySelector(':scope > .tk-p'), on, only); });
-  tkAt[box.getAttribute('data-tk')] = was ? -1 : Array.from(box.children).indexOf(it); haptic();
-  if(!was && !only) foldPin(btn, y);
+function tkFold(btn, now){
+  const it = btn.parentNode, box = it.parentNode, on = !it.classList.contains('open'); if(now && !on) return;
+  it.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); foldShow(it.querySelector(':scope > .tk-p'), on, now);
+  tkAt[box.getAttribute('data-tk')] = Array.from(box.children).map(function(e, i){ return e.classList.contains('open') ? i : -1; }).filter(function(i){ return i >= 0; }); haptic();
 }
 function tkPick(btn, quiet){
   const bar = btn.parentNode, box = bar.parentNode, l = Array.from(bar.children), i = l.indexOf(btn), old = bar.querySelector('.tk-m'), from = old && old.getBoundingClientRect(), was = old ? l.indexOf(old.parentNode) : -1; if(i === was) return;
