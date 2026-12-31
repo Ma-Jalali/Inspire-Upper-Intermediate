@@ -19,9 +19,9 @@ test('a quick second tap is not lost while the screen is still moving', async ()
 });
 
 test('the little background movements rest while a page moves or is off the screen, then carry on', async () => {
-  const { page, close } = await openApp(moving);
-  await page.waitForTimeout(900); const still = await loops(page); assert.ok(still.on > 3, 'Home moves'); assert.equal(still.off, 0); assert.equal(still.onHidden, 0);
-  await page.evaluate(() => switchTab('dictionary')); await page.waitForTimeout(800); await page.evaluate(() => switchTab('home'));
+  const { page, close } = await openApp(moving); await page.waitForTimeout(900); assert.equal((await loops(page)).on, 0, 'Home is still');
+  await page.evaluate(() => switchTab('dictionary')); await page.waitForTimeout(1100); const still = await loops(page); assert.ok(still.on > 3, 'Dictionary moves'); assert.equal(still.off, 0); assert.equal(still.onHidden, 0);
+  await page.evaluate(() => switchTab('home')); await page.waitForTimeout(800); await page.evaluate(() => switchTab('dictionary'));
   await page.evaluate(() => navigate.vt.ready); await page.waitForTimeout(60); assert.equal((await loops(page)).on, 0, 'nothing else moves during the slide');
   await page.waitForTimeout(1100); const back = await loops(page); assert.ok(back.on > 3, 'it carries on'); assert.equal(back.off, 0);
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(600); assert.equal((await loops(page)).onHidden, 0);
@@ -29,11 +29,12 @@ test('the little background movements rest while a page moves or is off the scre
 });
 
 test('entrance effects play only where they can be seen', async () => {
-  const { page, close } = await openApp(moving); await page.evaluate(() => switchTab('dictionary')); await page.waitForTimeout(800);
-  const r = await page.evaluate(async () => { switchTab('home'); await navigate.vt.ready; await new Promise((ok) => setTimeout(ok, 40)); const o = { seen: 0, below: 0 };
+  const { page, close } = await openApp(moving); await page.waitForTimeout(800);
+  const look = (tab) => page.evaluate(async (tab) => { switchTab(tab); await navigate.vt.ready; await new Promise((ok) => setTimeout(ok, 40)); const o = { seen: 0, below: 0 };
     document.getAnimations().forEach((a) => { const t = a.effect && a.effect.target; if (t && a.animationName && !a.effect.pseudoElement && a.timeline === document.timeline && a.playState === 'running') o[t.getBoundingClientRect().top > innerHeight + 60 ? 'below' : 'seen']++; });
-    return o; });
-  assert.equal(r.below, 0); assert.ok(r.seen > 3); await page.waitForTimeout(700); await close();
+    return o; }, tab);
+  const d = await look('dictionary'); await page.waitForTimeout(800); const h = await look('home');
+  assert.equal(d.below, 0); assert.ok(d.seen > 0, JSON.stringify(d)); assert.equal(h.below, 0); await page.waitForTimeout(700); await close();
 });
 
 test('a video cover is drawn after the slide, at the size of the screen', async () => {
@@ -50,11 +51,11 @@ test('a video cover is drawn after the slide, at the size of the screen', async 
 test('coming back to Home does not measure the page again', async () => {
   const { page, close } = await openApp(moving);
   const n = await page.evaluate(async () => {
-    const wait = () => new Promise((ok) => setTimeout(ok, 750)); await wait(); let n = 0; const size = document.querySelector('.hero-title').style.fontSize;
-    for (const [o, k] of [[Element.prototype, 'scrollWidth'], [HTMLElement.prototype, 'offsetLeft']]) { const g = Object.getOwnPropertyDescriptor(o, k); Object.defineProperty(o, k, { ...g, get() { if (this.matches('.hero-title,.tab-item')) n++; return g.get.call(this); } }); }
+    const wait = () => new Promise((ok) => setTimeout(ok, 750)); await wait(); let n = 0;
+    for (const [o, k] of [[Element.prototype, 'scrollWidth'], [HTMLElement.prototype, 'offsetLeft']]) { const g = Object.getOwnPropertyDescriptor(o, k); Object.defineProperty(o, k, { ...g, get() { if (this.matches('.hx *,.tab-item')) n++; return g.get.call(this); } }); }
     switchTab('dictionary'); await wait(); switchTab('home'); await wait(); n = 0; switchTab('dictionary'); await wait(); switchTab('home'); await wait();
-    return { n, same: size === document.querySelector('.hero-title').style.fontSize, tab: document.querySelector('.tab-ind').style.transform }; });
-  assert.equal(n.n, 0); assert.ok(n.same); assert.match(n.tab, /translateX\(/); await close();
+    return { n, tab: document.querySelector('.tab-ind').style.transform }; });
+  assert.equal(n.n, 0); assert.match(n.tab, /translateX\(/); await close();
 });
 
 test('a page inside a hidden page is still hidden', async () => {

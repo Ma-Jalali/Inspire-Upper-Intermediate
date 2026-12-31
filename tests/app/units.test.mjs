@@ -13,7 +13,7 @@ test('every unit has its own picture, its number, its name and its parts', async
   const { page, close } = await home(); const c = page.locator('.scn'); assert.equal(await c.count(), 10);
   assert.deepEqual(await page.locator('.scn-name').allInnerTexts(), NAMES);
   assert.deepEqual(await page.locator('.scn-no').allInnerTexts(), NAMES.map((n, i) => 'Unit ' + (i + 1)));
-  const src = await page.locator('.scn > img').evaluateAll((l) => l.map((i) => i.getAttribute('src'))); assert.equal(new Set(src).size, 10);
+  const src = await page.locator('.scn img').evaluateAll((l) => l.map((i) => i.getAttribute('src'))); assert.equal(new Set(src).size, 10);
   const { statSync } = await import('node:fs'); src.forEach((s) => { const k = statSync(new URL('../../' + s, import.meta.url)).size; assert.ok(k > 8000 && k < 90000, s + ' ' + k); });
   assert.doesNotMatch(await card(page, 2).innerText(), /parts/); assert.equal(await page.locator('.scn-bar').count(), 0);
   await close();
@@ -51,13 +51,10 @@ test('nothing is cut off or too small, on small phones and with large text', asy
   }
 });
 
-test('the unit cards are slim rows of one size', async () => {
-  const { page, close } = await home(); const h = await page.locator('.scn').evaluateAll((l) => l.map((x) => x.offsetHeight));
-  assert.ok(Math.max(...h) <= 112, h.join()); assert.equal(await page.locator('.scn').evaluateAll((l) => new Set(l.map((x) => x.getBoundingClientRect().left)).size), 1); await close();
-});
-test('every unit row shows its whole wide scene, and the picture file is there', async () => {
-  const { page, close } = await home(); const l = await page.locator('.scn').evaluateAll((a) => a.filter((x) => x.querySelector('img')).map((x) => ({ src: x.querySelector('img').getAttribute('src'), wide: x.classList.contains('wide'), w: x.querySelector('img').offsetWidth / x.offsetHeight })));
-  assert.ok(l.length > 0); for (const r of l) { assert.match(r.src, /^art\/units\/c-[a-z]+\.webp$/); assert.ok(existsSync(new URL('../../' + r.src, import.meta.url)), r.src); assert.ok(r.wide && r.w > 1.6, JSON.stringify(r)); } await close();
+test('the units stand two by two, every picture the same size and there', async () => {
+  const { page, close } = await home(); const l = await page.locator('.scn').evaluateAll((a) => a.map((x) => { const p = x.querySelector('.scn-pic').getBoundingClientRect(), i = x.querySelector('img'); return { src: i.getAttribute('src'), wide: x.classList.contains('wide'), x: Math.round(p.left), size: Math.round(p.width) + 'x' + Math.round(p.height), fills: i.offsetWidth >= Math.floor(p.width) && i.offsetHeight >= Math.floor(p.height) }; }));
+  assert.equal(new Set(l.map((r) => r.x)).size, 2); assert.equal(new Set(l.map((r) => r.size)).size, 1, JSON.stringify(l.map((r) => r.size)));
+  for (const r of l) { assert.match(r.src, /^art\/units\/c-[a-z]+\.webp$/); assert.ok(existsSync(new URL('../../' + r.src, import.meta.url)), r.src); assert.ok(r.wide && r.fills, JSON.stringify(r)); } await close();
 });
 test("the teacher's own cover keeps its own place in a unit row", async () => {
   const { page, close } = await home(); const wide = await page.evaluate(() => { const p = unitPages()[0]; p.cover = 'https://example.com/a.jpg'; render(); return document.querySelector('.scn').classList.contains('wide'); });
