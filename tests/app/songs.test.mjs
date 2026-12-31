@@ -129,10 +129,10 @@ test('the player follows the song; only YouTube can say so', async () => {
   await close();
 });
 
-test('each song has a deep colour of its own in its unit, and words are easy to read on it', async () => {
+test('each song has a bright colour of its own in its unit, and words are easy to read on it', async () => {
   const { page, close } = await open();
   const r = await page.evaluate(() => { const l = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)).reduce((a, x, i) => a + x * [.2126, .7152, .0722][i], 0), c = (a, b) => (Math.max(l(a), l(b)) + .05) / (Math.min(l(a), l(b)) + .05), u = {};
-    SONGS.forEach((s) => { (u[s.u] = u[s.u] || new Set()).add(s.c[1]); }); return { each: Object.values(u).map((x) => x.size), low: SONGS.filter((s) => c('#ffffff', s.c[1]) < 6 || c(s.c[2], s.c[1]) < 4.5).map((s) => s.t) }; });
+    SONGS.forEach((s) => { (u[s.u] = u[s.u] || new Set()).add(s.c[0]); }); return { each: Object.values(u).map((x) => x.size), low: SONGS.filter((s) => c(s.c[4] || '#ffffff', s.c[0]) < 4.5 || c('#ffffff', s.c[3]) < 5).map((s) => s.t) }; });
   assert.deepEqual(r.each, Array(10).fill(5)); assert.deepEqual(r.low, []);
   await close();
 });
@@ -150,4 +150,12 @@ test('the black edges of an old video never show on its card', async () => {
   const { page, close } = await open(); const n = await page.evaluate(() => SONGS.filter((s) => s.bars).length); assert.ok(n >= 6);
   const html = await page.evaluate(() => { const s = SONGS.find((x) => x.bars); return songCard({ ...s, id: 'x', page: 'u1s' }); }); assert.match(html, /class="sgc-a bars"/);
   await close();
+});
+
+test('a video song tells its story backstage, only on the first tab; the teacher’s own song has no story', async () => {
+  const { page, close } = await open(); const bad = await page.evaluate(() => SONGS.filter((s) => s.y && !(s.yr > 1960 && s.fun && s.fun.split(' ').length >= 12 && s.fun.split(' ').length <= 45)).map((s) => s.t)); assert.deepEqual(bad, []);
+  await go(page); assert.equal(await page.locator('.sg-fun p').innerText(), await page.evaluate(() => songNow().fun)); assert.match(await page.locator('.sg-fun').innerText(), new RegExp(await page.evaluate(() => String(songNow().yr))));
+  await page.evaluate(() => songTab('quiz')); assert.equal(await page.locator('.sg-fun').count(), 0);
+  await close();
+  const own = await open({ course: ownCourse() }); await go(own.page, 'u9'); assert.equal(await own.page.locator('.sg-fun').count(), 0); await own.close();
 });
