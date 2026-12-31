@@ -8,6 +8,8 @@ const say = (page, d, origin = 'https://www.youtube-nocookie.com') => page.evalu
 /* made-up words, so no real song is in this public file */
 const LINES = ['Yellow lanterns floating above the harbour', 'Grandmother whispers stories every evening', 'Seven sailors waiting beside the lighthouse', 'Morning breezes carry the smell of oranges', 'Little children dancing barefoot through puddles', 'Silver bicycles sleeping under the bridge'];
 const TIMED = LINES.map((l, i) => `[00:${String(10 + i * 5)}.00] ${l}`).join('\n');
+/* what a tap on play does, without going to YouTube */
+const playing = () => { const v = document.getElementById('sgV'); v.classList.add('on'); v.innerHTML = '<iframe></iframe>'; };
 
 test('every unit has five songs, and each exercise has one clear answer', async () => {
   const { page, close } = await open();
@@ -27,7 +29,7 @@ test('a songs page shows its five songs, and Back returns to it', async () => {
 
 test('a gap opens a menu; check marks the answers and only the wrong ones come out', async () => {
   const { page, close } = await open(); await go(page); const box = page.locator('#sgS-sum'); assert.ok(await box.locator('.sg-go').isDisabled());
-  await box.locator('.sg-gap').first().click(); assert.equal(await box.locator('.sg-pop button').count(), 3); await page.locator('.sg-h h1').click(); assert.equal(await page.locator('.sg-pop').count(), 0);
+  await box.locator('.sg-gap').first().click(); assert.equal(await box.locator('.sg-pop button').count(), 3); await box.locator('h2').click(); assert.equal(await page.locator('.sg-pop').count(), 0);
   await box.locator('.sg-gap').first().click(); await box.locator('.sg-pop button').first().click(); assert.equal(await box.locator('.sg-gap.full').count(), 1);
   const n = await page.evaluate(() => { const g = songSt.sum; g.put = g.ans.map((a, i) => (i < 2 ? g.opts[i].find((o) => o !== a[0]) : a[0])); songPaint('sum'); return g.ans.length; });
   await box.locator('.sg-go').click(); assert.match(await box.locator('.sg-score').innerText(), new RegExp(`${n - 2}/${n}`)); assert.equal(await box.locator('.sg-gap.no').count(), 2);
@@ -108,7 +110,7 @@ test('the teacher can set the times by tapping; a student never sees that button
 });
 
 test('360 px and large text: nothing runs off the side, and buttons are big enough', async () => {
-  const { page, close } = await open({ width: 360, large: true, replies: { words: { words: '', timed: TIMED } } }); await go(page); await page.locator('#sgS-lyr').waitFor();
+  const { page, close } = await open({ width: 360, large: true, replies: { words: { words: '', timed: TIMED } } }); await go(page); await page.locator('#sgS-lyr').waitFor(); await page.evaluate(playing);
   for (const t of ['listen', 'quiz', 'words', 'lyrics']) { await page.evaluate((x) => songTab(x), t); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), t); assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.sg-tabs button,.sg-bank button,.sg-chips button,.sg-o,.sg-go,.sg-nx,.sg-ctl button,.sg-ly button,.sg .rv-say')].filter((b) => b.getBoundingClientRect().height < 44).map((b) => b.className)), []); }
   await page.evaluate(() => songTab('listen')); const n = await page.locator('.sg-gap').count();
   for (let i = 0; i < n; i++) { const r = await page.evaluate((x) => { document.querySelectorAll('.sg-gap')[x].click(); const b = document.querySelector('.sg-pop').getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth; }, i); assert.ok(r, 'menu ' + i); }
@@ -129,26 +131,25 @@ test('the player follows the song; only YouTube can say so', async () => {
   await close();
 });
 
-test('each song has a bright colour of its own in its unit, and words are easy to read on it', async () => {
-  const { page, close } = await open();
-  const r = await page.evaluate(() => { const l = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)).reduce((a, x, i) => a + x * [.2126, .7152, .0722][i], 0), c = (a, b) => (Math.max(l(a), l(b)) + .05) / (Math.min(l(a), l(b)) + .05), u = {};
-    SONGS.forEach((s) => { (u[s.u] = u[s.u] || new Set()).add(s.c[0]); }); return { each: Object.values(u).map((x) => x.size), low: SONGS.filter((s) => c(s.c[4] || '#ffffff', s.c[0]) < 4.5 || c('#ffffff', s.c[3]) < 5).map((s) => s.t) }; });
-  assert.deepEqual(r.each, Array(10).fill(5)); assert.deepEqual(r.low, []);
+test('every song has a picture of its own, cut around the star, and never past the edge of the video', async () => {
+  const { page, close } = await open(); const l = await page.evaluate(() => SONGS.filter((s) => s.y).map((s) => [s.t, s.p]));
+  for (const [t, p] of l) { assert.ok(p && /^(maxresdefault|(maxres|sd)[123])$/.test(p[0]), t); const seen = 100 / p[2] * 100, half = seen * .485 * (p[1] === '4/3' ? 4 / 3 : 1) / 2; assert.ok(p[3] - half >= 0 && p[3] + half <= 100.1 && p[4] >= 0 && p[4] + seen <= 100.2, t); }
   await close();
 });
 
-test('every song has its own sound wave, on its card and in the player', async () => {
-  const { page, close } = await open(); await page.evaluate(() => navigate('push', () => { pageStack = ['u8', 'u8s']; render(); }));
-  const w = await page.locator('.sgl .sgc-w path').evaluateAll((l) => l.map((x) => x.getAttribute('d'))); assert.equal(new Set(w).size, 5);
-  await page.locator('.sgl .sgc').nth(1).click(); await page.locator('.sg .c-w').waitFor();
-  assert.ok(await page.evaluate(() => { const b = document.querySelector('.c-w').getBoundingClientRect(); return b.width > 100 && b.height >= 24; }));
+test('the songs come first: photos fill their cards, with no banner and no sound bars', async () => {
+  const { page, close } = await open(); await page.evaluate(() => navigate('push', () => { pageStack = ['u8', 'u8s']; render(); })); await page.locator('.sgl').waitFor(); await page.waitForTimeout(500);
+  assert.equal(await page.locator('.sgh,.sgc-w,.c-w').count(), 0); assert.ok(await page.evaluate(() => document.querySelector('.sgp h1').getBoundingClientRect().height < 50));
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.sgc')].map((c) => { const a = c.getBoundingClientRect(), b = c.querySelector('.sgc-a').getBoundingClientRect(), t = c.querySelector('b').getBoundingClientRect(); return Math.abs(a.height - b.height) < 1 && t.top > a.top && t.bottom < a.bottom; })), Array(5).fill(true));
+  assert.deepEqual(await page.evaluate(() => SONGS.filter((s) => s.top).map((s) => s.u)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); assert.equal(await page.locator('.sgl .sgc b').first().innerText(), await page.evaluate(() => SONGS.find((s) => s.u === 8 && s.top).t));
+  await close();
+});
+
+test('the player buttons come with the video, which then stays on the screen', async () => {
+  const { page, close } = await open(); await go(page); const deck = () => page.evaluate(() => getComputedStyle(document.querySelector('.sg-deck')).position), ctl = page.locator('.sg-ctl');
+  assert.ok(!(await ctl.isVisible())); assert.notEqual(await deck(), 'sticky');
+  assert.ok(await page.evaluate(() => { const b = document.querySelector('.sg-play i').getBoundingClientRect(); return b.width >= 60 && b.bottom < innerHeight; })); await page.evaluate(playing); assert.ok(await ctl.isVisible()); assert.equal(await deck(), 'sticky'); assert.ok(await page.evaluate(() => { const b = document.querySelector('.sg-v').getBoundingClientRect(); return b.height < b.width * .6; }));
   await say(page, { event: 'infoDelivery', info: { playerState: 1, currentTime: 30, duration: 60 } }); assert.match(await page.evaluate(() => document.querySelector('.sg-ctl').style.getPropertyValue('--p')), /^50(\.\d+)?%$/);
-  await close();
-});
-
-test('the black edges of an old video never show on its card', async () => {
-  const { page, close } = await open(); const n = await page.evaluate(() => SONGS.filter((s) => s.bars).length); assert.ok(n >= 6);
-  const html = await page.evaluate(() => { const s = SONGS.find((x) => x.bars); return songCard({ ...s, id: 'x', page: 'u1s' }); }); assert.match(html, /class="sgc-a bars"/);
   await close();
 });
 
