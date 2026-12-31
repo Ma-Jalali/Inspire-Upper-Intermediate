@@ -21,14 +21,27 @@ test('an accordion slides open and shut like a toggle menu', async () => {
   const { page, close } = await at(); const T = (i) => `.tk-acc .tk-i:nth-child(${i}) .tk-h`, P = (i) => `.tk-acc .tk-i:nth-child(${i}) .tk-p`;
   shuts(await film(page, T(1), P(1)), 'accordion'); opens(await film(page, T(1), P(1)), 'accordion'); opens(await film(page, '[data-bid="tg"] .toggle-head', '[data-bid="tg"] .toggle-body'), 'toggle'); await close();
 });
-test('when one opens the other slides shut, and the tapped title stays under the finger', async () => {
-  const { page, close } = await at(); await page.evaluate(() => { const y = document.querySelector('.tk-acc .tk-i:nth-child(2) .tk-h').getBoundingClientRect().top; scrollBy({ top: y - 300, behavior: 'instant' }); }); await page.waitForTimeout(300);
-  const r = await film(page, '.tk-acc .tk-i:nth-child(2) .tk-h', '.tk-acc .tk-i:nth-child(1) .tk-p', 1000); shuts(r, 'the first one'); assert.ok(r.y.every((v) => Math.abs(v - r.y[0]) < 3), 'title moved: ' + Math.min(...r.y) + ' to ' + Math.max(...r.y));
-  assert.equal(await page.locator('.tk-acc .tk-p:visible').count(), 1); await close();
+/* the page itself must never move while something opens: on a phone that looks like a page that jumps about */
+test('nothing in the app moves the page while a part opens or shuts', async () => {
+  const { page, close } = await at(); await page.evaluate(() => { const d = document.createElement('details'); d.id = 'dt'; d.innerHTML = '<summary>How it works</summary><div><p>One</p><p>Two</p><p>Three</p></div>'; document.querySelector('[data-bid="ac"]').after(d);
+    window.__moves = []; for (const [o, n] of [[window, 'scrollBy'], [window, 'scrollTo'], [window, 'scroll'], [Element.prototype, 'scrollIntoView'], [Element.prototype, 'scrollTo'], [Element.prototype, 'scrollBy']]) { const was = o[n]; o[n] = function (...a) { __moves.push(n); return was.apply(this, a); }; } });
+  for (const [tap, panel] of [['.tk-acc .tk-i:nth-child(2) .tk-h', '.tk-acc .tk-i:nth-child(2) .tk-p'], ['.tk-acc .tk-i:nth-child(3) .tk-h', '.tk-acc .tk-i:nth-child(3) .tk-p'], ['.tk-acc .tk-i:nth-child(2) .tk-h', '.tk-acc .tk-i:nth-child(2) .tk-p'], ['.tk-mb', '.tk-mr'], ['[data-bid="rv"] .rv-btn', '[data-bid="rv"] .rv-body'], ['[data-bid="tg"] .toggle-head', '[data-bid="tg"] .toggle-body'], ['#dt summary', '#dt > div']]) {
+    await page.evaluate((t) => { scrollBy({ top: document.querySelector(t).getBoundingClientRect().top - 300, behavior: 'instant' }); }, tap); await page.waitForTimeout(150); const y = await page.evaluate(() => { __moves.length = 0; return scrollY; });
+    const r = await film(page, tap, panel, 900); assert.equal(await page.evaluate(() => document.documentElement.style.overflowAnchor), 'none', 'the browser may not scroll by itself: ' + tap); assert.deepEqual(await page.evaluate(() => __moves), [], tap); assert.equal(await page.evaluate(() => scrollY), y, tap); if (tap !== '.tk-mb') assert.ok(r.y.every((v) => Math.abs(v - r.y[0]) < 1.5), tap + ' moved: ' + Math.min(...r.y) + ' to ' + Math.max(...r.y)); }
+  await page.waitForTimeout(1100); assert.equal(await page.evaluate(() => document.documentElement.style.overflowAnchor), '');
+  await close();
+});
+test('after the page has come in, no effect keeps holding the whole page', async () => {
+  const { page, close } = await at(); await page.waitForTimeout(600); assert.deepEqual(await page.evaluate(() => document.getAnimations().filter((a) => a.effect.target.closest('.app-scroll') && a.effect.target.offsetHeight > 600).map((a) => a.effect.target.className + ' ' + a.playState)), []); await close();
+});
+test('opening one part leaves the others as they are, also when the page is drawn again', async () => {
+  const { page, close } = await at(); const open = () => page.evaluate(() => [...document.querySelectorAll('.tk-acc .tk-i')].map((e) => e.classList.contains('open') && !e.querySelector('.tk-p').hidden));
+  assert.deepEqual(await open(), [true, false, false]); await film(page, '.tk-acc .tk-i:nth-child(3) .tk-h', '.tk-acc .tk-i:nth-child(3) .tk-p'); assert.deepEqual(await open(), [true, false, true]); await page.evaluate(() => render()); assert.deepEqual(await open(), [true, false, true]);
+  await film(page, '.tk-acc .tk-i:nth-child(1) .tk-h', '.tk-acc .tk-i:nth-child(1) .tk-p'); await film(page, '.tk-acc .tk-i:nth-child(3) .tk-h', '.tk-acc .tk-i:nth-child(3) .tk-p'); await page.evaluate(() => render()); assert.deepEqual(await open(), [false, false, false]); await close();
 });
 test('fast taps always end in the right place', async () => {
   const { page, close } = await at(); const t = (i) => page.evaluate((k) => document.querySelector(`.tk-acc .tk-i:nth-child(${k}) .tk-h`).click(), i);
-  for (const i of [2, 3, 2, 1, 1, 3]) { await t(i); await page.waitForTimeout(70); } await page.waitForTimeout(900);
+  for (const i of [2, 3, 2, 1, 1, 1, 2, 2]) { await t(i); await page.waitForTimeout(70); } await page.waitForTimeout(900);
   assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.tk-acc .tk-i')].map((e) => { const p = e.querySelector('.tk-p'); return [e.classList.contains('open'), e.querySelector('.tk-h').getAttribute('aria-expanded'), p.hidden, p.style.overflow]; })), [[false, 'false', true, ''], [false, 'false', true, ''], [true, 'true', false, '']]); await close();
 });
 test('"Show more" and hidden answers slide open too', async () => {

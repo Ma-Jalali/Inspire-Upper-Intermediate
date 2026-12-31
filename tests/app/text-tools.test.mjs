@@ -19,11 +19,11 @@ const course = (change) => { const c = makeCourse(), u = c.pages.find((p) => p.i
 const at = async (stack, o = {}, c) => { const a = await openApp({ width: 390, height: 844, course: c || course(), ...o }); await a.page.evaluate((s) => { selectedTab = 'home'; pageStack = s; render(); }, stack); return a; };
 const V = ['u8', 'u8v'], openLesson = async (page) => { await page.locator('.stp .toggle-head').first().click(); await page.waitForSelector('.tk-les'); };
 
-test('a lesson is a short list of sections, one open at a time', async () => {
+test('a lesson is a short list of sections; the first one is open', async () => {
   const { page, close } = await at(V); await openLesson(page);
   const s = page.locator('.tk-les > .tk-i'); assert.deepEqual(await s.locator('> .tk-h .tk-t b').allInnerTexts(), ['Big changes', 'Which one?', 'Meet the forms', 'Common mistakes and exam tip']);
   assert.equal(await s.locator('> .tk-p:visible').count(), 1); assert.match(await page.locator('.tk-goal').innerText(), /By the end[\s\S]*choose the right verb/); assert.equal(await page.locator('.tk-goal li').count(), 2);
-  await s.nth(2).locator('> .tk-h').click(); assert.equal(await s.nth(0).locator('> .tk-p').isVisible(), false); assert.equal(await s.nth(2).locator('> .tk-h').getAttribute('aria-expanded'), 'true');
+  await s.nth(2).locator('> .tk-h').click(); assert.equal(await s.nth(0).locator('> .tk-p').isVisible(), true); assert.equal(await s.nth(2).locator('> .tk-h').getAttribute('aria-expanded'), 'true');
   const y = await s.nth(2).evaluate((e) => e.getBoundingClientRect().top); assert.ok(y > 0 && y < 800, 'the tapped heading stays on the screen: ' + y);
   await close();
 });
@@ -45,7 +45,7 @@ test('the side list uses short forms; the word itself is written in full', async
   assert.deepEqual(await page.evaluate(() => ['give someone a <b>compliment</b>', 'someone’s idea', 'to deny (sb sth)', 'soft on (sth)', 'Someone else'].map(tkFull)), ['give somebody a <b>compliment</b>', 'somebody’s idea', 'to deny (somebody something)', 'soft on (something)', 'Somebody else']);
   await close();
   const c = course((u) => { u.children[0].blocks[2].blocks = [word('x1', 'give someone a compliment', 'to say something nice about someone'), word('x2', 'listen enthusiastically', 'to listen with interest'), word('x3', 'judgemental', 'quick to criticise')]; });
-  for (const width of [390, 360]) { const a = await at(V, { width, fonts: true }, c), p = a.page; await p.locator('.stp .toggle-head').first().click(); const g = p.locator('.tk-g').first(), b = g.locator('.tk-rail button');
+  for (const width of [390, 360]) { const a = await at(V, { width, fonts: true }, c), p = a.page; await p.locator('.stp .toggle-head').first().click(); await p.evaluate(() => document.fonts.ready); const g = p.locator('.tk-g').first(), b = g.locator('.tk-rail button');
     assert.equal((await b.first().innerText()).trim(), 'give sb a compliment'); assert.equal(await b.first().getAttribute('aria-label'), 'give somebody a compliment');
     const card = await g.locator('.tk-p:visible').innerText(); assert.match(card, /give somebody a compliment/); assert.match(card, /nice about somebody/); assert.doesNotMatch(card, /someone|\bsb\b/); assert.equal(await g.locator('.tk-say').first().getAttribute('data-w'), 'give somebody a compliment');
     const m = await g.evaluate((e) => { const r = e.querySelector('.tk-rail'), n = e.querySelector('.tk-pans'), t = e.querySelector('.tk-side'); return { share: n.offsetWidth / t.offsetWidth, cut: [...r.querySelectorAll('span')].some((x) => x.scrollWidth > x.clientWidth + 1), low: [...r.children].some((x) => x.offsetHeight < 44), hy: getComputedStyle(r.querySelector('button')).hyphens, broken: [...r.querySelectorAll('span')].some((x) => { const n = x.firstChild; return [...n.data.matchAll(/\S+/g)].some((w) => { const q = document.createRange(); q.setStart(n, w.index); q.setEnd(n, w.index + w[0].length); return q.getClientRects().length > 1; }); }) }; });
