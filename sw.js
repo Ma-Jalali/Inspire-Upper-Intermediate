@@ -2,7 +2,7 @@
    connection drops, and shows push reminders. The app itself opens from the saved copy at
    once and a newer one is fetched behind it; a new release (a new CACHE number) is picked up
    by the page (see "Automatic updates" in index.html). Course content and progress come from the database. */
-const CACHE = 'inspire-v233';
+const CACHE = 'inspire-v234';
 /* pictures and fonts keep their own cache, so a new release doesn't download them all again */
 const KEEP = 'inspire-keep-1';
 const SHELL = ['./', './index.html', './art/profile-art.js', './art/songs.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-64.png'];
