@@ -1881,8 +1881,7 @@
   }
 
   /* form fields */
-  .settings-input,.new-page-title-input,.link-text-input,.link-url-input,.pin-set-input,
-  .pin-gate-input,.search-input{
+  .settings-input,.new-page-title-input,.link-text-input,.link-url-input,.search-input{
     border:1px solid var(--glass-edge);background:var(--surface);border-radius:13px;
     box-shadow:inset 0 1px 2px rgba(17,24,40,0.04);
   }
@@ -10723,6 +10722,7 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .td .jfy-card{margin-top:14px;min-height:62px;box-sizing:border-box;} html #app .td .jfy-card .go{padding:0 20px;font-size:15px;}
   html #app .td .hw-how summary{min-height:44px;}
   .hwp-sec{margin:20px 4px 9px;font:800 18px/1.2 var(--font-head);color:var(--ink);}
+  .tch-door{display:block;margin:14px auto 4px;padding:12px 18px;min-height:44px;border:0;background:none;color:var(--ink-soft,#6b6b6b);font-family:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -10837,6 +10837,47 @@ function netFetch(url, opts, ms){
 }
 function lsKey(k){ return 'inspireui_' + k; }
 
+/* ================= v234: the teacher's own sign-in =================
+   One teacher account (Supabase Auth). The database itself refuses every change to the course that doesn't carry
+   the teacher's sign-in; hiding the buttons here only keeps the screen tidy. Students never need this.
+   This browser keeps the sign-in (not the password) and renews it by itself. */
+const TCH_KEY = 'cbh-teacher', TCH_FN = SUPABASE_URL + '/functions/v1/teacher';
+let tch = tchRead(), tchAsk = null;      /* {access, refresh, until, email} */
+function tchRead(){ try{ const t = JSON.parse(localStorage.getItem(TCH_KEY) || 'null'); return t && t.refresh ? t : null; }catch(e){ return null; } }
+function tchIn(){ return !!tch; }
+function tchKeep(d){
+  tch = {access:d.access_token, refresh:d.refresh_token, until:Date.now() + (Number(d.expires_in) || 3600) * 1000, email:(d.user && d.user.email) || (tch && tch.email) || ''};
+  try{ localStorage.setItem(TCH_KEY, JSON.stringify(tch)); }catch(e){}
+}
+async function tchAuth(path, body, token){
+  const res = await netFetch(SUPABASE_URL + '/auth/v1/' + path, {method:'POST', headers:Object.assign({'apikey':SUPABASE_KEY, 'Content-Type':'application/json'}, token ? {'Authorization':'Bearer ' + token} : {}), body:JSON.stringify(body || {})}, 20000);
+  let d = {}; try{ d = await res.json(); }catch(e){}
+  if(!res.ok){ const e = new Error(d.msg || d.error_description || d.message || 'Could not sign in.'); e.status = res.status; throw e; }
+  return d;
+}
+/* a sign-in that still works for a while, or null when nobody is signed in. No internet: throws, and stays signed in */
+function tchToken(){
+  if(!tch) return Promise.resolve(null);
+  if(tch.until - Date.now() > 90000) return Promise.resolve(tch.access);
+  if(!tchAsk) tchAsk = tchRenew().then(function(t){ tchAsk = null; return t; }, function(e){ tchAsk = null; throw e; });
+  return tchAsk;
+}
+async function tchRenew(){
+  const go = async function(){
+    /* another tab may have renewed it already */
+    const kept = tchRead(); if(!kept){ tchEnded(); return null; }
+    tch = kept; if(tch.until - Date.now() > 90000) return tch.access;
+    try{ tchKeep(await tchAuth('token?grant_type=refresh_token', {refresh_token:tch.refresh})); return tch.access; }
+    catch(e){ if(e.status === 400 || e.status === 401 || e.status === 403){ tchEnded(); return null; } throw e; }
+  };
+  return navigator.locks && navigator.locks.request ? navigator.locks.request('inspire-teacher', go) : go();
+}
+/* what every change to the database carries: the teacher's sign-in when there is one, else the public key */
+async function sbAuth(more){
+  const t = await tchToken();
+  return Object.assign({}, SB_HEADERS, t ? {'Authorization':'Bearer ' + t} : {}, more || {});
+}
+
 window.storage = {
   get: async function(key, shared){
     if(!shared){
@@ -10862,10 +10903,10 @@ window.storage = {
     }
     const res = await fetch(SB_TABLE_URL, {
       method: 'POST',
-      headers: Object.assign({}, SB_HEADERS, { 'Prefer': 'resolution=merge-duplicates,return=representation' }),
+      headers: await sbAuth({ 'Prefer': 'resolution=merge-duplicates,return=representation' }),
       body: JSON.stringify([{ key: key, value: value, updated_at: new Date().toISOString() }])
     });
-    if(!res.ok) throw new Error('Supabase write failed ('+res.status+')');
+    if(!res.ok){ const e = new Error('Supabase write failed ('+res.status+')'); e.status = res.status; throw e; }
     return { key: key, value: value, shared: true };
   },
   delete: async function(key, shared){
@@ -10873,7 +10914,7 @@ window.storage = {
       localStorage.removeItem(lsKey(key));
       return { key: key, deleted: true, shared: false };
     }
-    const res = await fetch(SB_TABLE_URL + '?key=eq.' + encodeURIComponent(key), { method: 'DELETE', headers: SB_HEADERS });
+    const res = await fetch(SB_TABLE_URL + '?key=eq.' + encodeURIComponent(key), { method: 'DELETE', headers: await sbAuth() });
     if(!res.ok) throw new Error('Supabase delete failed ('+res.status+')');
     return { key: key, deleted: true, shared: true };
   },
@@ -11049,9 +11090,9 @@ let accent = 'ember';
 let recentPages = [];
 let unitsDone = [];
 let favPages = [];
-/* teacher view: unlocked by the edit PIN for this browser session; lets the teacher see hidden pages */
+/* teacher view: needs the teacher's sign-in; lets the teacher see hidden pages */
 let teacherView = false;
-try{ teacherView = sessionStorage.getItem('inspire-teacher-view') === '1'; }catch(e){}
+try{ teacherView = tchIn() && sessionStorage.getItem('inspire-teacher-view') === '1'; }catch(e){}
 function setTeacherView(v){
   teacherView = !!v;
   try{ if(teacherView) sessionStorage.setItem('inspire-teacher-view','1'); else sessionStorage.removeItem('inspire-teacher-view'); }catch(e){}
@@ -11123,11 +11164,6 @@ let moveBlockId = null;
 let moveTargetPageId = null;
 let moveChoosingPage = false;
 
-let showPinSetModal = false;
-let pinSetDraft = '';
-let showPinGateModal = false;
-let pinGateDraft = '';
-let pinGateError = false;
 
 let showLinkModal = false;
 let linkDraftUrl = '';
@@ -11277,7 +11313,7 @@ let courseNew = null;        /* a newer course that is waiting for a quiet momen
 let courseEdits = 0;         /* saves asked for since the app opened */
 function courseTidy(st){
   const was = state; state = st;
-  if(!('pin' in state)) state.pin = null;
+  delete state.pin;   /* the old PIN: the teacher's sign-in took its place */
   if(!('byline' in state) || !state.byline) state.byline = 'Mark Jalali';
   migrate(); collapseAllToggles();
   state = was; return st;
@@ -11402,6 +11438,7 @@ function quietSave(){
 let saveAgain = 0;   /* a change made while a save is on its way: 1 quiet, 2 with the "Saved" note */
 async function persist(quiet){
   if(!state) return;
+  if(!tchIn()){ if(editMode) tchEnded(); return; }   /* only the teacher changes the course */
   courseEdits++;
   if(saveInFlight){ saveAgain = Math.max(saveAgain, quiet ? 1 : 2); return; }
   saveInFlight = true;
@@ -11426,7 +11463,7 @@ async function persist(quiet){
     takeSnapshot(false);
     if(!quiet) markSaved();
   }catch(e){
-    saveAgain = 0; markSaveError();
+    saveAgain = 0; if(e && (e.status === 401 || e.status === 403) || !tchIn()) tchEnded(); else markSaveError();
   }finally{
     saveInFlight = false;
   }
@@ -12936,9 +12973,9 @@ function reallyDeleteImgKeys(keys){
   keys.forEach(function(k){
     if(isUrlKey(k)){
       const path = storagePathFromUrl(k);
-      if(path) fetch(SUPABASE_URL + '/storage/v1/object/' + MEDIA_BUCKET + '/' + path, {
-        method:'DELETE', headers:{ 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY }
-      }).catch(function(){});
+      if(path) sbAuth().then(function(h){ return fetch(SUPABASE_URL + '/storage/v1/object/' + MEDIA_BUCKET + '/' + path, {
+        method:'DELETE', headers:{ 'apikey':SUPABASE_KEY, 'Authorization':h.Authorization }
+      }); }).catch(function(){});
     }else{
       window.storage.delete(k, true).catch(function(){});
     }
@@ -13245,11 +13282,11 @@ function uploadImageFile(file, done){
     if(!blob){ done(null); return; }
     const d = new Date();
     const path = 'images/' + d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '/' + uid() + '.' + ext;
-    fetch(SUPABASE_URL + '/storage/v1/object/' + MEDIA_BUCKET + '/' + path, {
+    sbAuth().then(function(h){ return fetch(SUPABASE_URL + '/storage/v1/object/' + MEDIA_BUCKET + '/' + path, {
       method:'POST',
-      headers:{ 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY, 'Content-Type':blob.type || 'image/jpeg', 'x-upsert':'true', 'cache-control':'31536000' },
+      headers:{ 'apikey':SUPABASE_KEY, 'Authorization':h.Authorization, 'Content-Type':blob.type || 'image/jpeg', 'x-upsert':'true', 'cache-control':'31536000' },
       body: blob
-    }).then(function(r){
+    }); }).then(function(r){
       if(!r.ok) throw new Error('storage ' + r.status);
       const url = SUPABASE_URL + '/storage/v1/object/public/' + MEDIA_BUCKET + '/' + path;
       imageCache[url] = url;
@@ -16333,7 +16370,7 @@ async function liveClose(){
   clearTimeout(liveHostPoll._t);
   if(live && live.s){
     const s = live.s; s.phase = 'closed';
-    try{ await liveSave(s); await fetch(SB_TABLE_URL + '?key=like.' + encodeURIComponent('live:'+s.sid+':*'), {method:'DELETE', headers:SB_HEADERS}); }catch(e){}
+    try{ await liveSave(s); await fetch(SB_TABLE_URL + '?key=like.' + encodeURIComponent('live:'+s.sid+':*'), {method:'DELETE', headers:await sbAuth()}); }catch(e){}
   }
   live = null; liveRole = null; switchTab('home');
 }
@@ -16922,6 +16959,9 @@ function copyBlockLink(id){
 function openDeepLink(){
   if(openDuelFromHash()) return true;
   /* a phone notification about a new message opens it: ./#messages */
+  /* the private link that lets the teacher choose a password: used once, and out of the address bar at once */
+  const own = (location.hash||'').match(/^#teacher=([\w-]{30,100})$/);
+  if(own){ history.replaceState(null, '', location.href.split('#')[0]); tchLink = own[1]; tchOpen('teacher-new'); return true; }
   if(location.hash === '#messages'){ history.replaceState(null, '', location.href.split('#')[0]); mbxPoll(true).then(function(ok){ if(ok) mbxOpen(); }); return true; }
   /* a homework reminder opens homework: ./#today */
   if(location.hash === '#today'){ history.replaceState(null, '', location.href.split('#')[0]); acctGo('hw'); return true; }
@@ -17295,43 +17335,10 @@ function confirmLink(){
   scheduleSave();
 }
 
-/* ================= edit mode / pin ================= */
+/* ================= edit mode ================= */
 function setEditMode(v){
-  if(v && state.pin){
-    pinGateDraft = '';
-    pinGateError = false;
-    showPinGateModal = true;
-    render();
-    return;
-  }
+  if(v && !tchIn()) return tchOpen();
   editMode = v; if(v) setTeacherView(true); render();
-}
-function onPinGateInput(v){ pinGateDraft = v; }
-function cancelPinGate(){ showPinGateModal = false; render(); }
-function confirmPinGate(){
-  if(pinGateDraft === state.pin){
-    showPinGateModal = false;
-    editMode = true;
-    setTeacherView(true);
-    render();
-  }else{
-    pinGateError = true;
-    render();
-  }
-}
-function openPinSetModal(){
-  pinSetDraft = state.pin || '';
-  showPinSetModal = true;
-  render();
-}
-function closePinSetModal(){ showPinSetModal = false; render(); }
-function onPinSetDraftInput(v){ pinSetDraft = v; }
-function savePinSet(){
-  const p = pinSetDraft.trim();
-  state.pin = p ? p : null;
-  showPinSetModal = false;
-  persist();
-  render();
 }
 
 /* ================= render ================= */
@@ -17382,8 +17389,6 @@ function render(){
     (showNewPageModal ? renderNewPageModal() : '') +
     (applyTplFor ? renderApplyTemplateModal() : '') +
     (iconPickFor ? renderIconPickerModal() : '') +
-    (showPinSetModal ? renderPinSetModal() : '') +
-    (showPinGateModal ? renderPinGateModal() : '') +
     (addMenuOpenFor ? renderAddMenu(addMenuOpenFor) : '') +
     (moveBlockId ? renderMoveModal() : '') +
     (qbPickerFor ? renderQbPickerModal() : '') +
@@ -17402,14 +17407,6 @@ function render(){
   initInlineToggles();
   if(showNewPageModal){
     const inp = document.querySelector('.new-page-title-input');
-    if(inp) inp.focus();
-  }
-  if(showPinSetModal){
-    const inp = document.querySelector('.pin-set-input');
-    if(inp) inp.focus();
-  }
-  if(showPinGateModal){
-    const inp = document.querySelector('.pin-gate-input');
     if(inp) inp.focus();
   }
   if(showLinkModal){
@@ -19091,12 +19088,10 @@ function renderSettings(){
   let html = '' +
     '<div class="eyebrow" style="margin-bottom:4px;">Configure</div>' +
     '<div class="big-title serif" style="margin-bottom:16px;">Settings</div>' +
-    acctSettingsCardHTML() +
+    tchSettingsHTML() + acctSettingsCardHTML() +
     '<div class="settings-card">' +
       '<div class="set-group">You</div>' +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-sky"><span class="ri">'+richTileSVG('g-sky','person')+'</span>'+iconHTML('person')+'</div><div>Your name<div class="settings-hint">So your teacher can see your progress</div></div></div><input class="set-name" maxlength="40" placeholder="Name" value="'+escapeAttr(studentName())+'" onchange="setStudentName(this.value);showMiniToast(\'Saved\')"/></div>' +
-      '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-crimson"><span class="ri">'+richTileSVG('g-crimson','pencil')+'</span>'+iconHTML('pencil')+'</div><div>Editing mode</div></div><div class="switch '+(editMode?'on':'')+'" onclick="setEditMode('+(!editMode)+')"><div class="knob"></div></div></div>' +
-      (teacherView && !editMode ? '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-slate"><span class="ri">'+richTileSVG('g-slate','lock')+'</span>'+iconHTML('lock')+'</div><div>Teacher view<div class="settings-hint">You can see hidden pages on this device</div></div></div><button class="chip-btn" onclick="exitTeacherView()">Close</button></div>' : '') +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-slate"><span class="ri">'+richTileSVG('g-slate','moon')+'</span>'+iconHTML('moon')+'</div><div>Dark mode</div></div><div class="switch '+(darkMode?'on':'')+'" onclick="toggleDark()"><div class="knob"></div></div></div>' +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-coral"><span class="ri">'+richTileSVG('g-coral','bell')+'</span>'+iconHTML('bell')+'</div><div>Haptic feedback<div class="settings-hint">A tiny tap you can feel on supported phones</div></div></div><div class="switch '+(hapticsOn?'on':'')+'" onclick="setHaptics('+(!hapticsOn)+')"><div class="knob"></div></div></div>' +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-teal"><span class="ri">'+richTileSVG('g-teal','headphones')+'</span>'+iconHTML('headphones')+'</div><div>Sounds<div class="settings-hint">Soft sounds for ticks, quiz results and finishing a unit. Follows your silent switch</div></div></div><div class="switch '+(soundsOn?'on':'')+'" onclick="setSounds('+(!soundsOn)+')"><div class="knob"></div></div></div>' +
@@ -19135,12 +19130,6 @@ function renderSettings(){
       (isStandalone() ? '' : '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-indigo"><span class="ri">'+richTileSVG('g-indigo','download')+'</span>'+iconHTML('download')+'</div><div>Install the app<div class="settings-hint">Put it on your home screen like a normal app</div></div></div><button class="btn mini" onclick="installApp()">Install</button></div>') +
     '</div>';
   if(editMode){
-    if(!state.pin){
-      html += '<div class="settings-card" style="border:1.5px solid #C24545;">' +
-        '<div class="settings-row" style="border-bottom:1px solid var(--line);"><div style="font-size:13px;line-height:1.55;color:#C24545;font-weight:600;">⚠️ No Teacher PIN is set. Anyone with this link can currently turn on Editing mode and change everything below, including your backups.</div></div>' +
-        '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-crimson"><span class="ri">'+richTileSVG('g-crimson','lock')+'</span>'+iconHTML('lock')+'</div><div>Protect this hub</div></div><button class="btn primary mini" onclick="openPinSetModal()">Set a PIN now</button></div>' +
-      '</div>';
-    }
     html += restorePointsHTML();
     html += acctTeacherSettingsHTML();
     html += '<div class="settings-card">' +
@@ -19162,7 +19151,6 @@ function renderSettings(){
         '</div>' +
         '<div class="hint">Match the banner to your coursebook — pick any colour family for your unit banners.</div>' +
       '</div>' +
-      '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-sky"><span class="ri">'+richTileSVG('g-sky','lock')+'</span>'+iconHTML('lock')+'</div><div>Teacher PIN</div></div><button class="btn" onclick="openPinSetModal()">'+(state.pin?'Change PIN':'Set PIN')+'</button></div>' +
     '</div>' +
     '<div class="settings-card">' +
       '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-sage"><span class="ri">'+richTileSVG('g-sage','download')+'</span>'+iconHTML('download')+'</div><div>Export backup</div></div><button class="btn mini" onclick="exportBackup()">Download</button></div>' +
@@ -19184,7 +19172,7 @@ function renderSettings(){
     '<div class="about-title serif">Inspire Upper-Intermediate Hub</div>' +
     '<div class="about-text">A companion space for the Inspire Upper-Intermediate coursebook — units, materials and practice, all in one place.</div>' +
     '<div class="about-credit">Designed by <strong>Mark Jalali</strong></div>' +
-  '</div>';
+  '</div>' + (tchIn() ? '' : '<button class="tch-door" onclick="tchOpen()">Teacher sign in</button>');
   return html;
 }
 
@@ -22094,22 +22082,6 @@ function renderNewPageModal(){
     '<div class="modal-actions"><span></span><span class="right-group"><button class="btn" onclick="closeNewPageModal()">Cancel</button><button class="btn primary" onclick="confirmNewPage()">Create page</button></span></div>' +
     '</div></div>';
 }
-function renderPinSetModal(){
-  return '<div class="modal-overlay" onclick="if(event.target===this)closePinSetModal()">' +
-    '<div class="modal"><h3>Teacher PIN</h3>' +
-    '<div class="hint">Set a PIN students must enter before switching on Editing mode. Leave it blank and save to remove the PIN entirely.</div>' +
-    '<input class="pin-set-input" type="text" inputmode="numeric" placeholder="e.g. 1234" value="'+escapeAttr(pinSetDraft)+'" oninput="onPinSetDraftInput(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();savePinSet();}"/>' +
-    '<div class="modal-actions"><span></span><span class="right-group"><button class="btn" onclick="closePinSetModal()">Cancel</button><button class="btn primary" onclick="savePinSet()">Save</button></span></div>' +
-    '</div></div>';
-}
-function renderPinGateModal(){
-  return '<div class="modal-overlay" onclick="if(event.target===this)cancelPinGate()">' +
-    '<div class="modal"><h3>Enter Teacher PIN</h3>' +
-    '<input class="pin-gate-input" type="text" inputmode="numeric" placeholder="PIN" value="" oninput="onPinGateInput(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();confirmPinGate();}"/>' +
-    (pinGateError ? '<div class="hint" style="color:#C24545;margin-top:-6px;">Incorrect PIN. Try again.</div>' : '') +
-    '<div class="modal-actions"><span></span><span class="right-group"><button class="btn" onclick="cancelPinGate()">Cancel</button><button class="btn primary" onclick="confirmPinGate()">Unlock</button></span></div>' +
-    '</div></div>';
-}
 function renderLinkModal(){
   return '<div class="modal-overlay" onclick="if(event.target===this)closeLinkModal()">' +
     '<div class="modal"><h3>Add link</h3>' +
@@ -23513,7 +23485,7 @@ async function blogLoad(blockId, force){
 function blogKey(blockId, kind, a, b){ return 'blog:'+blockId+':'+kind+':'+a+(b ? ':'+b : ''); }
 async function blogPut(key, obj){ await window.storage.set(key, JSON.stringify(obj), true); }
 async function blogDeleteLike(pattern){
-  const res = await fetch(SB_TABLE_URL + '?key=like.' + encodeURIComponent(pattern), {method:'DELETE', headers: SB_HEADERS});
+  const res = await fetch(SB_TABLE_URL + '?key=like.' + encodeURIComponent(pattern), {method:'DELETE', headers: await sbAuth()});
   if(!res.ok) throw new Error('delete failed');
 }
 
@@ -25524,7 +25496,7 @@ let acctBusy = false, acctErr = '', acctSheet = null, acctShowPw = false, acctDr
 function acctSignedIn(){ return !!(acct && acct.token && acct.profile); }
 function acctFull(){ return acctSignedIn() && !!(acct.profile.access && acct.profile.access.full); }
 function membersOnlyOn(){ return !!(state && state.membersOnly); }
-function fullAccess(){ return !membersOnlyOn() || editMode || teacherView || acctFull(); }
+function fullAccess(){ return !membersOnlyOn() || editMode || teacherView || tchIn() || acctFull(); }
 /* free users get the first unit as a taster; every other course page needs an account */
 function freePageIds(){
   const u = unitPages()[0];
@@ -25646,7 +25618,7 @@ function acctBoot(){
   else setTimeout(acctMsgPopMaybe, 1400);
   if(acctSignedIn()) acctPushStart();
   mbxBoot();
-  if(membersOnlyOn() && !acctSignedIn() && !deviceGet('acct-welcome', 0) && !editMode && !teacherView){
+  if(membersOnlyOn() && !acctSignedIn() && !deviceGet('acct-welcome', 0) && !editMode && !teacherView && !tchIn()){
     acctSheet = {mode:'welcome'}; render();
   }
 }
@@ -30296,6 +30268,7 @@ function acctPlansHTML(){
 /* ---------- the sheet: first-run welcome, and "this needs an account" ---------- */
 function renderAcctSheet(){
   if(!acctSheet) return '';
+  if(acctSheet.mode === 'teacher' || acctSheet.mode === 'teacher-new') return tchSheetHTML();
   const locked = acctSheet.mode === 'locked';
   const signedEnded = acctSignedIn() && !acctFull();
   const title = locked ? (signedEnded ? 'Your full access has ended' : 'Sign in to open this') : 'Welcome to Inspire';
@@ -30354,9 +30327,11 @@ let mbx = mbxFresh();
 let mbxTimer = 0, mbxAsk = null, mbxPumping = false, mbxFiles = {}, mbxFileQ = [], mbxFileN = 0, mbxEye = null, mbxLastBack = null, mbxFroze = null, mbxSkipPop = 0;
 
 function mbxFresh(){ return {user:'', on:false, rooms:[], msgs:[], seen:{}, out:[], keys:{}, picks:[], open:false, view:'', room:'', full:0, tick:0, err:'', sig:'', gap:{}, fails:0, show:MBX_STEP, mark:0, below:0}; }
-function mbxUser(){ return acctSignedIn() ? String(acct.profile.username || '') : ''; }
-function mbxAllowed(){ return !!mbxUser() && !editMode && !teacherView; }
+function mbxUser(){ return tchIn() ? '*teacher' : acctSignedIn() ? String(acct.profile.username || '') : ''; }
+function mbxAllowed(){ return tchIn() || (!!mbxUser() && !editMode && !teacherView); }
+function mbxTok(){ return acct && acct.token; }
 async function mbxCall(body, signal){
+  if(tchIn()) return tchCall(body, signal);
   const res = await fetch(MBX_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify(body), signal:signal});
   let data = {}; try{ data = await res.json(); }catch(e){ if(signal && signal.aborted) throw e; }
   if(!res.ok){ const e = new Error(data.error || ''); e.status = res.status; throw e; }
@@ -30389,7 +30364,7 @@ function mbxDropFiles(){
 }
 function mbxRoom(id){ return mbx.rooms.filter(function(r){ return r.id === (id || mbx.room); })[0] || null; }
 function mbxTeacherRoom(){ return mbx.rooms.filter(function(r){ return r.kind === 'teacher'; })[0] || mbx.rooms[0] || null; }
-function mbxRoomName(r){ return r.kind === 'group' ? String(r.name || 'Group') : ACCT_TEACHER; }
+function mbxRoomName(r){ return r.kind === 'group' ? String(r.name || 'Group') : r.kind === 'student' ? String(r.name || 'A student') : ACCT_TEACHER; }
 function mbxLastIn(room){ let n = 0; mbx.msgs.forEach(function(m){ if(m.room === room && m.from !== 'me' && m.id > n) n = m.id; }); return n; }
 function mbxNew(r){ const last = mbxLastIn(r.id); return last && last <= (mbx.seen[r.id] || 0) ? 0 : Number(r.new) || 0; }
 function mbxNewAll(){ return mbx.on && mbxAllowed() ? mbx.rooms.reduce(function(n, r){ return n + mbxNew(r); }, 0) : 0; }
@@ -30409,7 +30384,7 @@ function mbxPoll(full, wait){
   const unseen = room && !('seenTo' in room) && mbx.msgs.some(function(m){ return m.room === room.id && m.from === 'me' && !m.seen; });
   const all = full || !mbx.full || (!wait && !mbx.sig && Date.now() - mbx.full > 10 * 60000) || (!mbx.sig && unseen && ++mbx.tick % 5 === 0);
   const last = mbx.msgs.reduce(function(n, m){ return Math.max(n, m.id); }, 0);
-  const ask = {action:'chat', token:acct.token}; if(!all && last) ask.since = last;
+  const ask = {action:'chat', token:mbxTok()}; if(!all && last) ask.since = last;
   if(wait && mbx.sig){ ask.wait = 25; ask.sig = mbx.sig; }
   const job = {wait:!!ask.wait, since:ask.since, ctl:window.AbortController ? new AbortController() : null}; mbxAsk = job;
   job.t = setTimeout(function(){ if(job.ctl) job.ctl.abort(); }, job.wait ? 45000 : 20000);
@@ -30479,11 +30454,11 @@ function mbxBoot(){ mbxLoad(); mbxPaintHome(); mbxPoll(true); }
 function mbxLater(fn){ if(fn._w) return; fn._w = 1; requestAnimationFrame(function(){ setTimeout(function(){ fn._w = 0; fn(); }, 30); }); }
 
 /* ---------- the row on Home ---------- */
-function homeChatHTML(){ return acctSignedIn() && !editMode && !teacherView ? '<div id="homeChat">' + mbxRowHTML() + '</div>' : ''; }
+function homeChatHTML(){ return tchIn() || (acctSignedIn() && !editMode && !teacherView) ? '<div id="homeChat">' + mbxRowHTML() + '</div>' : ''; }
 function mbxRowHTML(){
   mbxLoad();
   if(!mbx.on || !mbxAllowed() || !mbx.rooms.length) return '';
-  const n = mbxNewAll(); let sub = 'Write to ' + ACCT_TEACHER;
+  const n = mbxNewAll(); let sub = tchIn() ? 'From your students' : 'Write to ' + ACCT_TEACHER;
   if(n){ const m = mbx.msgs.filter(function(x){ const r = x.from !== 'me' && mbxRoom(x.room); return r && mbxNew(r); }).pop(); sub = m ? (m.from === 'teacher' ? ACCT_TEACHER : m.from) + ': ' + mbxShort(m) : n + ' new'; }
   return '<div class="msn-row all mbx-row'+(n ? ' new' : '')+'" role="button" tabindex="0" aria-label="Messages. '+escapeAttr(n ? n + ' new. ' + sub : sub)+'" onclick="mbxOpen()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();mbxOpen();}">' +
     '<span class="qa-ico" aria-hidden="true">'+qaArtSVG('chat')+'</span>' +
@@ -30527,7 +30502,7 @@ const MBX_I = {
 function mbxIcon(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+MBX_I[k]+'</svg>'; }
 const MBX_DOC = '<span class="mbx-doc" aria-hidden="true"><svg viewBox="0 0 40 50"><path d="M25.500 2H8.500A5.500 5.500 0 0 0 3 7.500v35A5.500 5.500 0 0 0 8.500 48h23a5.500 5.500 0 0 0 5.500-5.500v-29z"/><path d="M25.500 2v8.500a3 3 0 0 0 3 3H37"/><text x="20" y="35.500" text-anchor="middle" font-size="10.500" font-weight="700" fill="currentColor" stroke="none">PDF</text></svg></span>';
 function mbxInitials(name){ const w = String(name).trim().split(/\s+/).filter(function(x){ return /[\p{L}\p{N}]/u.test(x); }); return (w.length > 1 ? Array.from(w[0])[0] + Array.from(w[1])[0] : Array.from(w[0] || 'G').slice(0, 2).join('')).toUpperCase(); }
-function mbxFaceHTML(r){ return r.kind === 'group' ? '<span class="mbx-face g" aria-hidden="true">'+escapeHtml(mbxInitials(mbxRoomName(r)))+'</span>' : '<span class="mbx-face" aria-hidden="true">'+ACCT_TEACHER.charAt(0)+'</span>'; }
+function mbxFaceHTML(r){ return r.kind === 'group' || r.kind === 'student' ? '<span class="mbx-face g" aria-hidden="true">'+escapeHtml(mbxInitials(mbxRoomName(r)))+'</span>' : '<span class="mbx-face" aria-hidden="true">'+ACCT_TEACHER.charAt(0)+'</span>'; }
 function mbxPeople(r){ const p = (r.people || []).map(String).filter(function(n){ return n && n !== ACCT_TEACHER; }).concat([ACCT_TEACHER]); return p.length < 2 ? p.join('') : p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1]; }
 function mbxTime(at){ const d = new Date(at), p = function(n){ return (n < 10 ? '0' : '') + n; }; return p(d.getHours()) + ':' + p(d.getMinutes()); }
 function mbxWhen(at){
@@ -30698,7 +30673,9 @@ function mbxPaintRooms(){
       '<span class="mbx-lt"><b>'+escapeHtml(mbxRoomName(r))+'</b>'+(m ? '<time>'+mbxWhen(m.at)+'</time>' : '<time></time>')+'<span>'+sub+'</span>'+(n ? '<i aria-label="'+n+' new">'+(n > 99 ? '99+' : n)+'</i>' : '')+'</span></button>'; };
   const t = mbxTeacherRoom(), last = function(r){ return mbx.msgs.reduce(function(n, m){ return m.room === r.id ? Math.max(n, m.id) : n; }, 0); };
   const g = mbx.rooms.filter(function(r){ return r !== t; }).sort(function(a, b){ return last(b) - last(a); });
-  const h = '<h1 class="mbx-h1">Messages</h1><div class="mbx-set">'+row(t, true)+'</div><h2 class="mbx-lab">'+(g.length === 1 ? 'Your group' : 'Your groups')+'</h2><div class="mbx-set">'+g.map(function(r){ return row(r); }).join('')+'</div>' +
+  const h = tchIn() ? '<h1 class="mbx-h1">Messages</h1><div class="mbx-set">'+mbx.rooms.slice().sort(function(a, b){ return last(b) - last(a); }).map(function(r){ return row(r); }).join('')+'</div>' +
+    '<p class="mbx-safe">'+mbxIcon('lock')+'<span>A student sees only their own conversation with you. A group can read what you write in it.</span></p>'
+    : '<h1 class="mbx-h1">Messages</h1><div class="mbx-set">'+row(t, true)+'</div><h2 class="mbx-lab">'+(g.length === 1 ? 'Your group' : 'Your groups')+'</h2><div class="mbx-set">'+g.map(function(r){ return row(r); }).join('')+'</div>' +
     '<p class="mbx-safe">'+mbxIcon('lock')+'<span>What you write to '+ACCT_TEACHER+' is only for '+ACCT_TEACHER+'. A group can read what you write in it.</span></p>';
   if(box._h === h) return;
   const f = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.r : null;
@@ -30708,9 +30685,9 @@ function mbxPaintRooms(){
 function mbxPaintChat(clear){
   const r = mbxRoom(), list = mbxEl('mbxList'), flow = mbxEl('mbxFlow'); if(!r || !list) return;
   const group = r.kind === 'group', end = clear || mbxAtEnd();
-  const head = mbxFaceHTML(r) + '<div class="mbx-who"><h2>'+escapeHtml(mbxRoomName(r))+'</h2><span>'+escapeHtml(group ? mbxPeople(r) : 'Your teacher')+'</span></div>';
+  const head = mbxFaceHTML(r) + '<div class="mbx-who"><h2>'+escapeHtml(mbxRoomName(r))+'</h2><span>'+escapeHtml(group ? mbxPeople(r) : tchIn() ? 'Student' : 'Your teacher')+'</span></div>';
   const hd = mbxEl('mbxHead'); if(hd._h !== head){ hd._h = head; hd.innerHTML = head; }
-  const ph = group ? 'Write to the group' : 'Write to ' + ACCT_TEACHER, t = mbxEl('mbxText'); if(t.placeholder !== ph) t.placeholder = ph;
+  const ph = group ? 'Write to the group' : 'Write to ' + (tchIn() ? mbxRoomName(r).split(/\s+/)[0] : ACCT_TEACHER), t = mbxEl('mbxText'); if(t.placeholder !== ph) t.placeholder = ph;
   if(mbxEl('mbxErr').textContent !== mbx.err) mbxEl('mbxErr').textContent = mbx.err;
   const want = mbxNodes(r), h0 = clear ? 0 : flow.offsetHeight, tail0 = flow.lastChild && flow.lastChild._k;
   if(clear) flow.textContent = '';
@@ -30814,7 +30791,7 @@ function mbxSeenNow(){
   const r = mbxRoom(); if(!r || !mbxChatOn() || document.hidden || !mbxAtEnd()) return;
   const last = mbxLastIn(r.id); if(!last || last <= (mbx.seen[r.id] || 0)) return;
   const had = mbxNew(r); mbx.seen[r.id] = last; r.new = 0; mbxLater(mbxStore); mbxLater(mbxPaintHome); if(mbxTwo()) mbxPaintRooms();
-  if(had) mbxCall({action:'chatSeen', token:acct.token, room:r.id, id:last}).catch(function(){ if(mbx.seen[r.id] === last){ delete mbx.seen[r.id]; } });
+  if(had) mbxCall({action:'chatSeen', token:mbxTok(), room:r.id, id:last}).catch(function(){ if(mbx.seen[r.id] === last){ delete mbx.seen[r.id]; } });
 }
 
 /* ---------- photos and PDFs in the conversation ---------- */
@@ -30845,7 +30822,7 @@ function mbxFetch(id, done){
 function mbxFetchGo(){
   while(mbxFileN < 2 && mbxFileQ.length){
     const job = mbxFileQ.shift(), id = job[0], user = mbx.user; mbxFileN++;
-    mbxCall({action:'chatFile', token:acct && acct.token, id:id}).then(async function(d){
+    mbxCall({action:'chatFile', token:mbxTok(), id:id}).then(async function(d){
       /* only these kinds ever open, whatever the answer says */
       const mime = ['image/jpeg','image/png','image/webp','application/pdf'].indexOf(d.mime) >= 0 ? d.mime : null;
       if(!mime || !d.data) throw new Error('bad file');
@@ -31075,7 +31052,7 @@ async function mbxPump(){
     for(;;){
       const o = mbx.out.filter(function(x){ return x.state === 'wait'; })[0]; if(!o || !mbxAllowed()) break;
       const user = mbx.user; o.state = 'sending';
-      const body = {action:'chatSend', token:acct.token, room:o.room, ref:o.cid};
+      const body = {action:'chatSend', token:mbxTok(), room:o.room, ref:o.cid};
       if(o.text) body.text = o.text;
       if(o.file){ body.file = {name:o.file.name, mime:o.file.mime, data:o.file.data}; if(o.file.w){ body.file.w = o.file.w; body.file.h = o.file.h; } }
       try{
@@ -31102,6 +31079,87 @@ function mbxArrived(o, m){
   mbx.keys[m.id] = 'mo' + o.cid;   /* the same bubble on the screen, now with its real number */
   const k = 'o' + o.cid, f = mbxFiles[k]; if(!f) return;
   delete mbxFiles[k]; if(m.file && m.file.id && !(mbxFiles[m.file.id] && mbxFiles[m.file.id].url)) mbxFiles[m.file.id] = f; else URL.revokeObjectURL(f.url);
+}
+
+/* ================= v234: the teacher's sign-in, on the screen ================= */
+let tchLink = '', tchMail = '', tchPass = '', tchShow = false, tchBusy = false, tchErr = '';
+function tchOpen(mode){ tchErr = ''; tchPass = ''; tchShow = false; acctSheet = {mode:mode || 'teacher'}; render();
+  setTimeout(function(){ const f = document.getElementById(mode === 'teacher-new' || tchMail ? 'tchPassIn' : 'tchMailIn'); if(f) f.focus(); }, 380); }
+function tchSheetHTML(){
+  const fresh = acctSheet.mode === 'teacher-new', enter = !acctSheet._shown; acctSheet._shown = true;
+  if(enter) setTimeout(function(){ const sh = document.querySelector('.acct-sheet'); if(sh) acctSheetDrag(sh, acctCloseSheet); }, 0);
+  const off = tchBusy ? 'disabled' : '', title = fresh ? 'Choose your password' : 'Teacher sign in';
+  return '<div class="acct-scrim'+(enter ? ' enter' : '')+'" onclick="if(event.target===this)acctCloseSheet()">' +
+    '<div class="acct-sheet" role="dialog" aria-modal="true" aria-label="'+title+'"><span class="acct-grab" aria-hidden="true"></span>' +
+    '<div class="acct-sheet-h">'+title+'</div><div class="acct-sheet-p">'+(fresh ? 'Only you will know it. From now on, only this account can edit or delete anything in the course.' : 'For editing the course and answering messages. Students don’t need this.')+'</div>' +
+    '<form class="acct-card acct-form" onsubmit="event.preventDefault();'+(fresh ? 'tchChoose()' : 'tchSignIn()')+'" autocomplete="on">' +
+      (fresh ? '' : '<label>Email<input id="tchMailIn" name="email" type="email" autocomplete="username email" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" value="'+escapeAttr(tchMail)+'" oninput="tchMail=this.value" '+off+'/></label>') +
+      '<label>'+(fresh ? 'New password' : 'Password')+'<span class="acct-pw"><input id="tchPassIn" name="password" type="'+(tchShow ? 'text' : 'password')+'" autocomplete="'+(fresh ? 'new-password' : 'current-password')+'" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+(fresh ? 'At least 10 characters' : '')+'" value="'+escapeAttr(tchPass)+'" oninput="tchPass=this.value" '+off+'/>' +
+        '<button type="button" class="acct-eye" onclick="tchShow=!tchShow;render()" aria-label="'+(tchShow ? 'Hide' : 'Show')+' password">'+(tchShow ? 'Hide' : 'Show')+'</button></span></label>' +
+      (tchErr ? '<div class="acct-err" role="alert">'+escapeHtml(tchErr)+'</div>' : '') +
+      '<button class="btn primary full" type="submit" '+off+'>'+(tchBusy ? 'One moment…' : fresh ? 'Save and sign in' : 'Sign in')+'</button>' +
+      (fresh ? '' : '<div class="acct-fine">Forgotten it? A new private link lets you choose another one.</div>') +
+    '</form><button class="btn full" onclick="acctCloseSheet()">Not now</button></div></div>';
+}
+async function tchChoose(){
+  if(tchBusy) return;
+  if(tchPass.length < 10){ tchErr = 'Use at least 10 characters.'; render(); return; }
+  tchBusy = true; tchErr = ''; render();
+  try{
+    const res = await netFetch(TCH_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify({action:'setup', token:tchLink, password:tchPass})}, 30000);
+    let d = {}; try{ d = await res.json(); }catch(e){}
+    if(!res.ok || !d.email){ const e = new Error(d.error || 'Something went wrong. Please try again.'); e.status = res.status; throw e; }
+    tchLink = ''; tchMail = d.email; acctSheet = {mode:'teacher', _shown:true};
+  }catch(e){ tchBusy = false; tchErr = e.status ? e.message : 'Could not reach the server. Check your internet.'; render(); return; }
+  tchBusy = false; return tchSignIn();
+}
+async function tchSignIn(){
+  if(tchBusy) return;
+  if(!tchMail.trim() || !tchPass){ tchErr = 'Type your email and password.'; render(); return; }
+  tchBusy = true; tchErr = ''; render();
+  try{
+    const d = await tchAuth('token?grant_type=password', {email:tchMail.trim(), password:tchPass});
+    /* the right password isn't enough: the database says who the teacher is */
+    const r = await netFetch(SUPABASE_URL + '/rest/v1/rpc/is_teacher', {method:'POST', headers:Object.assign({}, SB_HEADERS, {'Authorization':'Bearer ' + d.access_token}), body:'{}'}, 20000);
+    if(!r.ok) throw new Error('check');
+    if(await r.json() !== true){ const e = new Error(''); e.status = 403; throw e; }
+    const waiting = editMode;   /* signed out in the middle of editing: what was changed is still here */
+    mbxForget(); tchKeep(d); tchPass = ''; tchBusy = false; acctSheet = null; setTeacherView(true);
+    render(); mbxBoot(); showMiniToast(waiting ? 'Signed in. Saving your changes.' : 'Signed in as the teacher');
+    if(waiting) persist();
+  }catch(e){
+    tchBusy = false; tchErr = e.status === 400 || e.status === 401 || e.status === 403 ? 'That email and password don’t match.' : e.status === 429 ? 'Too many tries. Wait a few minutes.' : 'Could not sign in. Check your internet and try again.'; render();
+  }
+}
+function tchForget(){ tch = null; try{ localStorage.removeItem(TCH_KEY); }catch(e){} mbxForget(); }
+/* the sign-in has ended by itself. While editing, nothing on the screen is thrown away: signing in again saves it */
+function tchEnded(){
+  if(tch) tchForget();
+  if(!booted) return;
+  if(!editMode){ setTeacherView(false); render(); return; }
+  if(!acctSheet){ tchOpen(); tchErr = 'Not saved yet. Sign in again and your changes will be saved.'; render(); }
+}
+function tchSignOut(){
+  if(!confirm('Sign out of the teacher account on this device?')) return;
+  const t = tch && tch.access; tchForget(); editMode = false; setTeacherView(false); render(); mbxBoot();
+  if(t) tchAuth('logout?scope=local', {}, t).catch(function(){});
+  showMiniToast('Signed out');
+}
+async function tchCall(body, signal){
+  const b = Object.assign({}, body); delete b.token;
+  const t = await tchToken(); if(!t){ const e = new Error(''); e.status = 401; throw e; }
+  const res = await fetch(TCH_FN, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY, Authorization:'Bearer ' + t}, body:JSON.stringify(b), signal:signal});
+  let data = {}; try{ data = await res.json(); }catch(e){ if(signal && signal.aborted) throw e; }
+  if(!res.ok){ const e = new Error(data.error || ''); e.status = res.status; if(e.status === 401) tchEnded(); throw e; }
+  return data;
+}
+function tchSettingsHTML(){
+  if(!tchIn()) return '';
+  return '<div class="settings-card tch-card"><div class="set-group">Teacher</div>' +
+    '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-crimson"><span class="ri">'+richTileSVG('g-crimson','pencil')+'</span>'+iconHTML('pencil')+'</div><div>Editing mode<div class="settings-hint">Change or delete anything in the course</div></div></div><div class="switch '+(editMode?'on':'')+'" onclick="setEditMode('+(!editMode)+')"><div class="knob"></div></div></div>' +
+    (teacherView && !editMode ? '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-slate"><span class="ri">'+richTileSVG('g-slate','lock')+'</span>'+iconHTML('lock')+'</div><div>Teacher view<div class="settings-hint">You can see hidden pages on this device</div></div></div><button class="chip-btn" onclick="exitTeacherView()">Close</button></div>' : '') +
+    '<div class="settings-row"><div class="settings-row-left"><div class="settings-icon has-ri g-indigo"><span class="ri">'+richTileSVG('g-indigo','person')+'</span>'+iconHTML('person')+'</div><div>Signed in<div class="settings-hint">'+escapeHtml(tch.email)+'</div></div></div><button class="chip-btn" onclick="tchSignOut()">Sign out</button></div>' +
+  '</div>';
 }
 
 loadState();

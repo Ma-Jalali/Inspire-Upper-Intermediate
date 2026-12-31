@@ -1,7 +1,7 @@
 /* The app opens at once, keeps the student's place, never loses an edit, and no page crashes. */
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { openApp, stop } from './harness.mjs';
+import { openApp, stop, teacherIn } from './harness.mjs';
 import { makeCourse, page as coursePage } from './course.mjs';
 after(stop);
 const saved = (course = makeCourse()) => ({ 'cbh-backup': { at: 1, rev: course.rev, blocks: 99, state: course } });
@@ -33,14 +33,14 @@ test('a newer course never moves the page a student is reading; it arrives with 
 });
 
 test('an edit made while another is being saved is saved too', async () => {
-  const { page, close, calls } = await openApp();
+  const { page, close, calls } = await openApp({ storage: teacherIn() });
   await page.evaluate(async () => { const get = storage.get; storage.set = async (k, v) => { (window.sent = window.sent || []).push(JSON.parse(v).title); await new Promise((r) => setTimeout(r, 80)); }; storage.get = async (k, s) => k === 'page-tree' ? { value: JSON.stringify({ rev: loadedRev }) } : get(k, s);
     state.title = 'One'; const a = persist(); await new Promise((r) => setTimeout(r, 30)); state.title = 'Two'; persist(); await a; });
   assert.deepEqual(await page.evaluate(() => sent), ['One', 'Two']); void calls; await close();
 });
 
 test('a save never replaces a newer course that has just arrived', async () => {
-  const { page, close } = await openApp();
+  const { page, close } = await openApp({ storage: teacherIn() });
   await page.evaluate(async () => { storage.set = async () => { window.wrote = 1; }; editMode = true; courseNew = { rev: 9, pages: [] }; await persist(); });
   assert.equal(await page.evaluate(() => window.wrote), undefined); assert.match(await page.locator('#saveStatus').innerText(), /newer version/i); await close();
 });

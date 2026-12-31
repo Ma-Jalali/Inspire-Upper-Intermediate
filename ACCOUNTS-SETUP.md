@@ -144,6 +144,22 @@ different unit that week, and a **Note for students** if you want to tell the cl
 4. Fill in emails and start dates, then **Inspire → Create logins for new students**.
 5. **Inspire → Turn on automatic sync (every hour).**
 
+## The teacher's own sign-in
+
+Only one account can edit or delete the course. In the app: **Settings → Teacher sign in** (at the bottom), then **Editing mode**
+appears at the top of Settings, and students' messages appear on Home. The device stays signed in until you sign out. There is no PIN any more.
+
+- **First time, or a forgotten password:** a private link (`…/#teacher=…`) lets you choose the password yourself. It works once,
+  for 3 days, and using it signs out every other device.
+- **To make a link** (whoever maintains this): make a random token of 43 letters and numbers, store only its SHA-256, and send the link to the teacher's own email:
+  `insert into acct_config values ('teacher-setup', jsonb_build_object('hash', '<sha-256 of the token, hex>', 'until', now() + interval '3 days')) on conflict (id) do update set value = excluded.value;`
+  The teacher's email is in `acct_config` (`id = 'teacher'`). Never put the email, a token or a password in this repository.
+- **What the database enforces:** `is_teacher()` (table `teachers`) is needed for every change to the course, its backups, pictures and videos.
+  Without it a phone can write only the rows named in `student_key()`: progress, exit tickets, duels, live-quiz answers, reminders and the class blog.
+  Those have no login behind them, so someone technical could still change a blog post or a progress row, but never the course.
+- Edge function `teacher` (JWT check off, it checks the sign-in itself): the private link, and the teacher's side of Messages.
+- Migrations: `20261231_teacher_account.sql` first, then the app, then `20270101_teacher_only_writes.sql` once the teacher has signed in.
+
 ## Free and full access in the app
 
 | Free | Students with an account |
@@ -151,7 +167,7 @@ different unit that week, and a **Note for students** if you want to tell the cl
 | Dictionary, Sounds, Grammar hub, Collocations, Unit 1 | Everything: all units and course pages, Word practice, My mistakes, Speaking, Games, live quizzes, duels, the league, the daily mission, and their own attendance and scores |
 
 Students keep full access until **one month after their end date**. The split only applies once you turn on
-**Settings → Editing mode → Student accounts → Members-only features** in the app. Until then everyone has every feature,
+**Settings → Editing mode → Student accounts → Members-only features** in the app (signed in as the teacher). Until then everyone has every feature,
 and students can still sign in to see their attendance and scores.
 
 ## How attendance is worked out

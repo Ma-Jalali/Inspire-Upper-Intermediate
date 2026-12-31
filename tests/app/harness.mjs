@@ -40,6 +40,9 @@ export function hwWith(over) { return { unit: 8, week: [day(0, DONE), day(1, OPE
 export const chat = (n) => ({ on: true, sig: 'x', rooms: [{ id: 'r1', kind: 'teacher', name: 'Mark', count: n, new: n, seenTo: 0 }],
   msgs: Array.from({ length: n }, (_, i) => ({ id: i + 1, room: 'r1', from: 'teacher', text: 'Chat message ' + (i + 1), at: '2027-01-12T08:0' + i + ':00Z' })) });
 
+/* this browser is signed in as the teacher; `until` in the past makes the app renew the sign-in first */
+export const teacherIn = (until = Date.parse('2030-01-01')) => ({ 'cbh-teacher': { access: 'a.b.c', refresh: 'r1', until, email: 'teacher@example.test' } });
+
 export async function openApp({ profile = profileWith(), course = makeCourse(), width = 375, height = 667, dark = false, large = false, now = '2027-01-12T19:10:00+11:00', replies = {}, storage = {}, hash = '', fonts = false, scale = 1, userAgent, reducedMotion = 'reduce' } = {}) {
   await start();
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, hasTouch: true, isMobile: true, serviceWorkers: 'block', timezoneId: 'Australia/Sydney', locale: 'en-AU', reducedMotion, ...(userAgent ? { userAgent } : {}) });
@@ -50,14 +53,18 @@ export async function openApp({ profile = profileWith(), course = makeCourse(), 
     const q = r.request(), u = new URL(q.url());
     if (u.hostname === '127.0.0.1') return r.continue();
     if (u.pathname.startsWith('/rest/v1/app_storage')) {
-      if (q.method() !== 'GET') { calls.push({ fn: 'storage', method: q.method(), url: u.search, body: q.postData() }); return r.fulfill({ status: 201, json: [] }); }
+      if (q.method() !== 'GET') { calls.push({ fn: 'storage', method: q.method(), url: u.search, body: q.postData(), auth: q.headers().authorization }); const no = replies.storage && replies.storage(q); return r.fulfill({ status: no || 201, json: [] }); }
       return r.fulfill({ json: u.search.includes('page-tree') ? [{ key: 'page-tree', value: JSON.stringify(course) }] : [] });
     }
+    /* the teacher's sign-in: replies.auth(address, body) answers; nobody is the teacher unless replies.isTeacher says so */
+    if (u.pathname.startsWith('/auth/v1/')) { const b = q.postDataJSON() || {}; calls.push({ fn: 'auth', path: u.pathname.slice(9) + u.search, body: b, auth: q.headers().authorization }); const a = replies.auth ? replies.auth(u.search, b) : {}; if (a === 'offline') return r.abort('internetdisconnected'); return r.fulfill({ status: a.status || 200, json: a.json || a }); }
+    if (u.pathname === '/rest/v1/rpc/is_teacher') return r.fulfill({ json: !!replies.isTeacher && q.headers().authorization === 'Bearer a.b.c' });
     const fn = (u.pathname.match(/^\/functions\/v1\/([\w-]+)$/) || [])[1];
     if (fn) {
-      const body = q.postDataJSON() || {}; calls.push({ fn, ...body });
+      const body = q.postDataJSON() || {}; calls.push({ fn, ...body, ...(fn === 'teacher' ? { auth: q.headers().authorization } : {}) });
       let a = replies[body.action]; if (typeof a === 'function') a = await a(body, calls);
       if (a === undefined && body.action === 'me') a = { profile };
+      if (a === undefined && fn === 'teacher' && body.action === 'chat') a = { on: true, me: 'teacher', sig: '', rooms: [], msgs: [] };
       if (a === undefined && body.action === 'chat') return r.fulfill({ status: 404, json: {} });
       if (fn === 'songs') a = replies.words || { words: '', timed: '' };
       if (a === undefined && fn === 'push') a = { ok: true };
