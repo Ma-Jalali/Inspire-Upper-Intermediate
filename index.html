@@ -18228,7 +18228,7 @@ function stepRunsHTML(list, box){
 function stepHTML(b){
   const s = stepOf[b.id];
   return '<div class="b-toggle stp'+(b.open ? ' open' : '')+(!s.say && stepDone(s) ? ' ok' : '')+'" data-step="'+b.id+'"><div class="toggle-head" role="button" tabindex="0" aria-expanded="'+(b.open ? 'true' : 'false')+'" onclick="toggleOpen(\''+b.id+'\')" onkeydown="if((event.key===\'Enter\'||event.key===\' \')&&event.target===this){event.preventDefault();toggleOpen(\''+b.id+'\');}">'+
-    '<span class="stp-i" aria-hidden="true"><img src="art/topics/r-'+s.pic+'.webp" alt="" width="68" height="68" decoding="async" draggable="false"></span><span class="stp-x"><b class="stp-t">'+escapeHtml(s.name)+'</b><span class="stp-s">'+escapeHtml(stepSays(s))+'</span></span><span class="stp-e">'+stepEnd(s)+'</span></div>'+
+    '<span class="stp-i" aria-hidden="true"><img src="art/topics/k-'+s.pic+'.webp" alt="" width="68" height="68" decoding="async" draggable="false"></span><span class="stp-x"><b class="stp-t">'+escapeHtml(s.name)+'</b><span class="stp-s">'+escapeHtml(stepSays(s))+'</span></span><span class="stp-e">'+stepEnd(s)+'</span></div>'+
     (b.open ? '<div class="toggle-body">'+(s.say ? learnHTML(b) : stepBodyHTML(b))+'</div>' : '')+'</div>';
 }
 function stepEnd(s){ return !s.say && stepDone(s) ? '<i class="stp-ok" role="img" aria-label="Done">'+HW_TICK+'</i>' : '<i class="stp-c" aria-hidden="true">'+VK_CHEV+'</i>'; }
