@@ -6843,13 +6843,10 @@
   html:not([data-theme="dark"]) #app .app-scroll > .streak-card .sk-day i{box-shadow:inset 0 0 0 1.5px rgba(118,118,128,0.20);}
 
   /* ================= v126: the course row ================= */
-  /* the Course cards: a white card with one large, detailed picture, in the look of the rows above */
-  html #app .ccs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 8px;}
+  /* the Course rows: the same row as Messages and Homework */
+  html #app .ccs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 8px;} html #app .ccs .msn-row{position:relative;margin:0;} html #app .ccs .msn-row.is-locked{opacity:.6;}
   html #app :is(.cc-blue,.crs.cc-blue){--qc:47,123,230;--sc:#3F8BF7;--sd:#1F55B5;--g:linear-gradient(155deg,#92C6FF 0%,#4B97FF 48%,#2263CF 100%);} html #app :is(.cc-teal,.crs.cc-teal){--qc:26,168,156;--sc:#22AFA2;--sd:#0A6A64;--g:linear-gradient(155deg,#90F2E5 0%,#3DCFC0 48%,#118F87 100%);} html #app :is(.cc-coral,.crs.cc-coral){--qc:224,74,53;--sc:#F56A53;--sd:#B5301F;--g:linear-gradient(155deg,#FFB7A4 0%,#FF7660 48%,#DB3C28 100%);} html #app .cc-slate{--qc:70,84,118;--g:linear-gradient(155deg,#B9C4DA 0%,#7C8AAA 48%,#46546F 100%);}
-  html #app .cc{position:relative;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:13px;padding:14px 14px 16px;border:0;border-radius:26px;text-align:left;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,#fff,#FBFBFD);box-shadow:0 0 0 .5px rgba(17,22,38,.08),0 1px 2px rgba(17,22,38,.05),0 18px 30px -22px rgba(17,22,38,.35);animation:prIn .5s var(--spring) backwards;animation-delay:var(--d,0s);transition:transform .3s var(--v-spring,ease);} html #app .cc:active{transform:scale(.97);} html[data-theme="dark"] #app .cc{background:#161C2E;box-shadow:0 16px 32px -24px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08);}
-  html #app .cc::after{content:'';position:absolute;right:17px;top:21px;width:8px;height:8px;border:solid #A4A9B8;border-width:2.4px 2.4px 0 0;border-radius:1.5px;rotate:45deg;}
-  html #app .cc-a{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:27px;color:#fff;background:var(--g);box-shadow:0 1px 2px rgba(17,22,38,.12),0 12px 20px -10px rgba(var(--qc),.7),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 12px -9px rgba(0,0,0,.3);} html #app .cc-a svg{width:72px;height:72px;}
-  html #app .cc b{max-width:100%;font:800 18px/1.15 var(--font-display);letter-spacing:-.028em;} html #app .cc small{margin-top:-8px;font:500 13px/1.2 var(--font-head);color:var(--ink-soft);} html #app .cc.is-locked{opacity:.6;} html #app .cc:last-child:nth-child(odd){grid-column:1/-1;} @media (prefers-reduced-motion:reduce){ html #app .cc{animation:none!important;} }
+  html #app .ccs .qa-ico{background:var(--g);} html #app .ccs .qa-ico svg{width:47px;height:47px;}
   /* a Course page: the same top as a unit page, with its detailed picture */
   html #app .uhd.crs{flex-direction:row;align-items:center;min-height:92px;padding:8px 14px 8px 18px;background:linear-gradient(100deg,var(--sd) 30%,var(--sc));} html #app .uhd.crs::before{inset:-44px -34px auto auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.26) 0 52%,rgba(255,255,255,.12) 53%);} html #app .crs svg{flex:none;width:80px;height:80px;} html #app .uhd.crs .uhd-name{font-size:25px;}
   html #app .crt button{flex:1 1 0;} html #app .crt i{width:44px;height:38px;border-radius:13px;background:var(--g);} html #app .crt i svg{width:35px;height:35px;}
@@ -15800,25 +15797,25 @@ const COURSE_ART = {
 };
 const COURSE_TINT = {document:'cc-blue', link:'cc-teal', calendar:'cc-coral'};
 function courseArtSVG(kind){ return COURSE_ART[kind] ? '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+QA_DEFS+COURSE_ART[kind]+'</svg>' : ''; }
-/* short names on the screen for the two long titles */
-function courseName(pg){ const t = String(pg.title||'').trim(); return /^course overview$/i.test(t) ? 'Overview' : /^weekly schedule$/i.test(t) ? 'Schedule' : t; }
 /* the links live inside the overview page, as its second tab */
 function courseTabs(){ const l = generalPages(), o = l.filter(function(p){ return p.icon === 'document' && /overview/i.test(p.title||''); })[0], k = l.filter(function(p){ return p.icon === 'link'; })[0]; return o && k ? [o, k] : []; }
 function courseHeadHTML(page){
-  const tabs = courseTabs(), inTabs = tabs.indexOf(page) >= 0, top = inTabs ? tabs[0] : page, name = escapeHtml(courseName(top)), saved = isFav(page.id), sep = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const tabs = courseTabs(), inTabs = tabs.indexOf(page) >= 0, top = inTabs ? tabs[0] : page, name = escapeHtml(top.title||''), saved = isFav(page.id), sep = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   return '<div class="detail-topline uhd-top"><button class="search-back page-back" data-v78="1" onclick="goBack()" aria-label="Back to '+escapeAttr(backLabelFor(page))+'"><span class="sb-chev">'+V78_CHEVRON+'</span></button>'+
     '<nav class="trl" aria-label="Where you are"><button onclick="goHome()">Home</button>'+sep+'<b aria-current="page">'+name+'</b></nav>'+
     (isLockedForViewer(page.id) ? '' : '<span class="page-actions"><button class="chip-btn fav-btn '+(saved ? 'on' : '')+'" aria-label="'+(saved ? 'Saved' : 'Save this page')+'" onclick="toggleFav(\''+page.id+'\')">'+(saved ? '\u2605' : '\u2606')+'</button></span>')+'</div>'+
     (inTabs ? '<nav class="ptb crt" aria-label="Parts of '+name+'">'+tabs.map(function(c, i){ return '<button class="'+COURSE_TINT[c.icon]+(c === page ? ' on" aria-current="page' : '')+'" onclick="goPart(\''+c.id+'\')"><i aria-hidden="true">'+courseArtSVG(c.icon)+'</i><span>'+escapeHtml(i ? c.title : 'About the course')+'</span></button>'; }).join('')+'</nav>' : '')+
     '<div class="uhd crs '+COURSE_TINT[page.icon]+'"><h1 class="uhd-name">'+name+'</h1>'+courseArtSVG(page.icon)+'</div>';
 }
+const COURSE_NOTE = {document:'How it works', link:'Dictionaries and useful sites', calendar:'What we do each day'};
 function courseRowHTML(pages){
   const inside = editMode ? null : courseTabs()[1];
-  return '<div class="ccs">' + pages.filter(function(p){ return p !== inside; }).map(function(pg, i){
-    const locked = isLockedForViewer(pg.id), hid = !locked && hiddenInPath(pg.id);
-    return '<button class="cc '+(COURSE_TINT[pg.icon] || 'cc-slate')+(locked ? ' is-locked' : '')+'" style="--d:'+(i*.05).toFixed(2)+'s" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+pg.id+'\')')+'">' + delOverlay(pg) +
-      '<span class="cc-a">'+(courseArtSVG(pg.icon) || iconHTML(pg.icon))+'</span>' +
-      '<b>'+escapeHtml(courseName(pg))+'</b>'+(locked ? '<small>Opens soon</small>' : hid ? '<small>Hidden</small>' : '')+'</button>';
+  return '<div class="ccs">' + pages.filter(function(p){ return p !== inside; }).map(function(pg){
+    const locked = isLockedForViewer(pg.id), note = locked ? 'Opens soon' : hiddenInPath(pg.id) ? 'Hidden' : COURSE_NOTE[pg.icon];
+    return '<button class="msn-row all '+(COURSE_TINT[pg.icon] || 'cc-slate')+(locked ? ' is-locked' : '')+'" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+pg.id+'\')')+'">' + delOverlay(pg) +
+      '<span class="qa-ico">'+(courseArtSVG(pg.icon) || iconHTML(pg.icon))+'</span>' +
+      '<span class="msn-t"><span class="msn-k">'+escapeHtml(pg.title||'')+'</span>'+(note ? '<span class="msn-s">'+note+'</span>' : '')+'</span>' +
+      '<span class="msn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
   }).join('') + '</div>';
 }
 /* the Today card: one ring, three numbers and the single most useful next step */
