@@ -37,6 +37,13 @@ test('the two tabs are plain, like Homework and Library: words only, and the pag
   const a = await at('ov'), b = await at('lt'); assert.deepEqual(a, b); assert.equal(a.pics, 0); assert.ok(a.h >= 44); assert.equal(a.on, a.ink); assert.notEqual(a.on, a.off); await close();
 });
 
+test('tapping a tab keeps the size and look of the bar, and the top of the page stays still', async () => {
+  const { page, close } = await open({ reducedMotion: 'no-preference' }); await page.evaluate(() => { selectedTab = 'home'; pageStack = ['ov']; render(); }); await page.waitForTimeout(900);
+  const look = () => page.evaluate(() => { const c = (s) => getComputedStyle(document.querySelector(s)), b = document.querySelector('.crt'); return { bar: [b.offsetTop, b.offsetWidth, b.offsetHeight, c('.crt').padding, c('.crt').backgroundColor], th: [document.querySelector('.crt-th').offsetWidth, document.querySelector('.crt-th').offsetHeight], btn: [...b.children].slice(1).map((e) => [e.offsetLeft, e.offsetWidth]), seen: ['.crs-top', '.crs', '.crt'].map((s) => [c(s).opacity, c(s).transform].join()) }; });
+  const a = await look(); for (const n of [1, 0]) { assert.deepEqual(await page.evaluate((n) => document.querySelectorAll('.crt button')[n].click(), n).then(look), a, 'tab ' + n); await page.waitForTimeout(700); assert.deepEqual(await look(), a); }
+  await close();
+});
+
 test('in dark mode the pictures are there too, and the top keeps its height when you change tabs', async () => {
   for (const dark of [true, false]) { const { page, close } = await open({ dark, fonts: true }); const tops = [];
     for (const id of ['ov', 'lt']) { await page.evaluate((i) => { selectedTab = 'home'; pageStack = [i]; render(); }, id); await page.waitForSelector('.crs'); tops.push(await page.evaluate(() => document.querySelector('.crt').offsetTop)); assert.ok(await page.evaluate(() => document.querySelector('.crs .rv-hero-ico .ri svg').getBoundingClientRect().width) >= 56, id + dark); }
