@@ -10723,6 +10723,113 @@ html #app .xp.is-broken .xp-play { background: #aab0c0; box-shadow: none; } html
   html #app .td .hw-how summary{min-height:44px;}
   .hwp-sec{margin:20px 4px 9px;font:800 18px/1.2 var(--font-head);color:var(--ink);}
   .tch-door{display:block;margin:14px auto 4px;padding:12px 18px;min-height:44px;border:0;background:none;color:var(--ink-soft,#6b6b6b);font-family:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  /* ================= v236: Home, the details =================
+     One left edge, one set of corners and one kind of light for everything on the page. Nothing here blurs, filters or
+     moves while the page scrolls: the page is drawn once and the phone only slides it. */
+  html #app#app .hm{--hl:rgba(17,22,38,.075);--card:#fff;--card2:#FAFBFD;--dim:#596078;
+    --sh:0 1px 1.5px rgba(17,22,38,.05), 0 8px 18px -12px rgba(17,22,38,.20);}
+  html[data-theme="dark"] #app#app .hm{--hl:rgba(255,255,255,.10);--card:#1A2034;--card2:#151A2B;--dim:#A3ABC2;--sh:0 1px 2px rgba(0,0,0,.35);}
+  /* the day, with the date above it */
+  html #app#app .hm .home-date{margin:0 2px 12px 4px;min-height:44px;text-transform:none;letter-spacing:0;opacity:1;gap:0;}
+  html #app#app .hm .home-date::before{content:none;}
+  html #app#app .hm .home-date > span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  html #app#app .hm .home-date small{font:600 13px/1.2 var(--font-head);color:var(--dim);}
+  html #app#app .hm .home-date b{font:700 25px/1.05 var(--font-display);letter-spacing:-.03em;color:var(--ink);}
+  html #app#app .hm .hd-pills{gap:7px;}
+  html #app#app .hm .hd-pill:not(.acct-pill){height:36px;padding:0 12px 0 9px;gap:5px;background:linear-gradient(var(--card),var(--card2));box-shadow:0 0 0 .5px var(--hl), var(--sh);}
+  html #app#app .hm .hd-pill:not(.acct-pill) svg{width:16px;height:16px;}
+  html #app#app .hm .hd-pill:not(.acct-pill) b{font:700 14.5px/1 var(--font-head);letter-spacing:0;font-variant-numeric:tabular-nums;}
+  /* the banner: same colour and words, a larger book with its pages showing, and a line between name and description */
+  html #app#app .hm > .hero-card{animation:none;border-radius:28px;padding:15px 18px 14px;
+    box-shadow:0 1px 2px rgba(17,22,38,.14), 0 14px 26px -18px rgba(17,22,38,.55);}
+  html #app#app .hm .hero-layers{border-radius:inherit;background:
+    radial-gradient(75% 90% at 100% 0%, rgba(255,255,255,.26), rgba(255,255,255,0) 70%),
+    radial-gradient(70% 80% at 0% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, rgba(6,14,40,0) 30%, rgba(6,14,40,.30) 100%);}
+  html #app#app .hm .hero-layers .aur,html #app#app .hm .hero-layers :is(.hero-constel,.hw-dot){display:none;}
+  /* the two gentle loops here move one finished picture each, so nothing is drawn again while the page scrolls */
+  html #app#app .hm .hero-waves :is(.hw-a,.hw-b){animation:none;}
+  html:not([data-theme="dark"]) #app#app .hm .hero-waves{inset:0 auto 0 0;width:calc(100% + 26px);animation:hmWaves 14s ease-in-out infinite alternate;}
+  @keyframes hmWaves{to{transform:translate(-22px,5px);}}
+  @keyframes hmBook{50%{transform:rotate(1.6deg) translateY(-4px);}}
+  html #app#app .hm > .hero-card::after{background:linear-gradient(170deg, rgba(255,255,255,.62), rgba(255,255,255,.16) 32%, rgba(255,255,255,.07) 65%, rgba(255,255,255,.26));}
+  html #app#app .hm .hero-top{align-items:center;}
+  html #app#app .hm .hero-greet{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.34);font-weight:600;}
+  html #app#app .hm .hero-greet::before,html #app#app .hm .hero-greet::after{content:none;}
+  html #app#app .hm .hero-title{animation:none;text-shadow:0 1px 2px rgba(6,14,40,.20);}
+  html #app#app .hm .hero-eyebrow{font-weight:600;color:rgba(255,255,255,.92);opacity:1;}
+  html #app#app .hm .hero-tagline{max-width:none;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.20);font-size:13.5px;line-height:1.45;color:#fff;opacity:.94;text-wrap:pretty;}
+  html #app#app .hm .hero-book{animation:hmBook 6s ease-in-out infinite;width:70px;flex:none;margin:0 3px 0 0;transform:rotate(3deg);}
+  html #app#app .hm .hero-book img{display:block;width:100%;height:auto;transform:none;animation:none;border-radius:3px 6px 6px 3px;
+    box-shadow:1px .5px 0 #FBF8F0, 2px 1px 0 #D5CEBD, 3px 1.5px 0 #F3EEE2, 4px 2px 0 rgba(70,55,35,.55), 8px 12px 16px -6px rgba(6,14,40,.55);}
+  html #app#app .hm .hero-book::after{content:'';position:absolute;inset:0;border-radius:3px 6px 6px 3px;pointer-events:none;
+    background:linear-gradient(90deg, rgba(0,0,0,.26), rgba(255,255,255,.34) 4%, rgba(0,0,0,.14) 8%, transparent 13%, transparent 70%, rgba(255,255,255,.14));}
+  html #app#app .hm .hero-book-refl{display:none;}
+  /* Messages, Homework and Course: one card */
+  html #app#app .hm .msn-row{gap:14px;margin:0;padding:12px 14px 12px 12px;border-radius:24px;background:linear-gradient(var(--card),var(--card2));box-shadow:0 0 0 .5px var(--hl), var(--sh);}
+  html #app#app .hm .hero-card ~ .msn-row,html #app#app .hm #homeChat .msn-row{margin:12px 0 0;}
+  html #app#app .hm .msn-t{gap:3px;}
+  html #app#app .hm .msn-k{font:700 17.5px/1.2 var(--font-display);letter-spacing:-.022em;}
+  html #app#app .hm .msn-s{font:500 14px/1.3 var(--font-head);color:var(--dim);}
+  html #app#app .hm .mbx-row.new .msn-s{font-size:14px;font-weight:600;color:var(--ink);}
+  html #app#app .hm .msn-chev{color:var(--dim);opacity:.55;} html #app#app .hm .msn-chev svg{width:17px;height:17px;}
+  html #app#app .hm .ccs{gap:10px;margin:0;}
+  /* every picture tile: light on the top edge, shade on the bottom one, and a short shadow in its own colour */
+  html #app#app .hm .qa-ico{box-shadow:0 1px 1.5px rgba(17,22,38,.16), 0 7px 11px -7px rgba(var(--qc,17,22,38),.75);}
+  html #app#app .hm .qa-ico::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.60), inset 0 0 0 .75px rgba(255,255,255,.20), inset 0 -1.5px 1px rgba(0,0,0,.13);}
+  html[data-theme="dark"] #app#app .hm .qa-ico{box-shadow:0 1px 2px rgba(0,0,0,.4);}
+  html #app#app .hm .qa-ico svg{animation:none;filter:none;} html #app#app .hm .qs{animation:none;opacity:.85;}
+  /* homework: the four evenings */
+  html #app#app .hm .hwh-dots{gap:5px;margin-top:6px;}
+  html #app#app .hm .hwh-dots i{position:relative;width:26px;height:26px;border-radius:9px;font:700 12px/1 var(--font-head);color:var(--dim);background:rgba(110,122,155,.13);}
+  html #app#app .hm .hwh-dots i b{font-weight:700;}
+  html #app#app .hm .hwh-dots i.d-done{background:#0E9F73;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);}
+  html #app#app .hm .hwh-dots i:is(.d-open,.d-started){background:rgba(46,143,224,.13);color:#1A67B0;box-shadow:inset 0 0 0 1.75px #2E8FE0;}
+  html[data-theme="dark"] #app#app .hm .hwh-dots i:is(.d-open,.d-started){color:#9AD2FA;}
+  html #app#app .hm .hwh-dots i.d-late{background:rgba(245,185,62,.24);color:#85590A;} html[data-theme="dark"] #app#app .hm .hwh-dots i.d-late{color:#FCC453;}
+  html #app#app .hm .hwh-btn:not(.soft){min-height:42px;padding:0 20px;font:700 15.5px/1 var(--font-head);background:linear-gradient(#2C86D6,#1C6CB8);box-shadow:inset 0 1px 0 rgba(255,255,255,.38), 0 1px 2px rgba(17,22,38,.18), 0 7px 12px -8px rgba(28,108,184,.9);}
+  html #app#app .hm .hwh-btn.soft{min-height:42px;}
+  /* headings start where the cards start */
+  html #app#app .hm .section-label{margin:22px 4px 10px;min-height:32px;gap:12px;font:700 22px/1.15 var(--font-display);letter-spacing:-.03em;}
+  html #app#app .hm .section-label::before{content:none;}
+  html #app#app .hm .section-label::after{order:1;height:1px;background:linear-gradient(90deg,var(--hl) 60%,transparent);}
+  html #app#app .hm .sl-go{order:2;position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px 0 13px;border:0;border-radius:99px;cursor:pointer;
+    background:linear-gradient(var(--card),var(--card2));box-shadow:0 0 0 .5px var(--hl), var(--sh);color:var(--ink);font:600 14px/1 var(--font-head);letter-spacing:0;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--v-spring);}
+  html #app#app .hm .sl-go::before{content:'';position:absolute;inset:-7px -6px;} html #app#app .hm .sl-go:active{transform:scale(.95);} html #app#app .hm .sl-go svg{width:15px;height:15px;color:var(--dim);}
+  html #app#app .hm .sl-go:focus-visible{outline:3px solid #2E8FE0;outline-offset:2px;}
+  /* Practice sits on a card of its own, in line with the others */
+  html #app#app .hm .qa-tray{padding:13px 7px 11px;border-radius:28px;background:linear-gradient(var(--card),var(--card2));box-shadow:0 0 0 .5px var(--hl), var(--sh);}
+  html #app#app .hm .qa-grid{gap:9px 0;margin:0;}
+  html #app#app .hm .qa{gap:7px;padding:4px 0;animation-fill-mode:backwards;opacity:1;}
+  html #app#app .hm .qa-label{font:600 12.5px/1.25 var(--font-head);letter-spacing:-.012em;color:var(--ink);}
+  html #app#app .hm .qa-badge{box-shadow:0 0 0 2.5px var(--card);}
+  /* the units: a deeper colour under the words, light along the top edge, a larger picture */
+  html #app#app .hm .scn-grid{gap:10px;}
+  html #app#app .hm .scn{min-height:104px;padding:11px 16px 12px;animation-fill-mode:backwards;opacity:1;box-shadow:0 1px 2px rgba(17,22,38,.16), 0 9px 15px -10px var(--sd);}
+  html[data-theme="dark"] #app#app .hm .scn{box-shadow:0 1px 2px rgba(0,0,0,.4);}
+  html #app#app .hm .scn::before{background:linear-gradient(90deg,var(--sd) 33%,color-mix(in srgb,var(--sd) 72%,transparent) 50%,color-mix(in srgb,var(--sd) 22%,transparent) 68%,transparent 82%), linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 45%);}
+  html #app#app .hm .scn::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.17), inset 0 -1px 0 rgba(0,0,0,.14);}
+  html #app#app .hm .scn.wide > img{width:68%;-webkit-mask-image:none;mask-image:none;}   /* its left edge is under the solid part of the colour above it, so it needs no mask */
+  html #app#app .hm .scn-no{box-shadow:0 1px 2px rgba(0,0,0,.16);}
+  html #app#app .hm .scn-now{display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 11px 0 9px;border-radius:99px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font:600 13px/1 var(--font-head);white-space:nowrap;}
+  html #app#app .hm .scn-now::before{content:'';width:7px;height:7px;border-radius:50%;background:#FFD45E;}
+  html #app#app .hm .scn-seg{display:flex;gap:4px;margin-top:7px;} html #app#app .hm .scn-seg i{width:20px;height:4px;border-radius:9px;background:rgba(255,255,255,.34);} html #app#app .hm .scn-seg i.on{background:#fff;}
+  html #app .scn-ring{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 3.5px #fff;opacity:0;}
+  html #app#app .hm .scn:focus:not(:focus-visible){outline:none;}
+  /* a finished unit shows its tick; the word stays for a screen reader */
+  html #app#app .hm .scn.done .scn-parts{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  /* the page fades out behind the bar without blurring it again: the bar already does that */
+  html #app#app .hm ~ .edge-fade.bottom{-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none;
+    background:linear-gradient(to top, #EFF1F6 22%, rgba(239,241,246,.82) 46%, rgba(239,241,246,0));}
+  html[data-theme="dark"] #app#app .hm ~ .edge-fade.bottom{background:linear-gradient(to top, #080B16 22%, rgba(8,11,22,.82) 46%, rgba(8,11,22,0));}
+  html #app#app .hm .ccs .msn-s{text-wrap:balance;}
+  @media (max-width:374px){ html #app#app .hm .msn-row{gap:12px;} html #app#app .hm .msn-s{font-size:13.5px;} html #app#app .hm .hwh-btn:not(.soft){padding:0 15px;font-size:15px;} }
+  /* a line that does not fit takes a second line; it is never cut */
+  html #app#app .hm .hwh .msn-s{white-space:normal;text-wrap:balance;}
+  html[data-textsize="large"] #app#app .hm .hero-book{width:60px;margin-right:0;}
+  html #app#app .hm .ccs .card-del{top:8px;right:8px;} html #app#app .hm .ccs .msn-row:has(.card-del) .msn-chev{visibility:hidden;}
+
 </style>
 </head>
 <body>
@@ -15956,10 +16063,11 @@ function courseRowHTML(pages){
   const inside = editMode ? null : courseTabs()[1];
   return '<div class="ccs">' + pages.filter(function(p){ return p !== inside; }).map(function(pg){
     const locked = isLockedForViewer(pg.id), note = locked ? 'Opens soon' : hiddenInPath(pg.id) ? 'Hidden' : COURSE_NOTE[pg.icon];
-    return '<button class="msn-row all '+(COURSE_TINT[pg.icon] || 'cc-slate')+(locked ? ' is-locked' : '')+'" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+pg.id+'\')')+'">' + delOverlay(pg) +
+    const el = editMode ? 'div' : 'button';   /* a teacher's row holds its own Delete button, and a button cannot sit inside a button */
+    return '<'+el+' class="msn-row all '+(COURSE_TINT[pg.icon] || 'cc-slate')+(locked ? ' is-locked' : '')+'" onclick="'+(locked ? 'lockedTap()' : 'openPage(\''+pg.id+'\')')+'">' + delOverlay(pg) +
       '<span class="qa-ico">'+(courseArtSVG(pg.icon) || iconHTML(pg.icon))+'</span>' +
       '<span class="msn-t"><span class="msn-k">'+escapeHtml(pg.title||'')+'</span>'+(note ? '<span class="msn-s">'+note+'</span>' : '')+'</span>' +
-      '<span class="msn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+      '<span class="msn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></'+el+'>';
   }).join('') + '</div>';
 }
 /* the Today card: one ring, three numbers and the single most useful next step */
@@ -17381,7 +17489,7 @@ function render(){
   app.classList.toggle('editing', !!editMode);
   const rows = sameView ? rowsAt(app) : null;
   app.innerHTML =
-    '<div class="app-scroll'+(sameView?' no-anim':'')+(_vtNav?' vt-nav vt-'+_vtNav:'')+'">'+body+'</div>' +
+    '<div class="app-scroll'+(selectedTab==='home' && !pageStack.length ? ' hm' : '')+(sameView?' no-anim':'')+(_vtNav?' vt-nav vt-'+_vtNav:'')+'">'+body+'</div>' +
     '<button class="search-fab'+(selectedTab==='search'?' on':'')+'" onclick="switchTab(\'search\')" title="Search" aria-label="Search"'+(selectedTab==='search'?' aria-current="page"':'')+'>'+iconHTML('search')+'</button>' +
     '<div class="edge-fade top" aria-hidden="true"></div><div class="edge-fade bottom" aria-hidden="true"></div>' +
     renderTabBar() +
@@ -17794,17 +17902,38 @@ const UNIT_SCENES = [
   [/food for thought/i, 'food', '#7EA260', '#476729'], [/social issues/i, 'voice', '#727DCB', '#4C549C']];
 function unitTint(n){ const u = unitPages()[n-1], s = u && unitScene(unitParts(u.title).name); return s ? 'linear-gradient(145deg,'+s.c+','+s.d+' 78%)' : 'var(--g-sage)'; }
 function unitScene(name){ const s = UNIT_SCENES.find(function(x){ return x[0].test(name); }); return s ? {img:'art/units/c-'+s[1]+'.webp', c:s[2], d:s[3]} : null; }
-function unitCard(p, i){
+/* the unit this week's homework comes from, for a student who is signed in */
+function weekUnit(){
+  const hw = acctSignedIn() && !editMode && acct.profile && acct.profile.hw, n = hw && hw.unit;
+  return n ? unitPages().filter(function(u){ const t = unitParts(u.title); return t && String(t.num) === String(n) && !isLockedForViewer(u.id); })[0] || null : null;
+}
+/* from the Units heading straight to one unit; a ring shows which one it is */
+function goToUnit(id){
+  const el = document.getElementById('u-' + id); if(!el) return;
+  const r = el.getBoundingClientRect(), calm = !motionOK();
+  window.scrollTo({top:Math.max(0, window.scrollY + r.top - (window.innerHeight - r.height) / 2 + 30), behavior:calm ? 'auto' : 'smooth'});
+  el.focus({preventScroll:true});
+  const ring = document.createElement('span'); ring.className = 'scn-ring'; ring.setAttribute('aria-hidden', 'true'); el.appendChild(ring);
+  if(!ring.animate) return ring.remove();
+  const a = ring.animate([{opacity:0}, {opacity:1, offset:.35}, {opacity:1, offset:.7}, {opacity:0}], {duration:1700, easing:'ease'}); a.onfinish = a.oncancel = function(){ ring.remove(); };
+}
+/* the unit pictures are fetched once Home is still, so none of them appears late while the student scrolls */
+function homePictures(units){
+  if(homePictures.done) return; homePictures.done = true;
+  whenStill(function(){ units.forEach(function(u){ const t = unitParts(u.title), c = !(u.cover && u.cover.trim()) && unitScene(t ? t.name || '' : u.title); if(c){ const im = new Image(); im.decoding = 'async'; im.src = c.img; (homePictures.keep = homePictures.keep || []).push(im); } }); });
+}
+function unitCard(p, i, now){
   const parts = unitParts(p.title), name = parts ? (parts.name || ('Unit ' + parts.num)) : p.title, locked = isLockedForViewer(p.id);
   const cover = p.cover && p.cover.trim() ? convertDriveImageUrl(p.cover) : '', sc = unitScene(name), src = cover || (sc ? sc.img : '');
   const kids = (p.children||[]).filter(function(c){ return !isLockedForViewer(c.id); }), all = isUnitDone(p.id), n = all ? kids.length : kids.filter(partDone).length, done = all || (n > 0 && n === kids.length);
   const says = locked ? 'Opens soon' : done ? 'Finished' : kids.length || (p.blocks||[]).length ? '' : 'Coming soon';
   const tag = locked ? iconHTML('lock') : memberLocked(p.id) ? iconHTML('lock')+'Students' : hiddenInPath(p.id) ? iconHTML('lock')+'Hidden' : done ? HW_TICK : '';
   const open = locked ? 'lockedTap()' : 'openPage(\''+p.id+'\')';
-  return '<div class="scn'+(sc && !cover ? ' wide' : '')+(locked ? ' shut' : '')+(done ? ' done' : '')+'" role="link" tabindex="0" style="--d:'+(i*0.045).toFixed(3)+'s;'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#4F86E8;--sd:#1D3F8F')+'" onclick="'+open+'" onkeydown="if(event.target===this&&event.key===\'Enter\')'+open+'">'+
+  const bits = !locked && !done && n > 0 ? '<span class="scn-seg" role="img" aria-label="'+n+' of '+kids.length+' parts done">'+kids.map(function(c, k){ return '<i'+(k < n ? ' class="on"' : '')+'></i>'; }).join('')+'</span>' : '';
+  return '<div id="u-'+p.id+'" class="scn'+(sc && !cover ? ' wide' : '')+(locked ? ' shut' : '')+(done ? ' done' : '')+'" role="link" tabindex="0" style="--d:'+(i*0.045).toFixed(3)+'s;'+(sc ? '--sc:'+sc.c+';--sd:'+sc.d : '--sc:#4F86E8;--sd:#1D3F8F')+'" onclick="'+open+'" onkeydown="if(event.target===this&&event.key===\'Enter\')'+open+'">'+
     (src ? '<img src="'+escapeAttr(src)+'" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">' : '<span class="scn-ic" aria-hidden="true">'+iconHTML(p.icon)+'</span>')+
-    '<span class="scn-top"><span class="scn-no">'+(parts ? 'Unit '+escapeHtml(parts.num) : 'Page')+'</span>'+(tag ? '<span class="scn-tag'+(tag === HW_TICK ? ' ok' : '')+'">'+tag+'</span>' : '')+'</span>'+
-    '<span class="scn-txt"><b class="scn-name">'+escapeHtml(name)+'</b>'+(says ? '<span class="scn-parts">'+says+'</span>' : '')+'</span>'+
+    '<span class="scn-top"><span class="scn-no">'+(parts ? 'Unit '+escapeHtml(parts.num) : 'Page')+'</span>'+(tag ? '<span class="scn-tag'+(tag === HW_TICK ? ' ok' : '')+'">'+tag+'</span>' : now ? '<span class="scn-now">This week</span>' : '')+'</span>'+
+    '<span class="scn-txt"><b class="scn-name">'+escapeHtml(name)+'</b>'+(says ? '<span class="scn-parts">'+says+'</span>' : '')+bits+'</span>'+
     delOverlay(p)+'</div>';
 }
 
@@ -18215,9 +18344,10 @@ function renderHomeGrid(){
   const generals = generalPages().filter(function(p){ return p !== pod; });
   const units = unitPages();
   const heroStyle = state.heroColor ? ' style="background:'+GRAD_VAR[state.heroColor]+';"' : '';
-  const today = new Date().toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
+  const now = new Date(), week = weekUnit();
+  homePictures(units);
   return installBarHTML() +   /* the very top of the page, only while the app isn't on the home screen */
-    '<div class="home-date"><span>'+escapeHtml(today)+'</span>'+statusPillsHTML()+'</div>' +
+    '<div class="home-date"><span><small>'+escapeHtml(now.toLocaleDateString('en-GB', {day:'numeric', month:'long'}))+'</small><b>'+escapeHtml(now.toLocaleDateString('en-GB', {weekday:'long'}))+'</b></span>'+statusPillsHTML()+'</div>' +
     '<div class="hero-card'+(state.heroColor?' custom':'')+'"'+heroStyle+'>' +
       /* every decorative layer lives in one rounded, masked wrapper so nothing can poke past the corners (Safari) */
       '<div class="hero-layers" aria-hidden="true">' +
@@ -18240,9 +18370,9 @@ function renderHomeGrid(){
     homeChatHTML() + acctBirthdayHTML() + announcementHTML() +
     liveJoinCardHTML() + starHTML() + homeMsgHTML() + homeHwHTML() + weekPlanHTML() + homeworkHTML() + exitTicketHTML() +
     '<div class="section-label">Practice</div>' +
-    quickGridHTML(pod) +
+    '<div class="qa-tray">' + quickGridHTML(pod) + '</div>' +
     (generals.length ? ('<div class="section-label">Course</div>' + courseRowHTML(generals)) : '') +
-    (units.length ? ('<div class="section-label">Units</div><div class="scn-grid">' + units.map(function(p,i){ return unitCard(p,i); }).join('') + '</div>') : '') +
+    (units.length ? ('<div class="section-label">Units'+(week ? '<button class="sl-go" onclick="goToUnit(\''+week.id+'\')" aria-label="Go to this week\u2019s unit, Unit '+escapeAttr(unitParts(week.title).num)+'">Go to Unit '+escapeHtml(unitParts(week.title).num)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M6.5 13l5.5 5.5 5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')+'</div><div class="scn-grid">' + units.map(function(p,i){ return unitCard(p, i, week === p); }).join('') + '</div>') : '') +
     (editMode ? '<button class="btn primary full" onclick="openNewPageModal(null)">+ New page</button>' : '');
 }
 /* a numbered page inside a unit ("1. Vocabulary") reads as a part of that unit */
