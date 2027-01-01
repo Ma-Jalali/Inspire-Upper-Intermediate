@@ -75,3 +75,7 @@ test('white words are easy to read on every unit, part and topic colour, and eac
     return { low: all.filter(([, d]) => 1.05 / (L(d) + .05) < 4.5), imgs: [...UNIT_SCENES.map((r) => 'art/units/c-' + r[1]), ...PART_KINDS.map((r) => 'art/units/k-' + r[1]), ...TOPIC_ART.map((r) => 'art/topics/p-' + r[1])] }; });
   assert.deepEqual(low, []); assert.deepEqual(imgs.filter((f) => !existsSync(new URL('../../' + f + '.webp', import.meta.url))), []); assert.ok(imgs.length > 40); await close();
 });
+test('the unit names are a little smaller, and no name leaves one word alone on its second line', async () => {
+  const { page, close } = await home(); const r = await page.locator('.scn-name').evaluateAll((l) => l.map((n) => { const t = n.firstChild, g = document.createRange(), top = {}; for (const m of t.data.matchAll(/\S+/g)) { g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); const y = Math.round(g.getBoundingClientRect().top); top[y] = (top[y] || 0) + 1; } const c = Object.values(top); return { size: parseFloat(getComputedStyle(n).fontSize), alone: c.length > 1 && c.at(-1) === 1 ? t.data : '' }; }));
+  assert.ok(r.every((x) => x.size <= 17.5 && x.size >= 16), JSON.stringify(r)); assert.deepEqual(r.map((x) => x.alone).filter(Boolean), []); await close();
+});
